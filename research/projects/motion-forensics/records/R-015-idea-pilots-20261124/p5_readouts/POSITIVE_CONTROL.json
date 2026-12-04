@@ -1,0 +1,102 @@
+{
+  "purpose": "Synthetic implementation positive controls, not evidence of video performance",
+  "same_60_epoch_budget": true,
+  "results": [
+    {
+      "scenario": "class_mean_shift",
+      "kind": "mean",
+      "test_auc": 1.0,
+      "training_loss": 0.11802443116903305,
+      "spike_rate": null,
+      "seconds": 0.09976302459836006
+    },
+    {
+      "scenario": "class_mean_shift",
+      "kind": "comb",
+      "test_auc": 1.0,
+      "training_loss": 0.1984235942363739,
+      "spike_rate": null,
+      "seconds": 0.18171986564993858
+    },
+    {
+      "scenario": "class_mean_shift",
+      "kind": "gru",
+      "test_auc": 1.0,
+      "training_loss": 0.14646390080451965,
+      "spike_rate": null,
+      "seconds": 1.1639886759221554
+    },
+    {
+      "scenario": "class_mean_shift",
+      "kind": "leaky",
+      "test_auc": 1.0,
+      "training_loss": 0.0010202666744589806,
+      "spike_rate": null,
+      "seconds": 0.2342085912823677
+    },
+    {
+      "scenario": "class_mean_shift",
+      "kind": "hard_lif",
+      "test_auc": 1.0,
+      "training_loss": 0.31060469150543213,
+      "spike_rate": 0.40274229645729065,
+      "seconds": 0.5932032130658627
+    },
+    {
+      "scenario": "class_mean_shift",
+      "kind": "resonate_fire",
+      "test_auc": 1.0,
+      "training_loss": 0.6802377700805664,
+      "spike_rate": 0.015943875536322594,
+      "seconds": 1.0106937512755394
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "mean",
+      "test_auc": 1.0,
+      "training_loss": 0.6660888195037842,
+      "spike_rate": null,
+      "seconds": 0.08324411138892174
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "comb",
+      "test_auc": 1.0,
+      "training_loss": 0.5527551770210266,
+      "spike_rate": null,
+      "seconds": 0.15679945424199104
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "gru",
+      "test_auc": 1.0,
+      "training_loss": 0.45802074670791626,
+      "spike_rate": null,
+      "seconds": 1.1072011813521385
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "leaky",
+      "test_auc": 1.0,
+      "training_loss": 0.5113626718521118,
+      "spike_rate": null,
+      "seconds": 0.2343302257359028
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "hard_lif",
+      "test_auc": 1.0,
+      "training_loss": 0.68812495470047,
+      "spike_rate": 0.01838860474526882,
+      "seconds": 0.5971550457179546
+    },
+    {
+      "scenario": "class_period4_amplitude",
+      "kind": "resonate_fire",
+      "test_auc": 1.0,
+      "training_loss": 0.6479431390762329,
+      "spike_rate": 0.035395409911870956,
+      "seconds": 0.9547622092068195
+    }
+  ]
+}

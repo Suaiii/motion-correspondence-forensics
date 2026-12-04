@@ -1,0 +1,149 @@
+"""Paper-guided MAST reimplementation and matched 2×2 controls."""
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class Multispike(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x):
+        ctx.save_for_backward(x)
+        return (x + 0.5).floor().clamp(0, 4) / 4
+
+    @staticmethod
+    def backward(ctx, gradient):
+        (x,) = ctx.saved_tensors
+        slope = sum((1 + (math.pi * (x - k - 0.5)).square()).reciprocal()
+                    for k in range(4))
+        return gradient * slope * ((x > 0) & (x < 4)) / 4
+
+
+class Block(nn.Module):
+    def __init__(self, width, heads, dense_reference):
+        super().__init__()
+        self.heads = heads
+        self.dense_reference = dense_reference
+        self.qkv = nn.Linear(width, 3 * width)
+        self.output = nn.Linear(width, width)
+        self.fc1 = nn.Linear(width, int(width * 2.5))
+        self.fc2 = nn.Linear(int(width * 2.5), width)
+        self.attention_norm = nn.LayerNorm(width)
+        self.mlp_norm = nn.LayerNorm(width)
+
+    def forward(self, tokens, activate):
+        batch, frames, patches, width = tokens.shape
+        stream = tokens.flatten(1, 2) if self.dense_reference else tokens
+        q, k, v = (
+            p.unflatten(-1, (self.heads, width // self.heads)).transpose(-2, -3)
+            for p in self.qkv(stream).chunk(3, dim=-1)
+        )
+        if self.dense_reference:
+            attention = F.scaled_dot_product_attention(q, k, v)
+        else:
+            q, k, v = (activate(p) for p in (q, k, v))
+            attention = activate(q @ (k.transpose(-1, -2) @ v) / patches)
+        attention = attention.transpose(-2, -3).flatten(-2)
+        stream = self.attention_norm(stream + self.output(attention))
+        mlp = F.gelu(self.fc1(stream)) if self.dense_reference else activate(self.fc1(stream))
+        mlp = self.fc2(mlp)
+        if not self.dense_reference:
+            mlp = activate(mlp)
+        activity = mlp.detach().abs().reshape(batch, frames, patches, width).mean(dim=(1, 2, 3))
+        return self.mlp_norm(stream + mlp).reshape(batch, frames, patches, width), activity
+
+
+class Detector(nn.Module):
+    def __init__(self, integrate, discrete, video_dim=512, width=256, depth=8,
+                 heads=4, channel_width=20, dense_reference=False):
+        super().__init__()
+        self.integrate = integrate
+        self.discrete = discrete
+        self.dense_reference = dense_reference
+        self.channel_width = channel_width
+        self.log_tau = nn.Parameter(torch.zeros(7))
+        self.log_threshold = nn.Parameter(torch.zeros(7))
+        self.event_scale = nn.Parameter(torch.full((3,), math.log(math.expm1(1))))
+        self.channel_conv = nn.Conv2d(7, 7 * channel_width, 3, padding=1, groups=7)
+        self.channel_norm = nn.GroupNorm(7, 7 * channel_width)
+        self.fusion = nn.Sequential(nn.Conv2d(7 * channel_width, width, 1), nn.BatchNorm2d(width))
+        self.local_mix = nn.Conv2d(width, width, 3, padding=1) if dense_reference else nn.Identity()
+        self.blocks = nn.ModuleList(Block(width, heads, dense_reference) for _ in range(depth))
+        self.gate = nn.Linear(width, 1)
+        self.anomaly_weights = nn.Parameter(torch.zeros(3))
+        self.anomaly_projection = nn.Linear(8, 128)
+        self.gate_projection = nn.Linear(8 * 3, 128)
+        self.auxiliary_head = nn.Linear(256, 1)
+        self.classifier = nn.Sequential(nn.Linear(video_dim + 256 + 16, 256),
+                                        nn.GELU(), nn.Linear(256, 1))
+
+    def activate(self, value):
+        return Multispike.apply(value) if self.discrete else value.clamp(0, 4) / 4
+
+    def input_dynamics(self, projected):
+        threshold = self.log_threshold.exp().clamp(0.05, 10)[None, :, None, None, None]
+        tau = (2 * self.log_tau.exp()).clamp(1, 20)[None, :, None, None, None]
+        potential = torch.zeros_like(projected[:, 0])
+        outputs = []
+        for step in projected.unbind(1):
+            potential = step + (1 - tau.reciprocal()) * potential if self.integrate else step
+            output = self.activate(potential / threshold)
+            potential = potential - output * threshold
+            outputs.append(output)
+        return torch.stack(outputs, dim=1)
+
+    def forward(self, residual, video, trajectory, diagnostics=False):
+        batch, frames, _, height, width = residual.shape
+        scales = F.softplus(self.event_scale)[[0, 0, 0, 1, 2]]
+        pixels = torch.sigmoid((residual[:, :, :5] * scales[None, None, :, None, None] - 0.1) / 0.025)
+        pixels = torch.cat((torch.zeros_like(pixels[:, :1]), pixels[:, 1:]), dim=1)
+        grid = torch.cat((pixels, residual[:, :, 5:]), dim=2)
+        projected = self.channel_norm(self.channel_conv(grid.flatten(0, 1))).reshape(
+            batch, frames, 7, self.channel_width, height, width
+        )
+        activity = F.gelu(projected) if self.dense_reference else self.input_dynamics(projected)
+        mixed = self.local_mix(self.fusion(activity.flatten(0, 1).flatten(1, 2)))
+        tokens = mixed.flatten(2).transpose(1, 2).unflatten(0, (batch, frames))
+        layer_rms, layer_activity = [], []
+        for block in self.blocks:
+            tokens, firing = block(tokens, self.activate)
+            if diagnostics:
+                layer_activity.append(firing)
+                layer_rms.append(tokens.detach().square().mean(dim=(1, 2, 3)).sqrt())
+        gate = self.gate(tokens).squeeze(-1).sigmoid()
+        statistics = torch.stack((gate.mean(-1), gate.amax(-1), gate.std(-1, unbiased=False)), -1)
+        drive = (statistics * self.anomaly_weights.softmax(0)).sum(-1)
+        running = torch.zeros_like(drive[:, 0])
+        trace = []
+        for step in drive.unbind(1):
+            running = 0.5 * (running + step)
+            trace.append(running)
+        temporal = torch.cat((self.anomaly_projection(torch.stack(trace, dim=1)),
+                              self.gate_projection(statistics.flatten(1))), dim=-1)
+        fused = torch.cat((video, temporal, trajectory), dim=-1)
+        result = dict(logit=self.classifier(fused).squeeze(-1),
+                      auxiliary=self.auxiliary_head(temporal).squeeze(-1), features=fused)
+        if diagnostics:
+            result.update(gate=gate, input_rate=activity.detach().mean(dim=(1, 3, 4, 5)),
+                          layer_rms=torch.stack(layer_rms, dim=-1),
+                          layer_activity=torch.stack(layer_activity, dim=-1))
+        return result
+
+
+def objective(output, labels, contrastive_weight=0.3):
+    smoothed = 0.9 * labels + 0.05
+    bce = F.binary_cross_entropy_with_logits(output["logit"], smoothed)
+    auxiliary = F.binary_cross_entropy_with_logits(output["auxiliary"], smoothed)
+    features = F.normalize(output["features"], dim=-1)
+    diagonal = torch.eye(len(labels), device=labels.device, dtype=torch.bool)
+    positives = (labels[:, None] == labels[None, :]) & ~diagonal
+    similarities = features @ features.T / 0.07
+    if positives.any():
+        logp = similarities - similarities.masked_fill(diagonal, float("-inf")).logsumexp(dim=-1, keepdim=True)
+        counts = positives.sum(dim=-1)
+        per_anchor = -logp.masked_fill(~positives, 0).sum(dim=-1) / counts.clamp_min(1)
+        contrastive = per_anchor[counts > 0].mean()
+    else:
+        contrastive = bce.new_zeros(())
+    return bce + 0.2 * auxiliary + contrastive_weight * contrastive

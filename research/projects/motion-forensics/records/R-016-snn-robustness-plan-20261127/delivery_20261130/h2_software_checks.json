@@ -1,0 +1,30 @@
+{
+  "status": "software_checks_only",
+  "checks": {
+    "hard_five_levels": true,
+    "surrogate_finite_nonzero": true,
+    "reset_False_False": true,
+    "batch_isolation_False_False": true,
+    "gradient_False_False": true,
+    "reset_False_True": true,
+    "batch_isolation_False_True": true,
+    "gradient_False_True": true,
+    "reset_True_False": true,
+    "batch_isolation_True_False": true,
+    "gradient_True_False": true,
+    "reset_True_True": true,
+    "batch_isolation_True_True": true,
+    "gradient_True_True": true,
+    "equal_parameters": true,
+    "impulse_memory_False": true,
+    "order_positive_False": true,
+    "impulse_memory_True": true,
+    "order_positive_True": true
+  },
+  "parameters_per_arm": [
+    1201,
+    1201,
+    1201,
+    1201
+  ]
+}

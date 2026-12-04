@@ -1,0 +1,433 @@
+{
+  "results": {
+    "seed17_discreteTrue_augmentation": {
+      "original": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.25,
+        "bce": 0.6657281579483285
+      },
+      "x264_crf23_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6743971347491875
+      },
+      "x264_crf23_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6757531425982395
+      },
+      "x264_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6885506280460301
+      },
+      "x264_crf28_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6928983602192821
+      },
+      "x264_crf33_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7068502639819569
+      },
+      "x264_crf33_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7146802656985154
+      },
+      "x264_crf38_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7158806991094973
+      },
+      "x264_crf38_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.730118842965205
+      },
+      "x265_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6835272968103463
+      },
+      "fps24_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6751768290430793
+      },
+      "fps30_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6759285670642926
+      },
+      "scale0.5": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6811892309715946
+      },
+      "scale0.75": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.675474794886178
+      },
+      "scale1.25": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.673956296982902
+      }
+    },
+    "seed17_discreteTrue_clean": {
+      "original": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.5,
+        "bce": 0.607764593349973
+      },
+      "x264_crf23_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.647454801360151
+      },
+      "x264_crf23_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6536672434932858
+      },
+      "x264_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.720674192569142
+      },
+      "x264_crf28_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7359626293510493
+      },
+      "x264_crf33_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7912246833009603
+      },
+      "x264_crf33_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.8320845987961978
+      },
+      "x264_crf38_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.8421441249338377
+      },
+      "x264_crf38_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.8840403083948644
+      },
+      "x265_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7377672596052784
+      },
+      "fps24_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6424777317110488
+      },
+      "fps30_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6503804413783209
+      },
+      "scale0.5": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6784221903540363
+      },
+      "scale0.75": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.647944487038803
+      },
+      "scale1.25": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6301318720163357
+      }
+    },
+    "seed17_discreteTrue_consistency": {
+      "original": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.25,
+        "bce": 0.6670281595383705
+      },
+      "x264_crf23_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6751472915395733
+      },
+      "x264_crf23_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6761646103352505
+      },
+      "x264_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6877658771465102
+      },
+      "x264_crf28_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6924518110061783
+      },
+      "x264_crf33_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7054531165569996
+      },
+      "x264_crf33_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7128045443985117
+      },
+      "x264_crf38_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.713470314672387
+      },
+      "x264_crf38_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7263937106395171
+      },
+      "x265_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6835073174396712
+      },
+      "fps24_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6757042195257689
+      },
+      "fps30_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6763353673578182
+      },
+      "scale0.5": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6814310318672917
+      },
+      "scale0.75": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.676277931573757
+      },
+      "scale1.25": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6751393951570798
+      }
+    },
+    "seed17_discreteTrue_energy": {
+      "original": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.25,
+        "bce": 0.6630511804746931
+      },
+      "x264_crf23_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6717311482125293
+      },
+      "x264_crf23_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.673070307726223
+      },
+      "x264_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6860278658270138
+      },
+      "x264_crf28_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6924108806141414
+      },
+      "x264_crf33_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7108243078256693
+      },
+      "x264_crf33_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7224437721984027
+      },
+      "x264_crf38_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7242293472750684
+      },
+      "x264_crf38_bf0": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.7461078383012576
+      },
+      "x265_crf28_default": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6817451244221114
+      },
+      "fps24_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.672350179075644
+      },
+      "fps30_dupdrop": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6732187132333617
+      },
+      "scale0.5": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.678959613445574
+      },
+      "scale0.75": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6730505401328137
+      },
+      "scale1.25": {
+        "n_real": 4,
+        "n_fake": 4,
+        "fpr": 0.0,
+        "recall": 0.0,
+        "bce": 0.6715977285782354
+      }
+    }
+  },
+  "scope": "Four held-out development ancestors only, FPR resolution .25, not final or 1%FPR evidence. No measured gate; pixel-event head mechanism pilot."
+}

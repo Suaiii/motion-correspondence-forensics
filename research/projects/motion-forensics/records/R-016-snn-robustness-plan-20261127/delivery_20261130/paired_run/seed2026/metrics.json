@@ -1,0 +1,707 @@
+{
+  "runs/snn_mast_baseline_20261130/seed2026/ann_reference.jsonl": {
+    "threshold": 0.0995168685913086,
+    "calibration_n": 4,
+    "conditions": {
+      "fps24_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.5
+      },
+      "fps30_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.625,
+        "same_condition_auc": 0.5
+      },
+      "original": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.625,
+        "same_condition_auc": 0.625
+      },
+      "scale0.5": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.5,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "scale0.75": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.5
+      },
+      "scale1.25": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.625,
+        "same_condition_auc": 0.625
+      },
+      "x264_crf23_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf23_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf28_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.625,
+        "same_condition_auc": 0.5625
+      },
+      "x264_crf33_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.6875,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.625,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf38_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.6875,
+        "same_condition_auc": 0.5625
+      },
+      "x264_crf38_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.375
+      },
+      "x265_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.6875,
+        "same_condition_auc": 0.5
+      }
+    }
+  },
+  "runs/snn_mast_baseline_20261130/seed2026/i0d0.jsonl": {
+    "threshold": 0.031069014221429825,
+    "calibration_n": 4,
+    "conditions": {
+      "fps24_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "fps30_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "original": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "scale0.5": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.3125,
+        "same_condition_auc": 0.5
+      },
+      "scale0.75": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.375
+      },
+      "scale1.25": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf23_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.375,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf23_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf28_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x265_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.5625
+      }
+    }
+  },
+  "runs/snn_mast_baseline_20261130/seed2026/i0d1.jsonl": {
+    "threshold": 0.030803024768829346,
+    "calibration_n": 4,
+    "conditions": {
+      "fps24_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "fps30_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "original": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "scale0.5": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.375,
+        "same_condition_auc": 0.5
+      },
+      "scale0.75": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.375
+      },
+      "scale1.25": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf23_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.375,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf23_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf28_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x265_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.5625
+      }
+    }
+  },
+  "runs/snn_mast_baseline_20261130/seed2026/i1d0.jsonl": {
+    "threshold": 0.03192325308918953,
+    "calibration_n": 4,
+    "conditions": {
+      "fps24_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "fps30_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "original": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "scale0.5": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.3125,
+        "same_condition_auc": 0.5
+      },
+      "scale0.75": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.375
+      },
+      "scale1.25": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf23_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.375,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf23_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf28_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.5,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x265_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.5625
+      }
+    }
+  },
+  "runs/snn_mast_baseline_20261130/seed2026/i1d1.jsonl": {
+    "threshold": 0.030960114672780037,
+    "calibration_n": 4,
+    "conditions": {
+      "fps24_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "fps30_dupdrop": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "original": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "scale0.5": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.3125,
+        "same_condition_auc": 0.5
+      },
+      "scale0.75": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.375
+      },
+      "scale1.25": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf23_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.375,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf23_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf28_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.5
+      },
+      "x264_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf33_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_bf0": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.5,
+        "processed_real_vs_clean_fake_auc": 0.5625,
+        "same_condition_auc": 0.4375
+      },
+      "x264_crf38_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.5,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.5,
+        "same_condition_auc": 0.4375
+      },
+      "x265_crf28_default": {
+        "real_n": 4,
+        "fake_n": 4,
+        "real_ancestors": 4,
+        "fpr": 0.25,
+        "recall": 0.25,
+        "processed_real_vs_clean_fake_auc": 0.4375,
+        "same_condition_auc": 0.5625
+      }
+    }
+  }
+}

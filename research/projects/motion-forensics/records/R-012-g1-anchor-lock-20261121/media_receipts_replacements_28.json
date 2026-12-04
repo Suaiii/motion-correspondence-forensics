@@ -1,0 +1,48 @@
+[
+ {
+  "selection_rank": 28,
+  "clip_id": "-3Ln4TFCDHg-Scene-011",
+  "relative_path": "Dataset/RoboVid-SM/v02/splits/train/real/-3Ln4TFCDHg-Scene-011.mp4",
+  "sha256_expected": "1750c9bbe4c7b108ef589ce7abf1d1cf96d56180f56012638067e2446f0eaf8e",
+  "sha256_actual": "1750c9bbe4c7b108ef589ce7abf1d1cf96d56180f56012638067e2446f0eaf8e",
+  "sha256_match": true,
+  "codec": "h264",
+  "width": 1280,
+  "height": 720,
+  "time_base": "1/11988",
+  "r_frame_rate": "2997/100",
+  "avg_frame_rate": "2997/100",
+  "decoded_frames": 150,
+  "all_pts_present": true,
+  "pts_strictly_increasing": true,
+  "pts_delta_set": [
+   400
+  ],
+  "pts_first": 0,
+  "pts_last": 59600,
+  "native_span_rational": "14900/2997",
+  "native_span_s": 4.971638304971639,
+  "full_decode_rc": 0,
+  "full_decode_stderr": "",
+  "review_frames": {
+   "first": {
+    "index": 0,
+    "pts": 0,
+    "path": "runs/g1_anchor_lock_20261121/verify/frames/28_first.jpg",
+    "exists": true
+   },
+   "mid": {
+    "index": 74,
+    "pts": 29600,
+    "path": "runs/g1_anchor_lock_20261121/verify/frames/28_mid.jpg",
+    "exists": true
+   },
+   "last": {
+    "index": 149,
+    "pts": 59600,
+    "path": "runs/g1_anchor_lock_20261121/verify/frames/28_last.jpg",
+    "exists": true
+   }
+  }
+ }
+]

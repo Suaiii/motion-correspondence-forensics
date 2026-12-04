@@ -1,0 +1,34 @@
+{
+  "source_manifest_sha256": "53d139f6d14abdd3e6b81eb6adfce3bbed6f5b7557948f5c3f86e7be5240d99d",
+  "manifest_sha256": "82a2c908d63130209ff2699514c985f5169c712145f956af32e79630197e192b",
+  "counts": {
+    "development_test/Crafter": 60,
+    "development_test/Gen2": 60,
+    "development_test/HotShot": 60,
+    "development_test/Lavie": 60,
+    "development_test/ModelScope": 60,
+    "development_test/MoonValley": 59,
+    "development_test/MorphStudio": 60,
+    "development_test/Show_1": 60,
+    "development_test/Sora": 56,
+    "development_test/WildScrape": 59,
+    "train/kinetics400": 1500,
+    "calibration/msrvtt": 100,
+    "development_test/msrvtt": 150,
+    "train/pika": 1500
+  },
+  "videos": 3844,
+  "excluded": 0,
+  "repeated_source_frames_per_video": 4,
+  "repeated_count_auroc": 0.5,
+  "source_offsets_seconds": [
+    "0",
+    "0",
+    "1/3",
+    "1/3",
+    "1/3",
+    "2/3",
+    "2/3",
+    "1"
+  ]
+}

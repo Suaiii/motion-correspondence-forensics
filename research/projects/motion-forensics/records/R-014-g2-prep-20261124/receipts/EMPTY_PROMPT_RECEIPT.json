@@ -1,0 +1,15 @@
+{
+  "shape": [
+    1,
+    512,
+    4096
+  ],
+  "dtype": "torch.bfloat16",
+  "sha256": "a029acb7d723f200ff15efce5f437786ed9462afc2b91f2442e76c279e9674a9",
+  "elementwise_equal_to_WanPipeline_encode_prompt": true,
+  "active_tokens": 1,
+  "device": "cpu",
+  "elapsed_seconds": 102.70410446077585,
+  "max_sequence_length": 512,
+  "note": "Empty prompt remains conditioning; guidance=1 disables CFG, not the text-conditioning pathway."
+}

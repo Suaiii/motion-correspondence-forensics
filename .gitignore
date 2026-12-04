@@ -45,3 +45,11 @@ __pycache__/
 # Temporary logs and generated lock internals
 *.log
 *.partial
+
+# Cloud-backed experiment payloads; source and compact receipts stay in Git
+*.tgz
+research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/
+research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/*_mid.png
+research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/P_attempt2/*_mid.png
+research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/paper.html
+research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/predictions.jsonl

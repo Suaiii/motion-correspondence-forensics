@@ -1,0 +1,14 @@
+{
+  "equal": false,
+  "different_values": 54562126,
+  "max_abs": 0.003875732421875,
+  "shape": [
+    1,
+    3,
+    49,
+    720,
+    1280
+  ],
+  "policy_A": "uint8 cast bf16 then divide127.5 minus1",
+  "policy_B": "official preprocess fp32 normalize then castbf16"
+}

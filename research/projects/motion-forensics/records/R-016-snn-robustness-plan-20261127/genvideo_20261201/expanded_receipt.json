@@ -1,0 +1,33 @@
+{
+  "available_kinetics": 10081,
+  "available_pika": 9780,
+  "train_per_label": 9780,
+  "checked": 38730,
+  "official_kinetics_candidates": 10146,
+  "counts": {
+    "train/kinetics400": 9780,
+    "train/pika": 9780,
+    "calibration/msrvtt": 100,
+    "development_test/Lavie": 1400,
+    "development_test/msrvtt": 9900,
+    "development_test/Crafter": 1398,
+    "development_test/WildScrape": 868,
+    "development_test/MorphStudio": 700,
+    "development_test/ModelScope": 700,
+    "development_test/MoonValley": 619,
+    "development_test/HotShot": 700,
+    "development_test/Show_1": 700,
+    "development_test/Gen2": 1343,
+    "development_test/Sora": 56
+  },
+  "excluded_decode_or_integrity": {
+    "pika": 220,
+    "kinetics400": 65,
+    "WildScrape": 10
+  },
+  "videos": 38044,
+  "manifest_sha256": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767",
+  "calibration_from": "development_v2",
+  "duplicate_frames_per_video": 4,
+  "scope": "development; published sources, rebuilt training IDs"
+}

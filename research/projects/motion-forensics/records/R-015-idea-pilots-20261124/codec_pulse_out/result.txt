@@ -1,0 +1,69 @@
+ffmpeg version 4.4 Copyright (c) 2000-2021 the FFmpeg developers
+
+######## source=synth
+lossless  sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+lossless  framediff periods: 2:0.03 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+== x264_crf18 (libx264 crf=18 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=39.83(n=90) I=40.00(n=2) P=39.65(n=35)
+PSNR_Y periods: 2:0.05 3:0.01 4:0.06 5:0.01 6:0.01 7:0.00 8:0.01 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.02 3:0.00 4:0.03 5:0.00 6:0.01 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.03 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+== x264_crf28 (libx264 crf=28 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=34.03(n=90) I=34.13(n=2) P=33.99(n=35)
+PSNR_Y periods: 2:0.04 3:0.00 4:0.12 5:0.02 6:0.01 7:0.00 8:0.00 9:0.01 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.02 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+== x264_crf35 (libx264 crf=35 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=32.04(n=90) I=32.26(n=2) P=32.05(n=35)
+PSNR_Y periods: 2:0.01 3:0.01 4:0.10 5:0.01 6:0.00 7:0.00 8:0.01 9:0.01 10:0.01
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.02 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+== x264_crf35_bf0 (libx264 crf=35 -bf 0)  frames=129
+types: IPPPPPPPPPPPPPPPPPPPP
+mean PSNR_Y: I=32.24(n=2) P=32.15(n=125)
+PSNR_Y periods: 2:0.00 3:0.01 4:0.00 5:0.01 6:0.00 7:0.01 8:0.00 9:0.01 10:0.01
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.01 10:0.01
+decoded   framediff periods: 2:0.03 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+== x265_crf35 (libx265 crf=35 )  frames=129
+types: IBBBBPBBBBPBBBBPBBBBP
+mean PSNR_Y: B=32.55(n=100) I=33.95(n=1) P=32.32(n=26)
+PSNR_Y periods: 2:0.00 3:0.00 4:0.00 5:0.12 6:0.00 7:0.00 8:0.01 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.02 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+
+######## source=pan
+lossless  sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+lossless  framediff periods: 2:0.09 3:0.03 4:0.01 5:0.00 6:0.01 7:0.00 8:0.00 9:0.00 10:0.02
+== x264_crf18 (libx264 crf=18 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=41.78(n=95) I=44.46(n=1) P=40.82(n=31)
+PSNR_Y periods: 2:0.45 3:0.00 4:0.50 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.01 3:0.00 4:0.01 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.08 3:0.04 4:0.01 5:0.00 6:0.01 7:0.00 8:0.00 9:0.00 10:0.02
+== x264_crf28 (libx264 crf=28 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=38.80(n=95) I=39.15(n=1) P=38.63(n=31)
+PSNR_Y periods: 2:0.19 3:0.00 4:0.08 5:0.00 6:0.01 7:0.00 8:0.01 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.08 3:0.04 4:0.00 5:0.00 6:0.01 7:0.00 8:0.00 9:0.00 10:0.02
+== x264_crf35 (libx264 crf=35 )  frames=129
+types: IBBBPBBBPBBBPBBBPBBBP
+mean PSNR_Y: B=35.72(n=95) I=34.83(n=1) P=35.54(n=31)
+PSNR_Y periods: 2:0.04 3:0.00 4:0.01 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.10 3:0.03 4:0.00 5:0.00 6:0.01 7:0.00 8:0.00 9:0.00 10:0.01
+== x264_crf35_bf0 (libx264 crf=35 -bf 0)  frames=129
+types: IPPPPPPPPPPPPPPPPPPPP
+mean PSNR_Y: I=33.32(n=1) P=34.40(n=126)
+PSNR_Y periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.11 3:0.03 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.01
+== x265_crf35 (libx265 crf=35 )  frames=129
+types: IBBBBPBBBBPBBBBPBBBBP
+mean PSNR_Y: B=36.16(n=101) I=37.07(n=1) P=35.95(n=25)
+PSNR_Y periods: 2:0.00 3:0.01 4:0.00 5:0.13 6:0.01 7:0.00 8:0.01 9:0.01 10:0.00
+decoded   sharpness periods: 2:0.00 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00
+decoded   framediff periods: 2:0.09 3:0.02 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.01

@@ -1,0 +1,10 @@
+# 沟通框架来源
+
+- 上游：[Suaiii/research-partnership](https://github.com/Suaiii/research-partnership)。
+- 版本：v0.1；固定提交 `84c75465214a4195a62262e4f5758a0254b8ecb1`。
+- 接入日期：2026-10-18（Asia/Shanghai）。
+- 接入方式：复制上游 Git 跟踪文件至本目录，不包含嵌套 `.git`；运行 `scripts/new_project.py motion-forensics` 创建项目。
+- 本项目入口：[`BRIEF.md`](projects/motion-forensics/BRIEF.md) → [`STATE.md`](projects/motion-forensics/STATE.md) → 相关记录和实际产物。
+- 本地定制：`AGENTS.md` 增加项目路由；研究仓库根 `AGENTS.md` 增加恢复入口；`projects/motion-forensics/` 保存本项目约定、状态与背景核查记录。
+
+今后升级框架时比较此固定提交与上游差异，保留本项目记录和定制。相邻的独立上游克隆仅供参考，不在其中维护第二份项目状态。

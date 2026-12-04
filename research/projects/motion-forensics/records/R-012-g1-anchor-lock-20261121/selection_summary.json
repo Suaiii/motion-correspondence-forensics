@@ -1,0 +1,44 @@
+{
+ "salt": "G1-20261121",
+ "inputs_sha256": {
+  "runs/v1_acceptance_20261009/data_audit/real_provenance_v1/delivery/real_provenance_overlay.jsonl": "2486923fc848777d1192b205b47bfa08c54314ab48990bb6d81e826543d0d14f",
+  "runs/v1_acceptance_20261009/data_audit/real_provenance_v1/upstream/vript_long.json": "e76438bd1f526dc5863d048e2808ee8da8abe93fdb885b6629c4b44621d574e6",
+  "runs/v1_acceptance_20261009/data_audit/visual_lineage_screen_v1/candidate_pairs.jsonl": "929ff6fc4363aeeb6d67cb3c1d5732095268991df4324aa003e42a1d52c727a7",
+  "runs/v1_acceptance_20261009/data_audit/visual_lineage_screen_v1/exact_RGB_groups.jsonl": "6a71bae3500aadc07988d98ae7f2582919b4c3939163605432f46bcd9f6a1c98",
+  "data/video_evidence_v1/v1_manifest.jsonl": "0687ca7b63d95776d341a3702a13ec96594fa9f323ca41c1714fd7d57f557d47"
+ },
+ "rows": 2000,
+ "status_counts": {
+  "out_of_scope": 487,
+  "candidate": 979,
+  "pending": 419,
+  "exclude_for_method": 115
+ },
+ "reason_counts": {
+  "production_category_Film & Animation": 295,
+  "-": 979,
+  "production_category_Gaming": 192,
+  "group_has_unresolved_visual_lineage": 293,
+  "visual_lineage_candidate_unresolved": 126,
+  "native_span_below_3s": 90,
+  "QC_or_join_not_passed": 11,
+  "resolution_below_832x480_or_unknown": 14
+ },
+ "candidate_groups": 435,
+ "ordered_groups": 435,
+ "first24_categories": {
+  "Autos & Vehicles": 2,
+  "Comedy": 2,
+  "Education": 2,
+  "Entertainment": 2,
+  "Howto & Style": 2,
+  "Music": 2,
+  "News & Politics": 2,
+  "Nonprofits & Activism": 2,
+  "People & Blogs": 2,
+  "Pets & Animals": 2,
+  "Science & Technology": 2,
+  "Sports": 1,
+  "Travel & Events": 1
+ }
+}

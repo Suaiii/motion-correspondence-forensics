@@ -1,0 +1,49 @@
+{
+  "repo": "Lightricks/LTX-Video",
+  "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+  "license": "other",
+  "vae_files": [
+    {
+      "path": "vae/config.json",
+      "bytes": 501
+    },
+    {
+      "path": "vae/diffusion_pytorch_model.safetensors",
+      "bytes": 1676798532
+    }
+  ],
+  "vae_bytes": 1676799033,
+  "transport": "hf-mirror.com",
+  "config": {
+    "_class_name": "AutoencoderKLLTXVideo",
+    "_diffusers_version": "0.32.0.dev0",
+    "block_out_channels": [
+      128,
+      256,
+      512,
+      512
+    ],
+    "decoder_causal": false,
+    "encoder_causal": true,
+    "in_channels": 3,
+    "latent_channels": 128,
+    "layers_per_block": [
+      4,
+      3,
+      3,
+      3,
+      4
+    ],
+    "out_channels": 3,
+    "patch_size": 4,
+    "patch_size_t": 1,
+    "resnet_norm_eps": 1e-06,
+    "scaling_factor": 1.0,
+    "spatio_temporal_scaling": [
+      true,
+      true,
+      true,
+      false
+    ]
+  }
+}

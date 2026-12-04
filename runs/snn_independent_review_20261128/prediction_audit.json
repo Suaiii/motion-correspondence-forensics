@@ -1,0 +1,1630 @@
+[
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed17/i0d0.jsonl",
+    "sha256": "17dd12bdccb94c1acfcefe6ef585a20a939e636a4fea9961c509c24682e469f8",
+    "threshold": 1.287830114364624,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.25,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed17/i0d1.jsonl",
+    "sha256": "c55b5f641ddc3020705995aca64af50620295cc7e6c794c2172e36ee6d5eab4d",
+    "threshold": -0.8920934200286865,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed17/i1d0.jsonl",
+    "sha256": "8b0e3513f10da0e67ecb357f761d73a3ec4516ed56f89f14774eb22b09961aba",
+    "threshold": -0.47024810314178467,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed17/i1d1.jsonl",
+    "sha256": "47c560783dd09afc419bfbf8968ff2c0b24d9ee052bde973cfc91f115cf46384",
+    "threshold": 0.652113676071167,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed29/i0d0.jsonl",
+    "sha256": "1d86bcb9bc4b04e992f605eec9595281989259d69cb10267208da0be81d3cc6d",
+    "threshold": 0.1103263795375824,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed29/i0d1.jsonl",
+    "sha256": "240ffec3a954fe279d0fd5bb67c9f428583f6c47c7d5c8423b461e128c2d6a09",
+    "threshold": 0.22349771857261658,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed29/i1d0.jsonl",
+    "sha256": "ad28936d682b618befb1330f432a8505c0cfc3eb8ad07ca2927b495c86a545da",
+    "threshold": -0.4423989951610565,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed29/i1d1.jsonl",
+    "sha256": "283c6c0bb1929f73ce6c8bc5381bab77e997db67e834e0dce7298610ceceeb70",
+    "threshold": -0.01271168515086174,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed43/i0d0.jsonl",
+    "sha256": "46943af5faa8980fa67d4ec9e1ca628ea8bf620809b9dfd4b4b3e6b0efcaceb1",
+    "threshold": -0.6278318762779236,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed43/i0d1.jsonl",
+    "sha256": "940ac483f01022a1d4ed750816ac6987e73ade789667ca4a63db1de0fe2a6d2f",
+    "threshold": -0.69862300157547,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed43/i1d0.jsonl",
+    "sha256": "f3f2a9d213c295ebcdf06ce2b4cea2cf71529a6c026ad7387089cce8e0d21892",
+    "threshold": -0.2306218296289444,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.5,
+        "recall": 0.75,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.5,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h2_20261128_seed43/i1d1.jsonl",
+    "sha256": "6bf34c088b52edef373df2377e6581377ddf35fdce34e23f1e0acc4e1fc52ca3",
+    "threshold": 0.608744740486145,
+    "ancestor_counts": {
+      "cal": 4,
+      "train": 16,
+      "eval": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.25,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.25,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h4_20261128/train30/seed17_discreteTrue_augmentation.jsonl",
+    "sha256": "3473bb920a47db5a5754cc171bc9eac0a64337aadb766092d5ed9d832b2233ca",
+    "threshold": 0.3236514925956726,
+    "ancestor_counts": {
+      "development_test": 4,
+      "calibration": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h4_20261128/train30/seed17_discreteTrue_clean.jsonl",
+    "sha256": "5b2b5a621a296e3ae32fa9c45be48048e036075302fb6c997880796043f0faf7",
+    "threshold": 0.4395420253276825,
+    "ancestor_counts": {
+      "development_test": 4,
+      "calibration": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.5,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h4_20261128/train30/seed17_discreteTrue_consistency.jsonl",
+    "sha256": "1b4e3358f19c79da2b68def6b7111f730ed41603bb4e922da81904deafe2c27f",
+    "threshold": 0.29625242948532104,
+    "ancestor_counts": {
+      "development_test": 4,
+      "calibration": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  },
+  {
+    "file": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_outputs/runs/snn_science_h4_20261128/train30/seed17_discreteTrue_energy.jsonl",
+    "sha256": "81faa5b1bd80a71acffa4f7637e575114b8ff80c17538d2268a2ad19149f71e7",
+    "threshold": 0.3641100227832794,
+    "ancestor_counts": {
+      "development_test": 4,
+      "calibration": 4
+    },
+    "conditions": {
+      "fps24_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "fps30_dupdrop": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "original": {
+        "fpr": 0.0,
+        "recall": 0.25,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.5": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale0.75": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "scale1.25": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf23_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf33_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_bf0": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x264_crf38_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      },
+      "x265_crf28_default": {
+        "fpr": 0.0,
+        "recall": 0.0,
+        "real_n": 4,
+        "fake_n": 4
+      }
+    }
+  }
+]

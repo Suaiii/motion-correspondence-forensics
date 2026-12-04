@@ -1,0 +1,17 @@
+{
+  "seed": 71,
+  "updates": 3060,
+  "epochs": 10,
+  "lr": 1e-05,
+  "accumulation_steps": 8,
+  "batch_size": 8,
+  "train_conditions": [
+    "original"
+  ],
+  "alpha": 0.05,
+  "clean": "original",
+  "calibration_n": 1000,
+  "threshold": 1.0798276662826538,
+  "parameters": 4986535,
+  "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9"
+}

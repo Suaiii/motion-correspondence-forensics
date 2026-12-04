@@ -1,0 +1,46 @@
+{
+  "n_sources": 24,
+  "complete": true,
+  "condition": "480 untiled measurement; V generated tiled with bf16 normalize first",
+  "metrics": {
+    "Ppk": {
+      "AUROC": 0.6788194444444444,
+      "AUROC_source_bootstrap95": [
+        0.590234375,
+        0.7847656249999998
+      ],
+      "paired_mean_delta": 0.1131943544013917,
+      "paired_delta_bootstrap95": [
+        0.05969975844300064,
+        0.17390186672901561
+      ],
+      "V_greater_count": 19
+    },
+    "C4": {
+      "AUROC": 0.7204861111111112,
+      "AUROC_source_bootstrap95": [
+        0.6076388888888888,
+        0.8281684027777776
+      ],
+      "paired_mean_delta": 0.20295599492737912,
+      "paired_delta_bootstrap95": [
+        0.12073749420883464,
+        0.28710289401817646
+      ],
+      "V_greater_count": 19
+    },
+    "C8": {
+      "AUROC": 0.7170138888888888,
+      "AUROC_source_bootstrap95": [
+        0.6180555555555556,
+        0.8263888888888888
+      ],
+      "paired_mean_delta": 0.18048531165673087,
+      "paired_delta_bootstrap95": [
+        0.10222858802452771,
+        0.2622835738146172
+      ],
+      "V_greater_count": 18
+    }
+  }
+}

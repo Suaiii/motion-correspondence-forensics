@@ -1,0 +1,104 @@
+{
+ "pixel_residual_mean_by_time_position": [
+  0.0,
+  0.0,
+  0.9975,
+  0.1995,
+  0.0,
+  0.9983,
+  0.1996,
+  0.9981
+ ],
+ "semantic_channel_mean_by_time_position": [
+  0.0,
+  0.0,
+  0.9977,
+  0.0,
+  0.0,
+  0.9987,
+  0.0,
+  0.9982
+ ],
+ "probes": {
+  "frozen X-CLIP clip vector only": {
+   "dim": 512,
+   "eval_macro_auroc": 0.8444,
+   "train_auroc": 1.0
+  },
+  "trajectory statistics only (16-d)": {
+   "dim": 16,
+   "eval_macro_auroc": 0.6375,
+   "train_auroc": 0.8754
+  },
+  "residual channel statistics only (7 channels x 8 positions, mean+sd)": {
+   "dim": 112,
+   "eval_macro_auroc": 0.8846,
+   "train_auroc": 0.9238
+  },
+  "pixel residual statistics only (5 channels)": {
+   "dim": 80,
+   "eval_macro_auroc": 0.8449,
+   "train_auroc": 0.895
+  },
+  "X-CLIP vector + trajectory statistics": {
+   "dim": 528,
+   "eval_macro_auroc": 0.848,
+   "train_auroc": 1.0
+  },
+  "X-CLIP vector + trajectory + residual statistics": {
+   "dim": 640,
+   "eval_macro_auroc": 0.8826,
+   "train_auroc": 1.0
+  }
+ },
+ "permutation_ablation": {
+  "seed17/i0d0": {
+   "intact": 0.814,
+   "temporal input shuffled across clips": 0.7764,
+   "X-CLIP vector shuffled": 0.6827,
+   "trajectory statistics shuffled": 0.6858,
+   "temporal input + trajectory shuffled": 0.6393,
+   "auxiliary head (temporal branch alone)": 0.6835
+  },
+  "seed17/i1d1": {
+   "intact": 0.8259,
+   "temporal input shuffled across clips": 0.766,
+   "X-CLIP vector shuffled": 0.7021,
+   "trajectory statistics shuffled": 0.7062,
+   "temporal input + trajectory shuffled": 0.6311,
+   "auxiliary head (temporal branch alone)": 0.7086
+  },
+  "seed17/ann_reference": {
+   "intact": 0.8186,
+   "temporal input shuffled across clips": 0.6855,
+   "X-CLIP vector shuffled": 0.7625,
+   "trajectory statistics shuffled": 0.7517,
+   "temporal input + trajectory shuffled": 0.5748,
+   "auxiliary head (temporal branch alone)": 0.8178
+  },
+  "seed43/i0d0": {
+   "intact": 0.8089,
+   "temporal input shuffled across clips": 0.773,
+   "X-CLIP vector shuffled": 0.6737,
+   "trajectory statistics shuffled": 0.6912,
+   "temporal input + trajectory shuffled": 0.6453,
+   "auxiliary head (temporal branch alone)": 0.6316
+  },
+  "seed43/i1d1": {
+   "intact": 0.8102,
+   "temporal input shuffled across clips": 0.7772,
+   "X-CLIP vector shuffled": 0.6738,
+   "trajectory statistics shuffled": 0.6897,
+   "temporal input + trajectory shuffled": 0.6488,
+   "auxiliary head (temporal branch alone)": 0.61
+  },
+  "seed43/ann_reference": {
+   "intact": 0.7865,
+   "temporal input shuffled across clips": 0.7865,
+   "X-CLIP vector shuffled": 0.6463,
+   "trajectory statistics shuffled": 0.655,
+   "temporal input + trajectory shuffled": 0.655,
+   "auxiliary head (temporal branch alone)": 0.6296
+  }
+ }
+}

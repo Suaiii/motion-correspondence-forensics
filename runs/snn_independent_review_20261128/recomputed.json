@@ -1,0 +1,76 @@
+{
+  "input_sha256": {
+    "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/samples.jsonl": "97522796df647de0d93a7693d55c69d6bd567cdcdb73e54ca58ab1c34c39bfec",
+    "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/responses.jsonl": "bbed02309ddfde63df0a83fec111f3e8bc0ae82ac3ba58603fb8af64c1553ee2"
+  },
+  "h1_n": 1800,
+  "h3_n": 1800,
+  "groups": {
+    "HunyuanVideo": 24,
+    "Wan2.1_same_vae": 24,
+    "paired_O": 1,
+    "paired_V": 1,
+    "real": 24
+  },
+  "source_video_groups": {
+    "HunyuanVideo": 24,
+    "Wan2.1_same_vae": 24,
+    "paired_O": 24,
+    "paired_V": 24,
+    "real": 24
+  },
+  "duplicate_measurement_keys": 0,
+  "h1_unmatched": 0,
+  "h1_ancestor_mismatches": 0,
+  "h1_original": {
+    "n": 24,
+    "mean": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "h1_x264_crf28_default": {
+    "n": 24,
+    "mean": -0.08625753596425056,
+    "ci95": [
+      -0.13566102494175236,
+      -0.044852343760430825
+    ]
+  },
+  "h1_x264_crf38_default": {
+    "n": 24,
+    "mean": -0.09283605466286342,
+    "ci95": [
+      -0.1438499299188455,
+      -0.04840310517077645
+    ]
+  },
+  "h3_unmatched": 0,
+  "h3_ancestor_mismatches": 0,
+  "h3_original": {
+    "n": 24,
+    "mean": 0.11641801047171718,
+    "ci95": [
+      0.09952991496508107,
+      0.1327336113914842
+    ]
+  },
+  "h3_x264_crf28_default": {
+    "n": 24,
+    "mean": 0.037828078647266485,
+    "ci95": [
+      0.02778485262735512,
+      0.04893159527175302
+    ]
+  },
+  "h3_x264_crf38_default": {
+    "n": 24,
+    "mean": 0.03602224195305901,
+    "ci95": [
+      0.021027353785030616,
+      0.05159435072065706
+    ]
+  },
+  "event_mean_gt_0_99_fraction": 0.008333333333333333
+}

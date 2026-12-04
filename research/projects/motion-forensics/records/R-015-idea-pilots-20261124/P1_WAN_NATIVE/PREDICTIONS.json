@@ -1,0 +1,13 @@
+{
+  "frozen_before_outputs": true,
+  "prediction": "Wan V increases C4 and Ppk relative to same-source O; phase peak near4; not assumed universal",
+  "unit": "source_group",
+  "n": 24,
+  "independent_review": "pending",
+  "frames": "center consecutive native49; no fps resampling",
+  "spatial": "aspect-preserving downscale shortside cap720 then center crop multiple8; no upscale",
+  "V": "posterior mode bf16; untiled720 OOM recorded; tiling enabled with sensitivity check; quantize uint8 round; O identical spatial and FFV1 sham",
+  "scan": "official K24W13 cap720; cap480 sensitivity separate",
+  "interval": "paired source bootstrap2000, seed20261125",
+  "finals": "excluded"
+}

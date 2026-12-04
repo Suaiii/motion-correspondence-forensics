@@ -1,0 +1,7 @@
+# P2 readout pilot frozen before feature scores
+
+Three strength conditions .3/.5/.7 separately;24 sources, matched-V vs P only. Native49 frames, same baseDINOv3 no adapters, center-square/bicubic224/ImageNet fp32/noJPEG,49×1024. All derivatives share source-fold SHA256('p5-fold-v1|'+source_group) sorted round-robin5. Training fold standardization only, fixed random orthogonal1024→32 projection seed20261125.
+
+Four input arms sameGRU16 (32→16 tanh, mean GRU states, linear scalar): complete49; single middle24 repeated49 to preserve tensor/compute budget (single-frame information only); fixed shuffled49 permutation seed20261125 shared by both labels; feature first-difference with zero first slot (not pixel frame-difference; explicitly feature-difference probe). No new labels, no hyperparameter search. AdamW .001/wd.0001, full-batch60epochs, seeds0/1/2,5outerfolds each =180fits. Same steps and same architecture, not evidence of equal measured energy. OOF allfold scores and perfold AUC saved, bootstrap2000source shared among arms/conditions,95% intervals conditional on fitted models; no final or unseen-generator claim. Normalize features within trainfold before applying input arm; identical tensor transformations to V/P. Mean-head supplementary baseline remains separate if run.
+
+Cross-strength matchedV RGB must be identical source-by-source; retain decoded pixelSHA. All FFV1 and source provenance retained. Generation completion alone does not complete P2. Hunyuan paired denoising unavailable, publicHunyuan cannot substitute.

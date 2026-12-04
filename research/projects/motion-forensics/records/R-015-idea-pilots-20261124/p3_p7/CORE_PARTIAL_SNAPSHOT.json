@@ -1,0 +1,4108 @@
+{
+  "pilot_only": true,
+  "no_low_fpr_calibration": true,
+  "development_exposed_receipt_first24_not_frozen_evaluation": true,
+  "unseen_generators": [
+    "HunyuanVideo"
+  ],
+  "same_vae_excluded": [
+    "Wan2.1_same_vae"
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9618055555555556,
+      "ci95": [
+        0.9079861111111112,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9618055555555556,
+          "ci95": [
+            0.9079861111111112,
+            0.9965277777777778
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9375,
+          "ci95": [
+            0.8784722222222222,
+            0.9826822916666664
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8645833333333334,
+          "ci95": [
+            0.7604166666666666,
+            0.9479166666666666
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.953125,
+      "ci95": [
+        0.8871527777777778,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.953125,
+          "ci95": [
+            0.8871527777777778,
+            0.9965277777777778
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9947916666666666,
+          "ci95": [
+            0.9722222222222222,
+            1.0
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.7951388888888888,
+          "ci95": [
+            0.6770833333333334,
+            0.9045138888888888
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "original",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5625,
+      "ci95": [
+        0.5520833333333334,
+        0.6163194444444444
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.5625,
+          "ci95": [
+            0.5520833333333334,
+            0.6163194444444444
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5920138888888888,
+          "ci95": [
+            0.5694444444444444,
+            0.6579861111111112
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5138888888888888,
+          "ci95": [
+            0.4878472222222222,
+            0.5520833333333334
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.0,
+        "paired_V": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9774305555555556,
+      "ci95": [
+        0.9444444444444444,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.015625,
+      "branches": {
+        "score": {
+          "auroc": 0.9774305555555556,
+          "ci95": [
+            0.9444444444444444,
+            1.0
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            0.0,
+            0.04340277777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.06548393061961007,
+              0.20803858683261406
+            ],
+            "generated": [
+              0.6709697452338508,
+              1.4059147490275017
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.953125,
+          "ci95": [
+            0.890625,
+            0.9965277777777778
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            -0.02256944444444442,
+            0.05034722222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.010382847015540379,
+              0.1565527120674754
+            ],
+            "generated": [
+              0.32784714536003084,
+              0.9650676519164985
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9010416666666666,
+          "ci95": [
+            0.8038194444444444,
+            0.9722222222222222
+          ],
+          "paired_delta": 0.03645833333333326,
+          "paired_delta_ci95": [
+            0.01215277777777779,
+            0.06770833333333326
+          ],
+          "drift_ci95": {
+            "real": [
+              0.027511089345984077,
+              0.07722283397043081
+            ],
+            "generated": [
+              0.28408648877361875,
+              0.5013862284967722
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.04340277777777779
+      ],
+      "mean_score_drift": {
+        "real": 0.14337696494968233,
+        "HunyuanVideo": 0.9979220269120289
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9861111111111112,
+      "ci95": [
+        0.9583333333333334,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03298611111111116,
+      "branches": {
+        "score": {
+          "auroc": 0.9861111111111112,
+          "ci95": [
+            0.9583333333333334,
+            1.0
+          ],
+          "paired_delta": 0.03298611111111116,
+          "paired_delta_ci95": [
+            0.0017361111111111605,
+            0.08159722222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.06548393061961007,
+              0.20803858683261406
+            ],
+            "generated": [
+              1.131592688557025,
+              3.1355576282546522
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9965277777777778,
+          "ci95": [
+            0.9739583333333334,
+            1.0
+          ],
+          "paired_delta": 0.0017361111111111605,
+          "paired_delta_ci95": [
+            -0.00694444444444442,
+            0.01388888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.010382847015540379,
+              0.1565527120674754
+            ],
+            "generated": [
+              0.6373045183771165,
+              2.6007517404365865
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8628472222222222,
+          "ci95": [
+            0.7586805555555556,
+            0.953125
+          ],
+          "paired_delta": 0.06770833333333337,
+          "paired_delta_ci95": [
+            0.03472222222222221,
+            0.10590277777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.027511089345984077,
+              0.07722283397043081
+            ],
+            "generated": [
+              0.3851895961603552,
+              0.6193961924268103
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0017361111111111605,
+        0.08159722222222221
+      ],
+      "mean_score_drift": {
+        "real": 0.14337696494968233,
+        "Wan2.1_same_vae": 2.00837943913787
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_bf0",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5885416666666666,
+      "ci95": [
+        0.5590277777777778,
+        0.6597222222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.02604166666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.5885416666666666,
+          "ci95": [
+            0.5590277777777778,
+            0.6597222222222222
+          ],
+          "paired_delta": 0.02604166666666663,
+          "paired_delta_ci95": [
+            -0.01736111111111116,
+            0.07291666666666663
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2993302167662411,
+              1.1927003810255081
+            ],
+            "generated": [
+              0.4818526936177898,
+              1.3856062252428176
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5850694444444444,
+          "ci95": [
+            0.5520833333333334,
+            0.6528211805555554
+          ],
+          "paired_delta": -0.00694444444444442,
+          "paired_delta_ci95": [
+            -0.05555555555555558,
+            0.029513888888888843
+          ],
+          "drift_ci95": {
+            "real": [
+              0.16930170643188905,
+              1.0664250100040487
+            ],
+            "generated": [
+              0.31400502520557066,
+              1.1820800978421968
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5399305555555556,
+          "ci95": [
+            0.5121527777777778,
+            0.583376736111111
+          ],
+          "paired_delta": 0.02604166666666674,
+          "paired_delta_ci95": [
+            -0.01388888888888884,
+            0.07118055555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.07570337141788662,
+              0.2000891944791066
+            ],
+            "generated": [
+              0.12561001245453565,
+              0.23258843834079115
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.01736111111111116,
+        0.07291666666666663
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.7088252524953793,
+        "paired_V": 0.8667393609243327
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9583333333333334,
+      "ci95": [
+        0.9045138888888888,
+        0.9948350694444442
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.9583333333333334,
+          "ci95": [
+            0.9045138888888888,
+            0.9948350694444442
+          ],
+          "paired_delta": -0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.01388888888888884,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.10206210496782861,
+              0.23450966458950168
+            ],
+            "generated": [
+              0.3688039559742065,
+              0.830495435141538
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9375,
+          "ci95": [
+            0.873220486111111,
+            0.9861111111111112
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            -0.02430555555555558,
+            0.02256944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.04438308633029915,
+              0.17493049927046095
+            ],
+            "generated": [
+              0.18257501002276755,
+              0.5532856570545884
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8715277777777778,
+          "ci95": [
+            0.7638888888888888,
+            0.9565972222222222
+          ],
+          "paired_delta": 0.00694444444444442,
+          "paired_delta_ci95": [
+            -0.00868055555555558,
+            0.02430555555555547
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03849106071991164,
+              0.08821852774097717
+            ],
+            "generated": [
+              0.16164923112465127,
+              0.3071775476549598
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        -0.01388888888888884,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.1709914814780411,
+        "HunyuanVideo": 0.5758758652433366
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9791666666666666,
+      "ci95": [
+        0.9461805555555556,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.02604166666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.9791666666666666,
+          "ci95": [
+            0.9461805555555556,
+            1.0
+          ],
+          "paired_delta": 0.02604166666666663,
+          "paired_delta_ci95": [
+            -0.00347222222222221,
+            0.07986111111111105
+          ],
+          "drift_ci95": {
+            "real": [
+              0.10206210496782861,
+              0.23450966458950168
+            ],
+            "generated": [
+              0.8439231847172091,
+              3.262122568942315
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9947916666666666,
+          "ci95": [
+            0.9791666666666666,
+            1.0
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            -0.008680555555555473,
+            0.015625
+          ],
+          "drift_ci95": {
+            "real": [
+              0.04438308633029915,
+              0.17493049927046095
+            ],
+            "generated": [
+              0.3996308511387001,
+              2.745924144098939
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8524305555555556,
+          "ci95": [
+            0.7413194444444444,
+            0.9461805555555556
+          ],
+          "paired_delta": 0.05729166666666674,
+          "paired_delta_ci95": [
+            0.02604166666666674,
+            0.08858506944444428
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03849106071991164,
+              0.08821852774097717
+            ],
+            "generated": [
+              0.368584694434949,
+              0.6280606533995083
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        -0.00347222222222221,
+        0.07986111111111105
+      ],
+      "mean_score_drift": {
+        "real": 0.1709914814780411,
+        "Wan2.1_same_vae": 1.9524725294209189
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf23_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5659722222222222,
+      "ci95": [
+        0.5347222222222222,
+        0.6232638888888888
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.5659722222222222,
+          "ci95": [
+            0.5347222222222222,
+            0.6232638888888888
+          ],
+          "paired_delta": 0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.03993055555555558,
+            0.03298611111111105
+          ],
+          "drift_ci95": {
+            "real": [
+              0.23058986750950017,
+              1.4036833398170327
+            ],
+            "generated": [
+              0.05337409680114996,
+              1.2629841039920795
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5850694444444444,
+          "ci95": [
+            0.546875,
+            0.6510416666666666
+          ],
+          "paired_delta": -0.00694444444444442,
+          "paired_delta_ci95": [
+            -0.05208333333333337,
+            0.02604166666666663
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12814312665633593,
+              1.3006339887617935
+            ],
+            "generated": [
+              -0.06149606137545605,
+              1.096167169380897
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.53125,
+          "ci95": [
+            0.4913194444444444,
+            0.5798611111111112
+          ],
+          "paired_delta": 0.01736111111111116,
+          "paired_delta_ci95": [
+            -0.032986111111111105,
+            0.07118055555555547
+          ],
+          "drift_ci95": {
+            "real": [
+              0.05944096079815655,
+              0.2068838600878636
+            ],
+            "generated": [
+              0.09406166400698518,
+              0.17551114644084256
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.03993055555555558,
+        0.03298611111111105
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.7369229742676757,
+        "paired_V": 0.5333878701723845
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9878472222222222,
+      "ci95": [
+        0.9635416666666666,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.02604166666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.9878472222222222,
+          "ci95": [
+            0.9635416666666666,
+            1.0
+          ],
+          "paired_delta": 0.02604166666666663,
+          "paired_delta_ci95": [
+            0.0017361111111110494,
+            0.06423611111111116
+          ],
+          "drift_ci95": {
+            "real": [
+              0.1511280846072866,
+              0.36505135165507574
+            ],
+            "generated": [
+              1.6978657529524686,
+              3.722514056900146
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9652777777777778,
+          "ci95": [
+            0.9131944444444444,
+            1.0
+          ],
+          "paired_delta": 0.02777777777777779,
+          "paired_delta_ci95": [
+            -0.00694444444444442,
+            0.06597222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.0217402374759572,
+              0.19662579155618948
+            ],
+            "generated": [
+              0.867274524711456,
+              2.8040569262049573
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9392361111111112,
+          "ci95": [
+            0.8628472222222222,
+            0.9895833333333334
+          ],
+          "paired_delta": 0.07465277777777779,
+          "paired_delta_ci95": [
+            0.03125,
+            0.13546006944444428
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12955878422840011,
+              0.2110388378898764
+            ],
+            "generated": [
+              0.7008904525294284,
+              1.0734690706879086
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0017361111111110494,
+        0.06423611111111116
+      ],
+      "mean_score_drift": {
+        "real": 0.265120731993641,
+        "HunyuanVideo": 2.579565048204071
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9861111111111112,
+      "ci95": [
+        0.9513888888888888,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03298611111111116,
+      "branches": {
+        "score": {
+          "auroc": 0.9861111111111112,
+          "ci95": [
+            0.9513888888888888,
+            1.0
+          ],
+          "paired_delta": 0.03298611111111116,
+          "paired_delta_ci95": [
+            -0.00520833333333337,
+            0.08511284722222207
+          ],
+          "drift_ci95": {
+            "real": [
+              0.1511280846072866,
+              0.36505135165507574
+            ],
+            "generated": [
+              2.5243934219991493,
+              4.510264887794741
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "paired_delta": 0.00520833333333337,
+          "paired_delta_ci95": [
+            0.0,
+            0.02777777777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.0217402374759572,
+              0.19662579155618948
+            ],
+            "generated": [
+              1.5412266508751553,
+              3.437449702875325
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9114583333333334,
+          "ci95": [
+            0.8315972222222222,
+            0.9739583333333334
+          ],
+          "paired_delta": 0.11631944444444453,
+          "paired_delta_ci95": [
+            0.05729166666666674,
+            0.1753472222222222
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12955878422840011,
+              0.2110388378898764
+            ],
+            "generated": [
+              0.8086913668761618,
+              1.2083386746582294
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        -0.00520833333333337,
+        0.08511284722222207
+      ],
+      "mean_score_drift": {
+        "real": 0.265120731993641,
+        "Wan2.1_same_vae": 3.4441233506004436
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_bf0",
+      "generator": "paired_V",
+      "real_sources": 4,
+      "generated_sources": 4,
+      "auroc": 0.625,
+      "ci95": [
+        0.25,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.625,
+          "ci95": [
+            0.25,
+            1.0
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.1860887407452162,
+              1.5589996342360877
+            ],
+            "generated": [
+              0.4242307654375794,
+              1.7907547496238463
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5625,
+          "ci95": [
+            0.25,
+            0.8125
+          ],
+          "paired_delta": -0.1875,
+          "paired_delta_ci95": [
+            -0.3125,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.184386889766241,
+              1.0402608997583345
+            ],
+            "generated": [
+              -0.02174834201396636,
+              0.9317235843863869
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.4375,
+          "ci95": [
+            0.1875,
+            0.75
+          ],
+          "paired_delta": -0.0625,
+          "paired_delta_ci95": [
+            -0.5625,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2910716441015583,
+              0.6177811241891196
+            ],
+            "generated": [
+              0.3661070446278587,
+              0.9340372431421659
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.8823633891413856,
+        "paired_V": 1.0861707865523385
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9809027777777778,
+      "ci95": [
+        0.9479166666666666,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.01909722222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.9809027777777778,
+          "ci95": [
+            0.9479166666666666,
+            1.0
+          ],
+          "paired_delta": 0.01909722222222221,
+          "paired_delta_ci95": [
+            0.0,
+            0.05208333333333326
+          ],
+          "drift_ci95": {
+            "real": [
+              0.1961701430700507,
+              0.36756420917006194
+            ],
+            "generated": [
+              1.3752246521830718,
+              3.6311620347463522
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.953125,
+          "ci95": [
+            0.902734375,
+            0.9930555555555556
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            -0.012152777777777679,
+            0.04691840277777754
+          ],
+          "drift_ci95": {
+            "real": [
+              0.035812182738643714,
+              0.223622645888061
+            ],
+            "generated": [
+              0.7420578979460662,
+              2.839273987118151
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9270833333333334,
+          "ci95": [
+            0.8437065972222222,
+            0.984375
+          ],
+          "paired_delta": 0.0625,
+          "paired_delta_ci95": [
+            0.02604166666666663,
+            0.109375
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11036621933731422,
+              0.20445630909795737
+            ],
+            "generated": [
+              0.5622124863184933,
+              0.8899773347881982
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.05208333333333326
+      ],
+      "mean_score_drift": {
+        "real": 0.28598854782099603,
+        "HunyuanVideo": 2.322298799150468
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.984375,
+      "ci95": [
+        0.9583333333333334,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03125,
+      "branches": {
+        "score": {
+          "auroc": 0.984375,
+          "ci95": [
+            0.9583333333333334,
+            1.0
+          ],
+          "paired_delta": 0.03125,
+          "paired_delta_ci95": [
+            0.0,
+            0.08333333333333326
+          ],
+          "drift_ci95": {
+            "real": [
+              0.1961701430700507,
+              0.36756420917006194
+            ],
+            "generated": [
+              2.3585301449546443,
+              6.457189168480389
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9965277777777778,
+          "ci95": [
+            0.984375,
+            1.0
+          ],
+          "paired_delta": 0.0017361111111111605,
+          "paired_delta_ci95": [
+            -0.0017361111111111605,
+            0.01736111111111105
+          ],
+          "drift_ci95": {
+            "real": [
+              0.035812182738643714,
+              0.223622645888061
+            ],
+            "generated": [
+              1.5170657417415196,
+              5.530144578664007
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8836805555555556,
+          "ci95": [
+            0.7951388888888888,
+            0.9618055555555556
+          ],
+          "paired_delta": 0.08854166666666674,
+          "paired_delta_ci95": [
+            0.04683159722222223,
+            0.13368055555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11036621933731422,
+              0.20445630909795737
+            ],
+            "generated": [
+              0.6784735198982887,
+              1.0577476020678582
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.08333333333333326
+      ],
+      "mean_score_drift": {
+        "real": 0.28598854782099603,
+        "Wan2.1_same_vae": 4.222748732189539
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5434027777777778,
+      "ci95": [
+        0.5034722222222222,
+        0.6024739583333332
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.01909722222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.5434027777777778,
+          "ci95": [
+            0.5034722222222222,
+            0.6024739583333332
+          ],
+          "paired_delta": -0.01909722222222221,
+          "paired_delta_ci95": [
+            -0.08159722222222221,
+            0.015625
+          ],
+          "drift_ci95": {
+            "real": [
+              0.8222169468270396,
+              2.376492751879259
+            ],
+            "generated": [
+              0.23542080768277118,
+              1.3573777622704464
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.546875,
+          "ci95": [
+            0.5138888888888888,
+            0.6059027777777778
+          ],
+          "paired_delta": -0.04513888888888884,
+          "paired_delta_ci95": [
+            -0.11289062499999998,
+            -0.00347222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.5071814229067578,
+              1.9934497444688946
+            ],
+            "generated": [
+              -0.05688099423278432,
+              0.961026178844874
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5190972222222222,
+          "ci95": [
+            0.47565104166666666,
+            0.5642795138888888
+          ],
+          "paired_delta": 0.00520833333333337,
+          "paired_delta_ci95": [
+            -0.05381944444444442,
+            0.04861111111111116
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2305541073258378,
+              0.4844296478663942
+            ],
+            "generated": [
+              0.23135557580505572,
+              0.48823706113219634
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.08159722222222221,
+        0.015625
+      ],
+      "mean_score_drift": {
+        "paired_O": 1.5260877622374267,
+        "paired_V": 0.784463001338934
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9288194444444444,
+      "ci95": [
+        0.841970486111111,
+        0.9878472222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9288194444444444,
+          "ci95": [
+            0.841970486111111,
+            0.9878472222222222
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.8715277777777778,
+          "ci95": [
+            0.7516927083333333,
+            0.96875
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8541666666666666,
+          "ci95": [
+            0.7447482638888888,
+            0.9462239583333332
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9375,
+      "ci95": [
+        0.8541666666666666,
+        0.9948350694444442
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9375,
+          "ci95": [
+            0.8541666666666666,
+            0.9948350694444442
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9583333333333334,
+          "ci95": [
+            0.8853732638888888,
+            1.0
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.7569444444444444,
+          "ci95": [
+            0.640625,
+            0.875
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "original",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.578125,
+      "ci95": [
+        0.5538194444444444,
+        0.6458333333333334
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.578125,
+          "ci95": [
+            0.5538194444444444,
+            0.6458333333333334
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.6006944444444444,
+          "ci95": [
+            0.5711805555555556,
+            0.6736545138888888
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5104166666666666,
+          "ci95": [
+            0.4826388888888889,
+            0.5469184027777776
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.0,
+        "paired_V": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.953125,
+      "ci95": [
+        0.8802083333333334,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.02430555555555558,
+      "branches": {
+        "score": {
+          "auroc": 0.953125,
+          "ci95": [
+            0.8802083333333334,
+            1.0
+          ],
+          "paired_delta": 0.02430555555555558,
+          "paired_delta_ci95": [
+            0.00347222222222221,
+            0.06597222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.08854766960254006,
+              0.21380349717570754
+            ],
+            "generated": [
+              0.664812900896099,
+              1.4737227382784925
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.8854166666666666,
+          "ci95": [
+            0.7829427083333333,
+            0.96875
+          ],
+          "paired_delta": 0.01388888888888884,
+          "paired_delta_ci95": [
+            -0.02256944444444442,
+            0.05381944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.027266050218494427,
+              0.15973759439306606
+            ],
+            "generated": [
+              0.33770457683102567,
+              0.9819773704713841
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9010416666666666,
+          "ci95": [
+            0.8038194444444444,
+            0.9756944444444444
+          ],
+          "paired_delta": 0.046875,
+          "paired_delta_ci95": [
+            0.01736111111111105,
+            0.07643229166666649
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03461382113326077,
+              0.07989113372751575
+            ],
+            "generated": [
+              0.29571446600069834,
+              0.5175733000473783
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.00347222222222221,
+        0.06597222222222221
+      ],
+      "mean_score_drift": {
+        "real": 0.15461909451025593,
+        "HunyuanVideo": 1.034680939795258
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9600694444444444,
+      "ci95": [
+        0.8871527777777778,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.02256944444444442,
+      "branches": {
+        "score": {
+          "auroc": 0.9600694444444444,
+          "ci95": [
+            0.8871527777777778,
+            1.0
+          ],
+          "paired_delta": 0.02256944444444442,
+          "paired_delta_ci95": [
+            0.0,
+            0.06601562499999974
+          ],
+          "drift_ci95": {
+            "real": [
+              0.08854766960254006,
+              0.21380349717570754
+            ],
+            "generated": [
+              0.9265845670699342,
+              3.2271504097789556
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9704861111111112,
+          "ci95": [
+            0.9114583333333334,
+            1.0
+          ],
+          "paired_delta": 0.01215277777777779,
+          "paired_delta_ci95": [
+            0.0,
+            0.04166666666666674
+          ],
+          "drift_ci95": {
+            "real": [
+              0.027266050218494427,
+              0.15973759439306606
+            ],
+            "generated": [
+              0.44790491751298056,
+              2.718374935192919
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8454861111111112,
+          "ci95": [
+            0.7552083333333334,
+            0.9358072916666664
+          ],
+          "paired_delta": 0.08854166666666674,
+          "paired_delta_ci95": [
+            0.04683159722222223,
+            0.13888888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03461382113326077,
+              0.07989113372751575
+            ],
+            "generated": [
+              0.37532581893671085,
+              0.6224212666230579
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.06601562499999974
+      ],
+      "mean_score_drift": {
+        "real": 0.15461909451025593,
+        "Wan2.1_same_vae": 1.914189659363693
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_bf0",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5746527777777778,
+      "ci95": [
+        0.5434027777777778,
+        0.6458333333333334
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.5746527777777778,
+          "ci95": [
+            0.5434027777777778,
+            0.6458333333333334
+          ],
+          "paired_delta": -0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.05555555555555558,
+            0.04513888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.28171652947238796,
+              1.0144705131967575
+            ],
+            "generated": [
+              0.421951342628973,
+              1.3665566150988635
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.6041666666666666,
+          "ci95": [
+            0.5503472222222222,
+            0.6875
+          ],
+          "paired_delta": 0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.05907118055555556,
+            0.05381944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12091330652938265,
+              0.8549755589597965
+            ],
+            "generated": [
+              0.23184711560958332,
+              1.1367324875260745
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5260416666666666,
+          "ci95": [
+            0.5,
+            0.5711805555555556
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            -0.02083333333333337,
+            0.060763888888888895
+          ],
+          "drift_ci95": {
+            "real": [
+              0.10826136228128792,
+              0.2354365830926892
+            ],
+            "generated": [
+              0.15449699656729302,
+              0.27842214882839006
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.05555555555555558,
+        0.04513888888888884
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.6123143092583915,
+        "paired_V": 0.8229412863967625
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9322916666666666,
+      "ci95": [
+        0.8506510416666666,
+        0.9895833333333334
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.9322916666666666,
+          "ci95": [
+            0.8506510416666666,
+            0.9895833333333334
+          ],
+          "paired_delta": 0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.006944444444444531,
+            0.029513888888888843
+          ],
+          "drift_ci95": {
+            "real": [
+              0.13133168799493652,
+              0.24471434476947984
+            ],
+            "generated": [
+              0.3305138817168256,
+              1.1465519945389921
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.8628472222222222,
+          "ci95": [
+            0.7447916666666666,
+            0.9600694444444444
+          ],
+          "paired_delta": -0.00868055555555558,
+          "paired_delta_ci95": [
+            -0.03472222222222232,
+            0.01215277777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.07597206653960131,
+              0.18571215745363404
+            ],
+            "generated": [
+              0.1565261040369471,
+              0.8737559180956906
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.875,
+          "ci95": [
+            0.7638888888888888,
+            0.9618055555555556
+          ],
+          "paired_delta": 0.02083333333333337,
+          "paired_delta_ci95": [
+            0.00347222222222221,
+            0.04166666666666663
+          ],
+          "drift_ci95": {
+            "real": [
+              0.030568672799128952,
+              0.0913814638790602
+            ],
+            "generated": [
+              0.1483199809145516,
+              0.29854518691437015
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        -0.006944444444444531,
+        0.029513888888888843
+      ],
+      "mean_score_drift": {
+        "real": 0.1884217414456054,
+        "HunyuanVideo": 0.6494147061590362
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9548611111111112,
+      "ci95": [
+        0.8871527777777778,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.01736111111111116,
+      "branches": {
+        "score": {
+          "auroc": 0.9548611111111112,
+          "ci95": [
+            0.8871527777777778,
+            1.0
+          ],
+          "paired_delta": 0.01736111111111116,
+          "paired_delta_ci95": [
+            -0.01736111111111116,
+            0.06423611111111116
+          ],
+          "drift_ci95": {
+            "real": [
+              0.13133168799493652,
+              0.24471434476947984
+            ],
+            "generated": [
+              0.8027240403168446,
+              3.3606708879969207
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9618055555555556,
+          "ci95": [
+            0.8958333333333334,
+            1.0
+          ],
+          "paired_delta": 0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.01388888888888895,
+            0.03298611111111105
+          ],
+          "drift_ci95": {
+            "real": [
+              0.07597206653960131,
+              0.18571215745363404
+            ],
+            "generated": [
+              0.34230199057475486,
+              2.8183297817684596
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8402777777777778,
+          "ci95": [
+            0.75,
+            0.9305989583333332
+          ],
+          "paired_delta": 0.08333333333333337,
+          "paired_delta_ci95": [
+            0.03472222222222221,
+            0.13888888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.030568672799128952,
+              0.0913814638790602
+            ],
+            "generated": [
+              0.3570010144917828,
+              0.6421044302782422
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        -0.01736111111111116,
+        0.06423611111111116
+      ],
+      "mean_score_drift": {
+        "real": 0.1884217414456054,
+        "Wan2.1_same_vae": 1.9640920289068748
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf23_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5815972222222222,
+      "ci95": [
+        0.5364583333333334,
+        0.6579861111111112
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.5815972222222222,
+          "ci95": [
+            0.5364583333333334,
+            0.6579861111111112
+          ],
+          "paired_delta": 0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.05208333333333337,
+            0.05381944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.25289254796923916,
+              1.141463919710985
+            ],
+            "generated": [
+              -0.02701734580354599,
+              1.3385603123356946
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.6059027777777778,
+          "ci95": [
+            0.5503038194444444,
+            0.6875
+          ],
+          "paired_delta": 0.00520833333333337,
+          "paired_delta_ci95": [
+            -0.05034722222222221,
+            0.04861111111111116
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12208590624878529,
+              1.0097230960077617
+            ],
+            "generated": [
+              -0.19483141994460476,
+              1.1259147105041396
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5173611111111112,
+          "ci95": [
+            0.4895833333333333,
+            0.5625
+          ],
+          "paired_delta": 0.006944444444444531,
+          "paired_delta_ci95": [
+            -0.024305555555555525,
+            0.04513888888888895
+          ],
+          "drift_ci95": {
+            "real": [
+              0.08228185422706555,
+              0.25334839552275135
+            ],
+            "generated": [
+              0.12770965628881492,
+              0.22814522002477525
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.05208333333333337,
+        0.05381944444444442
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.656038289096606,
+        "paired_V": 0.5122325260736252
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.96875,
+      "ci95": [
+        0.8993055555555556,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03993055555555558,
+      "branches": {
+        "score": {
+          "auroc": 0.96875,
+          "ci95": [
+            0.8993055555555556,
+            1.0
+          ],
+          "paired_delta": 0.03993055555555558,
+          "paired_delta_ci95": [
+            0.00694444444444442,
+            0.09722222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.13888168699066264,
+              0.34644313867576787
+            ],
+            "generated": [
+              1.8678578487217556,
+              4.36071768417261
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9253472222222222,
+          "ci95": [
+            0.8471788194444444,
+            0.9809027777777778
+          ],
+          "paired_delta": 0.05381944444444442,
+          "paired_delta_ci95": [
+            -0.006944444444444531,
+            0.1424045138888887
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.01962775145699832,
+              0.17506862338625429
+            ],
+            "generated": [
+              0.9833058590142314,
+              3.4152380001703513
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9427083333333334,
+          "ci95": [
+            0.8645833333333334,
+            0.9930989583333332
+          ],
+          "paired_delta": 0.08854166666666674,
+          "paired_delta_ci95": [
+            0.03298611111111116,
+            0.14756944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12826228309454982,
+              0.20364271633798242
+            ],
+            "generated": [
+              0.7524600091261205,
+              1.1521621285733241
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.00694444444444442,
+        0.09722222222222221
+      ],
+      "mean_score_drift": {
+        "real": 0.2524721427680507,
+        "HunyuanVideo": 2.946510972020356
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9791666666666666,
+      "ci95": [
+        0.9392361111111112,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.04166666666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.9791666666666666,
+          "ci95": [
+            0.9392361111111112,
+            1.0
+          ],
+          "paired_delta": 0.04166666666666663,
+          "paired_delta_ci95": [
+            0.00347222222222221,
+            0.10069444444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.13888168699066264,
+              0.34644313867576787
+            ],
+            "generated": [
+              2.7269871834071564,
+              5.498290239027942
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9809027777777778,
+          "ci95": [
+            0.9444444444444444,
+            1.0
+          ],
+          "paired_delta": 0.02256944444444442,
+          "paired_delta_ci95": [
+            -0.0017361111111111605,
+            0.06775173611111092
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.01962775145699832,
+              0.17506862338625429
+            ],
+            "generated": [
+              1.674462833207507,
+              4.429314451173446
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.90625,
+          "ci95": [
+            0.8333333333333334,
+            0.9704861111111112
+          ],
+          "paired_delta": 0.14930555555555558,
+          "paired_delta_ci95": [
+            0.08159722222222221,
+            0.2152777777777778
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12826228309454982,
+              0.20364271633798242
+            ],
+            "generated": [
+              0.8334563922441997,
+              1.2829355543428114
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.00347222222222221,
+        0.10069444444444442
+      ],
+      "mean_score_drift": {
+        "real": 0.2524721427680507,
+        "Wan2.1_same_vae": 4.014097590202261
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_bf0",
+      "generator": "paired_V",
+      "real_sources": 4,
+      "generated_sources": 4,
+      "auroc": 0.6875,
+      "ci95": [
+        0.6875,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.125,
+      "branches": {
+        "score": {
+          "auroc": 0.6875,
+          "ci95": [
+            0.6875,
+            1.0
+          ],
+          "paired_delta": 0.125,
+          "paired_delta_ci95": [
+            0.0,
+            0.5625
+          ],
+          "drift_ci95": {
+            "real": [
+              0.45083582507610986,
+              1.7726579846007426
+            ],
+            "generated": [
+              0.4780023901856193,
+              2.2460765231495
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.6875,
+          "ci95": [
+            0.6875,
+            1.0
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            -0.1875,
+            0.5625
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.22304674013328202,
+              1.2235635100525595
+            ],
+            "generated": [
+              -0.143511441756754,
+              1.413593073416151
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5625,
+          "ci95": [
+            0.1875,
+            0.8125
+          ],
+          "paired_delta": 0.0625,
+          "paired_delta_ci95": [
+            0.0,
+            0.25
+          ],
+          "drift_ci95": {
+            "real": [
+              0.4137697969120273,
+              0.8151850155701552
+            ],
+            "generated": [
+              0.538760317251942,
+              1.1108694241236257
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.5625
+      ],
+      "mean_score_drift": {
+        "paired_O": 1.1117469048384263,
+        "paired_V": 1.36203945666756
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9652777777777778,
+      "ci95": [
+        0.8923611111111112,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03645833333333337,
+      "branches": {
+        "score": {
+          "auroc": 0.9652777777777778,
+          "ci95": [
+            0.8923611111111112,
+            1.0
+          ],
+          "paired_delta": 0.03645833333333337,
+          "paired_delta_ci95": [
+            0.00520833333333337,
+            0.09201388888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.22640994395256245,
+              0.3793917991598753
+            ],
+            "generated": [
+              1.3518542735324726,
+              4.301011239352749
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9201388888888888,
+          "ci95": [
+            0.8315538194444444,
+            0.984375
+          ],
+          "paired_delta": 0.04861111111111105,
+          "paired_delta_ci95": [
+            -0.008680555555555473,
+            0.13020833333333337
+          ],
+          "drift_ci95": {
+            "real": [
+              0.06919471548452852,
+              0.21847025932802772
+            ],
+            "generated": [
+              0.6880712384309787,
+              3.483164402534717
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9131944444444444,
+          "ci95": [
+            0.8194010416666666,
+            0.9791666666666666
+          ],
+          "paired_delta": 0.05902777777777779,
+          "paired_delta_ci95": [
+            0.02083333333333337,
+            0.09722222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12039812380507318,
+              0.21153865877181321
+            ],
+            "generated": [
+              0.5740871928800485,
+              0.9262555254724033
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.00520833333333337,
+        0.09201388888888884
+      ],
+      "mean_score_drift": {
+        "real": 0.30701425040095603,
+        "HunyuanVideo": 2.540230989494361
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.96875,
+      "ci95": [
+        0.9236111111111112,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03125,
+      "branches": {
+        "score": {
+          "auroc": 0.96875,
+          "ci95": [
+            0.9236111111111112,
+            1.0
+          ],
+          "paired_delta": 0.03125,
+          "paired_delta_ci95": [
+            -0.00694444444444442,
+            0.08680555555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.22640994395256245,
+              0.3793917991598753
+            ],
+            "generated": [
+              2.6543093183985706,
+              7.4758210280702695
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9774305555555556,
+          "ci95": [
+            0.9409722222222222,
+            1.0
+          ],
+          "paired_delta": 0.01909722222222221,
+          "paired_delta_ci95": [
+            -0.00694444444444442,
+            0.0625
+          ],
+          "drift_ci95": {
+            "real": [
+              0.06919471548452852,
+              0.21847025932802772
+            ],
+            "generated": [
+              1.801116679903976,
+              6.565519456987318
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8802083333333334,
+          "ci95": [
+            0.7986111111111112,
+            0.9565972222222222
+          ],
+          "paired_delta": 0.12326388888888895,
+          "paired_delta_ci95": [
+            0.06770833333333337,
+            0.18059895833333311
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12039812380507318,
+              0.21153865877181321
+            ],
+            "generated": [
+              0.6960961481963618,
+              1.108002752830873
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        -0.00694444444444442,
+        0.08680555555555558
+      ],
+      "mean_score_drift": {
+        "real": 0.30701425040095603,
+        "Wan2.1_same_vae": 4.890519766072021
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5520833333333334,
+      "ci95": [
+        0.5138888888888888,
+        0.6128472222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.02604166666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.5520833333333334,
+          "ci95": [
+            0.5138888888888888,
+            0.6128472222222222
+          ],
+          "paired_delta": -0.02604166666666663,
+          "paired_delta_ci95": [
+            -0.08159722222222221,
+            0.015625
+          ],
+          "drift_ci95": {
+            "real": [
+              0.811308724573797,
+              2.5938607770833375
+            ],
+            "generated": [
+              0.46597645570829566,
+              1.3967039884141488
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5763888888888888,
+          "ci95": [
+            0.527734375,
+            0.6458333333333334
+          ],
+          "paired_delta": -0.02430555555555558,
+          "paired_delta_ci95": [
+            -0.07986111111111116,
+            0.01393229166666649
+          ],
+          "drift_ci95": {
+            "real": [
+              0.44964337877456195,
+              2.1602361702828277
+            ],
+            "generated": [
+              0.09728709703962679,
+              0.9018636136048914
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5260416666666666,
+          "ci95": [
+            0.4913194444444444,
+            0.5798611111111112
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            -0.02604166666666663,
+            0.06254340277777759
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2713841142995154,
+              0.5174745359598121
+            ],
+            "generated": [
+              0.29316050674884564,
+              0.566190885915191
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.08159722222222221,
+        0.015625
+      ],
+      "mean_score_drift": {
+        "paired_O": 1.584583341947819,
+        "paired_V": 0.8933009750336826
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9131944444444444,
+      "ci95": [
+        0.8350694444444444,
+        0.9722222222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9131944444444444,
+          "ci95": [
+            0.8350694444444444,
+            0.9722222222222222
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.8767361111111112,
+          "ci95": [
+            0.7986111111111112,
+            0.9513888888888888
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8385416666666666,
+          "ci95": [
+            0.7239149305555556,
+            0.9392361111111112
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.921875,
+      "ci95": [
+        0.8506944444444444,
+        0.9791666666666666
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.921875,
+          "ci95": [
+            0.8506944444444444,
+            0.9791666666666666
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9635416666666666,
+          "ci95": [
+            0.9149305555555556,
+            0.9947916666666666
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.7604166666666666,
+          "ci95": [
+            0.6527777777777778,
+            0.8784722222222222
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "original",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5746527777777778,
+      "ci95": [
+        0.5590277777777778,
+        0.6336805555555556
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.5746527777777778,
+          "ci95": [
+            0.5590277777777778,
+            0.6336805555555556
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5798611111111112,
+          "ci95": [
+            0.558984375,
+            0.6458333333333334
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5190972222222222,
+          "ci95": [
+            0.4965277777777778,
+            0.5520833333333334
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0,
+              0.0
+            ],
+            "generated": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.0,
+        "paired_V": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9444444444444444,
+      "ci95": [
+        0.890625,
+        0.9878472222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03125,
+      "branches": {
+        "score": {
+          "auroc": 0.9444444444444444,
+          "ci95": [
+            0.890625,
+            0.9878472222222222
+          ],
+          "paired_delta": 0.03125,
+          "paired_delta_ci95": [
+            0.00694444444444442,
+            0.07291666666666674
+          ],
+          "drift_ci95": {
+            "real": [
+              0.07976328254501096,
+              0.21622719388730297
+            ],
+            "generated": [
+              0.8496708299443299,
+              1.5973675773483935
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9097222222222222,
+          "ci95": [
+            0.8489583333333334,
+            0.96875
+          ],
+          "paired_delta": 0.03298611111111105,
+          "paired_delta_ci95": [
+            -0.0017361111111110494,
+            0.08680555555555547
+          ],
+          "drift_ci95": {
+            "real": [
+              0.012425904713948673,
+              0.1561575098401045
+            ],
+            "generated": [
+              0.47459062965557924,
+              1.0809744140631796
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8888888888888888,
+          "ci95": [
+            0.7934027777777778,
+            0.9635416666666666
+          ],
+          "paired_delta": 0.05034722222222221,
+          "paired_delta_ci95": [
+            0.01736111111111116,
+            0.08680555555555547
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03833855916546035,
+              0.0957518467731591
+            ],
+            "generated": [
+              0.3331272695489087,
+              0.5732222321070619
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.00694444444444442,
+        0.07291666666666674
+      ],
+      "mean_score_drift": {
+        "real": 0.1514341048127002,
+        "HunyuanVideo": 1.205543871278629
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9635416666666666,
+      "ci95": [
+        0.9218315972222222,
+        0.9947916666666666
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.04166666666666663,
+      "branches": {
+        "score": {
+          "auroc": 0.9635416666666666,
+          "ci95": [
+            0.9218315972222222,
+            0.9947916666666666
+          ],
+          "paired_delta": 0.04166666666666663,
+          "paired_delta_ci95": [
+            0.01041666666666663,
+            0.08506944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.07976328254501096,
+              0.21622719388730297
+            ],
+            "generated": [
+              1.1021323822995235,
+              2.1833158626797218
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.984375,
+          "ci95": [
+            0.9583333333333334,
+            1.0
+          ],
+          "paired_delta": 0.02083333333333337,
+          "paired_delta_ci95": [
+            0.0,
+            0.05555555555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.012425904713948673,
+              0.1561575098401045
+            ],
+            "generated": [
+              0.5361585424597962,
+              1.562212979261845
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8315972222222222,
+          "ci95": [
+            0.7413194444444444,
+            0.9305555555555556
+          ],
+          "paired_delta": 0.07118055555555558,
+          "paired_delta_ci95": [
+            0.03298611111111116,
+            0.12326388888888895
+          ],
+          "drift_ci95": {
+            "real": [
+              0.03833855916546035,
+              0.0957518467731591
+            ],
+            "generated": [
+              0.4705801667124277,
+              0.7334903832737869
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.01041666666666663,
+        0.08506944444444442
+      ],
+      "mean_score_drift": {
+        "real": 0.1514341048127002,
+        "Wan2.1_same_vae": 1.565674245172869
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_bf0",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5729166666666666,
+      "ci95": [
+        0.5555555555555556,
+        0.6354166666666666
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.0017361111111111605,
+      "branches": {
+        "score": {
+          "auroc": 0.5729166666666666,
+          "ci95": [
+            0.5555555555555556,
+            0.6354166666666666
+          ],
+          "paired_delta": -0.0017361111111111605,
+          "paired_delta_ci95": [
+            -0.04166666666666674,
+            0.04340277777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.34637979597380647,
+              0.8720124084752757
+            ],
+            "generated": [
+              0.44531202894732114,
+              1.1046918757961384
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5902777777777778,
+          "ci95": [
+            0.5572916666666666,
+            0.6597222222222222
+          ],
+          "paired_delta": 0.01041666666666663,
+          "paired_delta_ci95": [
+            -0.03476562500000009,
+            0.04691840277777754
+          ],
+          "drift_ci95": {
+            "real": [
+              0.15665141897355783,
+              0.6741747379996489
+            ],
+            "generated": [
+              0.24578303976238755,
+              0.8976821997723652
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5329861111111112,
+          "ci95": [
+            0.5104166666666666,
+            0.5850694444444444
+          ],
+          "paired_delta": 0.01388888888888895,
+          "paired_delta_ci95": [
+            -0.01909722222222221,
+            0.06254340277777759
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11733722473630608,
+              0.29455221814867527
+            ],
+            "generated": [
+              0.14056714764690625,
+              0.2764465028111883
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.04166666666666674,
+        0.04340277777777779
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.6053748351320922,
+        "paired_V": 0.7332055040042743
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9253472222222222,
+      "ci95": [
+        0.859375,
+        0.9791666666666666
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.01215277777777779,
+      "branches": {
+        "score": {
+          "auroc": 0.9253472222222222,
+          "ci95": [
+            0.859375,
+            0.9791666666666666
+          ],
+          "paired_delta": 0.01215277777777779,
+          "paired_delta_ci95": [
+            -0.00868055555555547,
+            0.04166666666666674
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11573475835251637,
+              0.22983544147435694
+            ],
+            "generated": [
+              0.48189564121781736,
+              0.927735140453446
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.8975694444444444,
+          "ci95": [
+            0.8315972222222222,
+            0.9635416666666666
+          ],
+          "paired_delta": 0.02083333333333326,
+          "paired_delta_ci95": [
+            -0.00868055555555558,
+            0.06597222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.05195461125764311,
+              0.17365918390068716
+            ],
+            "generated": [
+              0.25877141583176894,
+              0.6393350313044804
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8541666666666666,
+          "ci95": [
+            0.7482638888888888,
+            0.9462239583333332
+          ],
+          "paired_delta": 0.015625,
+          "paired_delta_ci95": [
+            0.0,
+            0.03472222222222221
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0346780383896636,
+              0.09236926298757536
+            ],
+            "generated": [
+              0.1767649048436961,
+              0.3433020000899137
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        -0.00868055555555547,
+        0.04166666666666674
+      ],
+      "mean_score_drift": {
+        "real": 0.17306380356925163,
+        "HunyuanVideo": 0.6773153464312281
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.953125,
+      "ci95": [
+        0.9027777777777778,
+        0.9913194444444444
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03125,
+      "branches": {
+        "score": {
+          "auroc": 0.953125,
+          "ci95": [
+            0.9027777777777778,
+            0.9913194444444444
+          ],
+          "paired_delta": 0.03125,
+          "paired_delta_ci95": [
+            0.00347222222222221,
+            0.07118055555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11573475835251637,
+              0.22983544147435694
+            ],
+            "generated": [
+              0.8686018901793328,
+              2.0887721724248958
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9739583333333334,
+          "ci95": [
+            0.9305555555555556,
+            1.0
+          ],
+          "paired_delta": 0.01041666666666674,
+          "paired_delta_ci95": [
+            -0.01736111111111105,
+            0.04166666666666674
+          ],
+          "drift_ci95": {
+            "real": [
+              0.05195461125764311,
+              0.17365918390068716
+            ],
+            "generated": [
+              0.38586136313400765,
+              1.4884968955336677
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8177083333333334,
+          "ci95": [
+            0.7135416666666666,
+            0.9219184027777776
+          ],
+          "paired_delta": 0.05729166666666674,
+          "paired_delta_ci95": [
+            0.025998263888888856,
+            0.10416666666666663
+          ],
+          "drift_ci95": {
+            "real": [
+              0.0346780383896636,
+              0.09236926298757536
+            ],
+            "generated": [
+              0.4133344224300083,
+              0.6914386748058203
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.00347222222222221,
+        0.07118055555555558
+      ],
+      "mean_score_drift": {
+        "real": 0.17306380356925163,
+        "Wan2.1_same_vae": 1.4305427343734625
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf23_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5711805555555556,
+      "ci95": [
+        0.5347222222222222,
+        0.6371527777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.00347222222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.5711805555555556,
+          "ci95": [
+            0.5347222222222222,
+            0.6371527777777778
+          ],
+          "paired_delta": -0.00347222222222221,
+          "paired_delta_ci95": [
+            -0.05559895833333335,
+            0.03993055555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2931328942625527,
+              0.9141175399071781
+            ],
+            "generated": [
+              0.09932474702262292,
+              0.9511028597841038
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5815972222222222,
+          "ci95": [
+            0.5486111111111112,
+            0.6493055555555556
+          ],
+          "paired_delta": 0.0017361111111110494,
+          "paired_delta_ci95": [
+            -0.04166666666666663,
+            0.03645833333333337
+          ],
+          "drift_ci95": {
+            "real": [
+              0.10830532969814731,
+              0.6961670215818007
+            ],
+            "generated": [
+              -0.03861714873766484,
+              0.7818116643149726
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5104166666666666,
+          "ci95": [
+            0.4704861111111111,
+            0.5503472222222222
+          ],
+          "paired_delta": -0.00868055555555558,
+          "paired_delta_ci95": [
+            -0.0625,
+            0.02777777777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.09779007396023373,
+              0.33476309029679624
+            ],
+            "generated": [
+              0.09853855426458259,
+              0.22251412481971133
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.05559895833333335,
+        0.03993055555555558
+      ],
+      "mean_score_drift": {
+        "paired_O": 0.5974302736095104,
+        "paired_V": 0.4487377193610104
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_bf0",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.96875,
+      "ci95": [
+        0.9288194444444444,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.05555555555555558,
+      "branches": {
+        "score": {
+          "auroc": 0.96875,
+          "ci95": [
+            0.9288194444444444,
+            0.9965277777777778
+          ],
+          "paired_delta": 0.05555555555555558,
+          "paired_delta_ci95": [
+            0.01909722222222221,
+            0.10763888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.15394219994926617,
+              0.38922738388788997
+            ],
+            "generated": [
+              2.2840228896851884,
+              3.904547191901427
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9496527777777778,
+          "ci95": [
+            0.8957899305555556,
+            0.9930555555555556
+          ],
+          "paired_delta": 0.07291666666666663,
+          "paired_delta_ci95": [
+            0.02777777777777779,
+            0.13368055555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.010800452401763397,
+              0.19233699014389588
+            ],
+            "generated": [
+              1.2698642059748666,
+              2.800739039696154
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9305555555555556,
+          "ci95": [
+            0.8506944444444444,
+            0.984375
+          ],
+          "paired_delta": 0.09201388888888895,
+          "paired_delta_ci95": [
+            0.03472222222222221,
+            0.15455729166666649
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12130796925231917,
+              0.21946521582087247
+            ],
+            "generated": [
+              0.8841449066191951,
+              1.3230206503559971
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.01909722222222221,
+        0.10763888888888884
+      ],
+      "mean_score_drift": {
+        "real": 0.27345416170104603,
+        "HunyuanVideo": 3.0572517668653014
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_bf0",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9756944444444444,
+      "ci95": [
+        0.9374565972222222,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.05381944444444442,
+      "branches": {
+        "score": {
+          "auroc": 0.9756944444444444,
+          "ci95": [
+            0.9374565972222222,
+            1.0
+          ],
+          "paired_delta": 0.05381944444444442,
+          "paired_delta_ci95": [
+            0.01215277777777779,
+            0.10763888888888884
+          ],
+          "drift_ci95": {
+            "real": [
+              0.15394219994926617,
+              0.38922738388788997
+            ],
+            "generated": [
+              2.611968267538314,
+              3.6802541488504534
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9809027777777778,
+          "ci95": [
+            0.9427083333333334,
+            1.0
+          ],
+          "paired_delta": 0.01736111111111116,
+          "paired_delta_ci95": [
+            -0.006944444444444531,
+            0.05208333333333337
+          ],
+          "drift_ci95": {
+            "real": [
+              0.010800452401763397,
+              0.19233699014389588
+            ],
+            "generated": [
+              1.459365946611957,
+              2.4172366696765613
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9166666666666666,
+          "ci95": [
+            0.8472222222222222,
+            0.9774739583333332
+          ],
+          "paired_delta": 0.15625,
+          "paired_delta_ci95": [
+            0.07638888888888895,
+            0.24131944444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.12130796925231917,
+              0.21946521582087247
+            ],
+            "generated": [
+              0.9632230720647913,
+              1.4463985639009158
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.01215277777777779,
+        0.10763888888888884
+      ],
+      "mean_score_drift": {
+        "real": 0.27345416170104603,
+        "Wan2.1_same_vae": 3.1222604413073536
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_bf0",
+      "generator": "paired_V",
+      "real_sources": 4,
+      "generated_sources": 4,
+      "auroc": 0.5,
+      "ci95": [
+        0.1875,
+        0.8125
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.0625,
+      "branches": {
+        "score": {
+          "auroc": 0.5,
+          "ci95": [
+            0.1875,
+            0.8125
+          ],
+          "paired_delta": -0.0625,
+          "paired_delta_ci95": [
+            -0.5625,
+            0.0
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11228408068221873,
+              2.308635704036635
+            ],
+            "generated": [
+              0.5894710567895437,
+              2.1355724342612823
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.625,
+          "ci95": [
+            0.25,
+            1.0
+          ],
+          "paired_delta": -0.125,
+          "paired_delta_ci95": [
+            -0.3125,
+            0.1875
+          ],
+          "drift_ci95": {
+            "real": [
+              -0.3091823054759571,
+              1.4009794319691138
+            ],
+            "generated": [
+              -0.04520193840004971,
+              1.2370438237274723
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5,
+          "ci95": [
+            0.1875,
+            0.75
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            -0.5625,
+            0.25
+          ],
+          "drift_ci95": {
+            "real": [
+              0.2679896917117849,
+              1.068617362946485
+            ],
+            "generated": [
+              0.4862318133183794,
+              0.9834085490041207
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.5625,
+        0.0
+      ],
+      "mean_score_drift": {
+        "paired_O": 1.2142020905757132,
+        "paired_V": 1.362521745525413
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9513888888888888,
+      "ci95": [
+        0.8993055555555556,
+        0.9895833333333334
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.03819444444444442,
+      "branches": {
+        "score": {
+          "auroc": 0.9513888888888888,
+          "ci95": [
+            0.8993055555555556,
+            0.9895833333333334
+          ],
+          "paired_delta": 0.03819444444444442,
+          "paired_delta_ci95": [
+            0.00868055555555558,
+            0.08680555555555558
+          ],
+          "drift_ci95": {
+            "real": [
+              0.25155555882560443,
+              0.43508747674591053
+            ],
+            "generated": [
+              1.7194782113296023,
+              3.395792127073318
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.9236111111111112,
+          "ci95": [
+            0.8611111111111112,
+            0.9791666666666666
+          ],
+          "paired_delta": 0.046875,
+          "paired_delta_ci95": [
+            0.00694444444444442,
+            0.10069444444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.09868339277474898,
+              0.2752862168000261
+            ],
+            "generated": [
+              0.9519237416529039,
+              2.4947685436789047
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.9114583333333334,
+          "ci95": [
+            0.826345486111111,
+            0.9756944444444444
+          ],
+          "paired_delta": 0.07291666666666674,
+          "paired_delta_ci95": [
+            0.02777777777777779,
+            0.125
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11523102777590404,
+              0.19852285712171655
+            ],
+            "generated": [
+              0.6663627156618559,
+              1.0392716060457179
+            ]
+          }
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.00868055555555558,
+        0.08680555555555558
+      ],
+      "mean_score_drift": {
+        "real": 0.3388328152834092,
+        "HunyuanVideo": 2.467566993305977
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9722222222222222,
+      "ci95": [
+        0.9340277777777778,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.05034722222222221,
+      "branches": {
+        "score": {
+          "auroc": 0.9722222222222222,
+          "ci95": [
+            0.9340277777777778,
+            0.9965277777777778
+          ],
+          "paired_delta": 0.05034722222222221,
+          "paired_delta_ci95": [
+            0.01215277777777779,
+            0.10069444444444442
+          ],
+          "drift_ci95": {
+            "real": [
+              0.25155555882560443,
+              0.43508747674591053
+            ],
+            "generated": [
+              2.498555582483256,
+              4.6030129843621195
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.984375,
+          "ci95": [
+            0.9565972222222222,
+            1.0
+          ],
+          "paired_delta": 0.02083333333333337,
+          "paired_delta_ci95": [
+            0.0,
+            0.05208333333333337
+          ],
+          "drift_ci95": {
+            "real": [
+              0.09868339277474898,
+              0.2752862168000261
+            ],
+            "generated": [
+              1.534431170450669,
+              3.498250582053737
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.8819444444444444,
+          "ci95": [
+            0.8038194444444444,
+            0.9618055555555556
+          ],
+          "paired_delta": 0.12152777777777779,
+          "paired_delta_ci95": [
+            0.05729166666666674,
+            0.19796006944444428
+          ],
+          "drift_ci95": {
+            "real": [
+              0.11523102777590404,
+              0.19852285712171655
+            ],
+            "generated": [
+              0.7760928644641624,
+              1.2574403540010788
+            ]
+          }
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.01215277777777779,
+        0.10069444444444442
+      ],
+      "mean_score_drift": {
+        "real": 0.3388328152834092,
+        "Wan2.1_same_vae": 3.4359465094393236
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_default",
+      "generator": "paired_V",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.5416666666666666,
+      "ci95": [
+        0.515625,
+        0.5954861111111112
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": -0.03298611111111116,
+      "branches": {
+        "score": {
+          "auroc": 0.5416666666666666,
+          "ci95": [
+            0.515625,
+            0.5954861111111112
+          ],
+          "paired_delta": -0.03298611111111116,
+          "paired_delta_ci95": [
+            -0.08854166666666663,
+            0.01041666666666663
+          ],
+          "drift_ci95": {
+            "real": [
+              0.8705545358457499,
+              1.9934314724590165
+            ],
+            "generated": [
+              0.508830582980651,
+              1.323827966137966
+            ]
+          }
+        },
+        "z_artifact": {
+          "auroc": 0.5642361111111112,
+          "ci95": [
+            0.5138888888888888,
+            0.6319444444444444
+          ],
+          "paired_delta": -0.015625,
+          "paired_delta_ci95": [
+            -0.09548611111111105,
+            0.04340277777777779
+          ],
+          "drift_ci95": {
+            "real": [
+              0.47709468895792234,
+              1.5277504724231659
+            ],
+            "generated": [
+              0.18686125190058403,
+              0.8818030977682871
+            ]
+          }
+        },
+        "z_semantic": {
+          "auroc": 0.5190972222222222,
+          "ci95": [
+            0.4670138888888889,
+            0.5746527777777778
+          ],
+          "paired_delta": 0.0,
+          "paired_delta_ci95": [
+            -0.06076388888888884,
+            0.053862847222222066
+          ],
+          "drift_ci95": {
+            "real": [
+              0.26660589334964585,
+              0.6160389165565316
+            ],
+            "generated": [
+              0.23871111447892374,
+              0.5415450815231475
+            ]
+          }
+        }
+      },
+      "role": "paired_VAE_operation_control",
+      "paired_auroc_delta_ci95": [
+        -0.08854166666666663,
+        0.01041666666666663
+      ],
+      "mean_score_drift": {
+        "paired_O": 1.3839241893290846,
+        "paired_V": 0.8995430212781637
+      }
+    }
+  ]
+}

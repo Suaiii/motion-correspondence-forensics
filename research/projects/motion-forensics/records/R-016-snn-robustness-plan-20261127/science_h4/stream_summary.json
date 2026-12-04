@@ -1,0 +1,92 @@
+{
+  "rows": 144,
+  "errors": 0,
+  "qp_verified_count": 0,
+  "conditions": {
+    "original": {
+      "paired_ancestors": 24,
+      "signals": {
+        "I": {
+          "mean_V_minus_O": 0.0,
+          "all_exact_zero": true,
+          "max_abs": 0.0
+        },
+        "P": {
+          "mean_V_minus_O": 0.0,
+          "all_exact_zero": true,
+          "max_abs": 0.0
+        },
+        "B": {
+          "mean_V_minus_O": 0.0,
+          "all_exact_zero": true,
+          "max_abs": 0.0
+        }
+      },
+      "stream_mismatches": {
+        "codec_name": 0,
+        "profile": 0,
+        "pix_fmt": 0,
+        "width": 0,
+        "height": 0,
+        "r_frame_rate": 0
+      }
+    },
+    "x264_crf28_default": {
+      "paired_ancestors": 24,
+      "signals": {
+        "I": {
+          "mean_V_minus_O": 0.0,
+          "all_exact_zero": true,
+          "max_abs": 0.0
+        },
+        "P": {
+          "mean_V_minus_O": -0.10629251700680273,
+          "all_exact_zero": false,
+          "max_abs": 0.489795918367347
+        },
+        "B": {
+          "mean_V_minus_O": 0.10629251700680274,
+          "all_exact_zero": false,
+          "max_abs": 0.48979591836734687
+        }
+      },
+      "stream_mismatches": {
+        "codec_name": 0,
+        "profile": 0,
+        "pix_fmt": 0,
+        "width": 0,
+        "height": 0,
+        "r_frame_rate": 0
+      }
+    },
+    "x264_crf38_default": {
+      "paired_ancestors": 24,
+      "signals": {
+        "I": {
+          "mean_V_minus_O": 0.0,
+          "all_exact_zero": true,
+          "max_abs": 0.0
+        },
+        "P": {
+          "mean_V_minus_O": -0.10629251700680273,
+          "all_exact_zero": false,
+          "max_abs": 0.489795918367347
+        },
+        "B": {
+          "mean_V_minus_O": 0.10629251700680274,
+          "all_exact_zero": false,
+          "max_abs": 0.48979591836734687
+        }
+      },
+      "stream_mismatches": {
+        "codec_name": 0,
+        "profile": 0,
+        "pix_fmt": 0,
+        "width": 0,
+        "height": 0,
+        "r_frame_rate": 0
+      }
+    }
+  },
+  "interpretation": "Descriptive development audit only; no measured gate released. Historical encoder identity not inferable from codec/profile equality; QP unavailable unless independently verified. Identical frame-type fractions carry no within-condition information for predicting differential loss."
+}

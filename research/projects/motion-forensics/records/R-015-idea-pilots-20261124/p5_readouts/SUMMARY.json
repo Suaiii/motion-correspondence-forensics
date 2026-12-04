@@ -1,0 +1,929 @@
+{
+  "status": "complete_native49_OV_exploration_only",
+  "sources": 24,
+  "input_fingerprint": "df3dc9dd46675abcd63a1c1df72c7926728e7626bdb09f2ff33bf337865129f5",
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261125,
+  "uncertainty": "Conditional on fitted CV models; no retraining bootstrap. OOF scores may differ in scale across folds; fold AUCs also reported.",
+  "inference_boundary": "No independent generator, degradation transfer, SNN novelty, or sparse compute claim.",
+  "results": [
+    {
+      "seed": 0,
+      "kind": "mean",
+      "oof_auroc": 0.5052083333333334,
+      "source_bootstrap95": [
+        0.4774305555555556,
+        0.5381944444444444
+      ],
+      "delta_vs_mean": 0.0,
+      "paired_delta95": [
+        0.0,
+        0.0
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.524,
+      "parameters": 545,
+      "train_seconds": 0.4551175758242607,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 0,
+      "kind": "comb",
+      "oof_auroc": 0.5034722222222222,
+      "source_bootstrap95": [
+        0.4739583333333333,
+        0.5381944444444444
+      ],
+      "delta_vs_mean": -0.0017361111111111605,
+      "paired_delta95": [
+        -0.02430555555555547,
+        0.02083333333333337
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.516,
+      "parameters": 577,
+      "train_seconds": 0.8350118212401867,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 0,
+      "kind": "gru",
+      "oof_auroc": 0.5086805555555556,
+      "source_bootstrap95": [
+        0.4826388888888889,
+        0.5416666666666666
+      ],
+      "delta_vs_mean": 0.00347222222222221,
+      "paired_delta95": [
+        -0.02256944444444442,
+        0.03645833333333337
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.6
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.524,
+      "parameters": 2177,
+      "train_seconds": 6.189436983317137,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 0,
+      "kind": "leaky",
+      "oof_auroc": 0.5086805555555556,
+      "source_bootstrap95": [
+        0.48259548611111114,
+        0.5434027777777778
+      ],
+      "delta_vs_mean": 0.00347222222222221,
+      "paired_delta95": [
+        -0.01388888888888895,
+        0.02777777777777779
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.524,
+      "parameters": 545,
+      "train_seconds": 1.3608234822750092,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 0,
+      "kind": "hard_lif",
+      "oof_auroc": 0.5078125,
+      "source_bootstrap95": [
+        0.4800347222222222,
+        0.5407986111111112
+      ],
+      "delta_vs_mean": 0.0026041666666666297,
+      "paired_delta95": [
+        -0.02864583333333337,
+        0.03385416666666663
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.512,
+      "parameters": 545,
+      "train_seconds": 3.635677982121706,
+      "spike_rates": [
+        0.20306122303009033,
+        0.1501275599002838,
+        0.20931120216846466,
+        0.16734692454338074,
+        0.1495535671710968
+      ]
+    },
+    {
+      "seed": 0,
+      "kind": "resonate_fire",
+      "oof_auroc": 0.4930555555555556,
+      "source_bootstrap95": [
+        0.4713541666666667,
+        0.5095486111111112
+      ],
+      "delta_vs_mean": -0.01215277777777779,
+      "paired_delta95": [
+        -0.059027777777777735,
+        0.024305555555555525
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.46
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.53125
+        }
+      ],
+      "mean_fold_auroc": 0.49424999999999997,
+      "parameters": 545,
+      "train_seconds": 5.304094459861517,
+      "spike_rates": [
+        0.0020408162381500006,
+        0.013520407490432262,
+        0.005867346189916134,
+        0.0029336735606193542,
+        0.002232142724096775
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "mean",
+      "oof_auroc": 0.5104166666666666,
+      "source_bootstrap95": [
+        0.4826388888888889,
+        0.5503472222222222
+      ],
+      "delta_vs_mean": 0.0,
+      "paired_delta95": [
+        0.0,
+        0.0
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.532,
+      "parameters": 545,
+      "train_seconds": 0.4444761462509632,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "comb",
+      "oof_auroc": 0.5034722222222222,
+      "source_bootstrap95": [
+        0.4722222222222222,
+        0.5364583333333334
+      ],
+      "delta_vs_mean": -0.00694444444444442,
+      "paired_delta95": [
+        -0.046875,
+        0.01041666666666663
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.4375
+        }
+      ],
+      "mean_fold_auroc": 0.4875,
+      "parameters": 577,
+      "train_seconds": 0.8504031337797642,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "gru",
+      "oof_auroc": 0.4982638888888889,
+      "source_bootstrap95": [
+        0.4704861111111111,
+        0.5243055555555556
+      ],
+      "delta_vs_mean": -0.012152777777777735,
+      "paired_delta95": [
+        -0.06423611111111116,
+        0.02604166666666663
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.44
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.625
+        }
+      ],
+      "mean_fold_auroc": 0.501,
+      "parameters": 2177,
+      "train_seconds": 5.957096964120865,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "leaky",
+      "oof_auroc": 0.5086805555555556,
+      "source_bootstrap95": [
+        0.48085937500000003,
+        0.5486111111111112
+      ],
+      "delta_vs_mean": -0.0017361111111110494,
+      "paired_delta95": [
+        -0.024305555555555473,
+        0.02083333333333326
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.524,
+      "parameters": 545,
+      "train_seconds": 1.1723949275910854,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "hard_lif",
+      "oof_auroc": 0.5095486111111112,
+      "source_bootstrap95": [
+        0.4878472222222222,
+        0.5407986111111112
+      ],
+      "delta_vs_mean": -0.0008680555555554692,
+      "paired_delta95": [
+        -0.03819444444444442,
+        0.037348090277777614
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.54
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.6
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.536,
+      "parameters": 545,
+      "train_seconds": 3.206179767847061,
+      "spike_rates": [
+        0.19119897484779358,
+        0.17525510489940643,
+        0.1568877398967743,
+        0.17232142388820648,
+        0.1183035671710968
+      ]
+    },
+    {
+      "seed": 1,
+      "kind": "resonate_fire",
+      "oof_auroc": 0.4887152777777778,
+      "source_bootstrap95": [
+        0.4609375,
+        0.5034722222222222
+      ],
+      "delta_vs_mean": -0.02170138888888884,
+      "paired_delta95": [
+        -0.07378472222222221,
+        0.011306423611110979
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.46
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.44
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.46875
+        }
+      ],
+      "mean_fold_auroc": 0.46975,
+      "parameters": 545,
+      "train_seconds": 5.314309936016798,
+      "spike_rates": [
+        0.002295918297022581,
+        0.011352041736245155,
+        0.0021683673840016127,
+        0.0016581632662564516,
+        0.001434948993846774
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "mean",
+      "oof_auroc": 0.5052083333333334,
+      "source_bootstrap95": [
+        0.4774305555555556,
+        0.5399305555555556
+      ],
+      "delta_vs_mean": 0.0,
+      "paired_delta95": [
+        0.0,
+        0.0
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.516,
+      "parameters": 545,
+      "train_seconds": 0.46287308633327484,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "comb",
+      "oof_auroc": 0.4982638888888889,
+      "source_bootstrap95": [
+        0.4635416666666667,
+        0.5347222222222222
+      ],
+      "delta_vs_mean": -0.006944444444444475,
+      "paired_delta95": [
+        -0.03472222222222221,
+        0.010416666666666685
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.44
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.5,
+      "parameters": 577,
+      "train_seconds": 0.8614902421832085,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "gru",
+      "oof_auroc": 0.5017361111111112,
+      "source_bootstrap95": [
+        0.4773871527777778,
+        0.53125
+      ],
+      "delta_vs_mean": -0.00347222222222221,
+      "paired_delta95": [
+        -0.02777777777777779,
+        0.022569444444444475
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.508,
+      "parameters": 2177,
+      "train_seconds": 6.020075432956219,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "leaky",
+      "oof_auroc": 0.4930555555555556,
+      "source_bootstrap95": [
+        0.4618055555555556,
+        0.5208333333333334
+      ],
+      "delta_vs_mean": -0.01215277777777779,
+      "paired_delta95": [
+        -0.055555555555555525,
+        0.01388888888888884
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.44
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.492,
+      "parameters": 545,
+      "train_seconds": 1.2363206557929516,
+      "spike_rates": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "hard_lif",
+      "oof_auroc": 0.5060763888888888,
+      "source_bootstrap95": [
+        0.4782769097222222,
+        0.5364583333333334
+      ],
+      "delta_vs_mean": 0.0008680555555554692,
+      "paired_delta95": [
+        -0.03385416666666663,
+        0.02864583333333337
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.52
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.56
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.5
+        }
+      ],
+      "mean_fold_auroc": 0.512,
+      "parameters": 545,
+      "train_seconds": 3.1105777211487293,
+      "spike_rates": [
+        0.2201530486345291,
+        0.15063776075839996,
+        0.18010202050209045,
+        0.1771683692932129,
+        0.1580038219690323
+      ]
+    },
+    {
+      "seed": 2,
+      "kind": "resonate_fire",
+      "oof_auroc": 0.4930555555555556,
+      "source_bootstrap95": [
+        0.4609375,
+        0.5182291666666666
+      ],
+      "delta_vs_mean": -0.01215277777777779,
+      "paired_delta95": [
+        -0.06163194444444442,
+        0.01996527777777779
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "sources": 5,
+          "auroc": 0.5
+        },
+        {
+          "fold": 1,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 2,
+          "sources": 5,
+          "auroc": 0.44
+        },
+        {
+          "fold": 3,
+          "sources": 5,
+          "auroc": 0.48
+        },
+        {
+          "fold": 4,
+          "sources": 4,
+          "auroc": 0.53125
+        }
+      ],
+      "mean_fold_auroc": 0.48624999999999996,
+      "parameters": 545,
+      "train_seconds": 4.928820256143808,
+      "spike_rates": [
+        0.004336734302341938,
+        0.012882652692496777,
+        0.0019132653251290321,
+        0.0021683673840016127,
+        0.0030293366871774197
+      ]
+    }
+  ]
+}

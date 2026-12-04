@@ -1,0 +1,103 @@
+{
+ "0.3": {
+  "psnr_P_vs_V_median": 30.087865999999998,
+  "sobel_auroc_P_higher": 0.46875,
+  "sobel_P_lower_count": 24,
+  "sobel_ratio_median": 0.9606360517552988,
+  "diff_auroc_P_higher": 0.5069444444444444,
+  "diff_P_lower_count": 14,
+  "diff_ratio_median": 0.9797298010033157
+ },
+ "0.5": {
+  "psnr_P_vs_V_median": 26.4991375,
+  "sobel_auroc_P_higher": 0.4496527777777778,
+  "sobel_P_lower_count": 24,
+  "sobel_ratio_median": 0.9171109839825826,
+  "diff_auroc_P_higher": 0.5052083333333334,
+  "diff_P_lower_count": 16,
+  "diff_ratio_median": 0.9564093814188203
+ },
+ "0.7": {
+  "psnr_P_vs_V_median": 23.060017000000002,
+  "sobel_auroc_P_higher": 0.4253472222222222,
+  "sobel_P_lower_count": 24,
+  "sobel_ratio_median": 0.8495716995260661,
+  "diff_auroc_P_higher": 0.4895833333333333,
+  "diff_P_lower_count": 18,
+  "diff_ratio_median": 0.9034443683988234
+ },
+ "training_loss_mean": {
+  "0.3|complete": [
+   0.618,
+   0.5755,
+   0.669,
+   15
+  ],
+  "0.3|feature_diff": [
+   0.6878,
+   0.6827,
+   0.6925,
+   15
+  ],
+  "0.3|shuffle": [
+   0.6152,
+   0.5699,
+   0.6698,
+   15
+  ],
+  "0.3|single": [
+   0.5953,
+   0.5379,
+   0.6554,
+   15
+  ],
+  "0.5|complete": [
+   0.5556,
+   0.4728,
+   0.6399,
+   15
+  ],
+  "0.5|feature_diff": [
+   0.6872,
+   0.6809,
+   0.6923,
+   15
+  ],
+  "0.5|shuffle": [
+   0.5501,
+   0.4613,
+   0.6402,
+   15
+  ],
+  "0.5|single": [
+   0.5361,
+   0.4613,
+   0.6097,
+   15
+  ],
+  "0.7|complete": [
+   0.4756,
+   0.3692,
+   0.5608,
+   15
+  ],
+  "0.7|feature_diff": [
+   0.6863,
+   0.6798,
+   0.6913,
+   15
+  ],
+  "0.7|shuffle": [
+   0.4725,
+   0.3584,
+   0.5635,
+   15
+  ],
+  "0.7|single": [
+   0.4315,
+   0.3477,
+   0.5183,
+   15
+  ]
+ }
+}

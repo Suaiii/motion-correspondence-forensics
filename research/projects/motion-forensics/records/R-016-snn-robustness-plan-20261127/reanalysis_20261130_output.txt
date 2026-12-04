@@ -1,0 +1,79 @@
+== A. HF 事件均值：各臂均值；以及 V 减 O 的相对漂移差，按参照条件
+  paired_O original 0.798 crf23 0.805 crf28 0.791 crf33 0.772 crf38 0.752
+  paired_V original 0.928 crf23 0.869 crf28 0.835 crf33 0.810 crf38 0.789
+  event HF      original -> crf38 : V-O -0.0901 [-0.1464,-0.0460]
+  event HF      original -> crf23 : V-O -0.0760 [-0.1171,-0.0383]
+  event HF      crf23 -> crf38 : V-O -0.0264 [-0.0541,-0.0054]
+  event HF      crf28 -> crf38 : V-O -0.0042 [-0.0261,+0.0145]
+  event Chroma  original -> crf38 : V-O -0.2232 [-0.3214,-0.1445]
+  event Chroma  original -> crf23 : V-O -0.2207 [-0.3239,-0.1352]
+  event Chroma  crf23 -> crf38 : V-O -0.0283 [-0.0728,+0.0169]
+  event Chroma  crf28 -> crf38 : V-O +0.0210 [-0.0041,+0.0485]
+  event AbsDiff original -> crf38 : V-O -0.0719 [-0.1166,-0.0332]
+  event AbsDiff original -> crf23 : V-O -0.0457 [-0.0766,-0.0207]
+  event AbsDiff crf23 -> crf38 : V-O -0.0359 [-0.0663,-0.0121]
+  event AbsDiff crf28 -> crf38 : V-O -0.0097 [-0.0318,+0.0096]
+  raw   HF      original -> crf38 : V-O -0.0531 [-0.0762,-0.0315]
+  raw   HF      original -> crf23 : V-O -0.0380 [-0.0546,-0.0230]
+  raw   HF      crf23 -> crf38 : V-O -0.0252 [-0.0407,-0.0118]
+  raw   HF      crf28 -> crf38 : V-O -0.0151 [-0.0283,-0.0039]
+  raw   Chroma  original -> crf38 : V-O -0.1339 [-0.1922,-0.0820]
+  raw   Chroma  original -> crf23 : V-O -0.1463 [-0.2289,-0.0807]
+  raw   Chroma  crf23 -> crf38 : V-O -0.0383 [-0.0667,-0.0162]
+  raw   Chroma  crf28 -> crf38 : V-O -0.0055 [-0.0219,+0.0110]
+  raw   AbsDiff original -> crf38 : V-O -0.0366 [-0.0599,-0.0168]
+  raw   AbsDiff original -> crf23 : V-O -0.0185 [-0.0312,-0.0082]
+  raw   AbsDiff crf23 -> crf38 : V-O -0.0234 [-0.0386,-0.0109]
+  raw   AbsDiff crf28 -> crf38 : V-O -0.0119 [-0.0237,-0.0019]
+== B. 探针统计量：水平量与形状量
+#### level (R-016 所用)
+  paired_O         original +1.081 (sd 0.216) | crf23 +1.019 (sd 0.224) | crf28 +0.971 (sd 0.224) | crf33 +0.929 (sd 0.215) | crf38 +0.802 (sd 0.201)
+  paired_V         original +1.197 (sd 0.219) | crf23 +1.077 (sd 0.235) | crf28 +1.009 (sd 0.232) | crf33 +0.951 (sd 0.227) | crf38 +0.838 (sd 0.208)
+  real             original +0.803 (sd 0.144) | crf23 +0.773 (sd 0.135) | crf28 +0.741 (sd 0.137) | crf33 +0.703 (sd 0.133) | crf38 +0.620 (sd 0.128)
+  HunyuanVideo     original +1.202 (sd 0.224) | crf23 +1.181 (sd 0.224) | crf28 +1.115 (sd 0.220) | crf33 +1.060 (sd 0.207) | crf38 +0.924 (sd 0.200)
+  Wan2.1_same_vae  original +1.581 (sd 0.259) | crf23 +1.507 (sd 0.259) | crf28 +1.411 (sd 0.256) | crf33 +1.336 (sd 0.260) | crf38 +1.157 (sd 0.240)
+  同档位 V-O 偏移： +0.116 +0.058 +0.038 +0.022 +0.036
+  跨来源 AUROC paired_O      original/crf23 0.72  crf23/crf28 0.72  crf28/crf33 0.71  crf33/crf38 0.81  crf23/crf38 0.85  original/crf38 0.90
+  跨来源 AUROC real          original/crf23 0.65  crf23/crf28 0.67  crf28/crf33 0.67  crf33/crf38 0.74  crf23/crf38 0.88  original/crf38 0.90
+  跨来源 AUROC HunyuanVideo  original/crf23 0.65  crf23/crf28 0.62  crf28/crf33 0.62  crf33/crf38 0.55  crf23/crf38 0.72  original/crf38 0.74
+  同为 CRF 28 时 V 对 O 的 AUROC（类别泄漏） 0.549
+#### low    ln mse@18
+  paired_O         original -1.111 (sd 0.196) | crf23 -1.525 (sd 0.381) | crf28 -1.499 (sd 0.384) | crf33 -1.515 (sd 0.370) | crf38 -1.557 (sd 0.378)
+  paired_V         original -0.852 (sd 0.192) | crf23 -1.377 (sd 0.371) | crf28 -1.421 (sd 0.376) | crf33 -1.467 (sd 0.378) | crf38 -1.516 (sd 0.354)
+  real             original -1.613 (sd 0.296) | crf23 -1.760 (sd 0.265) | crf28 -1.742 (sd 0.265) | crf33 -1.769 (sd 0.256) | crf38 -1.809 (sd 0.261)
+  HunyuanVideo     original -1.179 (sd 0.251) | crf23 -1.247 (sd 0.290) | crf28 -1.216 (sd 0.284) | crf33 -1.247 (sd 0.284) | crf38 -1.290 (sd 0.292)
+  Wan2.1_same_vae  original -0.615 (sd 0.218) | crf23 -0.924 (sd 0.261) | crf28 -0.954 (sd 0.301) | crf33 -1.004 (sd 0.316) | crf38 -1.089 (sd 0.318)
+  同档位 V-O 偏移： +0.260 +0.148 +0.078 +0.047 +0.041
+  跨来源 AUROC paired_O      original/crf23 0.95  crf23/crf28 0.64  crf28/crf33 0.65  crf33/crf38 0.66  crf23/crf38 0.68  original/crf38 0.93
+  跨来源 AUROC real          original/crf23 0.62  crf23/crf28 0.53  crf28/crf33 0.51  crf33/crf38 0.58  crf23/crf38 0.57  original/crf38 0.68
+  跨来源 AUROC HunyuanVideo  original/crf23 0.68  crf23/crf28 0.77  crf28/crf33 0.69  crf33/crf38 0.65  crf23/crf38 0.67  original/crf38 0.60
+  同为 CRF 28 时 V 对 O 的 AUROC（类别泄漏） 0.576
+#### shape  ln mse@18 - ln mse@38
+  paired_O         original -3.115 (sd 0.354) | crf23 -3.487 (sd 0.239) | crf28 -3.423 (sd 0.232) | crf33 -3.345 (sd 0.228) | crf38 -2.963 (sd 0.217)
+  paired_V         original -3.022 (sd 0.271) | crf23 -3.415 (sd 0.261) | crf28 -3.397 (sd 0.243) | crf33 -3.330 (sd 0.228) | crf38 -3.008 (sd 0.239)
+  real             original -3.053 (sd 0.207) | crf23 -3.160 (sd 0.220) | crf28 -3.098 (sd 0.215) | crf33 -3.034 (sd 0.196) | crf38 -2.777 (sd 0.193)
+  HunyuanVideo     original -3.433 (sd 0.251) | crf23 -3.473 (sd 0.244) | crf28 -3.400 (sd 0.240) | crf33 -3.321 (sd 0.233) | crf38 -2.917 (sd 0.220)
+  Wan2.1_same_vae  original -3.481 (sd 0.287) | crf23 -3.738 (sd 0.244) | crf28 -3.709 (sd 0.213) | crf33 -3.621 (sd 0.203) | crf38 -3.216 (sd 0.182)
+  同档位 V-O 偏移： +0.093 +0.072 +0.027 +0.015 -0.045
+  跨来源 AUROC paired_O      original/crf23 0.74  crf23/crf28 0.63  crf28/crf33 0.67  crf33/crf38 0.94  crf23/crf38 0.97  original/crf38 0.74
+  跨来源 AUROC real          original/crf23 0.56  crf23/crf28 0.78  crf28/crf33 0.79  crf33/crf38 0.92  crf23/crf38 0.93  original/crf38 0.90
+  跨来源 AUROC HunyuanVideo  original/crf23 0.60  crf23/crf28 0.50  crf28/crf33 0.51  crf33/crf38 0.90  crf23/crf38 0.99  original/crf38 0.97
+  同为 CRF 28 时 V 对 O 的 AUROC（类别泄漏） 0.540
+#### shape2 ln mse@18 - ln mse@28
+  paired_O         original -1.301 (sd 0.238) | crf23 -1.580 (sd 0.129) | crf28 -1.300 (sd 0.149) | crf33 -1.231 (sd 0.137) | crf38 -1.217 (sd 0.126)
+  paired_V         original -1.276 (sd 0.194) | crf23 -1.580 (sd 0.153) | crf28 -1.340 (sd 0.150) | crf33 -1.242 (sd 0.139) | crf38 -1.254 (sd 0.115)
+  real             original -1.295 (sd 0.099) | crf23 -1.360 (sd 0.112) | crf28 -1.168 (sd 0.112) | crf33 -1.090 (sd 0.114) | crf38 -1.061 (sd 0.101)
+  HunyuanVideo     original -1.647 (sd 0.180) | crf23 -1.672 (sd 0.170) | crf28 -1.344 (sd 0.177) | crf33 -1.267 (sd 0.142) | crf38 -1.272 (sd 0.115)
+  Wan2.1_same_vae  original -1.683 (sd 0.182) | crf23 -1.886 (sd 0.146) | crf28 -1.586 (sd 0.123) | crf33 -1.498 (sd 0.131) | crf38 -1.467 (sd 0.132)
+  同档位 V-O 偏移： +0.025 -0.000 -0.040 -0.012 -0.037
+  跨来源 AUROC paired_O      original/crf23 0.76  crf23/crf28 0.98  crf28/crf33 0.76  crf33/crf38 0.62  crf23/crf38 1.00  original/crf38 0.76
+  跨来源 AUROC real          original/crf23 0.51  crf23/crf28 0.94  crf28/crf33 0.84  crf33/crf38 0.73  crf23/crf38 0.99  original/crf38 0.97
+  跨来源 AUROC HunyuanVideo  original/crf23 0.63  crf23/crf28 0.92  crf28/crf33 0.51  crf33/crf38 0.56  crf23/crf38 1.00  original/crf38 0.97
+  同为 CRF 28 时 V 对 O 的 AUROC（类别泄漏） 0.594
+== C. 最后一步为 CRF 23 编码的条件，shape2 读数
+  paired_O      crf23 -1.58 | scale0.5 -1.90 | scale0.75 -1.75 | scale1.25 -1.48 | fps24_dupdrop -1.57 | fps30_dupdrop -1.58 | crf28 -1.30 | x265_crf28 -1.39
+    对 CRF 28 的跨来源 AUROC：scale0.5 1.00 scale0.75 1.00 scale1.25 0.90 fps30 0.98；x265 CRF28 对 x264 CRF23 0.79
+  real          crf23 -1.36 | scale0.5 -1.77 | scale0.75 -1.56 | scale1.25 -1.29 | fps24_dupdrop -1.39 | fps30_dupdrop -1.35 | crf28 -1.17 | x265_crf28 -1.16
+    对 CRF 28 的跨来源 AUROC：scale0.5 0.99 scale0.75 0.97 scale1.25 0.94 fps30 0.91；x265 CRF28 对 x264 CRF23 0.72
+  HunyuanVideo  crf23 -1.67 | scale0.5 -1.89 | scale0.75 -1.77 | scale1.25 -1.55 | fps24_dupdrop -1.67 | fps30_dupdrop -1.63 | crf28 -1.34 | x265_crf28 -1.43
+    对 CRF 28 的跨来源 AUROC：scale0.5 0.99 scale0.75 0.99 scale1.25 0.72 fps30 0.88；x265 CRF28 对 x264 CRF23 0.85

@@ -1,0 +1,200 @@
+{
+  "runs/r016_training_20261201/n2/cadet/cadet_seed0.jsonl": {
+    "threshold": 4.230550311511126,
+    "calibration_n": 35,
+    "operating_thresholds": {
+      "1%": 4.397210268091937,
+      "5%": 4.230550311511126
+    },
+    "conditions": {
+      "original": {
+        "real_n": 35,
+        "fake_n": 70,
+        "real_ancestors": 35,
+        "fpr_by_real_source": {
+          "AIGVDBench_real": {
+            "n": 35,
+            "ancestors": 35,
+            "fpr": 0.11428571428571428
+          }
+        },
+        "fpr": 0.11428571428571428,
+        "recall": 0.5571428571428572,
+        "by_generator": {
+          "HunyuanVideo": {
+            "n": 35,
+            "auroc": 0.8881632653061224,
+            "recall": {
+              "1%": 0.5428571428571428,
+              "5%": 0.5714285714285714
+            }
+          },
+          "Wan2.1_same_vae": {
+            "n": 35,
+            "auroc": 0.7926530612244898,
+            "recall": {
+              "1%": 0.4857142857142857,
+              "5%": 0.5428571428571428
+            }
+          }
+        },
+        "generator_macro_auc": 0.8404081632653061,
+        "worst_generator_auc": 0.7926530612244898,
+        "operating_points": {
+          "1%": {
+            "fp": 4,
+            "tp": 36,
+            "fpr": 0.11428571428571428,
+            "recall": 0.5142857142857142,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.11428571428571428
+            }
+          },
+          "5%": {
+            "fp": 4,
+            "tp": 39,
+            "fpr": 0.11428571428571428,
+            "recall": 0.5571428571428572,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.11428571428571428
+            }
+          }
+        },
+        "processed_real_vs_clean_fake_auc": 0.8404081632653061,
+        "same_condition_auc": 0.8404081632653061
+      }
+    }
+  },
+  "runs/r016_training_20261201/n2/cadet/cadet_seed1.jsonl": {
+    "threshold": 4.637194443021606,
+    "calibration_n": 35,
+    "operating_thresholds": {
+      "1%": 5.263301620147129,
+      "5%": 4.637194443021606
+    },
+    "conditions": {
+      "original": {
+        "real_n": 35,
+        "fake_n": 70,
+        "real_ancestors": 35,
+        "fpr_by_real_source": {
+          "AIGVDBench_real": {
+            "n": 35,
+            "ancestors": 35,
+            "fpr": 0.08571428571428572
+          }
+        },
+        "fpr": 0.08571428571428572,
+        "recall": 0.4714285714285714,
+        "by_generator": {
+          "HunyuanVideo": {
+            "n": 35,
+            "auroc": 0.8604081632653061,
+            "recall": {
+              "1%": 0.4857142857142857,
+              "5%": 0.5142857142857142
+            }
+          },
+          "Wan2.1_same_vae": {
+            "n": 35,
+            "auroc": 0.7991836734693878,
+            "recall": {
+              "1%": 0.34285714285714286,
+              "5%": 0.42857142857142855
+            }
+          }
+        },
+        "generator_macro_auc": 0.8297959183673469,
+        "worst_generator_auc": 0.7991836734693878,
+        "operating_points": {
+          "1%": {
+            "fp": 3,
+            "tp": 29,
+            "fpr": 0.08571428571428572,
+            "recall": 0.4142857142857143,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.08571428571428572
+            }
+          },
+          "5%": {
+            "fp": 3,
+            "tp": 33,
+            "fpr": 0.08571428571428572,
+            "recall": 0.4714285714285714,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.08571428571428572
+            }
+          }
+        },
+        "processed_real_vs_clean_fake_auc": 0.8297959183673469,
+        "same_condition_auc": 0.8297959183673469
+      }
+    }
+  },
+  "runs/r016_training_20261201/n2/cadet/cadet_seed2.jsonl": {
+    "threshold": 5.188983945911479,
+    "calibration_n": 35,
+    "operating_thresholds": {
+      "1%": 5.59016674405995,
+      "5%": 5.188983945911479
+    },
+    "conditions": {
+      "original": {
+        "real_n": 35,
+        "fake_n": 70,
+        "real_ancestors": 35,
+        "fpr_by_real_source": {
+          "AIGVDBench_real": {
+            "n": 35,
+            "ancestors": 35,
+            "fpr": 0.08571428571428572
+          }
+        },
+        "fpr": 0.08571428571428572,
+        "recall": 0.5714285714285714,
+        "by_generator": {
+          "HunyuanVideo": {
+            "n": 35,
+            "auroc": 0.876734693877551,
+            "recall": {
+              "1%": 0.5428571428571428,
+              "5%": 0.6285714285714286
+            }
+          },
+          "Wan2.1_same_vae": {
+            "n": 35,
+            "auroc": 0.8146938775510204,
+            "recall": {
+              "1%": 0.4857142857142857,
+              "5%": 0.5142857142857142
+            }
+          }
+        },
+        "generator_macro_auc": 0.8457142857142856,
+        "worst_generator_auc": 0.8146938775510204,
+        "operating_points": {
+          "1%": {
+            "fp": 3,
+            "tp": 36,
+            "fpr": 0.08571428571428572,
+            "recall": 0.5142857142857142,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.08571428571428572
+            }
+          },
+          "5%": {
+            "fp": 3,
+            "tp": 40,
+            "fpr": 0.08571428571428572,
+            "recall": 0.5714285714285714,
+            "fpr_by_real_source": {
+              "AIGVDBench_real": 0.08571428571428572
+            }
+          }
+        },
+        "processed_real_vs_clean_fake_auc": 0.8457142857142858,
+        "same_condition_auc": 0.8457142857142858
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Local data and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.local/
+**/private/
+**/scratch/
+**/artifacts/
+__pycache__/
+*.py[cod]
+.DS_Store

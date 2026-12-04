@@ -1,0 +1,57 @@
+{
+  "started_at": "2026-11-24T14:54:36.188752+00:00",
+  "scope": "Public downloads, hashes, final sealing, one-anchor engineering smoke only",
+  "DF26": "not_authorized_by_user; not attempted",
+  "closed_source_aigvd": "source/index mapping unresolved; not downloaded",
+  "tasks": {
+    "Wan": {
+      "status": "complete",
+      "receipt": "/root/autodl-tmp/cvpr27/models/wan21_t2v_1.3b/RECEIPT.json",
+      "updated_at": "2026-11-24T18:21:15.898319+00:00"
+    },
+    "DINOv3": {
+      "status": "complete",
+      "receipt": "/root/autodl-tmp/cvpr27/models/dinov3_vitl16/RECEIPT.json",
+      "updated_at": "2026-11-24T15:33:10.059465+00:00"
+    },
+    "CaDet": {
+      "status": "complete",
+      "receipt": "/root/autodl-tmp/cvpr27/models/cadet/RECEIPT.json",
+      "updated_at": "2026-11-24T14:54:37.493524+00:00"
+    },
+    "public_finals": {
+      "status": "complete",
+      "receipt": "/root/autodl-tmp/cvpr27/data/final_sealed/SEAL_LOG.md",
+      "updated_at": "2026-11-24T18:28:32.032602+00:00"
+    },
+    "mapped_aigvd": {
+      "status": "complete_for_selected_1000_only",
+      "receipt": "/root/autodl-tmp/cvpr27/data/dev_test/aigvdbench/RECEIPT.json",
+      "finished_at": "2026-11-24T18:26:54.005924+00:00",
+      "reconciled_at": "2026-11-25T03:21:20.974661+00:00",
+      "initial_failure_preserved": true
+    },
+    "empty_prompt": {
+      "status": "complete",
+      "receipt": "/root/autodl-tmp/cvpr27/models/wan21_t2v_1.3b/EMPTY_PROMPT_RECEIPT.json",
+      "updated_at": "2026-11-24T18:23:06.112724+00:00"
+    },
+    "V_P_smoke": {
+      "status": "failed",
+      "error": "CalledProcessError: Command '['/root/miniconda3/bin/python', '/root/autodl-tmp/cvpr27/runs/g2_prep_20261124/prepare_smoke.py', 'variants']' returned non-zero exit status 1.",
+      "updated_at": "2026-11-24T18:23:44.769837+00:00"
+    },
+    "runner": {
+      "status": "finished_check_individual_statuses",
+      "updated_at": "2026-11-24T18:28:32.033449+00:00"
+    }
+  },
+  "finished_at": "2026-11-24T18:28:32.033432+00:00",
+  "attempt_history": {
+    "mapped_aigvd_initial": {
+      "status": "failed",
+      "error": "CalledProcessError: Command '['/root/miniconda3/bin/python', '/root/autodl-tmp/cvpr27/runs/g2_prep_20261124/aigvd_subset.py', '--download']' returned non-zero exit status 1.",
+      "updated_at": "2026-11-24T16:55:55.866992+00:00"
+    }
+  }
+}

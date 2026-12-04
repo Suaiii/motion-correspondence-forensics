@@ -1,0 +1,29 @@
+{
+  "inputs": 5188,
+  "rejected_decode_or_integrity": 67,
+  "duplicate_assets": 1,
+  "counts": {
+    "development_test/Crafter": 60,
+    "development_test/Gen2": 60,
+    "development_test/HotShot": 60,
+    "development_test/Lavie": 60,
+    "development_test/ModelScope": 60,
+    "development_test/MoonValley": 59,
+    "development_test/MorphStudio": 60,
+    "development_test/Show_1": 60,
+    "development_test/Sora": 56,
+    "development_test/WildScrape": 59,
+    "train/kinetics400": 1500,
+    "calibration/msrvtt": 100,
+    "development_test/msrvtt": 150,
+    "train/pika": 1500
+  },
+  "clips_with_repeated_frames": {
+    "development_test/WildScrape": 3,
+    "train/kinetics400": 6,
+    "calibration/msrvtt": 100,
+    "development_test/msrvtt": 150
+  },
+  "manifest_sha256": "53d139f6d14abdd3e6b81eb6adfce3bbed6f5b7557948f5c3f86e7be5240d99d",
+  "scope": "GenVideo-source development subset; MAST training clip IDs unavailable"
+}

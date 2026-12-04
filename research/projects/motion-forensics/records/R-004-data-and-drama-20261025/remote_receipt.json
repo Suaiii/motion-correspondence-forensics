@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "scope": "Read-only CPU metadata verification; no video decoding, media rehashing, model inference, training, installation, remote project writes or downloads.",
+  "remote": "root@connect.westc.seetacloud.com:56370",
+  "root": "/root/autodl-tmp/cvpr27",
+  "manifest": {
+    "path": "data/video_evidence_v1/v1_manifest.jsonl",
+    "observed_at": "2026-10-25T23:48:07+08:00",
+    "sha256": "0687ca7b63d95776d341a3702a13ec96594fa9f323ca41c1714fd7d57f557d47",
+    "rows": 9236,
+    "unique_declared_media_sha256": 8836,
+    "clean_unique_declared_media_sha256": 4436,
+    "media_hashes_recomputed": false,
+    "groups_clean": {
+      "RoboVid_real": 2000,
+      "RoboVid_OpenSora": 990,
+      "RoboVid_T2V_Zero": 1003,
+      "RoboVid_OpenAI_Sora": 7,
+      "AEGIS_real_dvf": 109,
+      "AEGIS_real_youtube": 109,
+      "AEGIS_Kling": 111,
+      "AEGIS_Sora": 107
+    }
+  },
+  "remote_files_verified": [
+    {
+      "path": "data/video_evidence_v1/summary.json",
+      "sha256": "92fe894553ef836b8a003b3289fc6a2797bf314a24b573dc2a666b8613fc5dd8"
+    },
+    {
+      "path": "runs/v1_acceptance_20261009/data_audit/public_benchmark_release_v1/SUMMARY.json",
+      "sha256": "201d7c8fb241f06cd77220752fe9cadae38614219914e73cebde48e9d639f7ff",
+      "matches_local_copy": true
+    },
+    {
+      "path": "runs/v1_acceptance_20261009/baselines/real_source_expansion_v1/COMPLETION.json",
+      "sha256": "a879e7ffb147fd9f40b6a128947dbc6750fd1729c7717c014c2b28154917ea6e",
+      "publisher_count": 1200,
+      "independent_camera_ancestor_count": null
+    }
+  ],
+  "public_benchmark_historical_metadata": {
+    "references": 14206,
+    "unique_declared_sha": 13734,
+    "public_candidate_references": 8870,
+    "public_candidate_unique_sha": 8803,
+    "dual_class_cells": 47,
+    "total_cells": 432,
+    "interpretation": "Candidate counts, not independent origin counts or new final-test qualification."
+  },
+  "data_disk_free_bytes_observed": 21869187072,
+  "user_capacity_preference": "数据盘不是问题；不以磁盘容量限制科研规划。",
+  "ssh_session_closed": true
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "archived metadata only; no video hashes rechecked; no scientific gate passed",
+  "checks": {
+    "public_arms_24_each": true,
+    "public_keys_unique": true,
+    "public_group_ids_present": true,
+    "scalar_24_anchors_three_strengths": true,
+    "paired_24_unique": true,
+    "anchor_sets_match": true
+  },
+  "all_pass": true,
+  "inputs": {
+    "p3_p7/selection24.json": "d666d24fc078d238590a849c672b773f29eceb2fb1d9b2210543aaab7d21161d",
+    "check_20261127/p2_scalar_rows.json": "f82fb7e39300e38afa6a93343712b793961b05153e758a2495a2f70ea392d5b7",
+    "check_20261127/p1_readout_rows.json": "2a14ea28ceec121d39527c14aedc0aa6314611b4d7a00d370fe67d9a8731a370"
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "input_sha256": {
+    "snn_h1_20261128/samples.jsonl": "97522796df647de0d93a7693d55c69d6bd567cdcdb73e54ca58ab1c34c39bfec",
+    "snn_h3_20261128/responses.jsonl": "bbed02309ddfde63df0a83fec111f3e8bc0ae82ac3ba58603fb8af64c1553ee2",
+    "prelim_p3_p7_20261125/p7_window4over3.jsonl": "5e687a975088ba63879c9cbf6b4bb64f28d6ceaf9c7ce27961febd167ea7e3c3",
+    "prelim_p3_p7_20261125/p7.jsonl": "2bc487a4e8e5fa63b5cf03633f8ccfe6c1a140e42e0a76c851d477e8affd8323"
+  },
+  "bootstrap_replicates": 3000,
+  "event_drift": {
+    "original/x264_crf23_default/event/hf": {
+      "source_n": 24,
+      "original_drift": 0.007104576875766118,
+      "reconstruction_drift": -0.05848975479602814,
+      "difference": -0.06559433167179425,
+      "difference_ci": [
+        -0.1024484076226751,
+        -0.03268071742107471
+      ]
+    },
+    "original/x264_crf23_default/event/chroma": {
+      "source_n": 24,
+      "original_drift": 0.007525836117565632,
+      "reconstruction_drift": -0.09784354517857234,
+      "difference": -0.10536938129613797,
+      "difference_ci": [
+        -0.15014446155788996,
+        -0.06489505569916218
+      ]
+    },
+    "original/x264_crf23_default/event/absdiff": {
+      "source_n": 24,
+      "original_drift": 0.006060813864072164,
+      "reconstruction_drift": -0.029197523991266888,
+      "difference": -0.03525833785533905,
+      "difference_ci": [
+        -0.05659449171895782,
+        -0.016192686030020307
+      ]
+    },
+    "original/x264_crf23_default/raw/hf": {
+      "source_n": 24,
+      "original_drift": -0.001218118394414584,
+      "reconstruction_drift": -0.002933026369040211,
+      "difference": -0.0017149079746256273,
+      "difference_ci": [
+        -0.0026155768767542518,
+        -0.00100663569852865
+      ]
+    },
+    "original/x264_crf23_default/raw/chroma": {
+      "source_n": 24,
+      "original_drift": -0.00013872760852488378,
+      "reconstruction_drift": -0.000997808383544907,
+      "difference": -0.0008590807750200232,
+      "difference_ci": [
+        -0.0012142028783273418,
+        -0.0005570588235665733
+      ]
+    },
+    "original/x264_crf23_default/raw/absdiff": {
+      "source_n": 24,
+      "original_drift": -0.0002644166039923827,
+      "reconstruction_drift": -0.0005965743524332842,
+      "difference": -0.00033215774844090146,
+      "difference_ci": [
+        -0.0005794322768148656,
+        -0.00012371880390370883
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/event/hf": {
+      "source_n": 24,
+      "original_drift": -0.039718545973300934,
+      "reconstruction_drift": -0.04629706467191378,
+      "difference": -0.006578518698612849,
+      "difference_ci": [
+        -0.022213322576135397,
+        0.006826294430842006
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/event/chroma": {
+      "source_n": 24,
+      "original_drift": -0.0040916626652081805,
+      "reconstruction_drift": 0.0008726070324579874,
+      "difference": 0.004964269697666168,
+      "difference_ci": [
+        -0.003614653080391387,
+        0.01384841213778904
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/event/absdiff": {
+      "source_n": 24,
+      "original_drift": -0.03689849376678467,
+      "reconstruction_drift": -0.046421357740958534,
+      "difference": -0.009522863974173864,
+      "difference_ci": [
+        -0.02582895737141371,
+        0.004521202140798183
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/raw/hf": {
+      "source_n": 24,
+      "original_drift": -0.010115650521280864,
+      "reconstruction_drift": -0.011790414884065589,
+      "difference": -0.0016747643627847235,
+      "difference_ci": [
+        -0.003213401922645668,
+        -0.0004932546842610462
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/raw/chroma": {
+      "source_n": 24,
+      "original_drift": -0.0004313668117295795,
+      "reconstruction_drift": -0.0004856350036182751,
+      "difference": -5.426819188869558e-05,
+      "difference_ci": [
+        -0.00013244531346572332,
+        2.147271367599994e-05
+      ]
+    },
+    "x264_crf28_default/x264_crf38_default/raw/absdiff": {
+      "source_n": 24,
+      "original_drift": -0.002196664708511283,
+      "reconstruction_drift": -0.0025645274048050246,
+      "difference": -0.00036786269629374146,
+      "difference_ci": [
+        -0.0007019430913108711,
+        -7.728364483530933e-05
+      ]
+    }
+  },
+  "probe": {
+    "history": {
+      "18_28/HunyuanVideo/23_28": {
+        "source_n": 24,
+        "auc": 0.894927536231884,
+        "auc_ci": [
+          0.8245257813625234,
+          0.962844685154325
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_28/Wan2.1_same_vae/23_28": {
+        "source_n": 24,
+        "auc": 0.9221014492753623,
+        "auc_ci": [
+          0.8584842405841105,
+          0.9755661977978655
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_28/paired_O/23_28": {
+        "source_n": 24,
+        "auc": 0.9039855072463768,
+        "auc_ci": [
+          0.8320610687022901,
+          0.9700402481972162
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_28/paired_V/23_28": {
+        "source_n": 24,
+        "auc": 0.8659420289855072,
+        "auc_ci": [
+          0.7886738026124819,
+          0.9367594611785017
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_28/real/23_28": {
+        "source_n": 24,
+        "auc": 0.8840579710144928,
+        "auc_ci": [
+          0.8060836501901141,
+          0.9580152671755725
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_38/HunyuanVideo/33_38": {
+        "source_n": 24,
+        "auc": 0.8731884057971014,
+        "auc_ci": [
+          0.7954545454545454,
+          0.9469746998284735
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_38/Wan2.1_same_vae/33_38": {
+        "source_n": 24,
+        "auc": 0.9257246376811594,
+        "auc_ci": [
+          0.8606870229007634,
+          0.9809885931558935
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_38/paired_O/33_38": {
+        "source_n": 24,
+        "auc": 0.8894927536231884,
+        "auc_ci": [
+          0.8153846153846154,
+          0.9611180823680824
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_38/paired_V/33_38": {
+        "source_n": 24,
+        "auc": 0.8206521739130435,
+        "auc_ci": [
+          0.7396944552068535,
+          0.9072004431379431
+        ],
+        "same_source_direction": 1.0
+      },
+      "18_38/real/33_38": {
+        "source_n": 24,
+        "auc": 0.8297101449275363,
+        "auc_ci": [
+          0.7340793936824253,
+          0.9195479073440379
+        ],
+        "same_source_direction": 1.0
+      }
+    },
+    "same_history_class": {
+      "18_28/paired_V/23": {
+        "source_n": 24,
+        "auc": 0.5036231884057971,
+        "auc_ci": [
+          0.45075757575757575,
+          0.5589409848198996
+        ],
+        "same_source_direction": 0.4166666666666667,
+        "absolute_auc": 0.5036231884057971,
+        "mean_shift": -0.0003775808088550732
+      },
+      "18_28/paired_V/28": {
+        "source_n": 24,
+        "auc": 0.4166666666666667,
+        "auc_ci": [
+          0.3424098323855133,
+          0.4716981132075472
+        ],
+        "same_source_direction": 0.16666666666666666,
+        "absolute_auc": 0.5833333333333333,
+        "mean_shift": -0.039692887309097424
+      },
+      "18_28/paired_V/33": {
+        "source_n": 24,
+        "auc": 0.46195652173913043,
+        "auc_ci": [
+          0.4034013830162086,
+          0.5151515151515151
+        ],
+        "same_source_direction": 0.5,
+        "absolute_auc": 0.5380434782608696,
+        "mean_shift": -0.011619186009706933
+      },
+      "18_28/paired_V/38": {
+        "source_n": 24,
+        "auc": 0.40942028985507245,
+        "auc_ci": [
+          0.34585354129598805,
+          0.46109326456127653
+        ],
+        "same_source_direction": 0.20833333333333334,
+        "absolute_auc": 0.5905797101449275,
+        "mean_shift": -0.03683549105082709
+      },
+      "18_28/HunyuanVideo/23": {
+        "source_n": 24,
+        "auc": 0.06884057971014493,
+        "auc_ci": [
+          0.016914137021658626,
+          0.13774576022318483
+        ],
+        "same_source_direction": 0.08333333333333333,
+        "absolute_auc": 0.9311594202898551,
+        "mean_shift": -0.3120530210630788
+      },
+      "18_28/HunyuanVideo/28": {
+        "source_n": 24,
+        "auc": 0.19384057971014493,
+        "auc_ci": [
+          0.08614232209737828,
+          0.3174949612624718
+        ],
+        "same_source_direction": 0.20833333333333334,
+        "absolute_auc": 0.8061594202898551,
+        "mean_shift": -0.17563302835217828
+      },
+      "18_28/HunyuanVideo/33": {
+        "source_n": 24,
+        "auc": 0.16847826086956522,
+        "auc_ci": [
+          0.07546714504261674,
+          0.27888800602832114
+        ],
+        "same_source_direction": 0.20833333333333334,
+        "absolute_auc": 0.8315217391304348,
+        "mean_shift": -0.17658000455469583
+      },
+      "18_28/HunyuanVideo/38": {
+        "source_n": 24,
+        "auc": 0.06702898550724638,
+        "auc_ci": [
+          0.0149812734082397,
+          0.14205237061627515
+        ],
+        "same_source_direction": 0.16666666666666666,
+        "absolute_auc": 0.9329710144927537,
+        "mean_shift": -0.2110976210907823
+      },
+      "18_28/Wan2.1_same_vae/23": {
+        "source_n": 24,
+        "auc": 0.0,
+        "auc_ci": [
+          0.0,
+          0.0
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 1.0,
+        "mean_shift": -0.5252883033140819
+      },
+      "18_28/Wan2.1_same_vae/28": {
+        "source_n": 24,
+        "auc": 0.0018115942028985507,
+        "auc_ci": [
+          0.0,
+          0.01123701106699333
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9981884057971014,
+        "mean_shift": -0.41821055737174334
+      },
+      "18_28/Wan2.1_same_vae/33": {
+        "source_n": 24,
+        "auc": 0.007246376811594203,
+        "auc_ci": [
+          0.0,
+          0.02830188679245283
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9927536231884058,
+        "mean_shift": -0.4081619068933766
+      },
+      "18_28/Wan2.1_same_vae/38": {
+        "source_n": 24,
+        "auc": 0.0,
+        "auc_ci": [
+          0.0,
+          0.0
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 1.0,
+        "mean_shift": -0.40674873914681714
+      },
+      "18_38/paired_V/23": {
+        "source_n": 24,
+        "auc": 0.5778985507246377,
+        "auc_ci": [
+          0.5283018867924528,
+          0.6423284980688203
+        ],
+        "same_source_direction": 0.7916666666666666,
+        "absolute_auc": 0.5778985507246377,
+        "mean_shift": 0.0715618924316501
+      },
+      "18_38/paired_V/28": {
+        "source_n": 24,
+        "auc": 0.5380434782608695,
+        "auc_ci": [
+          0.5075471698113208,
+          0.5808334180044706
+        ],
+        "same_source_direction": 0.5833333333333334,
+        "absolute_auc": 0.5380434782608695,
+        "mean_shift": 0.02658579067004735
+      },
+      "18_38/paired_V/33": {
+        "source_n": 24,
+        "auc": 0.5072463768115942,
+        "auc_ci": [
+          0.47924528301886793,
+          0.5342205323193916
+        ],
+        "same_source_direction": 0.6666666666666666,
+        "absolute_auc": 0.5072463768115942,
+        "mean_shift": 0.015044700243409
+      },
+      "18_38/paired_V/38": {
+        "source_n": 24,
+        "auc": 0.447463768115942,
+        "auc_ci": [
+          0.3897338403041825,
+          0.4868421052631579
+        ],
+        "same_source_direction": 0.2916666666666667,
+        "absolute_auc": 0.552536231884058,
+        "mean_shift": -0.04516544766820402
+      },
+      "18_38/HunyuanVideo/23": {
+        "source_n": 24,
+        "auc": 0.18115942028985507,
+        "auc_ci": [
+          0.08082706766917293,
+          0.29310344827586204
+        ],
+        "same_source_direction": 0.125,
+        "absolute_auc": 0.8188405797101449,
+        "mean_shift": -0.31237582400215563
+      },
+      "18_38/HunyuanVideo/28": {
+        "source_n": 24,
+        "auc": 0.18478260869565216,
+        "auc_ci": [
+          0.08711299313893654,
+          0.29772915275883094
+        ],
+        "same_source_direction": 0.125,
+        "absolute_auc": 0.8152173913043479,
+        "mean_shift": -0.30214114338371784
+      },
+      "18_38/HunyuanVideo/33": {
+        "source_n": 24,
+        "auc": 0.16847826086956522,
+        "auc_ci": [
+          0.07632862160044118,
+          0.270118825722274
+        ],
+        "same_source_direction": 0.125,
+        "absolute_auc": 0.8315217391304348,
+        "mean_shift": -0.28693305048321677
+      },
+      "18_38/HunyuanVideo/38": {
+        "source_n": 24,
+        "auc": 0.31521739130434784,
+        "auc_ci": [
+          0.19288050004288532,
+          0.4448721410876829
+        ],
+        "same_source_direction": 0.3333333333333333,
+        "absolute_auc": 0.6847826086956521,
+        "mean_shift": -0.1402562993833029
+      },
+      "18_38/Wan2.1_same_vae/23": {
+        "source_n": 24,
+        "auc": 0.041666666666666664,
+        "auc_ci": [
+          0.003816793893129771,
+          0.09703316126136242
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9583333333333334,
+        "mean_shift": -0.5781529018774824
+      },
+      "18_38/Wan2.1_same_vae/28": {
+        "source_n": 24,
+        "auc": 0.014492753623188406,
+        "auc_ci": [
+          0.0,
+          0.041988754350560105
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9855072463768116,
+        "mean_shift": -0.6112386092402385
+      },
+      "18_38/Wan2.1_same_vae/33": {
+        "source_n": 24,
+        "auc": 0.009057971014492754,
+        "auc_ci": [
+          0.0,
+          0.03018867924528302
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9909420289855072,
+        "mean_shift": -0.5875491648029345
+      },
+      "18_38/Wan2.1_same_vae/38": {
+        "source_n": 24,
+        "auc": 0.041666666666666664,
+        "auc_ci": [
+          0.0,
+          0.1018867924528302
+        ],
+        "same_source_direction": 0.0,
+        "absolute_auc": 0.9583333333333334,
+        "mean_shift": -0.4383443842562542
+      }
+    }
+  },
+  "length_check": {
+    "eligible_source_pairs": {
+      "paired_V": 24,
+      "HunyuanVideo": 0,
+      "Wan2.1_same_vae": 24
+    },
+    "comparisons": {
+      "paired_V/original/second_difference_rms": {
+        "short_auc": 0.5036231884057971,
+        "full_auc": 0.5036231884057971,
+        "delta": 0.0,
+        "delta_ci": [
+          -0.013207547169811321,
+          0.013208797884505437
+        ]
+      },
+      "paired_V/original/spatial_residual_centroid": {
+        "short_auc": 0.5054347826086957,
+        "full_auc": 0.5036231884057971,
+        "delta": -0.0018115942028985588,
+        "delta_ci": [
+          -0.01509433962264151,
+          0.007633587786259542
+        ]
+      },
+      "paired_V/x264_crf23_default/second_difference_rms": {
+        "short_auc": 0.5018115942028986,
+        "full_auc": 0.5054347826086957,
+        "delta": 0.0036231884057971175,
+        "delta_ci": [
+          -0.0076045627376425855,
+          0.017110266159695818
+        ]
+      },
+      "paired_V/x264_crf23_default/spatial_residual_centroid": {
+        "short_auc": 0.5036231884057971,
+        "full_auc": 0.5036231884057971,
+        "delta": 0.0,
+        "delta_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "paired_V/x264_crf28_default/second_difference_rms": {
+        "short_auc": 0.5,
+        "full_auc": 0.5036231884057971,
+        "delta": 0.0036231884057971175,
+        "delta_ci": [
+          0.0,
+          0.015095769010863356
+        ]
+      },
+      "paired_V/x264_crf28_default/spatial_residual_centroid": {
+        "short_auc": 0.5018115942028986,
+        "full_auc": 0.5036231884057971,
+        "delta": 0.0018115942028985588,
+        "delta_ci": [
+          0.0,
+          0.011363636363636364
+        ]
+      },
+      "paired_V/x264_crf33_default/second_difference_rms": {
+        "short_auc": 0.5054347826086957,
+        "full_auc": 0.5018115942028986,
+        "delta": -0.0036231884057971175,
+        "delta_ci": [
+          -0.01698274013722127,
+          0.007663572060123787
+        ]
+      },
+      "paired_V/x264_crf33_default/spatial_residual_centroid": {
+        "short_auc": 0.5018115942028986,
+        "full_auc": 0.5036231884057971,
+        "delta": 0.0018115942028985588,
+        "delta_ci": [
+          0.0,
+          0.011363636363636364
+        ]
+      },
+      "paired_V/x264_crf38_default/second_difference_rms": {
+        "short_auc": 0.5036231884057971,
+        "full_auc": 0.5018115942028986,
+        "delta": -0.0018115942028985588,
+        "delta_ci": [
+          -0.013258835983408226,
+          0.008003006699792717
+        ]
+      },
+      "paired_V/x264_crf38_default/spatial_residual_centroid": {
+        "short_auc": 0.5054347826086957,
+        "full_auc": 0.5018115942028986,
+        "delta": -0.0036231884057971175,
+        "delta_ci": [
+          -0.016981132075471698,
+          0.0
+        ]
+      },
+      "Wan2.1_same_vae/original/second_difference_rms": {
+        "short_auc": 0.34057971014492755,
+        "full_auc": 0.3677536231884058,
+        "delta": 0.02717391304347827,
+        "delta_ci": [
+          -0.03371103320097998,
+          0.08582231969921386
+        ]
+      },
+      "Wan2.1_same_vae/original/spatial_residual_centroid": {
+        "short_auc": 0.6123188405797102,
+        "full_auc": 0.5597826086956522,
+        "delta": -0.05253623188405798,
+        "delta_ci": [
+          -0.11655234785075896,
+          0.0037316926602940365
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf23_default/second_difference_rms": {
+        "short_auc": 0.34057971014492755,
+        "full_auc": 0.3677536231884058,
+        "delta": 0.02717391304347827,
+        "delta_ci": [
+          -0.03371103320097998,
+          0.08582231969921386
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf23_default/spatial_residual_centroid": {
+        "short_auc": 0.6177536231884058,
+        "full_auc": 0.5652173913043478,
+        "delta": -0.05253623188405798,
+        "delta_ci": [
+          -0.11610922393519729,
+          0.0019306889946424837
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf28_default/second_difference_rms": {
+        "short_auc": 0.3423913043478261,
+        "full_auc": 0.3695652173913043,
+        "delta": 0.027173913043478215,
+        "delta_ci": [
+          -0.035583868378812195,
+          0.084622641509434
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf28_default/spatial_residual_centroid": {
+        "short_auc": 0.6159420289855072,
+        "full_auc": 0.5670289855072463,
+        "delta": -0.048913043478260865,
+        "delta_ci": [
+          -0.10937647405660378,
+          0.0019758723410410453
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf33_default/second_difference_rms": {
+        "short_auc": 0.3442028985507246,
+        "full_auc": 0.3713768115942029,
+        "delta": 0.02717391304347827,
+        "delta_ci": [
+          -0.03612167300380228,
+          0.08582089552238806
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf33_default/spatial_residual_centroid": {
+        "short_auc": 0.625,
+        "full_auc": 0.5778985507246377,
+        "delta": -0.047101449275362306,
+        "delta_ci": [
+          -0.1115541825095057,
+          0.00760601955042758
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf38_default/second_difference_rms": {
+        "short_auc": 0.34601449275362317,
+        "full_auc": 0.3786231884057971,
+        "delta": 0.03260869565217395,
+        "delta_ci": [
+          -0.02876630504972232,
+          0.0954269292700382
+        ]
+      },
+      "Wan2.1_same_vae/x264_crf38_default/spatial_residual_centroid": {
+        "short_auc": 0.644927536231884,
+        "full_auc": 0.5887681159420289,
+        "delta": -0.0561594202898551,
+        "delta_ci": [
+          -0.12690600155547874,
+          0.007518796992481203
+        ]
+      }
+    }
+  }
+}

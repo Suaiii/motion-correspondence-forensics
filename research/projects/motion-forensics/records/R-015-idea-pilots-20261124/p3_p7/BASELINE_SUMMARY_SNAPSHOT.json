@@ -1,0 +1,457 @@
+{
+  "pilot_only": true,
+  "no_low_fpr_calibration": true,
+  "development_exposed_receipt_first24_not_frozen_evaluation": true,
+  "unseen_generators": [
+    "HunyuanVideo"
+  ],
+  "same_vae_excluded": [
+    "Wan2.1_same_vae"
+  ],
+  "results": [
+    {
+      "seed": 0,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9618055555555556,
+      "ci95": [
+        0.9079861111111112,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9618055555555556,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.9375,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.8645833333333334,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.953125,
+      "ci95": [
+        0.8871527777777778,
+        0.9965277777777778
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.953125,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.9947916666666666,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.7951388888888888,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 1.0,
+      "branches": {
+        "score": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.0,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_score_drift": {
+        "real": 0.2961266362822532,
+        "HunyuanVideo": 1.4989134392257748
+      }
+    },
+    {
+      "seed": 0,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.2961266362822532,
+        "Wan2.1_same_vae": 2.1289081318348577
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9288194444444444,
+      "ci95": [
+        0.841970486111111,
+        0.9878472222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9288194444444444,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.8715277777777778,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.8541666666666666,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9375,
+      "ci95": [
+        0.8541666666666666,
+        0.9948350694444442
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9375,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.9583333333333334,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.7569444444444444,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.0,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.0,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.0,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.39809624122629295,
+        "HunyuanVideo": 1.501210071847379
+      }
+    },
+    {
+      "seed": 1,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 1.0,
+      "branches": {
+        "score": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        },
+        "z_semantic": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_score_drift": {
+        "real": 0.39809624122629295,
+        "Wan2.1_same_vae": 3.544909670375234
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "original",
+      "generator": "HunyuanVideo",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.9131944444444444,
+      "ci95": [
+        0.8350694444444444,
+        0.9722222222222222
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.9131944444444444,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.8767361111111112,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.8385416666666666,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "HunyuanVideo": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "original",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 24,
+      "generated_sources": 24,
+      "auroc": 0.921875,
+      "ci95": [
+        0.8506944444444444,
+        0.9791666666666666
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 0.921875,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 0.9635416666666666,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.7604166666666666,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.0,
+        "Wan2.1_same_vae": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_default",
+      "generator": "HunyuanVideo",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 1.0,
+      "branches": {
+        "score": {
+          "auroc": 1.0,
+          "paired_delta": 1.0
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 0.0,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "only_unseen_generator_in_pilot",
+      "paired_auroc_delta_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_score_drift": {
+        "real": 0.3286471268982911,
+        "HunyuanVideo": 2.2942834237154637
+      }
+    },
+    {
+      "seed": 2,
+      "condition": "x264_crf28_default",
+      "generator": "Wan2.1_same_vae",
+      "real_sources": 1,
+      "generated_sources": 1,
+      "auroc": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "bootstrap": "shared source multiplicity, 2000, seed0",
+      "paired_auroc_delta": 0.0,
+      "branches": {
+        "score": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_artifact": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        },
+        "z_semantic": {
+          "auroc": 1.0,
+          "paired_delta": 0.0
+        }
+      },
+      "role": "same_VAE_family_excluded_from_unseen_macro",
+      "paired_auroc_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_drift": {
+        "real": 0.3286471268982911,
+        "Wan2.1_same_vae": 3.944486777012264
+      }
+    }
+  ]
+}

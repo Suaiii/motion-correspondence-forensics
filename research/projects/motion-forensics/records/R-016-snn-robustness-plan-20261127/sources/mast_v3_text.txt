@@ -1,0 +1,1683 @@
+
+=====PAGE 1=====
+Jang et al. MAST
+MAST: Spiking Neural Networks for AI-Generated Video Detection
+via Temporal Residuals
+Minsuk Jang1 Yujin Yang1 Hee-Seon Kim1 Minseok Son1 Younghun Kim1 Changick Kim1,†
+1Korea Advanced Institute of Science and Technology (KAIST), Daejeon, Korea
+†Corresponding author
+arXiv:2605.05895v3 [cs.CV] 19 Nov 2026
+Abstract
+Modern AI-generated videos are photorealistic at the single-
+frame level, making temporal dynamics an important axis for
+detection. Existing detectors exploit temporal cues, but the
+type and timescale of these cues vary across generators. A
+caption-paired analysis reveals smoother pixel-level residual
+dynamics and more compact semantic trajectories in gener-
+ated clips than in real clips. Motivated by the event-driven
+dynamics of spiking neural networks (SNNs), we recast tem-
+poral residual sequences from RGB videos as multi-channel
+pseudo-events. We propose MAST, which learns per-channel
+integration timescales for these pseudo-events and fuses the
+resulting temporal features with semantic features and tra-
+jectory statistics from a frozen video encoder. On GenVideo,
+MAST achieves 93.87% mean AUROC across ten generators
+unseen during training. In ablations, MAST achieves higher
+mean AUROC than the raw-RGB and single-branch vari-
+ants. With pseudo-event inputs, its spiking temporal module
+yields detection performance comparable to that of an ANN
+temporal module of equal depth and width.
+1. Introduction
+AI-generated videos (AIGVs) have rapidly approached
+frame-level photorealism [3, 4, 9, 19]. A video, however,
+is more than a set of images: it unfolds along a time axis,
+which offers a detection cue that a single image lacks. As
+frame-level artifacts fade, this temporal cue becomes increas-
+ingly important. Early work identified traces left by video
+generators within individual frames [46], and subsequent
+studies showed that changes in frame representations over
+time provide an additional detection cue [23, 58].
+Prior detectors already exploit temporal cues through
+frame differences, motion residuals, feature trajectories, and
+higher-order statistics [8, 23, 32, 51, 57, 58]. These ap-
+proaches use temporal backbones [8, 32], fixed temporal
+descriptors [23, 58], or statistical discrepancy measures [57].
+D3 [58] and ReStraV [23], for example, do not learn a sep-
+arate temporal integration timescale for each residual cue.
+The magnitude and timescale of a given temporal cue can
+vary across generators, as can the cues that are most infor-
+mative for detection. This diversity can make detectors built
+around a single cue or a fixed temporal summary less robust
+under cross-generator evaluation.
+Spiking neural networks (SNNs) have been applied to
+video understanding [61], but their use for detecting fully
+AI-generated videos has received limited attention.
+Two observations motivate our design. (1) Spatial gate
+responses. In Figure 1(a), the spatial gate maps show diffuse
+activity in the real example and activity concentrated near the
+image border in the generated example. (2) Temporal sig-
+natures. In GenVidBench [39] Pair 1, four video generators
+share the same set of text prompts. Using real videos from
+Vript as a common reference, we ask which temporal differ-
+ences recur across these generators. All four exhibit lower
+residual spectral centroids and more compact trajectories in
+X-CLIP feature space [38] relative to the Vript reference.
+These findings motivate a detector that preserves residual
+evolution over time and combines pixel-level dynamics with
+semantic trajectory cues.
+To integrate residual cues over time, we turn to SNNs,
+whose membrane potentials retain information from earlier
+inputs [11]. Small changes in intensity that a continuous
+ANN activation could represent may yield the same spike
+output at a given frame. We therefore make local changes
+explicit at the input. For example, a bright stationary region
+has high RGB intensity across frames but a near-zero tem-
+poral residual. Drawing on event cameras, which respond
+to local brightness changes [15, 22], we compute temporal
+residual maps from RGB frames and apply a soft threshold
+to generate pseudo-events (Figure 5). These maps encode
+where and when changes occur, allowing the SNN to inte-
+grate successive responses over a learned timescale for each
+channel.
+Building on this match, we introduce MAST (Multi-
+channel pseudo-event SNN with Adaptive Spiking Temporal
+integrators; Figure 1), which combines temporal and se-
+1
+=====PAGE 2=====
+Jang et al. MAST
+Real Video
+Spiking Neural Networks
+. . .
+. . .
+. . .
+𝑥!
+𝑥"
+.
+.
+.
+𝑥#
+w!
+w"
+w#
+Σ
+. . .
+Spatial Gate Map
+t=2 t=4 t=n
+MAST
+Spiking
+Transformer
+Temporal
+Clue
+Classifier
+Video
+Encoder
+Semantic
+Clue
+AI-Generated
+Video
+AIGV Real
+…
+Diffused
+Activation
+Boundary-
+Localized
+Activation
+(a) Motivation of Applying SNN to AIGV Detection AI-Generated vs. Real
+(b) An overview of MAST
+Figure 1. (a) Motivation. For the clips shown, the SNN response is more diffuse in the real example and more concentrated near the image
+border in the generated example. (b) MAST overview. Motivated by this observation, MAST combines spike-based temporal integration over
+pseudo-events with a semantic trajectory encoder, uses trajectory curvature as an auxiliary cue, and fuses temporal and semantic features.
+mantic components. The temporal component represents
+multiple residual cues as pseudo-events and integrates each
+channel with a learnable timescale. The semantic compo-
+nent uses a frozen X-CLIP [38] encoder to provide semantic
+features and trajectory statistics, which are fused with the
+temporal features from the spiking branch.
+Our contributions are:
+• Analysis. On GenVidBench Pair 1, all four generators
+exhibit lower residual spectral centroids and smaller se-
+mantic trajectory volumes than the real videos they are
+compared against.
+• Method. To our knowledge, MAST is the first SNN-based
+detector for fully AI-generated videos. MAST represents
+multiple temporal residual cues as pseudo-events, inte-
+grates them with per-channel learnable timescales, and
+fuses the resulting temporal features with frozen semantic
+features and trajectory statistics.
+• Empirical evaluation. On GenVideo [8], MAST achieves
+93.87% mean AUROC and 92.41% mean fake recall across
+ten unseen generators, competitive with recent ANN-based
+detectors.
+2. Related Work
+2.1. Temporal Cues for Detection
+Existing detectors use temporal cues such as motion esti-
+mates and changes in frame features to identify AI-generated
+videos. AIGVDet [2] uses optical-flow anomalies, while
+MM-Det [43] combines multimodal forgery representations
+with spatiotemporal attention and feature fusion. Gen-
+Video [8], GenVidBench [39], and IvyFake [24] evaluate
+detection across generators and data sources.
+Within this literature, methods differ in how they ag-
+gregate temporal evidence. DeCoF [32] applies a learned
+Transformer to frame features, whereas DeMamba [8] mod-
+els local spatiotemporal feature consistency with a Mamba
+module. D3 [58] measures variability in second-order fea-
+ture differences. ReStraV [23] combines stepwise distances
+and curvatures with their summary statistics for classifi-
+cation. NSG-VD [57] measures distributional discrepan-
+cies between normalized spatiotemporal-gradient features
+of test and real videos using maximum mean discrepancy.
+MAST shares their focus on temporal evidence, but con-
+structs multi-channel pseudo-events from temporal resid-
+uals and integrates each cue with a learnable spiking
+timescale before fusing the resulting features with frozen
+semantic features and trajectory statistics.
+2.2. Spiking Neural Networks
+Spiking Neural Networks (SNNs) [34] encode information
+through spikes while maintaining neuronal states that evolve
+over time. The Leaky Integrate-and-Fire (LIF) neuron in-
+tegrates inputs through a membrane state controlled by a
+time constant τ. PLIF [11] learns this time constant, while
+DIET-SNN [42] jointly optimizes membrane leak and firing
+thresholds. These mechanisms provide a basis for adapting
+integration timescales to different residual cues.
+Event cameras encode local brightness changes as asyn-
+chronous events [15], providing a natural input representa-
+tion for spike-based processing. Software such as v2e [22]
+synthesizes event streams from conventional video frames.
+Spike-driven Transformers [53, 54] provide attention-based
+SNN architectures, and SpikeVideoFormer [61] models spa-
+tiotemporal features for video understanding. STSep [10]
+2
+=====PAGE 3=====
+Jang et al. MAST
+(a) RGB space
+(b) Residual space
+(c) Temporal frequency
+(d) Curvature
+0.035
+Density
+2
+1
+0
+4
+0.8
+0.02
+2
+0.4
+0
+0.0
+0.00
+0.0 0.4 0.8
+Sparsity (RGB)
+0.2 0.4 0.6 0.8
+Sparsity (residual)
+-6 -4 -2 0
+Frequency centroid
+0 50 100 150
+Curvature (degrees)
+Real Fake (pooled) ModelScope Pika T2V-Zero VideoCrafter2
+Figure 2. GenVidBench Pair 1. Distributions of (a) RGB sparsity, (b) Laplacian residual sparsity, (c) spectral centroid fc, and (d) angular
+curvature θ. Real and fake distributions overlap, with shifts in residual and temporal statistics that vary by generator.
+separates spatial and temporal processing and uses ex-
+plicit temporal differences to capture motion. UCF-Crime-
+DVS [41] studies SNN-based anomaly detection in event
+videos. These studies establish temporal processing in
+SNNs; MAST targets the authenticity of AI-generated videos
+through forensic residual cues and semantic representations.
+Table 1. Statistics on GenVidBench (Pair 1). Srgb, Sres: Hoyer
+sparsity in RGB and high-frequency residual space; fc: spectral
+centroid of the residual signal; Vol.: convex-hull volume of the
+trajectory.
+Generator Srgb Sres fc Vol.
+Real (Vript) 0.438 0.506 0.0178 19.07
+ModelScope 0.483 0.559 0.0057 5.54
+Pika 0.466 0.447 0.0040 9.94
+Text2Video-Zero 0.455 0.582 0.0014 8.13
+VideoCrafter2 0.504 0.312 0.0038 3.23
+Residual mean
+Residual mean
+0 6 12
+Frame t
+AbsDiff
+(a) Raw residual magnitude
+HF
+0.3
+0.2
+0.1
+0.0
+0.10
+0.00
+0 6 12
+Frame t
+Real Fake
+(b) Anomaly trace
+Sobel
+0 6 12
+Frame t
+Diff2
+0 6 12
+Frame t
+0.08
+0.04
+0.00
+0.20
+0.10
+0.00
+1.0
+0.8
+0.6
+0.4
+0.2
+Real ModelScope MoonValley Fake Sora
+Gen2 Crafter
+Lavie MorphStudio
+0 2 4 6 7
+Frame index t
+Figure 3. (a) Per-frame spatial mean ±σof the temporal residual,
+real (blue) vs. fake (red, all generators pooled); fake means are
+lower over the displayed residual sequence. (b) Eight-step anomaly
+trace Agate
+t per generator: the LIF potential driven by the gate
+response of the trained temporal branch.
+Agate
+t
+3. Temporal Signatures in AI-generated Videos
+We compare four generators in GenVidBench Pair 1 with a
+common reference of real videos from Vript. Two temporal
+signatures recur across all four generators: lower residual
+spectral centroids and smaller semantic trajectory vol-
+umes in generated clips relative to the real-video reference.
+GenVidBench. In Pair 1 of GenVidBench [39], Mod-
+elScope [47], Pika [40], Text2Video-Zero [26], and
+VideoCrafter2 [9] share the same set of text prompts. We
+compare each generator with the same set of real videos
+from Vript [52].
+3.1. Pixel and Semantic Signatures
+Figure 2 and Table 1 summarize pixel-level residual statistics
+and semantic trajectory geometry. Hoyer sparsity [21] mea-
+sures the spatial concentration of RGB intensities (Srgb) and
+inter-frame changes in Laplacian responses [5] (Sres). The
+residual spectral centroid fc is the energy-weighted mean
+temporal frequency. Higher values indicate a greater contri-
+bution from faster changes. In X-CLIP feature space, angular
+curvature measures the change in direction between consecu-
+tive displacement vectors. Convex-hull volume measures the
+space occupied by a clip’s trajectory after projection onto
+three shared principal components.
+Let Yt denote the luma of frame tand Lap the spatial
+Laplacian. RGB and residual sparsity statistics (Srgb and
+3
+=====PAGE 4=====
+Jang et al. MAST
+St,c
+t = 0 t = 1 Curvature
+Semantic Trajectory Branch
+Transformer
+Transformer
+Transformer
+Transformer
+Frozen Encoder
+Time Steps
+t = n. . . .
+Aux
+Head
+SDT-v3 Anomaly Gate
+Conv SNN Block
+×2
+Spiking Transformer
+Block ×8
+No
+Anomaly?
+Yes
++
+Conv SNN Bloock
+Input spike
+Residual Residual
+.
+Spike Separable
+Convolution
++
+.
+Channel Conv
++
+Output spike
+Spiking Transformer Block
+Input spike
+Residual
+.
+Spike Separable
+Convolution
++
+Residual
+.
+Spike-Driven
+Self-Attention
++
+Residual
+.
+Channel-Wise
+MLP
++
+Output spike
+Classifier
+Figure 4. MAST overview. A trainable Spike-Driven Temporal Branch (SDTB, dashed) processes multi-channel pseudo-event residuals;
+Pseudo Event
+Generation
+St,c
+Pseudo Events
+. . . . t = 2 t = 3 × n times
+Spike-Driven Temporal Branch
+Augmented Tensor
+Vth
+PerChannel LIF
+Vth
+Vth
+Reset
+Vth
+St,c
+LIF Accumulation
+Zvideo
+St,c
+Real
+or
+Fake
+a frozen Semantic Trajectory Branch (solid) provides a video-level semantic feature and trajectory geometry. The classifier fuses Zvideo,
+Fanom, Fgate, and trajectory statistics Ftraj.
+Sres, with ∆HF
+t = |Lap(Yt)−Lap(Yt−1)|) do not separate
+real from fake (Figure 2(a, b)). The temporal cues, however,
+show clearer separation: the spectral centroid fc and the
+angular curvature/volume of the X-CLIP trajectory both
+place generators on the same side of the real-video reference
+(Figure 2(c, d)), with fc 3×to 13×lower for generators
+than for Real and convex-hull volume 2×to 6×smaller.
+Together, these pixel-level and semantic-space gaps point to
+a common latent-interpolation-driven temporal smoothness
+in generated video.
+3.2. Residual Dynamics
+We next examine how the residual signal evolves over time.
+Figure 3(a) shows lower fake means than real means in the
+four displayed channels over the plotted residual sequence.
+These changes in residual magnitude motivate processing
+the residual maps in temporal order before computing a
+clip-level summary.
+To summarize these dynamics in a single time-varying
+scalar, we use the trained spiking temporal branch of MAST
+(Section 4.2), whose gate head outputs a spatial anomaly
+map Gt at each timestep. We take its spatial mean gt and
+accumulate it through a non-firing leaky integrator with a
+fixed leak constant τanom:
+Agate
+t = Agate
+t−1 exp−
+1
+τanom
++ gt. (1)
+On GenVideo test sources, every fake source accumulates a
+higher potential than real clips after the first timestep (Fig-
+ure 3(b)), even though raw residual magnitudes in (a) are
+lower for fake clips: the trace reflects learned anomaly evi-
+dence, not residual energy.
+4. MAST Framework
+The observations in Section 3 lead directly to three design
+choices for MAST. First, the fc and trajectory-volume gaps
+in Section 3.1 show that discriminative evidence unfolds
+over time, so temporal residuals must not be collapsed to a
+fixed scalar or descriptor before classification. Second, the
+residual channels in Section 3.2 (Figure 3(a)) differ in mag-
+nitude and temporal profile, so temporal integration must
+be adaptive across cues rather than governed by a single
+shared time constant. Third, the Srgb/Sres failures con-
+trasted with the cleaner fc and trajectory-volume separation
+show that pixel-level and semantic-level evidence are com-
+plementary, since generated videos can resemble real videos
+in one space while remaining inconsistent in the other, so
+a single modality is insufficient. MAST instantiates these
+three requirements through two complementary pathways
+(Figure 4, Algorithm 1): a trainable Spike-Driven Tempo-
+ral Branch (SDTB) that processes pixel-level residuals as
+pseudo-events, and a frozen Semantic Trajectory Branch
+that produces both the geometry of each video’s trajectory
+in the latent feature space and a representative video-level
+semantic feature.
+4.1. Residual Pseudo-Events
+We represent inter-frame residuals as event-like pseudo-
+events (Figure 5) so that the SDTB operates on changes
+rather than raw appearance. Let Ft ∈RH×W×3 denote the
+video frame at time t. We use temporal residual for a quan-
+tity computed from changes across frames in pixel or feature
+space. The simplest example is the elementwise absolute
+4
+=====PAGE 5=====
+Jang et al. MAST
+(a) Event camera (a) Event-Camera Frames (a) Event-Camera Frames (b) Video residual
+(b) Temporal Residual (HF)
+(b) Temporal Residual (HF)
+Input
+Input
+Input
+Response
+Result
+Result
+Figure 5. (a) Event-camera frames from DVS-Gesture [1]. (b)
+Pseudo-events derived from a conventional video. In both cases,
+responses are concentrated at pixels that change over time, support-
+ing temporal residuals as event-like inputs to the temporal module.
+RGB difference,
+∆Ft = Ft−Ft−1. (2)
+Residuals are computed on raw RGB frames and rescaled by
+a per-frame mean before thresholding (Appendix B.6). Aver-
+aging ∆Ft over RGB channels gives the AbsDiff map. HF,
+Sobel, and Chroma measure inter-frame changes in Lapla-
+cian responses, edge magnitudes, and chroma components,
+respectively. Diff2 measures the absolute difference between
+consecutive AbsDiff maps. Temporal differences can also be
+computed in feature space [23, 58]. These signals are sparse
+and concentrated at pixels that change between frames.
+This structure is closely aligned with the event-driven
+regime in which SNNs operate naturally [15, 22, 31, 34].
+Let It(x,y) ∈ R>0 denote the pixel intensity at spatial
+location (x,y) at time t. An event camera triggers a binary
+event at (x,y) whenever the log-intensity change between
+consecutive frames exceeds a contrast threshold c∈R>0,
+et(x,y) = 1 log It(x,y)−log It−1(x,y) ≥c , (3)
+and we adopt the same structural form, but replace the hard
+threshold with a differentiable soft one:
+Et(x,y) = σ
+∆Ft(x,y)−cth
+β , (4)
+where σ(·) is the logistic function, cth ∈R>0 is a fixed
+threshold, and β >0 is a temperature controlling the sharp-
+ness of the soft threshold. All main results use seven chan-
+nels: five pixel residuals (HF, Sobel, Chroma, AbsDiff, Diff2;
+Figure 6) and two semantic trajectory channels (displace-
+ment, curvature).
+4.2. Adaptive Spiking Integration
+This module constructs a multi-channel pseudo-event stream
+E ∈RT×C×H′ ×W′
+from five pixel-level residual channels
+(HF, Sobel, Chroma, AbsDiff, Diff2) and two semantic-
+level residual channels derived from the frozen patch to-
+kens Zpatch ∈ RT×N×D of the semantic trajectory en-
+coder (Section 4.3), where T is the number of frames in
+the clip, N is the number of patch tokens per frame, and
+D is the embedding dimension. We write Zt,n
+patch ∈RD
+for the token at frame t ∈ {1,...,T}and patch index
+n ∈ {1,...,N}, and define the per-patch temporal dif-
+ference ∆Zt,n
+patch= Zt,n
+patch−Zt−1,n
+patch . The two semantic
+channels are the per-patch displacement dt
+n and trajectory
+curvature κt
+n,
+dt
+n
+= ∆Zt,n
+patch 2, (5)
+κt
+n = arccos
+∆Zt,n
+patch, ∆Zt−1,n
+patch
+. (6)
+∆Zt,n
+patch 2 ∆Zt−1,n
+patch 2
+The seven channels carry information at different tem-
+poral scales. Following prior work on learnable neuronal
+dynamics [11, 42], we use channel-wise LIF neurons with
+independently learnable time constants τc and firing thresh-
+olds Vth,c, both parameterized in the log-domain (τc =
+2·exp(θτ,c), Vth,c = exp(θV,c)), which we refer to as Per-
+ChannelLIF. Its integration, multispike firing, and soft reset
+are
+v(c)
+t = 1−
+1
+τc
+v(c)
+t−1 + x(c)
+t ,
+s(c)
+t = clamp v(c)
+t /Vth,c,0,4 + 1
+2 ,
+v(c)
+t ←v(c)
+t−s(c)
+t Vth,c.
+(7)
+Here, x(c)
+t is the input current, v(c)
+t the membrane poten-
+tial, and s(c)
+t ∈{0,1,2,3,4}the spike output. Learning τc
+adapts memory retention and the integration timescale of
+each residual channel. Training details and the full forward
+algorithm appear in Appendix F.
+Channel-wise spikes from PerChannelLIF are processed
+by an attention block built on the Efficient Spike-Driven Self-
+Attention (E-SDSA) topology of SDT-V3 [53, 54], in which
+queries, keys, and values QS,KS,VS are spike tensors over
+the (token, time) joint dimension. The attention output is
+computed as
+SpikeAttn(QS,KS,VS) =
+Linearout Multispike (QSK⊤
+SVS)·scale ,
+(8)
+where scale is the standard attention scaling factor,
+Multispike(·) is the L-level multispike firing function (Ap-
+pendix F, Eq. 38), and Linearout is the output projection.
+The gate head produces a spatial map Gt ∈RH′ ×W′
+at each
+timestep. We summarize each map by its spatial mean and
+maximum. The leaky integrator of Eq. 1 accumulates the
+spatial mean over time to produce the anomaly trace Agate
+t.
+5
+=====PAGE 6=====
+Jang et al. MAST
+Input frames Temporal Residuals
+Frame t Frame t + 1 HF Sobel AbsDiff Diff²
+Figure 6. Input frames Ft and Ft+1 and four pixel-level temporal residual channels: high-frequency Laplacian (HF), Sobel edge magnitude
+difference, absolute frame difference (AbsDiff), and second-order frame difference (Diff2). Diff2 uses three consecutive frames; only two
+input frames are shown.
+4.3. Semantic Trajectory Encoding
+A frozen X-CLIP encoder [38] produces frame embeddings
+Zt ∈RD in the temporal context of the clip through cross-
+frame attention. These embeddings define a semantic trajec-
+tory and its per-step displacement,
+T = (Z1,Z2,...,ZT), ∆Zt = Zt−Zt−1. (9)
+The clip embedding Zvideo enters the fused representation
+directly. The frame embeddings provide the trajectory statis-
+tics Ftraj. From the patch tokens Zpatch ∈RT×N×D, we
+compute displacement and curvature at each patch location.
+These two channels are inputs to PerChannelLIF.
+4.4. Fusion and Training
+We project the SDTB anomaly trace Agate and maps Gt into
+Fanom and Fgate. To form Ftraj, we measure the distance be-
+tween successive frame embeddings and the absolute differ-
+ence between successive distances. For both Euclidean and
+cosine distance, we summarize each of the two sequences
+by its mean, standard deviation, maximum, and minimum
+(Appendix A.4). We concatenate
+Ffinal = [Zvideo ∥Fanom ∥Fgate ∥Ftraj].
+A lightweight MLP predictsˆ
+y= ϕ(Ffinal). We use three
+task losses and a spike-rate regularizer:
+L= LBCE(ˆ y,y) + λ1LBCE(ˆ ysnn,y)
++ λ2Lsupcon + Lrate.
+(10)
+The rate term is defined in Eq. 36. The first term, LBCE(ˆ y,y),
+is the main binary cross-entropy on the fused predictionˆ
+y
+from Ffinal. The second term, LBCE(ˆ ysnn,y), is an auxiliary
+binary cross-entropy onˆ
+ysnn, the prediction of an auxiliary
+classification head that operates on the SDTB features alone;
+this term forces the SDTB to be a self-sufficient temporal-cue
+classifier rather than a residual offset on top of the dominant
+frozen X-CLIP feature. The third term, Lsupcon, applies su-
+pervised contrastive learning [27] on Ffinal to pull same-label
+clips together and push real and generated clips apart in the
+fused representation space. To handle the non-differentiable
+spike function during backpropagation, we use the ATan
+surrogate gradient [12, 37]; full training details are deferred
+to Appendix F.
+5. Experiments
+Datasets and Protocols. We evaluate MAST on cross-
+generator AI-generated video benchmarks. On GenVideo [8],
+we train on 10,000 real clips from Kinetics-400 [25] and
+10,000 generated clips from Pika [40]. We test on ten
+unseen sources: ModelScope, MorphStudio, MoonValley,
+HotShot, Show1, Gen2, Crafter, Lavie, Sora, and Wild-
+Scrape [4, 7, 16, 35, 36, 44, 47, 49, 56]. For the backbone-
+matched comparison, we use IvyFake [24] with three train-
+ing generators (Latte [33], Pika [40], OpenSora [59]) and
+nine unseen test generators (Crafter, Gen2, HotShot, Lavie,
+ModelScope, MoonValley, MorphStudio, Sora, WildScrape).
+Ablation studies use GenVideo. Because the GenVideo test
+set contains far more real than generated clips, we report
+balanced accuracy (BAcc), the mean of fake recall (R) and
+real-video specificity, together with R and AUROC. On Ivy-
+Fake, we report ACC and AUROC over both classes. We
+average metrics across unseen generators and, following
+NSG-VD [57], select the model with the highest validation
+AUROC.
+5.1. Main Results
+A) Cross-Generator Results. Table 2 compares MAST
+with eight ANN-based detectors [8, 18, 23, 43, 45, 51,
+57, 58]. MAST achieves 92.41% mean R, 83.25% mean
+BAcc, and 93.87% mean AUROC, comparable in AUROC
+to DeMamba (93.88%), STIL (93.49%), and NPR (93.02%),
+while training only a 9.3 M-parameter spiking temporal mod-
+ule on a frozen backbone. On HotShot, Show1, and Lavie,
+MAST exceeds all three in AUROC by at least 3.6 points.
+Selecting by mean fake recall instead gives 97.14% mean R
+at 92.71% mean AUROC. Published and reevaluated results
+retain their respective test populations and operating points.
+6
+=====PAGE 7=====
+Jang et al. MAST
+Table 2. GenVideo cross-generator results (%) under the Kinetics-400/Pika protocol. R: fake recall; BAcc: balanced accuracy, i.e., the
+mean of fake recall and real-video specificity; AUROC: area under the ROC curve; Avg.: generator-wise mean. Published baseline results
+follow [57], Table 1, and use class-balanced test subsets; †: our reevaluations on the full test set, which share one real reference set across
+generators; Published and reevaluated results retain their respective test samples and operating points.
+Method Metric ModelScope MorphStudio MoonValley HotShot Show1 Gen2 Crafter Lavie Sora WildScrape Avg.
+DeMamba [8]
+R 87.00 93.60 98.80 40.60 48.40 98.00 88.40 59.00 48.21 58.20 BAcc AUROC 91.70 95.00 97.60 68.50 72.40 97.20 92.40 77.70 72.32 77.30 98.04 98.82 99.68 87.84 90.12 99.46 97.81 91.32 88.36 87.38 72.02
+84.21
+93.88
+NPR [45]
+R 61.20 80.00 98.00 16.00 33.00 91.20 80.60 34.60 35.71 43.20 BAcc AUROC 79.80 89.20 98.20 57.20 65.70 94.80 89.50 66.50 67.86 70.80 93.05 97.18 99.66 82.97 90.50 99.13 97.87 87.54 90.47 91.84 57.35
+77.96
+93.02
+TALL [51]
+R 51.20 65.20 93.40 32.00 61.60 94.80 81.80 49.20 25.00 53.60 BAcc AUROC 75.10 82.10 96.20 65.50 80.30 96.90 90.40 74.10 61.61 76.30 95.82 97.14 99.73 92.55 97.36 99.79 99.09 94.84 86.67 93.75 60.78
+79.85
+95.67
+STIL [18]
+R 73.80 70.80 43.40 1.40 2.00 45.00 13.20 7.20 1.79 11.60 BAcc AUROC 86.90 85.40 71.70 50.70 51.00 72.50 56.60 53.60 50.89 55.80 96.43 97.77 99.34 86.66 90.56 98.88 97.04 88.16 92.57 87.52 27.02
+63.51
+93.49
+NSG-VD [57]
+R 68.33 98.33 100.00 92.50 87.50 80.00 98.33 94.17 78.57 82.50 BAcc AUROC 81.67 98.33 96.67 91.67 90.83 88.33 95.83 94.17 88.39 88.75 92.26 98.66 98.15 94.45 96.38 94.83 98.16 97.41 96.40 94.73 88.02
+91.46
+96.14
+ReStraV† [23]
+R 82.14 74.43 99.52 91.14 99.57 100.00 92.27 86.00 94.64 88.98 BAcc AUROC 87.47 83.61 96.16 91.97 96.18 96.39 92.53 89.39 93.72 90.88 93.17 92.44 99.93 96.66 99.88 100.00 97.59 95.17 98.92 96.71 90.87
+91.83
+97.05
+D3† [58]
+R 63.29 63.00 81.15 64.00 75.00 87.90 81.33 72.43 66.07 53.83 BAcc AUROC 72.13 71.99 81.07 72.49 77.99 84.44 81.16 76.70 73.53 67.41 79.49 80.89 88.77 81.25 86.21 91.25 89.04 84.37 80.67 77.15 70.80
+75.89
+83.91
+MM-Det† [43]
+R 93.14 95.43 97.76 46.29 40.57 98.26 93.42 68.57 55.36 45.02 BAcc AUROC 91.59 92.73 93.90 68.16 65.31 94.12 91.69 79.31 72.70 67.53 97.40 98.10 98.42 78.45 75.23 98.89 97.14 87.12 76.34 76.22 73.38
+81.70
+88.33
+Ours
+BAcc AUROC R 95.86 96.71 97.28 93.00 95.43 99.78 99.00 95.14 83.93 68.01 84.97 85.40 85.69 83.55 84.76 86.94 86.54 84.62 79.01 71.05 95.65 95.76 96.63 93.15 95.11 98.71 98.27 94.96 90.40 80.09 92.41
+83.25
+93.87
+Score (%)
+100
+75
+50
+25
+0
+86.96 94.24 94.99
+78.42 81.80 85.91
+(a) Fake clip RGB
+pfake = 0.958
+t = 2 t = 4 t = 6 t = 8
+Gate
+D3 DeMamba MAST
+mACC mAUC
+Gate response
+Figure 7. IvyFake comparison with the same X-CLIP-B/16 back-
+bone. Temporal modules: D3 (second-order features), DeMamba
+(Mamba), and MAST (SNN).
+B) Backbone-Matched Results. To isolate the temporal
+module, we fix the X-CLIP-B/16 backbone and compare
+D3 [58], DeMamba [8, 17], and MAST under the multi-
+generator training setting of IvyFake [24] (Figure 7). Both
+learned temporal modules outperform D3’s fixed second-
+order descriptor, and MAST is the strongest of the three.
+Its margin over DeMamba is small in mAUC and larger in
+mACC, indicating that the two rank clips similarly while
+MAST separates them better at the decision threshold.
+C) Qualitative Analysis. Figure 8 traces the gate response
+and anomaly score for one fake and one real clip. In the
+fake clip, the gate response concentrates along the lower
+border from t=4 and the anomaly score rises, matching the
+border-localized pattern in Figure 1(a); in the real clip, the
+gate stays nearly silent and the score remains flat.
+0 1
+preal = 0.951
+(b) Real clip RGB
+Gate
+Gate response
+0 1
+(c) Accumulated anomaly score
+Fake clip (a) Real clip (b)
+Agate
+t
+1.6
+0.8
+0.0
+1 2 3 4 5 6 7 8
+Frame index
+Figure 8. The fake clip (a) shows a stronger lower-border response
+than the real clip (b) and a higher anomaly score from frame 2 (c).
+7
+=====PAGE 8=====
+Jang et al. MAST
+Table 3. Architecture composition ablation. Each row uses a differ-
+ent subset of MAST. All metrics are generator-wise means (%).
+Table 4. Pseudo-event channel leave-one-out ablation. Check marks
+indicate channels kept. All metrics are generator-wise means (%).
+Configuration R mBACC mAUC
+HF Sobel AbsDiff Diff2 Chroma R mBACC mAUC
+Full MAST (ours) 92.41 83.25 93.87
+✓ ✓ ✓ ✓ ✓ 92.41 83.25 93.87
+Semantic Trajectory Branch only 85.79 82.34 91.16
+SDTB only 77.83 81.35 89.72
+MAST w/o pseudo-event (RGB only) 81.82 77.71 85.56
+MAST w/o curvature 89.49 80.59 92.24
+✓ ✓ ✓ ✓ 90.28 81.89 91.42
+✓ ✓ ✓ ✓ 90.66 81.56 92.28
+✓ ✓ ✓ ✓ 90.97 82.14 92.23
+✓ ✓ ✓ ✓ 89.16 81.95 91.10
+5.2. Ablation Studies
+A+B) Architecture and Channels. Full MAST outper-
+forms either branch alone, suggesting that the temporal and
+semantic branches provide complementary features (Table 3).
+With raw RGB input, the fused model falls below the seman-
+tic branch alone, so the temporal branch helps only when
+its input is cast as pseudo-events. Removing curvature also
+lowers performance, suggesting that changes in the direc-
+tion of patch embeddings are useful alongside displacement
+magnitude. Each pixel-level channel contributes, and re-
+moving Diff2 yields the lowest mAUC even though AbsDiff
+is retained (Table 4), suggesting that the SDTB benefits
+from explicitly encoding how local frame differences change
+across consecutive intervals.
+Table 5. ANN vs. SNN temporal modules with RGB or pseudo-
+event inputs. R and mAUC (%): mean ±std over three seeds. mJ:
+module energy per clip, estimated from operation counts in 45 nm
+CMOS [54]; ANN energy is seed-independent.
+1.00
+0.90
+Validation score
+0.80
+0.70
+0.60
+0 2 4 6 8 9
+Epoch
+Learnable mAUC Learnable F1
+Fixed mAUC Fixed F1
+Figure 9. Training dynamics of learnable vs. fixed LIF. Fixed:
+τ=2.0, Vth=1.0.
+Module + input R mAUC Energy (mJ)
+ANN + RGB 82.17±0.32 90.19±0.35 85.6
+ANN + pseudo-events 88.81±0.48 91.73±0.33 85.6
+SNN + RGB 81.82±0.78 85.56±0.82 1.34±0.43
+SNN + pseudo-events 92.41±0.75 93.87±0.78 1.24±0.15
+C) SNN vs. ANN. We replace the SDTB with an ANN
+Transformer of equal depth and width (L=8, d=256; 10.7 M
+vs. 9.3 M parameters; Appendix D). Pseudo-events raise
+mAUC for both modules, but far more for the SNN: with raw
+RGB the SNN trails the ANN, whereas with pseudo-events
+it surpasses it (Table 5). Under the standard operation-count
+energy estimate [54], the spiking module is also far cheaper,
+although the frozen backbone dominates the end-to-end cost.
+D) Learnable LIF Parameters. We compare learnable
+per-channel τc and threshold against a fixed LIF baseline
+(τ=2.0, Vth=1.0). Learnable LIF reaches 93.7% mAUC and
+95.7% F1 by epoch 2 (Figure 9), while fixed LIF has lower
+validation scores and declining F1 after epoch 5. These
+results support jointly learning channel-wise time constants
+and firing thresholds.
+6. Conclusion
+MAST represents temporal forensic evidence as multi-
+channel pseudo-events and integrates it with per-channel
+learnable spiking timescales alongside frozen semantic fea-
+tures. Trained on a single generator, it reaches 93.87% mean
+AUROC and 92.41% mean fake recall on ten unseen Gen-
+Video sources. Ablations indicate that pseudo-events sub-
+stantially improve the spiking branch over raw RGB input,
+and that the fused model improves over either pathway alone.
+With suitable input preprocessing, SNNs can thus exploit
+their strength in temporal processing and become compara-
+ble to an ANN of equal depth and width.
+Limitations and future work. SNNs still trail ANNs in
+raw performance: MAST remains below the strongest ANN-
+based detectors and reaches only 76.81% overall accuracy
+on GenVidBench Main (Appendix E), failing mainly on the
+image-to-video generators MuseV [50] and SVD [3]; short
+source clips may limit the temporal evidence available to
+eight-frame sampling. Extending the hybrid design to event-
+native data, spiking encoders, and temporal localization is
+a promising direction, and whether the gate maps reflect
+generation artifacts rather than dataset-specific cues remains
+to be tested.
+8
+=====PAGE 9=====
+Jang et al. MAST
+LLM Usage Statement
+The authors used large language model tools only in a lim-
+ited supporting role. The manuscript draft was written by
+the authors, and OpenAI ChatGPT and Anthropic Claude
+Sonnet 5.5 were used only for grammatical correction and
+improving the naturalness of the writing. OpenAI GPT 6
+Astra and Anthropic Claude Opus 5.5 were used to assist
+with code generation and figure visualization, and all gener-
+ated outputs were reviewed and verified by the authors. The
+full manuscript or substantial portions of it were also pro-
+vided to OpenAI ChatGPT and Anthropic Claude to obtain
+reviewer style feedback. No LLM or AI tool was used for
+related work and citations, experiment design, experiment
+execution, result analysis, data generation or annotation, or
+for generating the core research ideas, hypotheses, claims,
+or conclusions. All methods, experiments, analyses, and
+conclusions were designed, performed, and validated by the
+authors.
+References
+[1] Arnon Amir, Brian Taba, David Berg, Timothy Melano, Jef-
+frey McKinstry, Carmelo Di Nolfo, Tapan Nayak, Alexander
+Andreopoulos, Guillaume Garreau, Marcela Mendoza, et al.
+A low power, fully event-based gesture recognition system.
+In Proceedings of the IEEE conference on computer vision
+and pattern recognition, pages 7243–7252, 2017. 5
+[2] Jianfa Bai, Man Lin, Gang Cao, and Zijie Lou. Ai-generated
+video detection via spatial-temporal anomaly learning. In
+Chinese Conference on Pattern Recognition and Computer
+Vision (PRCV), pages 460–470. Springer, 2024. 2
+[3] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel
+Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi,
+Zion English, Vikram Voleti, Adam Letts, et al. Stable
+video diffusion: Scaling latent video diffusion models to
+large datasets. arXiv preprint arXiv:2311.15127, 2023. 1, 8,
+19
+[4] Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei
+Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric
+Luhman, Clarence Ng, Ricky Wang, and Aditya Ramesh.
+Video generation models as world simulators. OpenAI tech-
+nical report. https://openai.com/index/video-
+generation - models - as - world - simulators/,
+2024. 1, 6
+[5] P Burt and E Adelson. The laplacian pyramid as a compact
+image code. IEEE Transactions on Communications, 31(4):
+532–540, 1983. 3
+[6] Joao Carreira and Andrew Zisserman. Quo vadis, action
+recognition? a new model and the kinetics dataset. In pro-
+ceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition, pages 6299–6308, 2017. 20
+[7] Haoxin Chen, Menghan Xia, Yingqing He, Yong Zhang, Xi-
+aodong Cun, Shaoshu Yang, Jinbo Xing, Yaofang Liu, Qifeng
+Chen, Xintao Wang, et al. Videocrafter1: Open diffusion
+models for high-quality video generation. arXiv preprint
+arXiv:2310.19512, 2023. 6
+[8] Haoxing Chen, Yan Hong, Zizheng Huang, Zhuoer Xu,
+Zhangxuan Gu, Yaohui Li, Jun Lan, Huijia Zhu, Jianfu Zhang,
+Weiqiang Wang, et al. Demamba: Ai-generated video detec-
+tion on million-scale genvideo benchmark. arXiv preprint
+arXiv:2405.19707, 2024. 1, 2, 6, 7
+[9] Haoxin Chen, Yong Zhang, Xiaodong Cun, Menghan Xia,
+Xintao Wang, Chao Weng, and Ying Shan. Videocrafter2:
+Overcoming data limitations for high-quality video diffusion
+models. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pages 7310–7320,
+2024. 1, 3
+[10] Yiting Dong, Zhaofei Yu, Jianhao Ding, Zijie Xu, and Tiejun
+Huang. Unleashing temporal capacity of spiking neural net-
+works through spatiotemporal separation. arXiv preprint
+arXiv:2512.05472, 2025. 2
+[11] Wei Fang, Zhaofei Yu, Yanqi Chen, Timothée Masquelier,
+Tiejun Huang, and Yonghong Tian. Incorporating learnable
+membrane time constant to enhance learning of spiking neural
+networks. In Proceedings of the IEEE/CVF international
+conference on computer vision, pages 2661–2671, 2021. 1, 2,
+5
+[12] Wei Fang, Yanqi Chen, Jianhao Ding, Zhaofei Yu, Timothée
+Masquelier, Ding Chen, Liwei Huang, Huihui Zhou, Guoqi Li,
+and Yonghong Tian. Spikingjelly: An open-source machine
+learning infrastructure platform for spike-based intelligence.
+Science Advances, 9(40):eadi1480, 2023. 6, 20, 21
+[13] Christoph Feichtenhofer. X3d: Expanding architectures for
+efficient video recognition. In Proceedings of the IEEE/CVF
+conference on computer vision and pattern recognition, pages
+203–213, 2020. 20
+[14] Christoph Feichtenhofer, Haoqi Fan, Jitendra Malik, and
+Kaiming He. Slowfast networks for video recognition. In
+Proceedings of the IEEE/CVF international conference on
+computer vision, pages 6202–6211, 2019. 20
+[15] Guillermo Gallego, Tobi Delbruck, Garrick Orchard, Chiara
+Bartolozzi, Brian Taba, Andrea Censi, Stefan Leutenegger,
+Andrew Davison, Jörg Conradt, Kostas Daniilidis, and Davide
+Scaramuzza. Event-based vision: A survey. IEEE Transac-
+tions on Pattern Analysis and Machine Intelligence, 44(1):
+154–180, 2022. 1, 2, 5
+[16] Anastasis Germanidis. Gen-2: Generate novel videos with
+text, images or video clips. Runway Research. https:
+//runway.com/research/gen-2, 2023. Accessed:
+2026-11-02. 6
+[17] Albert Gu and Tri Dao. Mamba: Linear-time sequence
+modeling with selective state spaces. arXiv preprint
+arXiv:2312.00752, 2023. 7
+[18] Zhihao Gu, Yang Chen, Taiping Yao, Shouhong Ding, Jilin Li,
+Feiyue Huang, and Lizhuang Ma. Spatiotemporal inconsis-
+tency learning for deepfake video detection. In Proceedings of
+the 29th ACM international conference on multimedia, pages
+3473–3481, 2021. 6, 7
+[19] Wenyi Hong, Ming Ding, Wendi Zheng, Xinghan Liu, and Jie
+Tang. Cogvideo: Large-scale pretraining for text-to-video gen-
+eration via transformers. arXiv preprint arXiv:2205.15868,
+2022. 1, 19
+[20] Mark Horowitz. 1.1 computing’s energy problem (and what
+we can do about it). In 2014 IEEE international solid-state
+9
+=====PAGE 10=====
+Jang et al. MAST
+circuits conference digest of technical papers (ISSCC), pages
+10–14. IEEE, 2014. 19
+[21] Patrik O Hoyer. Non-negative matrix factorization with
+sparseness constraints. Journal of machine learning research,
+5(Nov):1457–1469, 2004. 3, 12
+[22] Yuhuang Hu, Shih-Chii Liu, and Tobi Delbruck. v2e: From
+video frames to realistic dvs events. In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition Workshops, pages 1312–1321, 2021. 1, 2, 5
+[23] Christian Internò, Robert Geirhos, Markus Olhofer, Sunny
+Liu, Barbara Hammer, and David Klindt. AI-generated video
+detection via perceptual straightening. In Advances in Neural
+Information Processing Systems (NeurIPS), 2025. 1, 2, 5, 6,
+7, 19, 20
+[24] Changjiang Jiang, Wenhui Dong, Zhonghao Zhang,
+Chenyang Si, Fengchang Yu, Wei Peng, Xinbin Yuan, Yifei
+Bi, Ming Zhao, Zian Zhou, and Caifeng Shan. IVY-FAKE:
+A unified explainable framework and benchmark for image
+and video AIGC detection. arXiv preprint arXiv:2506.00979,
+2025. 2, 6, 7, 16
+[25] Will Kay, Joao Carreira, Karen Simonyan, Brian Zhang,
+Chloe Hillier, Sudheendra Vijayanarasimhan, Fabio Viola,
+Tim Green, Trevor Back, Paul Natsev, et al. The kinetics hu-
+man action video dataset. arXiv preprint arXiv:1705.06950,
+2017. 6
+[26] Levon Khachatryan, Andranik Movsisyan, Vahram Tade-
+vosyan, Roberto Henschel, Zhangyang Wang, Shant
+Navasardyan, and Humphrey Shi. Text2video-zero: Text-
+to-image diffusion models are zero-shot video generators. In
+Proceedings of the IEEE/CVF International Conference on
+Computer Vision, pages 15954–15964, 2023. 3
+[27] Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna,
+Yonglong Tian, Phillip Isola, Aaron Maschinot, Ce Liu, and
+Dilip Krishnan. Supervised contrastive learning. Advances
+in neural information processing systems, 33:18661–18673,
+2020. 6, 20
+[28] Yanghao Li, Chao-Yuan Wu, Haoqi Fan, Karttikeya Man-
+galam, Bo Xiong, Jitendra Malik, and Christoph Feichten-
+hofer. Mvitv2: Improved multiscale vision transformers for
+classification and detection. In Proceedings of the IEEE/CVF
+conference on computer vision and pattern recognition, pages
+4804–4814, 2022. 20
+[29] Ji Lin, Chuang Gan, and Song Han. Tsm: Temporal shift
+module for efficient video understanding. In Proceedings of
+the IEEE/CVF international conference on computer vision,
+pages 7083–7093, 2019. 20
+[30] Ze Liu, Jia Ning, Yue Cao, Yixuan Wei, Zheng Zhang,
+Stephen Lin, and Han Hu. Video swin transformer. In Pro-
+ceedings of the IEEE/CVF conference on computer vision and
+pattern recognition, pages 3202–3211, 2022. 20
+[31] Chenxiang Ma, Xinyi Chen, Yanchen Li, Qu Yang, Yujie Wu,
+Guoqi Li, Gang Pan, Huajin Tang, Kay Chen Tan, and Jibin
+Wu. Spiking neural networks for temporal processing: Status
+quo and future prospects. arXiv preprint arXiv:2502.09449,
+2025. 5
+[32] Long Ma, Zhiyuan Yan, Qinglang Guo, Yong Liao, Haiyang
+Yu, and Pengyuan Zhou. Detecting ai-generated video via
+frame consistency. In 2025 IEEE International Conference
+on Multimedia and Expo (ICME), pages 1–6. IEEE, 2025. 1,
+2
+[33] Xin Ma, Yaohui Wang, Xinyuan Chen, Gengyun Jia, Ziwei
+Liu, Yuan-Fang Li, Cunjian Chen, and Yu Qiao. Latte: Latent
+diffusion transformer for video generation. Transactions on
+Machine Learning Research, 2025. 6
+[34] Wolfgang Maass. Networks of spiking neurons: The third
+generation of neural network models. Neural Networks, 10
+(9):1659–1671, 1997. 2, 5
+[35] Moonvalley. Moonvalley: Video generation. https://
+moonvalley.ai/, n.d. Accessed: 2026-11-02. 6
+[36] John Mullan, Duncan Crawbuck, and Aakash Sastry. Hotshot-
+xl. https://github.com/hotshotco/hotshot-
+xl, 2023. Accessed: 2026-05-04. 6
+[37] Emre O Neftci, Hesham Mostafa, and Friedemann Zenke. Sur-
+rogate gradient learning in spiking neural networks: Bringing
+the power of gradient-based optimization to spiking neural
+networks. IEEE Signal Processing Magazine, 36(6):51–63,
+2019. 6, 21
+[38] Bolin Ni, Houwen Peng, Minghao Chen, Songyang Zhang,
+Gaofeng Meng, Jianlong Fu, Shiming Xiang, and Haibin
+Ling. Expanding language-image pretrained models for gen-
+eral video recognition. In European conference on computer
+vision, pages 1–18. Springer, 2022. 1, 2, 6
+[39] Zhenliang Ni, Qiangyu Yan, Mouxiao Huang, Tianning Yuan,
+Yehui Tang, Hailin Hu, Xinghao Chen, and Yunhe Wang.
+Genvidbench: A 6-million benchmark for ai-generated video
+detection. In Proceedings of the AAAI Conference on Artificial
+Intelligence, pages 15582–15590, 2026. 1, 2, 3, 19, 20
+[40] Pika Labs. Pika ai video generator. https://pika.art,
+2024. Accessed: 2026-05-04. 3, 6
+[41] Yuanbin Qian, Shuhan Ye, Chong Wang, Xiaojie Cai, Jiangbo
+Qian, and Jiafei Wu. Ucf-crime-dvs: A novel event-based
+dataset for video anomaly detection with spiking neural net-
+works. In Proceedings of the AAAI Conference on Artificial
+Intelligence, pages 6577–6585, 2025. 3
+[42] Nitin Rathi and Kaushik Roy. DIET-SNN: A low-latency
+spiking neural network with direct input encoding and leakage
+and threshold optimization. IEEE Transactions on Neural
+Networks and Learning Systems, 34(6):3174–3182, 2023. 2,
+5
+[43] Xiufeng Song, Xiao Guo, Jiache Zhang, Qirui Li, Lei Bai, Xi-
+aoming Liu, Guangtao Zhai, and Xiaohong Liu. On learning
+multi-modal forgery representation for diffusion generated
+video detection. In Advances in Neural Information Process-
+ing Systems, pages 122054–122077, 2024. 2, 6, 7
+[44] Morph studio. Morph studio text to video generator. https:
+//www.morphstudio.com/, 2023. Accessed: 2026-05-
+04. 6
+[45] Chuangchuang Tan et al. Rethinking the upsampling oper-
+ations in CNN-based generative network for generalizable
+deepfake detection. In Proceedings of the IEEE/CVF con-
+ference on computer vision and pattern recognition, pages
+28130–28139, 2024. 6, 7
+[46] Danial Samadi Vahdati, Tai D. Nguyen, Aref Azizpour, and
+Matthew C. Stamm. Beyond deepfake images: Detecting
+10
+=====PAGE 11=====
+Jang et al. MAST
+ai-generated videos. In Proceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition Workshops,
+pages 4397–4408, 2024. 1
+[47] Jiuniu Wang, Hangjie Yuan, Dayou Chen, Yingya Zhang,
+Xiang Wang, and Shiwei Zhang. Modelscope text-to-video
+technical report. arXiv preprint arXiv:2308.06571, 2023. 3, 6
+[48] Wenjing Wang, Huan Yang, Zixi Tuo, Huiguo He, Junchen
+Zhu, Jianlong Fu, and Jiaying Liu. Videofactory: Swap atten-
+tion in spatiotemporal diffusions for text-to-video generation.
+arXiv preprint arXiv:2305.10874v1, 2023. 19
+[49] Yaohui Wang, Xinyuan Chen, Xin Ma, Shangchen Zhou,
+Ziqi Huang, Yi Wang, Ceyuan Yang, Yinan He, Jiashuo Yu,
+Peiqing Yang, et al. Lavie: High-quality video generation
+with cascaded latent diffusion models. International Journal
+of Computer Vision, 133(5):3059–3078, 2025. 6
+[50] Zhiqiang Xia, Zhaokang Chen, Bin Wu, Chao Li, Kwok-Wai
+Hung, Chao Zhan, Yingjie He, and Wenjiang Zhou. MuseV:
+Infinite-length and high fidelity virtual human video gener-
+ation with visual conditioned parallel denoising. https:
+//github.com/TMElyralab/MuseV, 2024. Official
+project repository. 8, 19
+[51] Yuting Xu, Jian Liang, Gengyun Jia, Ziming Yang, Yanhao
+Zhang, and Ran He. Tall: Thumbnail layout for deepfake
+video detection. In Proceedings of the IEEE/CVF Interna-
+tional Conference on Computer Vision, pages 22658–22668,
+2023. 1, 6, 7
+[52] Dongjie Yang, Suyuan Huang, Chengqiang Lu, Xiaodong
+Han, Haoxin Zhang, Yan Gao, Yao Hu, and Hai Zhao. Vript:
+A video is worth thousands of words. Advances in Neural
+Information Processing Systems, 37:57240–57261, 2024. 3
+[53] Man Yao, Jiakui Hu, Zhaokun Zhou, Li Yuan, Yonghong Tian,
+Bo Xu, and Guoqi Li. Spike-driven transformer. Advances
+in neural information processing systems, 36:64043–64058,
+2023. 2, 5
+[54] Man Yao, Xuerui Qiu, Tianxiang Hu, Jiakui Hu, Yuhong
+Chou, Keyu Tian, Jianxing Liao, Luziwei Leng, Bo Xu, and
+Guoqi Li. Scaling spike-driven transformer with efficient
+spike firing approximation training. IEEE Transactions on
+Pattern Analysis and Machine Intelligence, 47(4):2973–2990,
+2025. 2, 5, 8, 17, 19, 21, 22
+[55] Zhengqing Yuan, Yixin Liu, Yihan Cao, Weixiang Sun, Hao-
+long Jia, Ruoxi Chen, Zhaoxu Li, Bin Lin, Li Yuan, Lifang
+He, et al. Mora: Enabling generalist video generation via
+a multi-agent framework. arXiv preprint arXiv:2403.13248,
+2024. 19
+[56] David Junhao Zhang, Jay Zhangjie Wu, Jia-Wei Liu, Rui
+Zhao, Lingmin Ran, Yuchao Gu, Difei Gao, and Mike Zheng
+Shou. Show-1: Marrying pixel and latent diffusion models for
+text-to-video generation. International Journal of Computer
+Vision, 133(4):1879–1893, 2025. 6
+[57] Shuhai Zhang, ZiHao Lian, Jiahao Yang, Daiyuan Li, Guox-
+uan Pang, Feng Liu, Bo Han, Shutao Li, and Mingkui Tan.
+Physics-driven spatiotemporal modeling for AI-generated
+video detection. In Advances in Neural Information Pro-
+cessing Systems (NeurIPS), 2025. 1, 2, 6, 7, 20, 23
+[58] Chende Zheng, Ruiqi Suo, Chenhao Lin, Zhengyu Zhao, Le
+Yang, Shuai Liu, Minghui Yang, Cong Wang, and Chao Shen.
+D3: Training-free AI-generated video detection using second-
+order features. In Proceedings of the IEEE/CVF International
+Conference on Computer Vision, pages 12852–12862, 2025.
+1, 2, 5, 6, 7, 20
+[59] Zangwei Zheng, Xiangyu Peng, Tianji Yang, Chenhui Shen,
+Shenggui Li, Hongxin Liu, Yukun Zhou, Tianyi Li, and Yang
+You. Open-sora: Democratizing efficient video production
+for all. arXiv preprint arXiv:2412.20404, 2024. 6
+[60] Zhaokun Zhou, Yuesheng Zhu, Chao He, Yaowei Wang,
+Shuicheng YAN, Yonghong Tian, and Li Yuan. Spikformer:
+When spiking neural network meets transformer. In The
+Eleventh International Conference on Learning Representa-
+tions, 2023. 21
+[61] Shihao Zou, Qingfeng Li, Wei Ji, Jingjing Li, Yongkui Yang,
+Guoqi Li, and Chao Dong. Spikevideoformer: An efficient
+spike-driven video transformer with hamming attention and
+o (t) complexity. In Proceedings of the 42nd International
+Conference on Machine Learning, pages 80805–80821, 2025.
+1, 2
+11
+=====PAGE 12=====
+Jang et al. MAST
+Appendix
+A. Notation and Metrics
+We define the pixel-level and feature-space statistics reported in Section 3.1.
+A.1. Hoyer Sparsity
+The Hoyer sparsity [21] of a tensor x∈RN with N entries is a unit-invariant measure of how concentrated the signal is in
+space, normalized to [0,1]:
+Hoyer(x) = √N −∥x∥1/∥x∥2
+√N−1. (11)
+Values close to 1 correspond to spike-like distributions concentrated at a few entries; values close to 0 correspond to uniform
+distributions. Section 3.1 reports Srgb and Sres as the clip-averaged Hoyer sparsity of the raw RGB image and of the
+high-frequency Laplacian temporal residual respectively, with Sres =
+1
+T−1
+T
+t=2 Hoyer(∆HF
+t ).
+A.2. Spectral Centroid
+For each clip we form the per-frame spatial mean s(t) = spatial_mean(∆HF
+t ) of the high-frequency Laplacian residual and
+compute its discrete-Fourier power spectrum and spectral centroid:
+P(f) = FFT(s) 2, fc =
+f f·P(f)
+f P(f). (12)
+The centroid is the energy-weighted mean temporal frequency. Frequencies are normalized by the frame rate, so f is in cycles
+per frame and lies in [0,0.5]. Main-text Figure 2(c) plots log10 fc, which is why its horizontal axis is negative.
+A.3. Trajectory Curvature
+Given the X-CLIP frame embeddings Zt and their per-step displacement ∆Zt = Zt−Zt−1, the angular curvature at frame t
+is the angle between two consecutive displacement vectors,
+θt = arccos
+∆Zt, ∆Zt−1
+. (13)
+∆Zt 2 ∆Zt−1 2
+Low θt corresponds to a smooth latent path, high θt to sharp directional jumps. Section 3.1 reports the clip-median θas a
+per-clip statistic.
+A.4. Trajectory Volume
+The volume statistic Vol. in Table 1 summarizes the spread of each trajectory in latent space. We project the X-CLIP frame
+embeddings Zt ∈RD to their first three PCA components, z(t) = U⊤Zt ∈R3, where U is fit jointly on the union of all real
+and generated clips in the analyzed pool. For a video of length T, we compute the volume of the convex hull formed by the
+projected trajectory points:
+Vol. = Volume Conv({z(t)}T
+t=1). (14)
+For this analysis, each clip contributes T = 16 frame embeddings to its convex hull. The PCA projection is used only for this
+volume summary and for trajectory visualization; it is not the feature space in which the classifier operates.
+Trajectory statistics. The angular curvature in Eq. (13) and the distance-based summaries below are computed directly in
+the full D-dimensional X-CLIP feature space, without dimensionality reduction. Given frame embeddings {Zt}T
+t=1, we form
+first- and second-order temporal differences,
+d(1)
+t = Zt+1−Zt 2, d(2)
+t = d(1)
+t+1−d(1)
+t , (15)
+and report {mean,std,max,min}of each sequence, together with the analogous cosine-distance variant. These summaries
+form Ftraj in the classifier fusion of Section 4.4; they are distinct from the two patch-level trajectory channels supplied to the
+SDTB. Per-frame features are L2-normalized before the cosine-distance computation; no other normalization is applied. The
+PCA projection used for the convex-hull volume above is not applied here.
+12
+=====PAGE 13=====
+Jang et al. MAST
+Figure 10. Per-generator Laplacian HF sparsity distributions on IvyFake.
+B. Residual Channels
+The SDTB uses five pixel residuals (HF, Sobel, Chroma, AbsDiff, and Diff2) and two patch-trajectory channels (displacement
+and curvature), seven channels in total. The main text illustrates four of the pixel channels (main-text Figures 3 and 6). The
+Chroma channel is documented here: its definition is given in Appendix B.3, its per-generator distribution in Figure 12, and
+example residual maps in Figures 20 and 21. Appendix C compares the distributions of the pixel residuals on IvyFake.
+B.1. HF: Laplacian Difference
+The HF channel measures changes in the spatial Laplacian between adjacent frames.
+Yt = 0.299 Rt + 0.587 Gt + 0.114 Bt (16)
+Lt = Conv2d(Yt; KLap), KLap= 
+1−4 1
+0 1 0
+
+0 1 0
+ (17)
+∆HF
+t = |Lt−Lt−1|, t= 2,...,T. (18)
+B.2. Sobel: Edge Difference
+The Sobel channel measures changes in edge magnitude between adjacent frames.
+Gx
+t = Conv2d(Yt; KSobel-x), Gy
+t = Conv2d(Yt; KSobel-y) (19)
+Mt = (Gx
+t)2 + (Gy
+t)2 + ϵ (20)
+∆Sobel
+t = |Mt−Mt−1|, (21)
+where KSobel-x,KSobel-y are the standard 3 ×3 Sobel kernels and ϵ= 10−6
+.
+13
+=====PAGE 14=====
+Jang et al. MAST
+Figure 11. Per-generator Sobel sparsity distributions on IvyFake.
+B.3. Chroma: Chromatic Difference
+The Chroma channel measures inter-frame changes in the YCbCr chroma components, which the luma-based HF and Sobel
+residuals do not capture. The channel is defined as
+Cbt =−0.169 Rt−0.331 Gt + 0.500 Bt + 0.5 Crt = 0.500 Rt−0.419 Gt−0.081 Bt + 0.5 (22)
+(23)
+∆Chroma
+t = |Cbt−Cbt−1|+ |Crt−Crt−1|. (24)
+Figure 12 shows its per-generator sparsity distributions. Chroma is kept in every row of main-text Table 4; we do not ablate it
+individually.
+B.4. AbsDiff: Frame Difference
+The simplest temporal residual: per-pixel absolute RGB difference, averaged across color channels.
+∆abs
+t =
+1
+3
+c∈{R,G,B}
+|Fc
+t−Fc
+t−1|. (25)
+B.5. Diff2: Second-Order Difference
+Diff2 measures the change in the magnitude of consecutive AbsDiff residuals.
+∆2nd
+t = |∆abs
+t−∆abs
+t−1|, t≥3. (26)
+B.6. Residual Post-processing
+Each pixel residual map xt is computed on raw RGB frames (Section 4). Before entering the SDTB, it is divided by a per-frame
+mean¯
+xt, pooled to the 14 ×14 X-CLIP patch grid, multiplied by a learnable scale softplus(w), and passed through the soft
+threshold of Eq. (4) with cth = 0.1. HF, Sobel, and Chroma share one mean, taken over the three maps of the frame, and one
+scale; AbsDiff and Diff2 each use their own spatial mean and scale. The first frame, which has no temporal predecessor, is set
+14
+=====PAGE 15=====
+Jang et al. MAST
+Figure 12. Per-generator chroma sparsity distributions on IvyFake.
+Figure 13. Per-generator absolute difference sparsity distributions on IvyFake.
+to zero:
+˜
+xt = xt/¯
+xt + ϵ (27)
+x′
+t = AdaptiveAvgPool2d(˜ xt, 14 ×14) (28)
+x′′
+t = softplus(w)·x′
+t, x′′′
+t = σ((x′′
+t−cth)/β) (29)
+x′′′
+1 ←0. (30)
+After this rescaling, the pseudo-events encode where changes concentrate within a frame rather than their absolute magnitude.
+The five channels are concatenated with the two trajectory channels (Section 4), which are rescaled by their joint per-frame
+mean and are not thresholded, to form the seven-channel input to the SDTB.
+15
+=====PAGE 16=====
+Jang et al. MAST
+Figure 14. Per-generator second-order difference sparsity distributions on IvyFake.
+C. IvyFake Distributions
+This appendix reports per-generator distributions on IvyFake [24] for the five residual channels defined in Appendix B and for
+the trajectory curvature referenced in Section 3.1, together with a t-SNE visualization of the feature spaces produced by the
+two branches and by their fusion. The aim is to (i) examine whether the real-vs-fake gaps observed in the GenVidBench Pair-1
+analysis recur on the broader, multi-generator IvyFake test pool, and (ii) characterize how each residual cue behaves across
+generators.
+C.1. Channel Sparsity
+We report per-generator Hoyer sparsity distributions for the five residual channels (HF, Sobel, Chroma, AbsDiff, Diff2). For
+readability, the figures are placed inline with their channel definitions in Appendix B: Figure 10 (HF), Figure 11 (Sobel),
+Figure 12 (Chroma), Figure 13 (AbsDiff), and Figure 14 (Diff2).
+The overlap with the real reference varies across generators and channels. The HF and Sobel maps emphasize changes
+in local spatial structure, Chroma captures changes in color, and AbsDiff and Diff2 summarize changes in pixel values and
+in successive residual magnitudes. Main-text Table 4 evaluates the contributions of the pixel channels to the detector on
+GenVideo.
+C.2. Trajectory Curvature
+We additionally report trajectory curvature in the X-CLIP feature space on IvyFake, computed per clip with the displacement-
+vector formulation of Appendix A. We plot the per-generator kernel density estimate against the real reference distribution and
+report the mean shift ∆ = µfake−µreal in the subplot title.
+Trajectory curvature (θ) is lower than the real reference for all eight generated sources shown in Figure 15, consistent with
+the GenVidBench Pair-1 observation (Section 3.1).
+C.3. Feature-Space t-SNE
+Figure 16 shows t-SNE projections of three MAST representations: (a) the backbone semantic feature Zvideo, (b) the temporal
+artifact feature Fanom ∥Fgate, and (c) the fused feature Ffinal = [Zvideo ∥Fanom ∥Fgate ∥Ftraj]. Real clips are blue circles,
+and generated clips use colored markers for each source. These projections qualitatively illustrate the arrangement of real and
+generated clips in each feature space.
+16
+=====PAGE 17=====
+Jang et al. MAST
+Figure 15. Per-generator trajectory curvature distributions on IvyFake.
+Table 6. Common input/output interface of the SDTB and the ANN counterpart.
+Tensor Shape
+Input event grid RB×T×C×H′ ×W′
+Channels C 5 pixel residual (HF, Sobel, Chroma, AbsDiff, Diff2) + 2 trajectory (displacement, curvature)
+Grid H′×W′ 14 ×14 (X-CLIP patch grid)
+Time length T 8 frames at fps=8
+Gate map G∈[0,1]B×T×H′ ×W′
+Token gates RB×T×N
+, N=H′W′
+Anomaly trace Agate ∈RB×T
+D. SNN and ANN Architectures
+D.1. Architecture Details
+For pseudo-event inputs, the ANN and SNN share the interface in Table 6. Both use eight blocks with hidden width 256.
+Table 7 pairs the operators used at each stage. Main-text Table 5 also evaluates both modules with RGB inputs.
+ANN baseline (CNN-Transformer). The ANN baseline replaces every spike-driven component with its standard continuous
+counterpart while preserving depth, hidden width, head count, and MLP ratio. The PerChannel preprocessing keeps a
+per-channel 3×3 Conv but drops the LIF state, applying LayerNorm + GELU per frame instead, removing explicit time-
+accumulation in the ANN preprocessing. The block follows a standard post-norm (LN(x+ f(x))) structure, and the attention
+is a standard softmax multi-head attention on dense floating-point tensors, flattened over both space and time. The accumulator
+is a linear EMA over the gate-map mean.
+D.2. Operator Differences
+Stage 3 uses E-SDSA adapted from SDT-V3 [54]. Multispike projections of the input U produce the queries, keys, and values:
+QS = Multispike(Linear(U)),
+KS = Multispike(Linear(U)),
+VS = Multispike(Linear(U)),
+(31)
+17
+=====PAGE 18=====
+Jang et al. MAST
+Figure 16. t-SNE projections of MAST feature spaces on IvyFake: (a) backbone semantic features, (b) temporal artifact features, and (c)
+fused features. Real clips are blue circles; generated clips use colored markers for each source.
+18
+=====PAGE 19=====
+Jang et al. MAST
+Table 7. Stage-by-stage specification of the SDTB and the ANN counterpart. Both branches use hidden width d=256, depth L=8, h=4
+heads, and mlp_ratio r=2.5.
+Stage Component SDTB ANN baseline
+Stage 1 Preprocessing Projection PerChannelLIF: learnable τc, Vth,c Conv2d1→Dc ,3×3 + GroupNorm, Dc=20 PerChannel-LayerNorm + GELU (frame-wise)
+Conv2d1→Dc ,3×3 + BN, Dc=20
+Stage 2 Channel fusion to d=256 Conv1×1 (CDc →256) + BN Conv1×1 (CDc →256) + BN + GELU
+Stage 3
+Block depth L=8 Modified SDT-V3 Blocks L=8 ANN-Blocks (post-norm)
+Local mixing Attention MLP None (1×1 convolutions only) ConvStem (single 3×3 + BN)
+Multispike Linear Attention (E-SDSA), per frame Softmax MHA, h=4, dh=64
+Linear →Multispike →Linear →Multispike, r=2.5 Linear →GELU →Linear, r=2.5
+Stage 4 Per-position gate Conv1×1 (256 →1), σ((·+ binit)/τgate) Conv1×1 (256 →1), same σscaling
+Stage 5 Anomaly accumulator Non-firing LIF: A[t]=(1−
+1
+τanom )A[t−1] + 1
+¯
+gt EMA: A[t]=αA[t−1] + (1−α)
+Gt
+τanom
+Hyperparameters τanom=2.0, non-firing (Vanom=∞) α=0.5 (optionally learnable)
+SpikeAttn(QS,KS,VS) = Linearout Multispike (QSK⊤
+SVS)·scale. (32)
+The discrete QS,KS,VS, each taking L+1 levels, enter linear attention without softmax. The ANN instead computes
+Softmax(QK⊤/√dh)V with continuous projections. The modules also differ in local mixing and temporal accumulation
+(Table 7).
+D.3. Parameter Counts
+The SDTB has 9.3 M parameters (9.03 M in the projection, blocks, and gate, and 9.28 M with the feature projections that
+produce Fanom and Fgate); the main text reports 10.7 M for the ANN counterpart. Both counts cover the temporal module
+only; the X-CLIP encoder is frozen in both configurations. Main-text Table 5 reports detection results for both temporal
+modules under RGB and pseudo-event inputs.
+D.4. Energy Estimate
+The energy column of main-text Table 5 follows the operation-count estimate commonly used for spike-driven Transform-
+ers [54], with the 45 nm CMOS constants of [20]: EMAC = 4.6 pJ per multiply–accumulate and EAC = 0.9 pJ per accumulate.
+For the ANN module, the energy is the analytic multiply–accumulate count of one T=8 clip multiplied by EMAC; it does not
+depend on the training seed. For the SNN module, the synaptic-operation count is the dense operation count multiplied by the
+measured firing rate of the trained module, and the energy is this count multiplied by EAC; its variation across seeds comes
+from the firing rate. Both values cover the temporal module only. Input construction and the frozen X-CLIP backbone are
+excluded, and the backbone accounts for most of the end-to-end cost. The values are estimates for digital CMOS rather than
+measurements on neuromorphic hardware.
+E. GenVidBench Main Results
+We additionally evaluate on the GenVidBench [39] Main task, covering MuseV [50], SVD [3], CogVideo [19], Mora [55],
+and HD-VG real videos [48] (Table 8). The table also lists the action recognition baselines reported in [23]. MAST obtains
+97.80% on CogVideo, 91.18% on Mora, and 97.53% on HD-VG, but falls to 55.55% on MuseV and 41.99% on SVD, for a
+mean accuracy of 76.81% over the five sources. MuseV and SVD are image-to-video sources with the shortest clips in this
+benchmark: 13 and 14 frames (1.08 and 1.4 seconds), compared with 33 frames (4.1 seconds) for CogVideo and 24 (2.4
+seconds) for Mora. This pattern is consistent with the short-clip limitation noted in the main text.
+F. SNN Training Details
+This appendix gives the training objective, the per-channel LIF settings, and the forward algorithm (Algorithm 1). Optimizer
+and schedule settings are listed in Appendix H.
+19
+=====PAGE 20=====
+Jang et al. MAST
+Table 8. GenVidBench [39] Main (M) task accuracy (%). Best per-column in bold; second-best underlined. †: trained and evaluated by us.
+Other results are sourced from [23]. For the six action-recognition baselines, Avg. is the overall accuracy reported in the source, which is not
+the unweighted mean of the five columns; for the remaining rows, Avg. is the unweighted mean of the five columns.
+Method MuseV SVD CogVideo Mora HD-VG Avg.
+TSM [29] 70.37 54.70 78.46 70.37 96.76 76.40
+X3D [13] 92.39 37.27 65.72 49.60 97.51 77.09
+MViT V2 [28] 76.34 98.29 47.50 96.62 97.58 79.90
+SlowFast [14] 12.25 12.68 38.34 45.93 93.63 41.66
+I3D [6] 8.15 8.29 60.11 59.24 93.99 49.23
+VideoSwin [30] 62.29 8.01 91.82 45.83 99.29 67.27
+NSG-VD†[57] 69.2 61.7 75.7 55.3 91.05 70.59
+ReStraV [23] 93.52 94.01 93.52 92.97 91.07 93.01
+D3†[58] 54.43 54.59 55.87 55.74 10.50 46.23
+Ours 55.55 41.99 97.80 91.18 97.53 76.81
+F.1. Training Objective
+We optimize the trainable components of MAST while keeping the X-CLIP encoder frozen. The optimized objective combines
+three task losses:
+L= LBCE(ˆ y,y) + λ1LBCE(ˆ ysnn,y) + λ2Lsupcon. (33)
+The spike-rate term listed in the main text (Eq. 36) is monitored but not optimized (Appendix F.5).
+Here y∈{0,1}is the real/fake label,ˆ
+y∈[0,1] is the sigmoid prediction on the fused representation Ffinal, andˆ
+ysnn ∈[0,1]
+is the prediction of an auxiliary classification head that consumes only the spike-driven temporal features (Fanom ∥Fgate). The
+main and auxiliary classification losses are standard binary cross-entropy,
+LBCE(p,y) =−ylog p−(1−y) log(1−p), (34)
+applied toˆ
+y andˆ
+ysnn respectively. The supervised contrastive loss [27] acts on the ℓ2-normalized fused features zi =
+Ffinal,i/∥Ffinal,i∥2 within a mini-batch of size B,
+Lsupcon =
+B
+i=1
+−1
+|P(i)|p∈P(i)
+log exp z⊤
+i zp/τcon
+, (35)
+a∈A(i) exp z⊤
+i za/τcon
+where P(i) = {p̸= i: yp = yi}is the set of same-label positives for anchor i, A(i) = {1,...,B}\{i}is the set of contrast
+samples, and τcon is the contrastive temperature. We use λ1 = 0.2 for the auxiliary SNN BCE term and λ2 = 0.3 for the
+supervised contrastive term.
+Surrogate gradients and auxiliary supervision. The standard binary LIF equations are given in Appendix F.4. MAST uses
+the L=4 multispike forward function in Eq. 38, with five discrete levels, and applies an ATan surrogate during backpropagation
+in the PerChannelLIF [12]. The surrogate does not change the discrete forward activations. The auxiliary BCE directly
+supervises the SDTB features, while the supervised contrastive term encourages same-label clips to have similar fused
+representations.
+F.2. Initialization and Stability
+The per-channel LIF parameters τc and Vth,c are learnable for every channel cof the SDTB and are parameterized in the log
+domain, τc = τ0 exp(θτ,c) and Vth,c = Vth,0 exp(θV,c) with τ0 = 2.0 and Vth,0 = 1.0. At initialization, θτ,c and θV,c are zero
+up to a small random perturbation, so every channel begins training near the base values. To keep both quantities in a stable
+range we clamp them at every forward pass, τc ∈[0.5,20.0] and Vth,c ∈[0.05,10.0]. The lower bound on τc is a numerical
+safeguard only: in our trained models τc stays above 1, so the leak factor 1−1/τc lies in (0,1) and each neuron acts as a
+20
+=====PAGE 21=====
+Jang et al. MAST
+decaying memory. The bounds on Vth,c prevent saturate-everything and silence-everything failure modes. To keep the SDTB
+in a regime where the auxiliary BCE gradient remains informative we add a small spike-rate penalty
+Lrate = λrate (¯ s−r∗)2, r∗= 0.15, λrate = 0.01, (36)
+where¯
+s= Ec,t[s(c)
+t /L] is the batch-mean normalized firing rate. The target r∗= 0.15 lies in the 0.1–0.3 range typical of
+recent spike-driven transformers [54, 60]. In the reported runs this quantity is monitored during training but is not added to the
+optimized objective, so the firing rate is shaped by the task losses alone. No manual or no-grad threshold update is performed
+at any point during training. Gradients are clipped by global L2 norm 1.0, the multispike level is fixed at L = 4, and the
+surrogate sharpness at α= 2.0 throughout training.
+Pseudo-event threshold parameters. The pseudo-event soft threshold of Eq. (4) is parameterized by two scalars: a
+threshold level cth and a temperature β. Both are global across channels and spatial locations rather than learned per channel;
+channel-specific scaling is provided by the learnable scales of Appendix B, and temporal adaptation by PerChannelLIF. We fix
+cth = 0.10 and β = max(cth·0.25, 10−6) = 0.025 throughout all experiments. Holding (cth,β) fixed keeps the front-end
+comparable across generators and matches the role of the contrast threshold in physical event cameras (Eq. (3)), which is a
+fixed hardware-level constant rather than a learned parameter.
+F.3. Per-Channel LIF Dynamics
+The temporal integrator inside the SDTB is a per-channel Leaky-Integrate-and-Fire (LIF) neuron with independent learnable
+time constant τc and firing threshold Vth,c for each channel c. Both use the log-domain parameterization of the previous
+subsection, which keeps them strictly positive. The forward dynamics for channel cat timestep tare
+v(c)
+t = 1−
+1
+τc
+v(c)
+t−1 + x(c)
+t , s(c)
+t = Spike v(c)
+t ,Vth,c , (37)
+followed by a soft reset that subtracts the emitted spike value, v(c)
+t ←v(c)
+t−(s(c)
+t /L) Vth,c, where s(c)
+t /Lis the normalized
+multispike output defined below. The soft reset is used throughout.
+Multispike forward and ATan surrogate gradient. Following SDT-V3 [54], the firing function is an L=4 multispike with
+five levels rather than a single binary spike:
+s(c)
+t = clamp v(c)
+t /Vth,c, 0, L + 0.5 ∈ {0,1,2,3,4}, L= 4. (38)
+Equation (38) is non-differentiable, so during the backward pass we replace its derivative with an ATan surrogate gradient [12,
+37] summed over the Linteger thresholds k+ 1
+2 for k= 0,...,L−1:
+∂s(c)
+t
+∂u(c)
+t
+= 1 0 <u(c)
+t <L
+L−1
+k=0
+1 + π(u(c)
+t−k−
+2 ) α/2 2 , (39)
+1
+where u(c)
+t = v(c)
+t /Vth,c is the normalized potential and α= 2.0 is the sharpness. The clipping indicator zeroes the gradient
+outside the saturating range, and placing one ATan kernel at each integer threshold ensures non-zero gradient even at the
+integer points where the floor function is locally constant in Eq. (38).
+F.4. LIF Dynamics and Algorithm
+For reference, the standard binary Leaky Integrate-and-Fire (LIF) neuron has discrete-time dynamics
+vt = 1−
+1
+τ
+vt−1 + xt, (40)
+st = Θ(vt−Vth), (41)
+vt ←vt−st·Vth, (42)
+where vt ∈R is the membrane potential at timestep t, xt ∈R is the input current, τ ∈R>0 is the membrane time constant,
+Vth ∈R>0 is the firing threshold, Θ(·) is the Heaviside step function, and st ∈{0,1}is the binary output spike. Eq. 42
+implements a soft reset that subtracts the fired spike level from the membrane potential after firing. Crucially, τ controls the
+effective temporal integration window, motivating the per-channel learnable variant used in the main text.
+α/2
+21
+=====PAGE 22=====
+Jang et al. MAST
+Algorithm 1: MAST forward
+Input x= (F1,...,FT) and training label y.
+1. Extract clip, frame, and patch embeddings with frozen X-CLIP.
+2. Construct five pixel residuals and two patch-trajectory channels and form the pseudo-event input as
+described in Section 4.
+3. Integrate each channel with PerChannelLIF and pass the resulting features through the temporal module to
+obtain Gt and the anomaly trace.
+4. Project the maps and trace to Fgate and Fanom. Compute Ftraj from the frame embeddings (Ap-
+pendix A.4).
+5. Fuse Zvideo, Fanom, Fgate, and Ftraj and classify the clip. During training, evaluate the objective in
+Eq. 33.
+F.5. Implementation Notes
+The implementation of MAST used for the reported results differs from the simplified description in the main text in the
+following details. None of them changes the inputs, the model selection, or the evaluation protocol.
+1. Objective. The spike-rate term of Eq. 36 is monitored during training but is not added to the optimized objective; the
+models are trained with the three task losses of Eq. 33.
+2. Anomaly accumulator. The accumulator is a non-firing LIF neuron with update At = (1−1/τanom) At−1 + gt/τanom
+and τanom = 2, that is, an exponential moving average. It differs from main-text Eq. (1) in its decay factor and input gain.
+Its input gt is a learned non-negative combination of the spatial mean, maximum, and standard deviation of Gt rather than
+the mean alone.
+3. Attention scope. Attention is computed among the N = 196 spatial tokens of each frame, with time treated as a batch
+dimension. Temporal integration is carried out by the PerChannelLIF at the input and by the anomaly accumulator at the
+output.
+4. Gate statistics. Fgate is computed from three per-frame statistics of Gt: the spatial mean, maximum, and standard
+deviation.
+5. Trajectory statistics. The second-order sequence in Ftraj is the signed difference of successive distances (Appendix A.4),
+so its statistics retain whether the step length increases or decreases.
+6. Block composition. Each of the eight blocks consists of spike-driven self-attention and an MLP built from 1 ×1
+convolutions. The convolutional stages preceding the blocks are the per-channel 3 ×3 projection and the 1 ×1 channel
+fusion (Table 7); the separable-convolution components drawn in the main-text overview figure are not part of the
+implementation.
+7. Multispike output. Following SDT-V3 [54], the level of Eq. 38 is emitted in normalized form, s(c)
+t /L∈{0,
+1
+4 ,
+1
+3
+4 ,1},
+and the soft reset subtracts (s(c)
+t /L) Vth,c. The ATan surrogate of Eq. 39 is used in the PerChannelLIF; the multispike
+activations inside the blocks use a rectangular straight-through estimator.
+G. Additional Visualization Results
+G.1. Boundary Firing
+We quantify the qualitative boundary-firing pattern of Figures 18–19 by partitioning the 14 ×14 patch grid (corresponding to a
+224 ×224 input) into a boundary ring and an interior block (Figure 17): the boundary is the outer 1-ring of 52 patches and
+the interior is the inner 12 ×12 = 144 patches. A patch is active when its gate value exceeds the per-frame 70th-percentile
+threshold; a percentile rather than a fixed threshold is used because per-clip gate magnitudes vary in [0.05,0.50], so a fixed
+value would label entire frames as active for some clips and entirely inactive for others. Within each frame we count patches
+that participate in a run of three or more consecutive active patches along the four boundary edges (boundary fire, BF) and
+along rows and columns of the interior block (interior fire, IF); both counts are normalized by their region size (52 and 144).
+Per-generator boundary fire. Across the eight reported fake sources, BF is 1.26–1.89×the real-video value (Table 9),
+whereas IF stays within 0.95–1.35×of it. The difference between real and generated clips is therefore concentrated on the
+image-border ring. These statistics describe where the gate responds; they do not establish that the highlighted regions causally
+determine the prediction.
+2 ,
+22
+=====PAGE 23=====
+Jang et al. MAST
+14 × 14 patch grid
+Boundary
+52 patches
+Interior
+12 × 12 = 144
+Outer one-patch ring
+Figure 17. Boundary-vs-interior partition of the 14 ×14 patch grid. The outer 1-ring of 52 patches forms the boundary mask; the inner
+12 ×12 = 144 patches form the interior mask.
+Table 9. Per-generator boundary fire (BF) and interior fire (IF) on the GenVideo test split, at the 70th-percentile gate threshold; rates are
+fractions of the region size (52, 144).
+Source BF IF
+Real 0.027 0.141
+WildScrape 0.043 0.134
+Lavie 0.042 0.190
+HotShot 0.034 0.165
+MorphStudio 0.042 0.142
+Gen2 0.038 0.156
+ModelScope 0.042 0.158
+MoonValley 0.043 0.168
+Crafter 0.051 0.162
+G.2. Temporal Evolution
+Figures 18 and 19 pair RGB frames with SDTB gate maps for one selected clip from each of ten GenVideo sources. They
+illustrate how the response changes across frames within each clip. The first frame has no preceding residual.
+G.3. Residual Gallery
+Figures 20 and 21 show two selected fake clips with different motion patterns. Each panel aligns the RGB sequence, the five
+pixel residuals, and the spatial gate. In the Gen2 clip, the HF and Sobel responses follow edges in the maze as the camera
+moves.
+In the Show1 example, moving rain produces broad AbsDiff and Diff2 responses across the frame.
+H. Hyperparameters
+We train MAST for 10 epochs with AdamW (weight decay 0.01) and a cosine LR schedule, using batch size 16 per GPU on 4
+NVIDIA RTX 3090 GPUs (effective batch 64) under DDP with AMP and gradient clipping at L2 norm 1.0. The X-CLIP
+backbone is kept frozen throughout training. All trainable parameters use a learning rate of 10−5. We apply label smoothing of
+0.1. Clips are sampled as 8 frames at 8 fps; frames are resized to 224×224 and scaled to [0,1] without mean/std normalization.
+Training augmentation applies a clip-level brightness and contrast scaling, each drawn from [0.8,1.2], and, with probability
+0.3, additive Gaussian noise shared across the frames of the clip. Predictions are thresholded at 0.5. The objective uses λ1=0.2
+for the auxiliary BCE onˆ
+ysnn, λ2=0.3 for the supervised contrastive loss (τcon=0.07); the spike-rate term is monitored only
+(Appendix F.5). Following NSG-VD [57], main-text Table 2 reports a single model, the one with the highest validation
+23
+=====PAGE 24=====
+Jang et al. MAST
+Figure 18. Per-frame spike gate-map visualization on one selected clip per GenVideo test generator (part 1 of 2: Gen2, ModelScope,
+HotShot, Crafter, Show1). For each generator, the top row shows the input RGB frames at t= 2 to t= 8 and the bottom row shows the
+corresponding SDTB gate activation as a heatmap. Row labels report the clip-mean gate response¯
+A.
+24
+=====PAGE 25=====
+Jang et al. MAST
+Figure 19. Per-frame spike gate-map visualization on one selected clip per GenVideo test generator (part 2 of 2: Lavie, MoonValley,
+MorphStudio, WildScrape, Sora). Layout and conventions follow Figure 18.
+25
+=====PAGE 26=====
+Jang et al. MAST
+Figure 20. Temporal residual channels on a fake clip generated by Runway Gen-2, a commercial diffusion-based text-to-video model (clip
+gen2_371). From top to bottom: input RGB sequence, HF, Sobel, Chroma, AbsDiff, Diff2, and the SDTB gate map. Columns correspond
+to frames t= 1 to t= 8.
+26
+=====PAGE 27=====
+Jang et al. MAST
+Figure 21. Temporal residual channels on a fake clip generated by Show1, a hybrid pixel-and-latent diffusion text-to-video model (clip
+show1_142). From top to bottom: input RGB sequence, HF, Sobel, Chroma, AbsDiff, Diff2, and the SDTB gate map. Columns correspond
+to frames t= 1 to t= 8.
+27
+=====PAGE 28=====
+Jang et al. MAST
+AUROC. The module comparison in main-text Table 5 reports the mean and standard deviation over seeds 2025, 2026, and
+2027.
+28

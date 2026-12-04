@@ -1,0 +1,8 @@
+{
+  "prediction": "Within-source CRF rank correlation >=0.8; classes similar; scaling worse. Recovery is not disentanglement.",
+  "window": "first 1 second; retain native size and fps for encoding; measurement 8fps 224x224 gray bilinear",
+  "encoder": "libx264 medium yuv420p threads2; CRF grid 18,28,38; no audio; temp lifecycle",
+  "response": "gray MSE versus original decoded video window, average of 3 log1p MSE responses; higher response predicted lower prior CRF",
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "scope": "1800 exposed development inputs; no training"
+}

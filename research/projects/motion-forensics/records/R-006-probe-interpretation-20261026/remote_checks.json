@@ -1,0 +1,366 @@
+{
+  "label_counts": {
+    "real": 2218,
+    "fake": 2218
+  },
+  "pools": {
+    "AAGenvid_RoboVidSM_v02": {
+      "n": 4000,
+      "unique_groups": 4000,
+      "width_auc_fake_positive": 0.002023,
+      "width_auc_orientation_free": 0.997977,
+      "width_counts_by_label": {
+        "real": {
+          "720": 14,
+          "800": 3,
+          "854": 1,
+          "900": 4,
+          "922": 1,
+          "960": 38,
+          "1016": 1,
+          "1070": 4,
+          "1152": 1,
+          "1260": 6,
+          "1274": 2,
+          "1276": 6,
+          "1278": 4,
+          "1280": 1915
+        },
+        "fake": {
+          "256": 109,
+          "512": 1884,
+          "640": 1,
+          "720": 1,
+          "1280": 2,
+          "1906": 1,
+          "1920": 2
+        }
+      }
+    },
+    "AEGIS_HardTest": {
+      "n": 436,
+      "unique_groups": 436,
+      "width_auc_fake_positive": 0.34322658025418734,
+      "width_auc_orientation_free": 0.6567734197458126,
+      "width_counts_by_label": {
+        "real": {
+          "270": 2,
+          "360": 18,
+          "450": 1,
+          "480": 1,
+          "640": 30,
+          "720": 7,
+          "854": 1,
+          "960": 1,
+          "1080": 23,
+          "1280": 112,
+          "1920": 14,
+          "2160": 1,
+          "3840": 7
+        },
+        "fake": {
+          "480": 60,
+          "720": 21,
+          "854": 47,
+          "960": 20,
+          "1080": 3,
+          "1280": 63,
+          "1920": 4
+        }
+      }
+    }
+  },
+  "ffprobe_spot_checks": [
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "real",
+      "sha256_recorded": "001eb6de7e1339c276dd6c29a5d49769fcc91e1af7feef89151f76b39a3bdc72",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/train/real/-BLsbul347M-Scene-022.mp4",
+      "catalog": {
+        "width": 1280,
+        "height": 720,
+        "average_fps": "25/1",
+        "native_frame_count": 243,
+        "time_base": "1/12800"
+      },
+      "live": [
+        {
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "25/1",
+          "time_base": "1/12800",
+          "nb_frames": "243"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "real",
+      "sha256_recorded": "002530a666ad461bef1b8981f93fe451a8530133bbb373a7619a585d45d10e57",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/train/real/-2EEPW7g8fc-Scene-068.mp4",
+      "catalog": {
+        "width": 1280,
+        "height": 720,
+        "average_fps": "30000/1001",
+        "native_frame_count": 58,
+        "time_base": "1/30000"
+      },
+      "live": [
+        {
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "30000/1001",
+          "time_base": "1/30000",
+          "nb_frames": "58"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "real",
+      "sha256_recorded": "002c6c8dbb07d83a7ddcce3504a16c4d95b581e42750be1c9ed81a6913fba4bb",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/train/real/-4exm90cQrw-Scene-058.mp4",
+      "catalog": {
+        "width": 1280,
+        "height": 720,
+        "average_fps": "25/1",
+        "native_frame_count": 222,
+        "time_base": "1/12800"
+      },
+      "live": [
+        {
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "25/1",
+          "time_base": "1/12800",
+          "nb_frames": "222"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "fake",
+      "sha256_recorded": "0023a9868bc467ac9528a0fdf21bc7f874a8d2e9ca8be7fa5961b8096ecce2f1",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/val/fake/OpenSoraL_101275.mp4",
+      "catalog": {
+        "width": 512,
+        "height": 512,
+        "average_fps": "8/1",
+        "native_frame_count": 16,
+        "time_base": "1/16384"
+      },
+      "live": [
+        {
+          "width": 512,
+          "height": 512,
+          "avg_frame_rate": "8/1",
+          "time_base": "1/16384",
+          "nb_frames": "16"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "fake",
+      "sha256_recorded": "00284581b30e7cc8948b1052805701193a48d26c18abe9de1e8905f2d094fcfc",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/train/fake/OpenSoraL_103732.mp4",
+      "catalog": {
+        "width": 512,
+        "height": 512,
+        "average_fps": "8/1",
+        "native_frame_count": 16,
+        "time_base": "1/16384"
+      },
+      "live": [
+        {
+          "width": 512,
+          "height": 512,
+          "avg_frame_rate": "8/1",
+          "time_base": "1/16384",
+          "nb_frames": "16"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AAGenvid_RoboVidSM_v02",
+      "label": "fake",
+      "sha256_recorded": "00302a31ed48b421e1e9ba035a89fb9943678ca89bc7d51b745d9c7b4b217466",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/RoboVid-SM/v02/splits/val/fake/OpenSoraL_105917.mp4",
+      "catalog": {
+        "width": 512,
+        "height": 512,
+        "average_fps": "8/1",
+        "native_frame_count": 16,
+        "time_base": "1/16384"
+      },
+      "live": [
+        {
+          "width": 512,
+          "height": 512,
+          "avg_frame_rate": "8/1",
+          "time_base": "1/16384",
+          "nb_frames": "16"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "real",
+      "sha256_recorded": "008e13298b3659390a42f910563e1a9a783a133edc4b6801a7250610f4af9861",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/real/dvf/7_182.mp4",
+      "catalog": {
+        "width": 1280,
+        "height": 720,
+        "average_fps": "1181/40",
+        "native_frame_count": 147,
+        "time_base": "1/29525"
+      },
+      "live": [
+        {
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "1181/40",
+          "time_base": "1/29525",
+          "nb_frames": "147"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "real",
+      "sha256_recorded": "0263f6e4466e2b93acf09a23cab12eca0b7d26143cd36c60d9023d5916fd84e5",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/real/youtube/sevZM2HLB_g.mp4",
+      "catalog": {
+        "width": 1920,
+        "height": 1080,
+        "average_fps": "30/1",
+        "native_frame_count": 150,
+        "time_base": "1/15360"
+      },
+      "live": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "nb_frames": "150"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "real",
+      "sha256_recorded": "02a5b4a21842f3bbc641bf4e6421e162f287a04796f4f4e8f2b3a936ee6dab61",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/real/dvf/7_534.mp4",
+      "catalog": {
+        "width": 1280,
+        "height": 720,
+        "average_fps": "1181/40",
+        "native_frame_count": 147,
+        "time_base": "1/29525"
+      },
+      "live": [
+        {
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "1181/40",
+          "time_base": "1/29525",
+          "nb_frames": "147"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "fake",
+      "sha256_recorded": "0071fa14d8fc867b883b2795277778463100705967e2f6d2c46df8ce562afc94",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/ai_gen/sora/Sora_video5.mp4",
+      "catalog": {
+        "width": 480,
+        "height": 854,
+        "average_fps": "30/1",
+        "native_frame_count": 150,
+        "time_base": "1/15360"
+      },
+      "live": [
+        {
+          "width": 480,
+          "height": 854,
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "nb_frames": "150"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "fake",
+      "sha256_recorded": "01ef4a23694c97acbd8d727eddd83420eb8f2e4f817f57384098197d11493233",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/ai_gen/sora/7.mp4",
+      "catalog": {
+        "width": 854,
+        "height": 480,
+        "average_fps": "30/1",
+        "native_frame_count": 150,
+        "time_base": "1/15360"
+      },
+      "live": [
+        {
+          "width": 854,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "nb_frames": "150"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "package": "AEGIS_HardTest",
+      "label": "fake",
+      "sha256_recorded": "020aba065026fed4d7284d0b59cb260f0346c4f8b56032d530c3e55e0507f224",
+      "path": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/Dataset/AEGIS_HardTest/test_data/ai_gen/sora/110.mp4",
+      "catalog": {
+        "width": 480,
+        "height": 480,
+        "average_fps": "30/1",
+        "native_frame_count": 150,
+        "time_base": "1/15360"
+      },
+      "live": [
+        {
+          "width": 480,
+          "height": 480,
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "nb_frames": "150"
+        }
+      ],
+      "returncode": 0,
+      "matches": true
+    }
+  ],
+  "review_date": "2026-10-26",
+  "scope": "Independent rank-AUC computation and 12 read-only ffprobe header checks; no model runs, no full GBDT/DINO rerun.",
+  "spotcheck_passed": 12
+}
