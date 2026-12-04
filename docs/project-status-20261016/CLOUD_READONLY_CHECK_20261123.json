@@ -1,0 +1,157 @@
+{
+  "observed_at": "2026-11-23T16:27:00.535242+08:00",
+  "scope": "read-only paths, small catalog hashes and row counts, resources; no full media scan or decode",
+  "paths": {
+    "/srv/video_evidence_v1": {
+      "exists": true,
+      "resolved": "/root/autodl-tmp/cvpr27/data/video_evidence_v1",
+      "is_directory": true,
+      "top_level_entries": [
+        "Dataset",
+        "README.md",
+        "external_datasets",
+        "operational_20261008",
+        "provenance_20261008",
+        "remote_prep_monitor_20261005.log",
+        "remote_prep_monitor_20261005.sh",
+        "research-runs",
+        "runs",
+        "summary.json",
+        "tools_20261008",
+        "v1_manifest.jsonl"
+      ]
+    },
+    "/srv/video_evidence_v1_extension": {
+      "exists": true,
+      "resolved": "/root/autodl-tmp/cvpr27/data/video_evidence_expansion_20261008/range_subset_v1",
+      "is_directory": true,
+      "top_level_entries": [
+        "acquisition_plan.json",
+        "initial_reader_evidence",
+        "manifest.jsonl",
+        "manifest.recovered.jsonl",
+        "media",
+        "network_recovery_20261008",
+        "operational",
+        "progress.json",
+        "receipt.json",
+        "receipt.recovered.json",
+        "records",
+        "resume_evidence_1791472671117644832",
+        "resume_evidence_1791473005409052106"
+      ]
+    },
+    "/root/autodl-tmp/cvpr27": {
+      "exists": true,
+      "resolved": "/root/autodl-tmp/cvpr27",
+      "is_directory": true,
+      "top_level_entries": [
+        ".git",
+        ".gitignore",
+        "HDVG_14k_classes.txt",
+        "Pair1_labels.txt",
+        "Pair2_labels.txt",
+        "__pycache__",
+        "actual-lag-fe2ed86.tar",
+        "audit_pair2_origins.py",
+        "audit_source_lineage.py",
+        "cache",
+        "cached_dino_baseline.py",
+        "composability-core-v1.tar",
+        "composability-core-v2.tar",
+        "composability-core-v3.tar",
+        "composability-integration-v1.tar",
+        "cvpr27-server",
+        "data",
+        "environment",
+        "evaluate_pair2_frozen.py",
+        "existing-pts-round1.tar",
+        "incoming",
+        "metadata",
+        "models",
+        "paired_dino_baseline.py",
+        "paired_dino_baseline_run.py",
+        "rar5_index_probe.py",
+        "real_manifest.jsonl",
+        "releases",
+        "runs",
+        "sampling_consistency_pilot.py",
+        "stream_hdvg_prefix.py",
+        "time_matched_dino.py",
+        "verify_artifact_transfer.py",
+        "verify_cached_dino_baseline.py",
+        "verify_cached_dino_baseline_run.py"
+      ]
+    },
+    "/srv/video_evidence_v1/tools_20261008/query_catalog.py": {
+      "exists": true,
+      "resolved": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/tools_20261008/query_catalog.py",
+      "is_directory": false,
+      "bytes": 2468
+    },
+    "/srv/video_evidence_v1/runs/dino_features": {
+      "exists": true,
+      "resolved": "/root/autodl-tmp/cvpr27/data/video_evidence_v1/runs/dino_features",
+      "is_directory": true,
+      "top_level_entries": [
+        "features",
+        "lock.json",
+        "progress.json",
+        "records",
+        "records_pre_sampling_mode_repair_20261005",
+        "summary.json"
+      ]
+    },
+    "/root/miniconda3/bin/python": {
+      "exists": true,
+      "resolved": "/root/miniconda3/bin/python3.12",
+      "is_directory": false,
+      "bytes": 30627224
+    }
+  },
+  "catalogs": {
+    "/srv/video_evidence_v1/operational_20261008/catalog.sqlite": {
+      "exists": true,
+      "bytes": 9809920,
+      "sha256": "88eb04da2deaea80a893aedf80acfa3437adbb5079ceed600e541f930deabe77",
+      "table_rows": {
+        "assets": 9236,
+        "metadata": 3
+      }
+    },
+    "/srv/video_evidence_v1_extension/operational/catalog.sqlite": {
+      "exists": true,
+      "bytes": 2510848,
+      "sha256": "4c1ae61877709b09fa857f3f9c9d6a85b3e4ff5c06cfaa5c00bc0d5218b775b6",
+      "table_rows": {
+        "assets": 3000,
+        "metadata": 2
+      }
+    }
+  },
+  "resources": {
+    "disk_/root/autodl-tmp": {
+      "total": 107374182400,
+      "used": 85506445312,
+      "free": 21867737088
+    },
+    "disk_/srv/video_evidence_v1": {
+      "total": 107374182400,
+      "used": 85506445312,
+      "free": 21867737088
+    },
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 3080 Ti, 12288 MiB, 0 MiB, 0 %",
+      "stderr": ""
+    },
+    "compute_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "python_ffmpeg_process_observation": [
+      " 30552 python                00:01"
+    ]
+  }
+}

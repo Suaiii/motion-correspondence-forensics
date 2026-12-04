@@ -1,0 +1,183 @@
+{
+  "snapshot_date": "2026-10-16",
+  "scope": "Documentation consolidation from local reports and same-date window snapshots; not a rerun or a released reproduction package",
+  "project_updated": "2026-10-05T03:14:59+08:00",
+  "task_count": 171,
+  "task_status": {
+    "done": 138,
+    "blocked": 7,
+    "todo": 19,
+    "ready": 7
+  },
+  "gate_results": {
+    "not_applicable": 10,
+    "not_evaluated": 28,
+    "pass": 76,
+    "fail": 57
+  },
+  "scientific_stage": "M1 incomplete; M2 negative evidence; no accepted new M3 method",
+  "full_scientific_v1_released": false,
+  "current_cloud_check": {
+    "new_endpoint": "connect.westb.seetacloud.com:48643",
+    "observed_at": "2026-11-23T16:27:00.535242+08:00",
+    "authentication": "existing SSH key",
+    "status": "connected_readonly_verified",
+    "data_roots_and_query_script_present": true,
+    "catalog_asset_rows": [
+      9236,
+      3000
+    ],
+    "catalog_hashes_match_historical_receipts": true,
+    "full_media_or_feature_rehash": false,
+    "gpu": "NVIDIA GeForce RTX 3080 Ti, 12288 MiB, 0 MiB used, 0% utilization",
+    "gpu_compute_processes": false,
+    "disk_root_autodl_tmp_bytes": 21867737088,
+    "billing": "unknown",
+    "credentials_persisted": false,
+    "receipt": "CLOUD_READONLY_CHECK_20261123.json",
+    "receipt_sha256": "2d71da6a045d96811c1a40e411400af3709b96b2e700ecfc3bc8ded36538b82f",
+    "server_repo": {
+      "branch": "server-cvpr27",
+      "commit": "d35c63002361b3e7fccdbd797dc28e28dda8efbb",
+      "working_tree": "clean"
+    }
+  },
+  "source_pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "39c0a9f94265246725c29aa13c369d53fe030834c78f9766bc805cee24e613c1",
+      "bytes": 5103
+    },
+    {
+      "path": "agents/planagent/agent.md",
+      "sha256": "672992104abca0162a9f7e3927850efcdaf297334375659bfc9d8619698b1218",
+      "bytes": 5792
+    },
+    {
+      "path": "research-plan/WORK_PLAN.md",
+      "sha256": "ae1bf46e395c28c00f6db48f1491ace931db66cbdb5d688d72e4df42c6196060",
+      "bytes": 95898
+    },
+    {
+      "path": "research-plan/task-hermes/project.json",
+      "sha256": "f20dc2b488e843a2da040b63c264510fe577296608c0e90d891128906f4c8fc7",
+      "bytes": 883003
+    },
+    {
+      "path": "DEVLOG.md",
+      "sha256": "ff89fd424f39537a54f1b0afc05063e17617ccc59ec4c3818ca7dee8e890ef3c",
+      "bytes": 32949
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/COORDINATION.md",
+      "sha256": "33715a4c9c8fdb2d2517e8459f772f756035399adc128a3d9853e7c2efaa015d",
+      "bytes": 13247
+    },
+    {
+      "path": "research-plan/reviews/AL91_AL144_HOMOGENEITY_AUDIT_20261004.md",
+      "sha256": "3f59010c4cf4de639a3bd97cbed01fac2085cc356601b73c9c5cc5812bf11a6b",
+      "bytes": 4635
+    },
+    {
+      "path": "research-plan/reviews/AL143_AL142_INDEPENDENT_REVIEW_20261004.md",
+      "sha256": "cb6969886a51e0186ba771a46166e0f2916869a0c5d7b3177b86bd41a93a80d5",
+      "bytes": 2768
+    },
+    {
+      "path": "research-runs/AL142_ortho_velocity_lif/AL142_REPORT_20261004.md",
+      "sha256": "80cc83338b66bb5c59ddf8379a47b52ba041c246fe513d46b876e6cc49cb5ddf",
+      "bytes": 2584
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/AUDIT_REPORT.md",
+      "sha256": "62baf178286df089966e3e50eaaaeed731aa1bb9074eab657c623b85abad7add",
+      "bytes": 13615
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/acceptance_matrix.json",
+      "sha256": "33fca1d8e7b412440e2d8f073face9b7f91c1bb95dbe4cfde1ec9bace6dbd76e",
+      "bytes": 15670
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/propagation/ACTIVE_BUNDLE.json",
+      "sha256": "8946ed2b7cfc748320762e209b9d417f022188943e050b14c5e4852c08531efe",
+      "bytes": 1561
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/propagation/mode_provenance_v1/COMPLETION.json",
+      "sha256": "60e73fc37181d379d680048160d81ec54a90d3e0df7fbd7df2d5997440994d43",
+      "bytes": 2927
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/public_benchmark_release_v1/REPORT.md",
+      "sha256": "728772672c211cc2291329c4dde4934c9a72f8e6cc0967183140efafaa3de1f1",
+      "bytes": 3335
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/public_benchmark_release_v1/DELIVERY.json",
+      "sha256": "6bb93b592aadc59de7d5c71312bb7364c32e07cffa63b1ab2e6854d1ad0581d9",
+      "bytes": 980
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/d3_full_input_producer_v1_1/DELIVERY.json",
+      "sha256": "cfe898da3a9c6c2f42880d63181f679e53b63ca7fee2f02478e161676c453b0a",
+      "bytes": 837
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/data_audit/a12_independent_review_b10_v1/DELIVERY.json",
+      "sha256": "eda0c8ea49e4df59ea0d5a89119b7c5f523414279867f8e17dcc7289d7a250ac",
+      "bytes": 991
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/baselines/RUN_MATRIX.md",
+      "sha256": "310655cd0c7b954f5884c613b3369d25e9c324e1d648c6ddeebd446f4f2532ce",
+      "bytes": 10421
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/baselines/d3_cpu_consumption_v1/DELIVERY.json",
+      "sha256": "be1d38382c27995184badeee382dc12d8700f4983d71d38ec5ca70f0545a0e75",
+      "bytes": 1038
+    },
+    {
+      "path": "baselines/restrav_inference_runner_v1/DELIVERY.json",
+      "sha256": "bce557808c74f5dfca83f09f53047f8cd1de789d3afc53585e75852c7637d18d",
+      "bytes": 973
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/fingerprint_cpu/COUNTEREXAMPLES.md",
+      "sha256": "b39e01eabcbd89b82f8291ed9ff03050b9ac6f9b3ad18a53d074d0fd8d380f3d",
+      "bytes": 6053
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/fingerprint_cpu/DELIVERY.json",
+      "sha256": "f0e9ef16c218e49dfa80afb9ed5a90ed4b234f74fd2870e70d33bb6b25b37ead",
+      "bytes": 1722
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/monitor/state.json",
+      "sha256": "2f1652b063131c4a11d675ba265965e142c2b2667233480cb26c5029ba31901b",
+      "bytes": 175705
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/monitor/C10_FAILURE_EVIDENCE_LOCK_036.json",
+      "sha256": "ad21a70adfa928d41ac1f43c0cb82ac22ba745383318b75ad3ae715cd21f7204",
+      "bytes": 6860
+    },
+    {
+      "path": "research-runs/V1_ACCEPTANCE_20261009/monitor/PROJECT_THREAD_SNAPSHOT_20261016.json",
+      "sha256": "1740f6b7a6f4994fdf817d04bbb63664a827c0f12883da50973dc245ea084832",
+      "bytes": 7896
+    },
+    {
+      "path": "research-learning/video_forensics_foundations_20261009/README.md",
+      "sha256": "1f7ce42655f365cda80497c375d80d67364464a73892ec3a08959a6fc4212519",
+      "bytes": 6086
+    },
+    {
+      "path": "research-learning/video_forensics_foundations_20261009/PAPER_GUIDE.md",
+      "sha256": "606d152a25f9707823783c51058b1d3d3fd933157a62fe96c0ce671331c2dde7",
+      "bytes": 24490
+    }
+  ],
+  "source_availability_note": "Paths name original workspace evidence. Some underlying packages are not published in this update; hashes identify documents, not independent scientific verification."
+}
