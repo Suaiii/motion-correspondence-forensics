@@ -66,7 +66,7 @@ def summarize(rates, arms, contrasts):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False, terminal_scale=False):
+def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS):
     arms = dict(ARMS)
     contrasts = CONTRASTS
     if terminal_scale:
@@ -82,7 +82,7 @@ def compare(root, roc_diagnostic=False, terminal_scale=False):
     arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
-    for seed in SEEDS:
+    for seed in seeds:
         scores = []
         for name, (folder, arm) in arms.items():
             path = root / folder / f"seed{seed}" / f"{arm}.jsonl"
@@ -125,7 +125,7 @@ def compare(root, roc_diagnostic=False, terminal_scale=False):
         cutoff = np.sort(scores[cal], axis=0)[int(np.ceil((1 - alpha) * cal.sum())) - 1]
         decisions = scores[test] > cutoff
         counts = group_sum(decisions[..., None] & classes[:, None, None, :])
-        rates = (weights @ counts.reshape(n, -1)).reshape(-1, len(SEEDS), len(arms), 2)
+        rates = (weights @ counts.reshape(n, -1)).reshape(-1, len(seeds), len(arms), 2)
         rates /= denominators[:, None, None, :]
         result = dict(thresholds=cutoff.tolist(), **summarize(rates, arm_names, contrasts))
         if roc_diagnostic:
@@ -134,7 +134,7 @@ def compare(root, roc_diagnostic=False, terminal_scale=False):
                 arm_names, contrasts,
             )
         results[str(alpha)] = result
-    return dict(seeds=SEEDS, arms=list(arms), metrics=["fpr", "recall"], results=results,
+    return dict(seeds=seeds, arms=list(arms), metrics=["fpr", "recall"], results=results,
                 calibration_real_n=int(cal.sum()), evaluation_ancestors=n,
                 evaluation_real_n=int(real.sum()), evaluation_fake_n=int(fake.sum()),
                 bootstrap_seed=68917, bootstrap_draws=len(draws), predictions_sha256=hashes)
@@ -147,6 +147,9 @@ if __name__ == "__main__":
                         help="also describe ranking under equal evaluation-set false-positive limits")
     parser.add_argument("--terminal-scale", action="store_true",
                         help="include the terminal-only scaling runs and matched contrasts")
+    parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
     args = parser.parse_args()
-    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale),
+    if len(set(args.seeds)) != len(args.seeds):
+        parser.error("seeds must be distinct")
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds),
                      indent=2, allow_nan=False))
