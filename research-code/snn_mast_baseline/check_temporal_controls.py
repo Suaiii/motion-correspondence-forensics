@@ -11,14 +11,17 @@ from run import digest
 from train_temporal import make_scoring_model, score_batch, statistic_features
 
 
-def order_pairs(seed, count):
+def order_pairs(seed, count, *, interior_only=False):
     g = torch.Generator().manual_seed(seed)
     low = .04 + .05 * torch.rand(count, 1, 7, 4, 4, generator=g)
     high = .14 + .7 * torch.rand(count, 1, 7, 4, 4, generator=g)
     base = torch.cat((torch.zeros_like(low), low, high, low, high, low, high, low), dim=1)
-    paired = base[:, [0, 1, 3, 5, 7, 2, 4, 6]]
+    order = [0, 1, 3, 5, 2, 4, 6, 7] if interior_only else [0, 1, 3, 5, 7, 2, 4, 6]
+    paired = base[:, order]
     assert torch.equal(base.sort(dim=1).values, paired.sort(dim=1).values)
     assert torch.equal(base[:, 0], paired[:, 0])
+    if interior_only:
+        assert torch.equal(base[:, -1], paired[:, -1])
     return torch.stack((base, paired), dim=1).flatten(0, 1)
 
 
@@ -34,7 +37,8 @@ def fit(arm, train, labels, test, test_labels, args, synthetic):
     elif synthetic and arm != "statistics":
         from model import Detector
         model = Detector(True, arm != "continuous", width=24, depth=2, heads=4,
-                         channel_width=4, block_scale=2 if arm == "scaled" else 1,
+                         channel_width=4, readout="unordered" if args.interior_order else "ema",
+                         block_scale=2 if arm == "scaled" else 1,
                          block_surrogate="rectangular" if arm == "rectangular" else "atan")
     else:
         model = make_scoring_model(arm, train, 2)
@@ -90,18 +94,23 @@ def main():
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--interior-order", action="store_true",
+                        help="hold endpoints fixed and use permutation-invariant temporal readout")
     args = parser.parse_args()
+    if args.cache is not None and args.interior_order:
+        parser.error("--interior-order applies only to the synthetic order control")
     torch.set_num_threads(2)
     arms = ("continuous", "atan", "rectangular", "scaled", "statistics")
     result = dict(seed=args.seed, steps=args.steps, lr=args.lr, device=args.device, arms={})
     synthetic = args.cache is None
     if synthetic:
-        train, test = [inputs(order_pairs(seed, count), True)
+        train, test = [inputs(order_pairs(seed, count, interior_only=args.interior_order), True)
                        for seed, count in ((args.seed, 32), (args.seed + 1, 48))]
         labels, test_labels = [torch.tensor([0., 1.], device=args.device).repeat(n) for n in (32, 48)]
         arms += ("invariant",)
         result.update(control="equal_frame_multisets", fit_pairs=32, evaluation_pairs=48,
-                      evaluation_seed=args.seed + 1, architecture=dict(width=24, depth=2, heads=4))
+                      evaluation_seed=args.seed + 1, fixed_endpoints=args.interior_order,
+                      readout="unordered" if args.interior_order else "ema", architecture=dict(width=24, depth=2, heads=4))
     else:
         cache = torch.load(args.cache, weights_only=True, map_location="cpu")
         order = torch.randperm(len(cache["rows"]), generator=torch.Generator().manual_seed(args.seed))
