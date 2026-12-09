@@ -97,11 +97,17 @@ def main():
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--fixed-arms", nargs="+", choices=("continuous", "atan", "rectangular", "scaled", "statistics"),
+                        help="select arms for the fixed training-batch control")
     parser.add_argument("--interior-order", action="store_true",
                         help="hold endpoints fixed and use permutation-invariant temporal readout")
     args = parser.parse_args()
     if args.cache is not None and args.interior_order:
         parser.error("--interior-order applies only to the synthetic order control")
+    if args.cache is None and args.fixed_arms:
+        parser.error("--fixed-arms requires --cache")
+    if args.fixed_arms and len(set(args.fixed_arms)) != len(args.fixed_arms):
+        parser.error("--fixed-arms requires distinct arms")
     torch.set_num_threads(2)
     arms = ("continuous", "atan", "rectangular", "scaled", "statistics")
     result = dict(seed=args.seed, steps=args.steps, lr=args.lr, device=args.device, arms={})
@@ -117,6 +123,7 @@ def main():
                       evaluation_seed=args.seed + 1, fixed_endpoints=args.interior_order,
                       readout="unordered" if args.interior_order else "ema", architecture=dict(width=24, depth=2, heads=4))
     else:
+        arms = args.fixed_arms or arms
         cache = torch.load(args.cache, weights_only=True, map_location="cpu")
         order = torch.randperm(len(cache["rows"]), generator=torch.Generator().manual_seed(args.seed))
         by_label = [[int(i) for i in order if cache["rows"][i]["split"] == "train"
