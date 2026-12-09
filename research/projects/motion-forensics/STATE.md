@@ -385,3 +385,5 @@ N2 的 455 条同片候选全部通过原始 PTS、共同时窗、统一几何�
 原同预算复现的连续臂已完成 3,060 次训练更新。独立监督下的尺度与代理梯度实测探针已启动，并加上同一语义头对四臂效应的融合复算。见 [主干探针](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md) 和 [读出与融合对照](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
 
 原预算连续积分臂 i1d0 完成评分，权重、逐条预测和训练回执的 SHA-256 均与 N3 归档一致。同预算离散臂已进入训练。见 [原预算复现回执](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。
+
+独立监督的训练态探针确认，双倍尺度在初始化及第 8 次更新后均恢复八块放电。矩形代理提高梯度但未解除早期静默。尺度候选还需跨种子留出复核。见 [修复实测](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。
