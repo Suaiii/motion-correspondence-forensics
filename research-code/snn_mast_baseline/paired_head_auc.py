@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -40,6 +41,8 @@ def main():
     args = parser.parse_args()
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
+    if len(set(args.seeds)) != len(args.seeds):
+        parser.error("seeds must be distinct")
     arms = (("i0d0", "i0d1", "i1d0", "i1d1") if args.archived_factorial
             else ("continuous", "atan", "scaled", "statistics"))
     common_keys = None
@@ -83,7 +86,7 @@ def main():
             values = values[1:]
         batches.append(values)
     bootstrap = np.concatenate(batches)
-    bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2))].mean(axis=1)
+    bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2))]
     if len(bootstrap) < 0.9 * args.bootstrap:
         raise ValueError("too many ancestor draws omit a generator or class")
     if args.archived_factorial:
@@ -95,11 +98,20 @@ def main():
     comparisons = {}
     for name, contrast in zip(names, contrasts):
         delta = point @ contrast
+        sampled = bootstrap @ contrast
         comparisons[name] = dict(
             by_seed=delta.tolist(), mean=float(delta.mean()),
-            paired_95_interval=np.quantile(bootstrap @ contrast, [.025, .975]).tolist())
+            paired_95_interval=np.quantile(sampled.mean(axis=1), [.025, .975]).tolist(),
+            between_seed_differences=[
+                dict(seed_a=args.seeds[a], seed_b=args.seeds[b],
+                     difference_a_minus_b=float(delta[a] - delta[b]),
+                     paired_95_interval=np.quantile(sampled[:, a] - sampled[:, b], [.025, .975]).tolist())
+                for a, b in combinations(range(len(args.seeds)), 2)
+            ],
+        )
     output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=point.tolist(),
                   bootstrap_seed=40617, bootstrap_draws=len(bootstrap), comparisons=comparisons,
+                  bootstrap_scope="evaluation ancestors conditional on the listed training seeds",
                   predictions_sha256=hashes)
     with args.output.open("x") as handle:
         json.dump(output, handle, indent=2, allow_nan=False)
