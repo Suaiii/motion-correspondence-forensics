@@ -28,7 +28,46 @@ CONTRASTS = (
 )
 
 
-def compare(root):
+def evaluation_matched_rates(scores, real, group, weights, alpha):
+    """Descriptive ROC operating point, with a strict decision rule for ties."""
+    negative = np.flatnonzero(real)
+    positive = np.flatnonzero(~real)
+    rates = np.empty((len(weights), scores.shape[1], scores.shape[2], 2))
+    for s, a in np.ndindex(scores.shape[1:]):
+        values = scores[:, s, a]
+        ordered_real = negative[np.argsort(values[negative])]
+        ordered_fake = positive[np.argsort(values[positive])]
+        for start in range(0, len(weights), 32):
+            batch = weights[start:start + 32]
+            real_cumulative = batch[:, group[ordered_real]].cumsum(axis=1)
+            fake_cumulative = batch[:, group[ordered_fake]].cumsum(axis=1)
+            n_real = real_cumulative[:, -1]
+            n_fake = fake_cumulative[:, -1]
+            rank = n_real - np.floor(alpha * n_real).astype(int)
+            at_cut = (real_cumulative < rank[:, None]).sum(axis=1)
+            cut = values[ordered_real[at_cut]]
+            real_below = np.searchsorted(values[ordered_real], cut, side="right") - 1
+            fake_below = np.searchsorted(values[ordered_fake], cut, side="right")
+            indices = np.arange(len(batch))
+            fp = n_real - real_cumulative[indices, real_below]
+            tp = n_fake - np.where(fake_below == 0, 0, fake_cumulative[indices, fake_below - 1])
+            rates[start:start + len(batch), s, a] = np.column_stack((fp / n_real, tp / n_fake))
+    return rates
+
+
+def summarize(rates):
+    effects = {}
+    arms = tuple(ARMS)
+    for a, b in CONTRASTS:
+        delta = rates[:, :, arms.index(a)] - rates[:, :, arms.index(b)]
+        effects[f"{a}_minus_{b}"] = dict(
+            by_seed=delta[0].tolist(), mean=delta[0].mean(axis=0).tolist(),
+            paired_95_interval=np.quantile(delta[1:].mean(axis=1), [.025, .975], axis=0).T.tolist(),
+        )
+    return dict(by_seed=rates[0].tolist(), comparisons=effects)
+
+
+def compare(root, roc_diagnostic=False):
     reference = None
     runs, hashes = [], {}
     for seed in SEEDS:
@@ -76,15 +115,12 @@ def compare(root):
         counts = group_sum(decisions[..., None] & classes[:, None, None, :])
         rates = (weights @ counts.reshape(n, -1)).reshape(-1, len(SEEDS), len(ARMS), 2)
         rates /= denominators[:, None, None, :]
-        effects = {}
-        for a, b in CONTRASTS:
-            delta = rates[:, :, tuple(ARMS).index(a)] - rates[:, :, tuple(ARMS).index(b)]
-            effects[f"{a}_minus_{b}"] = dict(
-                by_seed=delta[0].tolist(), mean=delta[0].mean(axis=0).tolist(),
-                paired_95_interval=np.quantile(delta[1:].mean(axis=1), [.025, .975], axis=0).T.tolist(),
+        result = dict(thresholds=cutoff.tolist(), **summarize(rates))
+        if roc_diagnostic:
+            result["evaluation_matched_roc_diagnostic"] = summarize(
+                evaluation_matched_rates(scores[test], real, group, weights, alpha)
             )
-        results[str(alpha)] = dict(thresholds=cutoff.tolist(), by_seed=rates[0].tolist(),
-                                   comparisons=effects)
+        results[str(alpha)] = result
     return dict(seeds=SEEDS, arms=list(ARMS), metrics=["fpr", "recall"], results=results,
                 calibration_real_n=int(cal.sum()), evaluation_ancestors=n,
                 evaluation_real_n=int(real.sum()), evaluation_fake_n=int(fake.sum()),
@@ -94,5 +130,7 @@ def compare(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", type=Path)
+    parser.add_argument("--roc-diagnostic", action="store_true",
+                        help="also describe ranking under equal evaluation-set false-positive limits")
     args = parser.parse_args()
-    print(json.dumps(compare(args.runs), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.runs, args.roc_diagnostic), indent=2, allow_nan=False))
