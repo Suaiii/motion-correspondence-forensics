@@ -42,3 +42,9 @@
 归档种子 17 的离散积分臂 CPU 重评分已完成。联合分数宏 AUROC 0.82591，辅助头独立出分 0.70857，两者用相同的 17,484 条开发评估。归档 GPU 联合结果为 0.82590，CPU 重评分差约 0.00001。重评分日志和逐条结果位于云端 `archived_heads_v1/log.txt` 与 `archived_heads_v1/seed17/i1d1.jsonl`。其余三臂仍在运行。联合训练辅助头与最新独立头采用不同训练目标和更新预算，差异用于诊断。
 
 为通过前置验收后的传播实验准备了 `evaluate_propagation_pairs.py`。对每个专家只用独立干净真实校准分数拟合 1% 和 5% 阈值。以同一原片核对样本、祖先、来源和类别，按祖先配对抽样报告分数漂移、误报增量和召回变化，并分别读出仅处理真实、仅处理生成、两侧同处理三个条件。云端 `propagation_eval_v1/evaluate_propagation_pairs.py` 已在合成数据上通过阈值、并列值、单侧处理和错配拒绝检查。受控传播测量仍等待前置验收。
+
+## 换真实域校准候选盘点
+
+云端既有 OpenVid-HD 真实侧 1,500 条中，1 条未通过归档 QC，296 条与 AIGVDBench 开发下载回执有相同来源 ID 或文件 SHA-256。其余 1,203 条文件在位，回执中的整数 PTS 和时基支持共同一秒八帧网格。已对读 N3、AIGVDBench 开发回执与 v1 清单的来源 ID 和原始文件哈希。候选来源 ID 的证据均为归档文件名，独立祖先、上游原始来源与近重复仍待核验。当前没有选定校准或确认划分，也未计算模型分数。
+
+云端聚合回执为 `runs/r016_temporal_20261210/real_cal_candidates_v1/summary.json`。复算入口 `audit_real_calibration_candidates.py <OpenVid 扩展回执> <原 N3 清单> <AIGVDBench 开发下载回执> <v1 清单>`。见 [候选盘点与输入哈希](real_calibration_candidates_20261210.json)。
