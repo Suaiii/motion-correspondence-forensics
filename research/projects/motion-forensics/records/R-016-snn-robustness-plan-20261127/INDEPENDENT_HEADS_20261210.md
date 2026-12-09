@@ -119,3 +119,5 @@
 训练用 train_temporal.py <N3 features.pt> <输出> --epochs 10 --max-updates 306 --seed <种子> --device cuda --scale 1 --readout token_mean --arms i1d0 i1d1。复算用 compare_transform_replication.py <n3_transform_replication_v1> --token-mean <n3_token_mean_v1>，在同一组评估祖先抽样下报告生成来源宏 AUROC 和最差来源 AUROC 的配对变化。后者在每个抽样内重新计算最差来源。
 
 云端 n3_token_mean_v1 的 launch.sh 已进入训练，compare.sh 等待最后一个种子。旧三种读出严格加载原权重并产生逐项相同的特征。新读出的前向和梯度检查通过，两种读出的默认宽度模型以同种子初始化得到相同的参数。留出结果待回执。
+
+同一批 N3 旁路预测补算最差来源指标。离散臂旁路减保留变换的三种子均值为 +.0482 [.0371, .0582]，逐种子 +.0104、−.0017、+.1360，改善主要来自种子 43。连续臂均值为 −.0483 [−.0703, −.0336]。新版复算保留此前宏 AUROC 与配对区间，最差来源区间按每次抽样重新选取最差组。见 [补充读数](n3_transform_replication_20261210.json)。
