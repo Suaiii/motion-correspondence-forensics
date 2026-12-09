@@ -52,7 +52,7 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--arms", choices=ARMS + FACTORIAL_ARMS, nargs="+", default=ARMS)
-    parser.add_argument("--readout", choices=("ema", "positions", "unordered"), default="ema")
+    parser.add_argument("--readout", choices=("ema", "positions", "unordered", "token_mean"), default="ema")
     parser.add_argument("--bypass-transform", action="store_true")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--epochs", type=int, default=10)

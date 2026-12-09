@@ -111,3 +111,11 @@
 在 N3 上，连续臂的下降与此前小型原生帧开发集上的改善方向相反。离散臂的旁路效果随种子变号，现有证据不足以选用整块旁路作为主干修复。配对区间条件于这三次训练。训练命令为 train_temporal.py <N3 features.pt> <输出> --epochs 10 --max-updates 306 --seed <种子> --device cuda --scale 1 --readout unordered --arms i1d0 i1d1，旁路另加 --bypass-transform。复算为 compare_transform_replication.py <运行目录>。云端目录 n3_transform_replication_v1 保留启动脚本、逐条预测和权重。配对聚合与逐臂评测器的宏 AUROC 及最差组逐项一致，见 [三种子回执](n3_transform_replication_20261210.json)。
 
 同一八条样本的 CPU 低学习率小批量复测也已结束。连续、ATan、矩形和双倍尺度均 8/8，统计头 7/8。这项结果补足可拟合性诊断，传播评测仍等待独立时序留出和数据验收。
+
+## 简单均值池化对照
+
+在同一 N3 缓存和独立监督下，以最终块 token 的时空均值替换无序门统计读出，保留完整主干、积分与复位、块内尺度 1，以及同宽 256 维线性判决头。种子 17、29、43 各训练连续和离散积分两臂 306 步，与 N3 旁路复核中的原结构无序读出比较。两种读出的可训练路径容量不同，比较衡量整个读出的替换效应。开发集已暴露，这一对照用于定位瓶颈。
+
+训练用 train_temporal.py <N3 features.pt> <输出> --epochs 10 --max-updates 306 --seed <种子> --device cuda --scale 1 --readout token_mean --arms i1d0 i1d1。复算用 compare_transform_replication.py <n3_transform_replication_v1> --token-mean <n3_token_mean_v1>，在同一组评估祖先抽样下报告生成来源宏 AUROC 和最差来源 AUROC 的配对变化。后者在每个抽样内重新计算最差来源。
+
+云端 n3_token_mean_v1 的 launch.sh 已进入训练，compare.sh 等待最后一个种子。旧三种读出严格加载原权重并产生逐项相同的特征。新读出的前向和梯度检查通过，两种读出的默认宽度模型以同种子初始化得到相同的参数。留出结果待回执。

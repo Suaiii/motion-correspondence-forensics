@@ -83,7 +83,7 @@ class Detector(nn.Module):
             raise ValueError("invalid block activation configuration")
         self.block_surrogate = block_surrogate
         self.block_scale = block_scale
-        if readout not in {"ema", "positions", "unordered"}:
+        if readout not in {"ema", "positions", "unordered", "token_mean"}:
             raise ValueError("invalid temporal readout")
         self.readout = readout
         self.bypass_transform = bypass_transform
@@ -99,6 +99,10 @@ class Detector(nn.Module):
         self.anomaly_weights = nn.Parameter(torch.zeros(3))
         self.anomaly_projection = nn.Linear(8, 128)
         self.gate_projection = nn.Linear(8 * 3, 128)
+        if readout == "token_mean" and width != 256:
+            self.mean_projection = nn.Linear(width, 256)
+        else:
+            self.mean_projection = nn.Identity()
         self.auxiliary_head = nn.Linear(256, 1)
         self.classifier = nn.Sequential(nn.Linear(video_dim + 256 + 16, 256),
                                         nn.GELU(), nn.Linear(256, 1))
@@ -145,9 +149,13 @@ class Detector(nn.Module):
             if diagnostics:
                 layer_activity.append(firing)
                 layer_rms.append(tokens.detach().square().mean(dim=(1, 2, 3)).sqrt())
-        gate = self.gate(tokens).squeeze(-1).sigmoid()
-        statistics = torch.stack((gate.mean(-1), gate.amax(-1), gate.std(-1, unbiased=False)), -1)
-        temporal = self.read_gate_statistics(statistics)
+        if self.readout == "token_mean":
+            temporal = self.mean_projection(tokens.mean(dim=(1, 2)))
+        if self.readout != "token_mean" or diagnostics:
+            gate = self.gate(tokens).squeeze(-1).sigmoid()
+        if self.readout != "token_mean":
+            statistics = torch.stack((gate.mean(-1), gate.amax(-1), gate.std(-1, unbiased=False)), -1)
+            temporal = self.read_gate_statistics(statistics)
         observed = {}
         if diagnostics:
             observed.update(gate=gate, input_rate=activity.detach().mean(dim=(1, 3, 4, 5)),

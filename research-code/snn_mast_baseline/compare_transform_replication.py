@@ -1,4 +1,4 @@
-"""Pair the N3 residual-transform replication on common evaluation ancestors."""
+"""Pair the N3 transform or readout comparisons on common evaluation ancestors."""
 
 import argparse
 import json
@@ -21,19 +21,27 @@ CONTRASTS = {
 }
 
 
-def compare(root):
+def compare(root, token_mean=None):
+    cells_to_compare = CELLS
+    contrasts = CONTRASTS
+    if token_mean is not None:
+        cells_to_compare = tuple(("token_mean" if mode == "bypass" else "original", arm)
+                                 for mode, arm in CELLS)
+        contrasts = {name.replace("bypass", "token_mean"): vector
+                     for name, vector in CONTRASTS.items()}
     reference = None
     runs, evidence = [], {}
     cache_hash = None
     for seed in SEEDS:
         cells = []
-        for mode, arm in CELLS:
-            folder = root / f"seed{seed}_{mode}"
+        for mode, arm in cells_to_compare:
+            folder = token_mean / f"seed{seed}" if mode == "token_mean" else root / f"seed{seed}_{mode}"
             path = folder / f"{arm}.jsonl"
             receipt = json.loads(path.with_suffix(".json").read_text())
             expected = dict(seed=seed, arm=arm, updates=306, epochs_configured=10,
                             batch_size=8, accumulation_steps=8, lr=1e-4, scale=1.0,
-                            readout="unordered", bypass_transform=mode == "bypass",
+                            readout="token_mean" if mode == "token_mean" else "unordered",
+                            bypass_transform=mode == "bypass",
                             train_n=19560, cal_n=1000, scored_n=18484)
             if any(receipt[key] != value for key, value in expected.items()):
                 raise ValueError(f"incompatible training receipt for {path}")
@@ -69,29 +77,39 @@ def compare(root):
     point = calculate(np.ones((1, count), dtype=int))[0]
     rng = np.random.default_rng(40617)
     boot = np.concatenate([
-        calculate(rng.multinomial(count, np.full(count, 1 / count), size=min(16, 1000 - i))).mean(axis=-1)
+        calculate(rng.multinomial(count, np.full(count, 1 / count), size=min(16, 1000 - i)))
         for i in range(0, 1000, 16)
     ])
     if not np.isfinite(boot).all():
         raise ValueError("a bootstrap draw omitted an evaluation class or generator")
-    comparisons = {}
-    for name, contrast in CONTRASTS.items():
-        per_seed = point.mean(axis=-1) @ contrast
-        samples = boot @ contrast
-        comparisons[name] = dict(by_seed=per_seed.tolist(), mean=float(per_seed.mean()),
-                                 paired_95_interval=np.quantile(samples.mean(axis=1), [.025, .975]).tolist())
-    return dict(seeds=SEEDS, cells=CELLS, evaluation_ancestors=count,
+    def paired_contrasts(observed, resampled):
+        comparisons = {}
+        for name, contrast in contrasts.items():
+            per_seed = observed @ contrast
+            samples = (resampled @ contrast).mean(axis=1)
+            comparisons[name] = dict(
+                by_seed=per_seed.tolist(), mean=float(per_seed.mean()),
+                paired_95_interval=np.quantile(samples, [.025, .975]).tolist(),
+            )
+        return comparisons
+
+    macro = point.mean(axis=-1)
+    worst = point.min(axis=-1)
+    comparisons = paired_contrasts(macro, boot.mean(axis=-1))
+    worst_comparisons = paired_contrasts(worst, boot.min(axis=-1))
+    return dict(seeds=SEEDS, cells=cells_to_compare, evaluation_ancestors=count,
                 real_n=int((~fake).sum()), generated_n=int(fake.sum()), generators=groups,
                 bootstrap_seed=40617, bootstrap_draws=len(boot), cache_sha256=cache_hash,
-                macro_auc=point.mean(axis=-1).tolist(), worst_auc=point.min(axis=-1).tolist(),
-                comparisons=comparisons, runs=evidence)
+                macro_auc=macro.tolist(), worst_auc=worst.tolist(),
+                comparisons=comparisons, worst_comparisons=worst_comparisons, runs=evidence)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
+    parser.add_argument("--token-mean", type=Path, help="compare this run with the original unordered arms")
     args = parser.parse_args()
-    print(json.dumps(compare(args.predictions), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.predictions, args.token_mean), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
