@@ -1,6 +1,6 @@
 # 计划与证据索引
 
-当前入口：[研究约定](../research/projects/motion-forensics/BRIEF.md) → [当前状态](../research/projects/motion-forensics/STATE.md)。恢复时不遍历本目录。
+当前入口：[研究约定](../research/BRIEF.md) → [当前状态](../research/STATE.md)。恢复时不遍历本目录。
 
 - [WORK_PLAN](WORK_PLAN.md)：已采用行动与当前过渡安排。
 - [project.json](task-hermes/project.json)：本地可执行任务配置，目前为空；[工具用法](task-hermes/README.md)。

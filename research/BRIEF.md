@@ -8,8 +8,8 @@
 
 辅助工作：同源配对数据（原片、VAE 重建、部分去噪）、公开 CaDet 基线、来源与元数据审计保留为受控测试台、强基线和动机，不作为论文主张。GSCL 及 O+V 对 O+P 的训练数据比较自 11/27 起降为辅助。
 
-12/01 用户确认，以可观测的压缩历史作为传播鲁棒性的主线，先检验最近一次或占主导的压缩痕迹。近期投稿目标为 IEEE ICME 2027。见 [WORK_PLAN](../../../research-plan/WORK_PLAN.md)。
+12/01 用户确认，以可观测的压缩历史作为传播鲁棒性的主线，先检验最近一次或占主导的压缩痕迹。近期投稿目标为 IEEE ICME 2027。见 [WORK_PLAN](../research-plan/WORK_PLAN.md)。
 
 合作方式：日常实现自主完成；方向讨论先给推荐、证据、最强反对理由和区分实验。规划从第一性原理出发，不以显卡为约束。阅读归档、校验、复跑和独立复核明确区分。负结果必须改变判断或下一步。动手前先查项目历史，9 月的反方审查与转向记录里已有若干 SNN 想法被试过或降级。
 
-当前事实、采用状态、运行状态和下一步只在 [STATE](STATE.md) 更新。细节按链接读取，避免重复维护计划与聊天纪要。改写前的版本存于 [BRIEF_before_snn_mainline_20261127.md](records/R-015-idea-pilots-20261124/BRIEF_before_snn_mainline_20261127.md)。
+当前事实、采用状态、运行状态和下一步只在 [STATE](STATE.md) 更新。细节按链接读取，避免重复维护计划与聊天纪要。改写前的版本存于 [BRIEF_before_snn_mainline_20261127.md](archive/records/R-015-idea-pilots-20261124/BRIEF_before_snn_mainline_20261127.md)。

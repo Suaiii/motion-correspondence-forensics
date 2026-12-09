@@ -1,0 +1,2620 @@
+{
+  "date": "2026-12-10",
+  "base_commit": "33627cb222b7f059e856e56e8c6be609a6f7ac9a",
+  "preexisting_worktree_changes": " M research-plan/WORK_PLAN.md\n M research/projects/motion-forensics/STATE.md\n M research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/REVIEW_20261130.md\n?? .DS_Store\n?? research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/EXPERIMENT_REVISION_20261209.md\n",
+  "backup_path": "/Users/apple/Research/CVPR2027/research-before-layout-20261210.tar.gz",
+  "backup_sha256": "92dea21efa36663f36447428a25ef0f881c0adbb9793d9dab762eccd93e5db84",
+  "prefix_moves": [
+    {
+      "old": "research/projects/motion-forensics/records/R-009-mast-and-reference-provenance-20261027",
+      "new": "research/archive/records/R-009-mast-and-reference-provenance-20261027"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-010-generators-and-workflows-20261027",
+      "new": "research/archive/records/R-010-generators-and-workflows-20261027"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-007-ovpi-and-detector-status-20261027",
+      "new": "research/archive/records/R-007-ovpi-and-detector-status-20261027"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-006-probe-interpretation-20261026",
+      "new": "research/archive/records/R-006-probe-interpretation-20261026"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127",
+      "new": "research/records/R-016-snn-robustness-plan-20261127"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-008-detector-inventory-20261027",
+      "new": "research/archive/records/R-008-detector-inventory-20261027"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204",
+      "new": "research/records/R-017-project-cloud-sync-20261204"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209",
+      "new": "research/records/R-018-project-cloud-sync-20261209"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-003-workspace-56370-20261025.md",
+      "new": "research/archive/records/R-003-workspace-56370-20261025.md"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-001-context-intake-20261018.md",
+      "new": "research/archive/records/R-001-context-intake-20261018.md"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-002-context-reset-20261018.md",
+      "new": "research/archive/records/R-002-context-reset-20261018.md"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-004-data-and-drama-20261025",
+      "new": "research/archive/records/R-004-data-and-drama-20261025"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-011-consolidation-20261120",
+      "new": "research/archive/records/R-011-consolidation-20261120"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-013-snn-prior-art-20261122",
+      "new": "research/archive/records/R-013-snn-prior-art-20261122"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026",
+      "new": "research/archive/records/R-005-anchor-audit-20261026"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124",
+      "new": "research/archive/records/R-015-idea-pilots-20261124"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124",
+      "new": "research/archive/records/R-014-g2-prep-20261124"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/README.md",
+      "new": "research/archive/framework/RECORDS-template.md"
+    },
+    {
+      "old": "research/projects/motion-forensics/BRIEF.md",
+      "new": "research/BRIEF.md"
+    },
+    {
+      "old": "research/projects/motion-forensics/STATE.md",
+      "new": "research/STATE.md"
+    },
+    {
+      "old": "research/projects/README.md",
+      "new": "research/archive/framework/PROJECTS.md"
+    },
+    {
+      "old": "research/CHANGELOG.md",
+      "new": "research/archive/framework/CHANGELOG.md"
+    },
+    {
+      "old": "research/UPSTREAM.md",
+      "new": "research/archive/framework/UPSTREAM.md"
+    },
+    {
+      "old": "research/README.md",
+      "new": "research/archive/framework/README.md"
+    },
+    {
+      "old": "research/templates",
+      "new": "research/archive/framework/templates"
+    },
+    {
+      "old": "research/scripts",
+      "new": "research/archive/framework/scripts"
+    },
+    {
+      "old": "research/docs",
+      "new": "research/archive/framework/docs"
+    }
+  ],
+  "files": [
+    {
+      "old": "research/UPSTREAM.md",
+      "new": "research/archive/framework/UPSTREAM.md",
+      "before_sha256": "b12fc843351386ac149793ab6a45819b2b78121313988386ee969a20b4438bda",
+      "after_sha256": "b0326dd05932f9cf39e0bbcdf2cebe75374defb3785d261714e0eafb565e5988"
+    },
+    {
+      "old": "research/.DS_Store",
+      "new": "research/.DS_Store",
+      "before_sha256": "8b1d41d98927b4d71ae326ee3c03f8b0eded83a1f1ff9fab91cbb79a97c2dc6b",
+      "after_sha256": "8b1d41d98927b4d71ae326ee3c03f8b0eded83a1f1ff9fab91cbb79a97c2dc6b"
+    },
+    {
+      "old": "research/CHANGELOG.md",
+      "new": "research/archive/framework/CHANGELOG.md",
+      "before_sha256": "c69dc6bd01361a0c795ad139e26c085a95948f914913777e9ed6a1fa31c4139d",
+      "after_sha256": "c69dc6bd01361a0c795ad139e26c085a95948f914913777e9ed6a1fa31c4139d"
+    },
+    {
+      "old": "research/README.md",
+      "new": "research/archive/framework/README.md",
+      "before_sha256": "d040fbdf4ec5d8af70dc55a714b6a9ba7411a1d25f5d297a3335485e55d9ed1d",
+      "after_sha256": "1fd3c49610f92cb62d01403715bb1502e5a2a98c56cc2bede1d0c7dc2e67033d"
+    },
+    {
+      "old": "research/.gitignore",
+      "new": "research/.gitignore",
+      "before_sha256": "0809772953d5377876e607fa00140d47118ed0cf598bab576e0eba2e1031ede3",
+      "after_sha256": "0809772953d5377876e607fa00140d47118ed0cf598bab576e0eba2e1031ede3"
+    },
+    {
+      "old": "research/AGENTS.md",
+      "new": "research/AGENTS.md",
+      "before_sha256": "2399c4ff1949333540420f827806af258faeecaee47f345d3e455b85a17a96c2",
+      "after_sha256": "f6d9daf409e68f2314ea16adbfa43ab9fb180779d7fcb54ab8a0ae2fef8cfd70"
+    },
+    {
+      "old": "research/projects/.DS_Store",
+      "new": "research/projects/.DS_Store",
+      "before_sha256": "8c5ae5f2cc5d6d3b45299909049e1fa97aa8da180c6f54922622773ea5ba3d35",
+      "after_sha256": null
+    },
+    {
+      "old": "research/projects/README.md",
+      "new": "research/archive/framework/PROJECTS.md",
+      "before_sha256": "279e5174d76e3165c534d5bb811a6c8d0d769cbf7b6ff5e895a05415a05788ae",
+      "after_sha256": "279e5174d76e3165c534d5bb811a6c8d0d769cbf7b6ff5e895a05415a05788ae"
+    },
+    {
+      "old": "research/projects/motion-forensics/STATE.md",
+      "new": "research/STATE.md",
+      "before_sha256": "9a6179690647d40a36bc86ece06221eec828ccafdc8605ec25b48269c5708d10",
+      "after_sha256": "09da2453829592dab639b5c81002a951c06623a51e70669f6b30be60fdfa45d1"
+    },
+    {
+      "old": "research/projects/motion-forensics/BRIEF.md",
+      "new": "research/BRIEF.md",
+      "before_sha256": "6c29c7e3e64949f6a5e66118d9ad6856cf728b7beca09dabd1332296869eeefd",
+      "after_sha256": "b47e69ece545d68eb419dbb6782d1b76d3ce9012d1e2ede7f183e1f2b8068ddc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-002-context-reset-20261018.md",
+      "new": "research/archive/records/R-002-context-reset-20261018.md",
+      "before_sha256": "b54e5b01d0c1a5a1adbe5a318120f5074929a34ad2b9541120cd0bae7984107b",
+      "after_sha256": "26fe15ffdc08445347f44ec67ecb37860bb05cc4c32b7726117c78a66bcaa768"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-001-context-intake-20261018.md",
+      "new": "research/archive/records/R-001-context-intake-20261018.md",
+      "before_sha256": "632ffad2548fd5ec91e6d5cabdef36e425fb24c3ee2ea08820e496a4361e0b44",
+      "after_sha256": "7ab93a03aa4bbec0f07463c1cca99a6c1ce9d09de77073911204d036e958e61c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/README.md",
+      "new": "research/archive/framework/RECORDS-template.md",
+      "before_sha256": "111f52d21767707406f0f80e8d935bff4ed5972ca62ca3559c38eca0a77a496a",
+      "after_sha256": "111f52d21767707406f0f80e8d935bff4ed5972ca62ca3559c38eca0a77a496a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-003-workspace-56370-20261025.md",
+      "new": "research/archive/records/R-003-workspace-56370-20261025.md",
+      "before_sha256": "131d4b65257ef463ac46b67b8481c4ae215da35217b028c9060cd2a6dbd493f7",
+      "after_sha256": "18a46359919970859fbc831ab68029de00024aada7aea0a0edea794b0c3145db"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/download_public.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/download_public.py",
+      "before_sha256": "6db7a07127283d8cc15dc56688769b6dbfd97299490ece4d8f0714a33c025c84",
+      "after_sha256": "6db7a07127283d8cc15dc56688769b6dbfd97299490ece4d8f0714a33c025c84"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/run_public_prep.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/run_public_prep.py",
+      "before_sha256": "7a7f43c2eee68b1dd95b6685153db6f66df2efcccfcec3490f10083b79fbcc02",
+      "after_sha256": "7a7f43c2eee68b1dd95b6685153db6f66df2efcccfcec3490f10083b79fbcc02"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/download_finals.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/download_finals.py",
+      "before_sha256": "43702558142658a2f1b7c213f16ac661906eef5cb70c93ece8b85736bbe3224d",
+      "after_sha256": "43702558142658a2f1b7c213f16ac661906eef5cb70c93ece8b85736bbe3224d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/REPORT.md",
+      "new": "research/archive/records/R-014-g2-prep-20261124/REPORT.md",
+      "before_sha256": "8abfeecbda1f5f9fb4f6d22c94af580ea8ae5f0457520e69c9cca924417114b0",
+      "after_sha256": "8abfeecbda1f5f9fb4f6d22c94af580ea8ae5f0457520e69c9cca924417114b0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/P_DEVICE_FIX_REPORT.md",
+      "new": "research/archive/records/R-014-g2-prep-20261124/P_DEVICE_FIX_REPORT.md",
+      "before_sha256": "ad34cc92d0e8734510939cb21e294053b039c08b06c4ff0276f47c0bfe157d5b",
+      "after_sha256": "ad34cc92d0e8734510939cb21e294053b039c08b06c4ff0276f47c0bfe157d5b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/aigvd_subset.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/aigvd_subset.py",
+      "before_sha256": "2ea326e4ed1ba9a8ba73f1f1d831eb63976d1c3beac7fa8b656c231ecdf99ccc",
+      "after_sha256": "2ea326e4ed1ba9a8ba73f1f1d831eb63976d1c3beac7fa8b656c231ecdf99ccc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/prepare_smoke_p_attempt2.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/prepare_smoke_p_attempt2.py",
+      "before_sha256": "57efc80de8e79cc54d2a82b82c094b017a91434d94a0258883f5c0e15bb9884d",
+      "after_sha256": "57efc80de8e79cc54d2a82b82c094b017a91434d94a0258883f5c0e15bb9884d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/aigvd_split_author_reply.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/aigvd_split_author_reply.json",
+      "before_sha256": "5f93d53fbefce2a403aca7143ccdf10beaa06926d3a0788e0f226ea7e0b96d1a",
+      "after_sha256": "5f93d53fbefce2a403aca7143ccdf10beaa06926d3a0788e0f226ea7e0b96d1a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/prepare_smoke.py",
+      "new": "research/archive/records/R-014-g2-prep-20261124/prepare_smoke.py",
+      "before_sha256": "0d8bcc01b829d903958d4d48a674b12424ba6775106349471025028742bc89b1",
+      "after_sha256": "0d8bcc01b829d903958d4d48a674b12424ba6775106349471025028742bc89b1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/OpenSeedance_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/OpenSeedance_RECEIPT.json",
+      "before_sha256": "6df72d9dc7b22708d852aec1438213f702b517ea9352d18b3bb259924284767d",
+      "after_sha256": "6df72d9dc7b22708d852aec1438213f702b517ea9352d18b3bb259924284767d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/PREP_STATUS.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/PREP_STATUS.json",
+      "before_sha256": "1be0be137681b0661536bbe9f6bf553045598bc3ee5249bc2dfbd0007bbb5598",
+      "after_sha256": "1be0be137681b0661536bbe9f6bf553045598bc3ee5249bc2dfbd0007bbb5598"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/INPUT_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/INPUT_RECEIPT.json",
+      "before_sha256": "0c1a4486eec28c0d1fb368b7144c7902a3d03789f69686dd7d2997107568c25c",
+      "after_sha256": "0c1a4486eec28c0d1fb368b7144c7902a3d03789f69686dd7d2997107568c25c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/SOURCE_AUDIT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/SOURCE_AUDIT.json",
+      "before_sha256": "40e3f78533ddbbf5ff342557bd5cfe6e8b2d8c72e4cc178bb2139a5dacba805a",
+      "after_sha256": "40e3f78533ddbbf5ff342557bd5cfe6e8b2d8c72e4cc178bb2139a5dacba805a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/Wan_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/Wan_RECEIPT.json",
+      "before_sha256": "622f6069751f564cb7a2b0cbc2413e046d1bfaa6ef4cbdadf8a9cd0bf23a8f2e",
+      "after_sha256": "622f6069751f564cb7a2b0cbc2413e046d1bfaa6ef4cbdadf8a9cd0bf23a8f2e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/MONITOR_CHECKS.jsonl",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/MONITOR_CHECKS.jsonl",
+      "before_sha256": "790483531bfca5f586c79ff9c8672e5cb2436c74cf460936f8ab006020db777e",
+      "after_sha256": "790483531bfca5f586c79ff9c8672e5cb2436c74cf460936f8ab006020db777e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/CaDet_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/CaDet_RECEIPT.json",
+      "before_sha256": "0fe38c264bb1944bb6721f1cd73176a552b800bd62049c1ca58e0c4b0d5514cf",
+      "after_sha256": "0fe38c264bb1944bb6721f1cd73176a552b800bd62049c1ca58e0c4b0d5514cf"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/OpenSeedance_SEAL_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/OpenSeedance_SEAL_RECEIPT.json",
+      "before_sha256": "ee8e95629fd4836eb480f8a503d4f9ecfbabd7779472c82bc90dbc769dda2354",
+      "after_sha256": "ee8e95629fd4836eb480f8a503d4f9ecfbabd7779472c82bc90dbc769dda2354"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/AIGVDBench_DOWNLOAD_PLAN.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/AIGVDBench_DOWNLOAD_PLAN.json",
+      "before_sha256": "16148cbdb5099ea0fac2dcaa3a176adc14cac5fcaf623536ccda69b374bb2a34",
+      "after_sha256": "16148cbdb5099ea0fac2dcaa3a176adc14cac5fcaf623536ccda69b374bb2a34"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/EMPTY_PROMPT_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/EMPTY_PROMPT_RECEIPT.json",
+      "before_sha256": "336764b3313181accb212e2ef171213cef9ac7cc17b9b5a67861c0ce795cccb0",
+      "after_sha256": "336764b3313181accb212e2ef171213cef9ac7cc17b9b5a67861c0ce795cccb0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/O_FILE_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/O_FILE_RECEIPT.json",
+      "before_sha256": "b6d0452f528bfcb572e16f2143d61f77c3e732dcb556945144c57392c32c4203",
+      "after_sha256": "b6d0452f528bfcb572e16f2143d61f77c3e732dcb556945144c57392c32c4203"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/KIVI_SEAL_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/KIVI_SEAL_RECEIPT.json",
+      "before_sha256": "69c7f01b8ea49f4485124969afdd666645eb71056bb02feecb5b282517110e20",
+      "after_sha256": "69c7f01b8ea49f4485124969afdd666645eb71056bb02feecb5b282517110e20"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/DINOv3_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/DINOv3_RECEIPT.json",
+      "before_sha256": "7ee9888587e98fb35640b8687eabd7945d83976881963ddd062ea632def3b554",
+      "after_sha256": "7ee9888587e98fb35640b8687eabd7945d83976881963ddd062ea632def3b554"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/V_mid.png",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/V_mid.png",
+      "before_sha256": "5427d1eb10af35c423a25d61f49de0d6cffbab3dd3a27c4c40fea2a3dc40831b",
+      "after_sha256": "5427d1eb10af35c423a25d61f49de0d6cffbab3dd3a27c4c40fea2a3dc40831b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/V_FILE_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/V_FILE_RECEIPT.json",
+      "before_sha256": "83f97a8cb7c46e6ab571d1bebec90500fb3108ce7bf0e4b0ffda3cb4a49ebd2c",
+      "after_sha256": "83f97a8cb7c46e6ab571d1bebec90500fb3108ce7bf0e4b0ffda3cb4a49ebd2c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/AIGVDBench_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/AIGVDBench_RECEIPT.json",
+      "before_sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+      "after_sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/KIVI_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/KIVI_RECEIPT.json",
+      "before_sha256": "b556ab88e9fad2e7b0a23478588e9f3290534fb1ad32d3aa764f09a7bde0dbfc",
+      "after_sha256": "b556ab88e9fad2e7b0a23478588e9f3290534fb1ad32d3aa764f09a7bde0dbfc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/ENVIRONMENT_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/ENVIRONMENT_RECEIPT.json",
+      "before_sha256": "36279718022107a8213d56aa92bd8d3743c108a88960dad441390c4285d62db0",
+      "after_sha256": "36279718022107a8213d56aa92bd8d3743c108a88960dad441390c4285d62db0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/P_attempt2/P_mid.png",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/P_attempt2/P_mid.png",
+      "before_sha256": "57c608d565077a12f6a6fe972b8136777aa4901ba8e85a32d2b469f38f3b85c4",
+      "after_sha256": "57c608d565077a12f6a6fe972b8136777aa4901ba8e85a32d2b469f38f3b85c4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/P_attempt2/SMOKE_RESULT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/P_attempt2/SMOKE_RESULT.json",
+      "before_sha256": "77bc17bdaba61c000527de970df2bd37aae6017621b1cd6f6fe25964162a028e",
+      "after_sha256": "77bc17bdaba61c000527de970df2bd37aae6017621b1cd6f6fe25964162a028e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-014-g2-prep-20261124/receipts/P_attempt2/P_FILE_RECEIPT.json",
+      "new": "research/archive/records/R-014-g2-prep-20261124/receipts/P_attempt2/P_FILE_RECEIPT.json",
+      "before_sha256": "738bd8dbdb25327338ade388facf8cca97421fc61058807134e15d16177b4725",
+      "after_sha256": "738bd8dbdb25327338ade388facf8cca97421fc61058807134e15d16177b4725"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-009-mast-and-reference-provenance-20261027/REPORT.md",
+      "new": "research/archive/records/R-009-mast-and-reference-provenance-20261027/REPORT.md",
+      "before_sha256": "3dc0fdd41c4a8e91ab4514740fd5a8e00167cc7d51b60b1e74ade1c12bf26c17",
+      "after_sha256": "3dc0fdd41c4a8e91ab4514740fd5a8e00167cc7d51b60b1e74ade1c12bf26c17"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/BRIEF_before_snn_mainline_20261127.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/BRIEF_before_snn_mainline_20261127.md",
+      "before_sha256": "3463ba44382fbc3737e8d48c27a11b5aee3390abe88445f3b18435f6df79f199",
+      "after_sha256": "3463ba44382fbc3737e8d48c27a11b5aee3390abe88445f3b18435f6df79f199"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/codec_pulse_check.sh",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/codec_pulse_check.sh",
+      "before_sha256": "af3cf3ec262424b8fb360e232d76d81425cddac45af672297c3102804710b1f8",
+      "after_sha256": "af3cf3ec262424b8fb360e232d76d81425cddac45af672297c3102804710b1f8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P0_EXECUTABLE_PROTOCOL.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P0_EXECUTABLE_PROTOCOL.md",
+      "before_sha256": "4df2334587439fa9b2832761e041dcc69216f1fafb7dcf47f43c6fc1e616a1b8",
+      "after_sha256": "4df2334587439fa9b2832761e041dcc69216f1fafb7dcf47f43c6fc1e616a1b8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/PILOTS.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/PILOTS.md",
+      "before_sha256": "559807dfead243bf641946e8d44fb4e1727943a63d17c6dff7cd1c748e4c3d30",
+      "after_sha256": "ee153eda5dfaa552107c58d11e40914ce259ccc4d35ef32e54e197bb26a5af98"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/PRELIM_EXPERIMENTS.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/PRELIM_EXPERIMENTS.md",
+      "before_sha256": "16bd61ac90a53be20df2f4f4e3f1e6ef0b3e0c342d0deeb1f4498ac0ed20dbe8",
+      "after_sha256": "3d3eba7ab3fe322115fd3d902943ad48668451428beb1d15bee207bcd043ef37"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/EXECUTION_HANDOFF.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/EXECUTION_HANDOFF.md",
+      "before_sha256": "95a93a2b5c9ba6a7424bea2eb7e7b893389bc38b5834b766becdce98320e2c0c",
+      "after_sha256": "95a93a2b5c9ba6a7424bea2eb7e7b893389bc38b5834b766becdce98320e2c0c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P0_AUDIT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P0_AUDIT.md",
+      "before_sha256": "fce5760da60038a0c672612995c239f8f360ea8fede7cf35281d17eea8fd7b89",
+      "after_sha256": "fce5760da60038a0c672612995c239f8f360ea8fede7cf35281d17eea8fd7b89"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p4_p6/REPORT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p4_p6/REPORT.md",
+      "before_sha256": "07056b5814a925740e4f9ee862d1129404ff0b977b844e52e28a10c165705f6c",
+      "after_sha256": "07056b5814a925740e4f9ee862d1129404ff0b977b844e52e28a10c165705f6c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p4_p6/P5_STATIC_REVIEW.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p4_p6/P5_STATIC_REVIEW.md",
+      "before_sha256": "98c49faaa91c301208b34998d36ac81790bfeef7ec590c2a0946aed0032cb627",
+      "after_sha256": "98c49faaa91c301208b34998d36ac81790bfeef7ec590c2a0946aed0032cb627"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p4_p6/B_BASELINE_REVIEW.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p4_p6/B_BASELINE_REVIEW.md",
+      "before_sha256": "16be4edbca54f342a3fdb4ba1ede218b2b2566732a2a7f5f11635ec370a64ffa",
+      "after_sha256": "16be4edbca54f342a3fdb4ba1ede218b2b2566732a2a7f5f11635ec370a64ffa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p4_p6/PROTOCOL.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p4_p6/PROTOCOL.md",
+      "before_sha256": "cfb943fdda5ca97c7a02b0b194626d187f3cc4f7a267ff00e1266813542817f5",
+      "after_sha256": "cfb943fdda5ca97c7a02b0b194626d187f3cc4f7a267ff00e1266813542817f5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_run.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_run.py",
+      "before_sha256": "90fab854e04d2d31e1f70c22d1347b7fbc2876891aa2c431de3dcc248deda360",
+      "after_sha256": "90fab854e04d2d31e1f70c22d1347b7fbc2876891aa2c431de3dcc248deda360"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/INDEPENDENT_REVIEW.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/INDEPENDENT_REVIEW.md",
+      "before_sha256": "e801973dfc64d51f30e63f02ad6afbdf310cc2a7ec7150127a055fb77c314824",
+      "after_sha256": "e801973dfc64d51f30e63f02ad6afbdf310cc2a7ec7150127a055fb77c314824"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/SCAN480_MANIFEST.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/SCAN480_MANIFEST.json",
+      "before_sha256": "c96bee8558370b221a2362982421bbb9c937988dd7336ab03eba9ec6bdf8d01a",
+      "after_sha256": "c96bee8558370b221a2362982421bbb9c937988dd7336ab03eba9ec6bdf8d01a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/TILING_CHECK.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/TILING_CHECK.json",
+      "before_sha256": "803c07fd09571c5a3b384c0aa3f5ef115e5ff3849db02a2029835073824ba6cf",
+      "after_sha256": "803c07fd09571c5a3b384c0aa3f5ef115e5ff3849db02a2029835073824ba6cf"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/REPORT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/REPORT.md",
+      "before_sha256": "582b81a4a634ca96eb18707131394f4af43e52b64c3c70ffd55c645ee8475b72",
+      "after_sha256": "582b81a4a634ca96eb18707131394f4af43e52b64c3c70ffd55c645ee8475b72"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan_tiled.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan_tiled.py",
+      "before_sha256": "bd056fd4d6ac8e6591d560692789df2374bcba6ffc8c67c08d48cf0e4a78cd8e",
+      "after_sha256": "bd056fd4d6ac8e6591d560692789df2374bcba6ffc8c67c08d48cf0e4a78cd8e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/IMPLEMENTATION_AMENDMENT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/IMPLEMENTATION_AMENDMENT.md",
+      "before_sha256": "62899e1f5b0f7954980e1976a119d2a904c58a3a0f56886a7034c811e2dd932b",
+      "after_sha256": "62899e1f5b0f7954980e1976a119d2a904c58a3a0f56886a7034c811e2dd932b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/pairs.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/pairs.jsonl",
+      "before_sha256": "29d7512cd470e75568616aa7e884f61cf9fb41cc3c574b056a5da668a0bd40ed",
+      "after_sha256": "29d7512cd470e75568616aa7e884f61cf9fb41cc3c574b056a5da668a0bd40ed"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480.py",
+      "before_sha256": "2fab72460d01abcd6e3f368e5b81d4ea86960f27df95f539dd9c0a4a7e5ac077",
+      "after_sha256": "2fab72460d01abcd6e3f368e5b81d4ea86960f27df95f539dd9c0a4a7e5ac077"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/PROGRESS.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/PROGRESS.md",
+      "before_sha256": "a95ea9885117f50561647fe6ecc6bc19d89e469bbd34a762274bf2fe1a00bed5",
+      "after_sha256": "a95ea9885117f50561647fe6ecc6bc19d89e469bbd34a762274bf2fe1a00bed5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480_one.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480_one.py",
+      "before_sha256": "6a697bd4f7d6d503325f54bedb4e7215701237592d5d8bb730ca20774c45d176",
+      "after_sha256": "6a697bd4f7d6d503325f54bedb4e7215701237592d5d8bb730ca20774c45d176"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/V_scan480.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/V_scan480.json",
+      "before_sha256": "c9f5b3977c7512463ae2cac16706fe4893aeaf14a2a96df2acf3670a23f87b8e",
+      "after_sha256": "c9f5b3977c7512463ae2cac16706fe4893aeaf14a2a96df2acf3670a23f87b8e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_INPUT_MATRIX.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_INPUT_MATRIX.md",
+      "before_sha256": "bd732c6323d06a4780e737da567819a94eb8e99590096178af8f86039fd50031",
+      "after_sha256": "bd732c6323d06a4780e737da567819a94eb8e99590096178af8f86039fd50031"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480_batch.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan480_batch.py",
+      "before_sha256": "3d7b4633a8c95bf38aa4f0aeb9373b7d9714d6b2648495ff5e2f3f6b778b2ff9",
+      "after_sha256": "3d7b4633a8c95bf38aa4f0aeb9373b7d9714d6b2648495ff5e2f3f6b778b2ff9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p5_features_one.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p5_features_one.py",
+      "before_sha256": "e032243897ac6efe3a8090fad2a805fa4e6a5558caf7baec2b7d307a7b3e1a49",
+      "after_sha256": "e032243897ac6efe3a8090fad2a805fa4e6a5558caf7baec2b7d307a7b3e1a49"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/O_scan480.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/O_scan480.json",
+      "before_sha256": "ad9ab056e8d61045228d545b6d76e2175e63496478f6e7f0add01a49f696b79f",
+      "after_sha256": "ad9ab056e8d61045228d545b6d76e2175e63496478f6e7f0add01a49f696b79f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_SAMPLING_MATRIX.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_SAMPLING_MATRIX.json",
+      "before_sha256": "5e23e1e9a92ad4cbee1183dffa8589375e7600212955418ff00faa3d4620d0ac",
+      "after_sha256": "5e23e1e9a92ad4cbee1183dffa8589375e7600212955418ff00faa3d4620d0ac"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_scan.py",
+      "before_sha256": "0b793151ded4ec098d96900f2b938af3cfe95b1f9ebcdd6f415dd53a3b4176a0",
+      "after_sha256": "0b793151ded4ec098d96900f2b938af3cfe95b1f9ebcdd6f415dd53a3b4176a0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p5_features_all.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p5_features_all.py",
+      "before_sha256": "2f0ad2353940cdd1c22a0677fcc0aa5b028ef36429c5a904b1b53e032eb73ad6",
+      "after_sha256": "2f0ad2353940cdd1c22a0677fcc0aa5b028ef36429c5a904b1b53e032eb73ad6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_summarize.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_summarize.py",
+      "before_sha256": "46814261aef0841fcf915a79369920fd81e3d4e7cebb572b146f41991c490e8a",
+      "after_sha256": "46814261aef0841fcf915a79369920fd81e3d4e7cebb572b146f41991c490e8a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/PREDICTIONS.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/PREDICTIONS.json",
+      "before_sha256": "e41282d46cce693746c38c1542e0d564a5a82411625b639ff549912220c255e7",
+      "after_sha256": "e41282d46cce693746c38c1542e0d564a5a82411625b639ff549912220c255e7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_compact.tgz",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_compact.tgz",
+      "before_sha256": "4656ffc1f96ea40826b293f76b55908c4c854e4e10c33de5f3e22cce4f552383",
+      "after_sha256": "4656ffc1f96ea40826b293f76b55908c4c854e4e10c33de5f3e22cce4f552383"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_FEATURE_MANIFEST.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/P5_FEATURE_MANIFEST.jsonl",
+      "before_sha256": "3f4028a033e3d1029372fb81b32071eac11fe9dfba2029e4a12d84081bd905dd",
+      "after_sha256": "3f4028a033e3d1029372fb81b32071eac11fe9dfba2029e4a12d84081bd905dd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/SCAN480_SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/SCAN480_SUMMARY.json",
+      "before_sha256": "f92d181ee85292929f2452fce3d993e6b86366898fddcb161b2475811d507817",
+      "after_sha256": "f92d181ee85292929f2452fce3d993e6b86366898fddcb161b2475811d507817"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_tilecheck.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/p1_tilecheck.py",
+      "before_sha256": "dadb616f07db560eead05b2a9524c091d148f039b712b315a9dfb9cb30985075",
+      "after_sha256": "dadb616f07db560eead05b2a9524c091d148f039b712b315a9dfb9cb30985075"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/DOWNLOAD_STATUS.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/DOWNLOAD_STATUS.json",
+      "before_sha256": "e05eb1847eac7f7c18a6fca3fe687f57daa94468971ba73154fa83f90c4fdd4d",
+      "after_sha256": "e05eb1847eac7f7c18a6fca3fe687f57daa94468971ba73154fa83f90c4fdd4d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx.json",
+      "before_sha256": "d80ca17b4d181b44a5b4c9c7fdf4c44dc01b1702f1fb25e8003a8c0e0491f17a",
+      "after_sha256": "d80ca17b4d181b44a5b4c9c7fdf4c44dc01b1702f1fb25e8003a8c0e0491f17a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx_FAILURE.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx_FAILURE.json",
+      "before_sha256": "d78ce3afc318404f23ea3240290bdd6d9c2e8e3806af4460b119ba69ac4e8104",
+      "after_sha256": "d78ce3afc318404f23ea3240290bdd6d9c2e8e3806af4460b119ba69ac4e8104"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx_FAILURE.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx_FAILURE.json",
+      "before_sha256": "7788de0c906ea928dde14d723297b92cd106bd3d644769074b599b0e51925056",
+      "after_sha256": "7788de0c906ea928dde14d723297b92cd106bd3d644769074b599b0e51925056"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan.json",
+      "before_sha256": "bdf1bb8a7bd21784e7ee6707ca4306c6080b54011233048ec8dac9ea4d0107a8",
+      "after_sha256": "bdf1bb8a7bd21784e7ee6707ca4306c6080b54011233048ec8dac9ea4d0107a8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx.json",
+      "before_sha256": "e030e6ca8fd1c31190996893e3071e0e573f38b8b94edc5ba7932c4d2e3619a7",
+      "after_sha256": "e030e6ca8fd1c31190996893e3071e0e573f38b8b94edc5ba7932c4d2e3619a7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_FAILURE.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_FAILURE.json",
+      "before_sha256": "1c29ab2178d521770c0c6011f6478e7d86d3b1003bd0765e45c4ed2499479a51",
+      "after_sha256": "1c29ab2178d521770c0c6011f6478e7d86d3b1003bd0765e45c4ed2499479a51"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.5.license.txt",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.5.license.txt",
+      "before_sha256": "720f6ca3843b2152fc9bfee90864a2d0645bc673c6436512f44d9afe22025a37",
+      "after_sha256": "720f6ca3843b2152fc9bfee90864a2d0645bc673c6436512f44d9afe22025a37"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/README.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/README.md",
+      "before_sha256": "9d847f02c010f00a3164ff92b0f94b6a5b63e1c790ec7387f3200307e04fb2e1",
+      "after_sha256": "9d847f02c010f00a3164ff92b0f94b6a5b63e1c790ec7387f3200307e04fb2e1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.1.license.txt",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.1.license.txt",
+      "before_sha256": "f63e6ebb9cfed1bab7cccf290905d807420f810092c4346f5441f7f1f82f4ce7",
+      "after_sha256": "f63e6ebb9cfed1bab7cccf290905d807420f810092c4346f5441f7f1f82f4ce7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.license.txt",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/ltx-video-2b-v0.9.license.txt",
+      "before_sha256": "dec004198b977478897006d2646aec31d8bcec1715cb25134e815922d5b04fe4",
+      "after_sha256": "dec004198b977478897006d2646aec31d8bcec1715cb25134e815922d5b04fe4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/.gitignore",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/.gitignore",
+      "before_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "after_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.license.txt.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.license.txt.metadata",
+      "before_sha256": "39bc3ba65d74129af11777b780c30656bd0fa43c46fba0ade107046405175391",
+      "after_sha256": "39bc3ba65d74129af11777b780c30656bd0fa43c46fba0ade107046405175391"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.1.license.txt.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.1.license.txt.metadata",
+      "before_sha256": "e18285ad2322e12410c1f4c489c959d18e27e1d1f73f34e645e52b28dc0c71f3",
+      "after_sha256": "e18285ad2322e12410c1f4c489c959d18e27e1d1f73f34e645e52b28dc0c71f3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.5.license.txt.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.5.license.txt.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.1.license.txt.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.1.license.txt.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.5.license.txt.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.5.license.txt.metadata",
+      "before_sha256": "f61f2f6b2036cf9f9ec26557f44648da1f6c3b37424415d260e63a62ba94690b",
+      "after_sha256": "f61f2f6b2036cf9f9ec26557f44648da1f6c3b37424415d260e63a62ba94690b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.license.txt.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/ltx-video-2b-v0.9.license.txt.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/README.md.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/README.md.metadata",
+      "before_sha256": "592a7bbf933e23fc4d99e6855e8fdb8a26a5d1d1cbda5777523ee4a2b783d4e0",
+      "after_sha256": "592a7bbf933e23fc4d99e6855e8fdb8a26a5d1d1cbda5777523ee4a2b783d4e0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/README.md.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/README.md.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/vae/config.json.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/vae/config.json.metadata",
+      "before_sha256": "80443f956c416c85b3e0eb97b8ea75579494991a9bcc413deab8de4c606146cd",
+      "after_sha256": "80443f956c416c85b3e0eb97b8ea75579494991a9bcc413deab8de4c606146cd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/vae/config.json.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/.cache/huggingface/download/vae/config.json.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/vae/config.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/ltx/vae/config.json",
+      "before_sha256": "e8f12ad5305b1508f6e456797d48ab8e9fdd091c686ccf814a293ee96ce89dbb",
+      "after_sha256": "e8f12ad5305b1508f6e456797d48ab8e9fdd091c686ccf814a293ee96ce89dbb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/LICENSE",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/LICENSE",
+      "before_sha256": "6ba8ea0dc1c464c9ab549b281be5d3afcab93c3308a6967d22240150d844c54d",
+      "after_sha256": "6ba8ea0dc1c464c9ab549b281be5d3afcab93c3308a6967d22240150d844c54d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/README.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/README.md",
+      "before_sha256": "bd577981e8f4e2adc08bbbb8fb61d42045875c40d33f0c2a536cd73c3c82d829",
+      "after_sha256": "bd577981e8f4e2adc08bbbb8fb61d42045875c40d33f0c2a536cd73c3c82d829"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/UPSTREAM.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/UPSTREAM.json",
+      "before_sha256": "ba2649490aa36e5abd258adf5d807e077ac53db6db6d5905929e96c74df38afd",
+      "after_sha256": "ba2649490aa36e5abd258adf5d807e077ac53db6db6d5905929e96c74df38afd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/.gitignore",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/.gitignore",
+      "before_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "after_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/LICENSE.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/LICENSE.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/LICENSE.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/LICENSE.metadata",
+      "before_sha256": "c4cdffc938af760f1d8557fe0a74bfb5da2bac27c2a4240dc2ed7629c45d3e19",
+      "after_sha256": "c4cdffc938af760f1d8557fe0a74bfb5da2bac27c2a4240dc2ed7629c45d3e19"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/README.md.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/README.md.metadata",
+      "before_sha256": "fa0a6b2cbe4a3609004e53fd08f80cf0374a4bd325e16361425ce4dd8fcf24b6",
+      "after_sha256": "fa0a6b2cbe4a3609004e53fd08f80cf0374a4bd325e16361425ce4dd8fcf24b6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/README.md.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan_upstream/.cache/huggingface/download/README.md.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/LICENSE",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/LICENSE",
+      "before_sha256": "f1702a540abe80caa3458a4eb539d8a138ffeab99d971d14a99083726814037e",
+      "after_sha256": "f1702a540abe80caa3458a4eb539d8a138ffeab99d971d14a99083726814037e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/README.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/README.md",
+      "before_sha256": "1aaf21163372ea61116aa76d29f549ab1da3a2c1d88e578865250947330c27c5",
+      "after_sha256": "1aaf21163372ea61116aa76d29f549ab1da3a2c1d88e578865250947330c27c5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/.gitignore",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/.gitignore",
+      "before_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "after_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/LICENSE.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/LICENSE.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/LICENSE.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/LICENSE.metadata",
+      "before_sha256": "a36e3e0f87431213e25bf42c22adac6ae5209963611618169dfc7257acdbcf2d",
+      "after_sha256": "a36e3e0f87431213e25bf42c22adac6ae5209963611618169dfc7257acdbcf2d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/README.md.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/README.md.metadata",
+      "before_sha256": "84df4706698914b9c0ec0e19b4b9a2edca1d83e8077519ba3393a7288f445dd3",
+      "after_sha256": "84df4706698914b9c0ec0e19b4b9a2edca1d83e8077519ba3393a7288f445dd3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/README.md.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/README.md.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/vae/config.json.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/vae/config.json.metadata",
+      "before_sha256": "ae3027a5902229a20e28f516f13ec4b62f7e211e4ddd5e8e16449ad3f8affb74",
+      "after_sha256": "ae3027a5902229a20e28f516f13ec4b62f7e211e4ddd5e8e16449ad3f8affb74"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/vae/config.json.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/.cache/huggingface/download/vae/config.json.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/vae/config.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/cogx/vae/config.json",
+      "before_sha256": "fe8805ed9e30af09fecf04f870a2f11391cea21ddf1446fe22ba220fa4538238",
+      "after_sha256": "fe8805ed9e30af09fecf04f870a2f11391cea21ddf1446fe22ba220fa4538238"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/README.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/README.md",
+      "before_sha256": "43f1675cc6805e3f901f51af31b91ac0fc04cf399560d739892ab4bbaf4cbdd5",
+      "after_sha256": "43f1675cc6805e3f901f51af31b91ac0fc04cf399560d739892ab4bbaf4cbdd5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/.gitignore",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/.gitignore",
+      "before_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+      "after_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/README.md.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/README.md.metadata",
+      "before_sha256": "500fc2f85bfb334585f1ccae1c77521e4bc81bec6fc728e5250a9c57a0792c8c",
+      "after_sha256": "500fc2f85bfb334585f1ccae1c77521e4bc81bec6fc728e5250a9c57a0792c8c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/README.md.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/README.md.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/vae/config.json.metadata",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/vae/config.json.metadata",
+      "before_sha256": "455257f7e1688c55c6495717e626dacc677501932fcfde323403089eef5c7ad3",
+      "after_sha256": "455257f7e1688c55c6495717e626dacc677501932fcfde323403089eef5c7ad3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/vae/config.json.lock",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/.cache/huggingface/download/vae/config.json.lock",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/vae/config.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/P1_WAN_NATIVE/vae_resource_audit/hunyuan/vae/config.json",
+      "before_sha256": "8dd1ef5ce49d2a56cdb5ea4c6553244320cd7185918463578c4c08a31f55e50a",
+      "after_sha256": "8dd1ef5ce49d2a56cdb5ea4c6553244320cd7185918463578c4c08a31f55e50a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/data_readiness/REPORT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/data_readiness/REPORT.md",
+      "before_sha256": "b36e3403655ac277c4261c50a96d9794336e6111775b9b66ebb31948b26d1242",
+      "after_sha256": "b36e3403655ac277c4261c50a96d9794336e6111775b9b66ebb31948b26d1242"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/SUMMARY.json",
+      "before_sha256": "a7b92b26da1559da5cc8480589bce653f573693747c46560a929d0fccdbb0735",
+      "after_sha256": "a7b92b26da1559da5cc8480589bce653f573693747c46560a929d0fccdbb0735"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/run.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/run.py",
+      "before_sha256": "ee58e519e4e6872a933d6b8ac0585e9c2df96f56b7f2a13dfc493d47eae679de",
+      "after_sha256": "ee58e519e4e6872a933d6b8ac0585e9c2df96f56b7f2a13dfc493d47eae679de"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/REPORT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/REPORT.md",
+      "before_sha256": "5a9738f246d273ef922717ac13b5764b17f4e3e384161b2c08c97775743ba8a3",
+      "after_sha256": "5a9738f246d273ef922717ac13b5764b17f4e3e384161b2c08c97775743ba8a3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/dispatch.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/dispatch.py",
+      "before_sha256": "e9bb66009f5e5b468402febf63465e61b76a627ba28d994ebc7605457c790fdb",
+      "after_sha256": "e9bb66009f5e5b468402febf63465e61b76a627ba28d994ebc7605457c790fdb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/summarize.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/summarize.py",
+      "before_sha256": "b80c4c5a8dd758f3b0c55ab51b3f767f5d53fb8f648b2b859f3145a913e1053a",
+      "after_sha256": "b80c4c5a8dd758f3b0c55ab51b3f767f5d53fb8f648b2b859f3145a913e1053a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/POSITIVE_CONTROL.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/POSITIVE_CONTROL.json",
+      "before_sha256": "0de5347f05d2c0522c031370b3bc025b66ed3875bc213aa3872ccbc1ddea8dda",
+      "after_sha256": "0de5347f05d2c0522c031370b3bc025b66ed3875bc213aa3872ccbc1ddea8dda"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/positive_control.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/positive_control.py",
+      "before_sha256": "18d32ae69eb5a6499031b61a9059b53cdd0b5e22c010d7f29a63d5e64d88e0ad",
+      "after_sha256": "18d32ae69eb5a6499031b61a9059b53cdd0b5e22c010d7f29a63d5e64d88e0ad"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/P5_ACTUAL_AUDIT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/P5_ACTUAL_AUDIT.json",
+      "before_sha256": "8f16b9c158e9237ac10cf57df02026e44132241bccdc0b83d9cb398a74d2c12c",
+      "after_sha256": "8f16b9c158e9237ac10cf57df02026e44132241bccdc0b83d9cb398a74d2c12c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/STATUS.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/STATUS.json",
+      "before_sha256": "dce1dea5c5181b3cddcd15f02f60f1aac951869117ca614baefcaf7b54fce3ef",
+      "after_sha256": "dce1dea5c5181b3cddcd15f02f60f1aac951869117ca614baefcaf7b54fce3ef"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p5_readouts/PROTOCOL.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p5_readouts/PROTOCOL.md",
+      "before_sha256": "dc31f8a5730ad710fe2b4b966971ac96303626975c3033003873c59f663d5c9e",
+      "after_sha256": "dc31f8a5730ad710fe2b4b966971ac96303626975c3033003873c59f663d5c9e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/CHECK_SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/CHECK_SUMMARY.json",
+      "before_sha256": "359dae6b106fcfb4ced3f8f1d0269eb52ceef74b54c8d645274203533ea11b25",
+      "after_sha256": "359dae6b106fcfb4ced3f8f1d0269eb52ceef74b54c8d645274203533ea11b25"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_baseline.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_baseline.py",
+      "before_sha256": "a8247ebc375f5fcd278ff60b10817981d48dddb3ff7695015ea60dd0e1af0701",
+      "after_sha256": "a8247ebc375f5fcd278ff60b10817981d48dddb3ff7695015ea60dd0e1af0701"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/score_p2_and_readout.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/score_p2_and_readout.py",
+      "before_sha256": "eb62c97f90a20e2480f0c86d0fbe1285bd4bf27a2a93422c68284e61d6501ade",
+      "after_sha256": "eb62c97f90a20e2480f0c86d0fbe1285bd4bf27a2a93422c68284e61d6501ade"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/p1_readout_rows.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/p1_readout_rows.json",
+      "before_sha256": "2a14ea28ceec121d39527c14aedc0aa6314611b4d7a00d370fe67d9a8731a370",
+      "after_sha256": "2a14ea28ceec121d39527c14aedc0aa6314611b4d7a00d370fe67d9a8731a370"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/raw_vript_scores.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/raw_vript_scores.jsonl",
+      "before_sha256": "dbac511957bfeb52c87e728829c6ac9a754d507c7f32f907e87b58b326a43216",
+      "after_sha256": "dbac511957bfeb52c87e728829c6ac9a754d507c7f32f907e87b58b326a43216"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/CHECK.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/CHECK.md",
+      "before_sha256": "7818fdcac1e80c0d9b38a570aaf77a852934b4b6aa51ff55ec4d61553bcf1a9a",
+      "after_sha256": "7818fdcac1e80c0d9b38a570aaf77a852934b4b6aa51ff55ec4d61553bcf1a9a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/score_raw_vript.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/score_raw_vript.py",
+      "before_sha256": "37fc2ad9b5a9d089ff25a14e0c5b27dec15557928c1b1ed1e96eed6f967c983b",
+      "after_sha256": "37fc2ad9b5a9d089ff25a14e0c5b27dec15557928c1b1ed1e96eed6f967c983b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_summary.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_summary.json",
+      "before_sha256": "92033ef6d3d83c5bce5b43beeafe45ef65be9578823ecfbae48dced33d633674",
+      "after_sha256": "92033ef6d3d83c5bce5b43beeafe45ef65be9578823ecfbae48dced33d633674"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_rows.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/p2_scalar_rows.json",
+      "before_sha256": "f82fb7e39300e38afa6a93343712b793961b05153e758a2495a2f70ea392d5b7",
+      "after_sha256": "f82fb7e39300e38afa6a93343712b793961b05153e758a2495a2f70ea392d5b7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/p2_cadet_scores.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/p2_cadet_scores.jsonl",
+      "before_sha256": "2fe8aa9402855a69c8b6648293f8b54fa0694da99d50a214f69a08aaa84c1016",
+      "after_sha256": "2fe8aa9402855a69c8b6648293f8b54fa0694da99d50a214f69a08aaa84c1016"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/check_20261127/analyze.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/check_20261127/analyze.py",
+      "before_sha256": "9e17a27b30575d79a334252c9dae35ba56de30d06b923f5689b80165fbc116ac",
+      "after_sha256": "9e17a27b30575d79a334252c9dae35ba56de30d06b923f5689b80165fbc116ac"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/codec_pulse_out/result.txt",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/codec_pulse_out/result.txt",
+      "before_sha256": "0bd5f1284fe83817a915d10c200a77875efb5221e3d5dbddabec22427faa5a2a",
+      "after_sha256": "0bd5f1284fe83817a915d10c200a77875efb5221e3d5dbddabec22427faa5a2a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P7_WINDOW_SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P7_WINDOW_SUMMARY.json",
+      "before_sha256": "3a6bcfd96753e085bae56434b6dcc89517c70e75179b62ded73111a28a8774c3",
+      "after_sha256": "3a6bcfd96753e085bae56434b6dcc89517c70e75179b62ded73111a28a8774c3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P2_A001_S03_RECEIPT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P2_A001_S03_RECEIPT.json",
+      "before_sha256": "0c9d103a2b213bc136a2cd2a252e4070dfc84f14a6fbeeb0335a41416d7902b3",
+      "after_sha256": "0c9d103a2b213bc136a2cd2a252e4070dfc84f14a6fbeeb0335a41416d7902b3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/prepare_p2.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/prepare_p2.py",
+      "before_sha256": "8663ef0c5dc357e3aedaf3f5df4f266fd0228ca93a89f6f7b6badd1c5fc85059",
+      "after_sha256": "8663ef0c5dc357e3aedaf3f5df4f266fd0228ca93a89f6f7b6badd1c5fc85059"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/prepare_pairs.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/prepare_pairs.py",
+      "before_sha256": "af5c2a5891dac590e4fae740fe572dccee26b044fed27994366a280acb60f5f4",
+      "after_sha256": "af5c2a5891dac590e4fae740fe572dccee26b044fed27994366a280acb60f5f4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/SUMMARY.json",
+      "before_sha256": "1b52eea6f3b2d99445aafe34f4a93749ba0dbcc6cd08faa3c584aeb1e0689f9c",
+      "after_sha256": "1b52eea6f3b2d99445aafe34f4a93749ba0dbcc6cd08faa3c584aeb1e0689f9c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P2_PREPROCESS_RECEIPT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P2_PREPROCESS_RECEIPT.json",
+      "before_sha256": "64d6e9e0a28919055e752bd64702210e8308f2f37b12d3f40e5ed4fb0dac14c2",
+      "after_sha256": "64d6e9e0a28919055e752bd64702210e8308f2f37b12d3f40e5ed4fb0dac14c2"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/COMPLETION_RECEIPT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/COMPLETION_RECEIPT.json",
+      "before_sha256": "1bccf07b6dd2616b93b00bb26b72f4fa3d983ae260a7fa2a49b92ae7f69701de",
+      "after_sha256": "1bccf07b6dd2616b93b00bb26b72f4fa3d983ae260a7fa2a49b92ae7f69701de"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p2_summarize.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p2_summarize.py",
+      "before_sha256": "8af4893681c91b260e9744eab9446fb6f4f22e06440e8009ff791ad1cdee503e",
+      "after_sha256": "8af4893681c91b260e9744eab9446fb6f4f22e06440e8009ff791ad1cdee503e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/predictions.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/predictions.jsonl",
+      "before_sha256": "79fd75183fdd1db859446d31ae52be8f48722dc99a02f2c7cb4200921b56d459",
+      "after_sha256": "79fd75183fdd1db859446d31ae52be8f48722dc99a02f2c7cb4200921b56d459"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/GENERATION_AUDIT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/GENERATION_AUDIT.json",
+      "before_sha256": "cccd65da7533577bd72590884e86d436f48bdfb48b3bba751d6fe4e9b74299c9",
+      "after_sha256": "cccd65da7533577bd72590884e86d436f48bdfb48b3bba751d6fe4e9b74299c9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/REPORT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/REPORT.md",
+      "before_sha256": "7e61fc647c00cd82d04668e131a682b255bf1e0eb4a2bacf1e894841a2f2ae37",
+      "after_sha256": "7e61fc647c00cd82d04668e131a682b255bf1e0eb4a2bacf1e894841a2f2ae37"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/SPACE_PROJECTION.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/SPACE_PROJECTION.json",
+      "before_sha256": "3db1ae8180f73ce9cf8707af8a2e49bdb9fa9da334acdff6a691fc76c1a9a4a6",
+      "after_sha256": "3db1ae8180f73ce9cf8707af8a2e49bdb9fa9da334acdff6a691fc76c1a9a4a6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/CROSS_STRENGTH_V_RECEIPT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/CROSS_STRENGTH_V_RECEIPT.json",
+      "before_sha256": "6a15a634ed3ae80c9573a21b42428cb917b452aa9225aca7ee8579915a99b2df",
+      "after_sha256": "6a15a634ed3ae80c9573a21b42428cb917b452aa9225aca7ee8579915a99b2df"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/predict.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/predict.py",
+      "before_sha256": "2ac9414c23943fc8c2873fc3c807763386c586708bd82c6c8d62e9c86901a309",
+      "after_sha256": "2ac9414c23943fc8c2873fc3c807763386c586708bd82c6c8d62e9c86901a309"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/summarize.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/summarize.py",
+      "before_sha256": "6326e30ad4bb0df8c463b847946556d7d4ae558b5d3bccf86d336d527b140a54",
+      "after_sha256": "6326e30ad4bb0df8c463b847946556d7d4ae558b5d3bccf86d336d527b140a54"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p7.jsonl",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p7.jsonl",
+      "before_sha256": "278a029f485494347ae2c2b0e147bbcb5480a8864d999e2b6f18e0b66a7e13ef",
+      "after_sha256": "278a029f485494347ae2c2b0e147bbcb5480a8864d999e2b6f18e0b66a7e13ef"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P2_READOUT_SUMMARY.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P2_READOUT_SUMMARY.json",
+      "before_sha256": "0621b888671313c882142e7907cc572458e89c86e00a86c8ffe4d9da8a496d6e",
+      "after_sha256": "0621b888671313c882142e7907cc572458e89c86e00a86c8ffe4d9da8a496d6e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/BASELINE_SUMMARY_SNAPSHOT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/BASELINE_SUMMARY_SNAPSHOT.json",
+      "before_sha256": "c6f8a28855e4b25fc3f39ba825740a0bf62295b0978e454d3712f295b979afc5",
+      "after_sha256": "c6f8a28855e4b25fc3f39ba825740a0bf62295b0978e454d3712f295b979afc5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/CORE_PARTIAL_SNAPSHOT.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/CORE_PARTIAL_SNAPSHOT.json",
+      "before_sha256": "d3492b03341f8c5206db6f8f59b6bd5e42329bc65d0c0b654f91c9284eb7c12f",
+      "after_sha256": "d3492b03341f8c5206db6f8f59b6bd5e42329bc65d0c0b654f91c9284eb7c12f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P3_P7_CONTRACT.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P3_P7_CONTRACT.md",
+      "before_sha256": "81b1c54066643ce5902675b87d368ae6002ecca9db4c9d09f90366d0e7b23a2a",
+      "after_sha256": "81b1c54066643ce5902675b87d368ae6002ecca9db4c9d09f90366d0e7b23a2a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p2_batch.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p2_batch.py",
+      "before_sha256": "ec2d73f3d5c52077aecd3a7914c6be6de6f17fa9a8d4428fe85cc1d232870b00",
+      "after_sha256": "ec2d73f3d5c52077aecd3a7914c6be6de6f17fa9a8d4428fe85cc1d232870b00"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P2_READOUT_PROTOCOL.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P2_READOUT_PROTOCOL.md",
+      "before_sha256": "906a204fbda550d29fdd40b792e44ff66ce6097739130161d320f899439aceb6",
+      "after_sha256": "906a204fbda550d29fdd40b792e44ff66ce6097739130161d320f899439aceb6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p2_features.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p2_features.py",
+      "before_sha256": "62e913d80da59f077dcc469567a2db12e23b460df37d611c02a5869a427ca8c2",
+      "after_sha256": "62e913d80da59f077dcc469567a2db12e23b460df37d611c02a5869a427ca8c2"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/tests_complete.log",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/tests_complete.log",
+      "before_sha256": "2d7fe5cb77e7a569280bd69bd57140eff4831af320c0328285c0a9999f90e4e7",
+      "after_sha256": "2d7fe5cb77e7a569280bd69bd57140eff4831af320c0328285c0a9999f90e4e7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/predict_external.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/predict_external.py",
+      "before_sha256": "2f78abda8c7b7b44d09344aac6e3054a6c283834fd05be75a7bd9c555f155d94",
+      "after_sha256": "2f78abda8c7b7b44d09344aac6e3054a6c283834fd05be75a7bd9c555f155d94"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p2_readouts.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p2_readouts.py",
+      "before_sha256": "62b6db4e33540190344f09cd0b630ed978a2cf4f741c745197cd58d284689b2b",
+      "after_sha256": "62b6db4e33540190344f09cd0b630ed978a2cf4f741c745197cd58d284689b2b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/P7_INDEPENDENT_REVIEW.md",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/P7_INDEPENDENT_REVIEW.md",
+      "before_sha256": "359a46329249915d4baacdfa1f6f818d072b1468d1378cb0c16af77369ee1ece",
+      "after_sha256": "359a46329249915d4baacdfa1f6f818d072b1468d1378cb0c16af77369ee1ece"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p7.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p7.py",
+      "before_sha256": "9b48c064811914827c5acead60ae954d0049275c1638379e3aeded31c6eedca6",
+      "after_sha256": "9b48c064811914827c5acead60ae954d0049275c1638379e3aeded31c6eedca6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/prepare.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/prepare.py",
+      "before_sha256": "5e410fc29bcf25f35921dddbb8c6555fc91f0b11478e8b918acc0e829258146f",
+      "after_sha256": "5e410fc29bcf25f35921dddbb8c6555fc91f0b11478e8b918acc0e829258146f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/summarize_p7.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/summarize_p7.py",
+      "before_sha256": "2deeab4e8c8551497c975269b70a60436d685cf9b5dfe6e9c3f1e24d8f805475",
+      "after_sha256": "2deeab4e8c8551497c975269b70a60436d685cf9b5dfe6e9c3f1e24d8f805475"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/p2_audit.py",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/p2_audit.py",
+      "before_sha256": "77ff2227d5478d4f85cb60c349e9caa40a7365ab16e02d1bc1c7ba92c9f31044",
+      "after_sha256": "77ff2227d5478d4f85cb60c349e9caa40a7365ab16e02d1bc1c7ba92c9f31044"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p3_p7/selection24.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p3_p7/selection24.json",
+      "before_sha256": "d666d24fc078d238590a849c672b773f29eceb2fb1d9b2210543aaab7d21161d",
+      "after_sha256": "d666d24fc078d238590a849c672b773f29eceb2fb1d9b2210543aaab7d21161d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/commit.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/commit.json",
+      "before_sha256": "2387dcf20a9204e03017732ff74cb06129eef1d14c37d5c669b86b301a4a4909",
+      "after_sha256": "2387dcf20a9204e03017732ff74cb06129eef1d14c37d5c669b86b301a4a4909"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/paper.html",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/paper.html",
+      "before_sha256": "6b04ba4120a24c64f5631ccfc1f9a4ebd27249ef0782a7be9299609435a4cc2b",
+      "after_sha256": "6b04ba4120a24c64f5631ccfc1f9a4ebd27249ef0782a7be9299609435a4cc2b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/SHA256SUMS",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/SHA256SUMS",
+      "before_sha256": "665bf0cc394fbfdb7b641cb65b04aa79b80152e7e5f934f6868c605b3b8300bf",
+      "after_sha256": "665bf0cc394fbfdb7b641cb65b04aa79b80152e7e5f934f6868c605b3b8300bf"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/code.zip",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/code.zip",
+      "before_sha256": "602ed6f3d117f1a3ce254b7550f428068aa49995643fc7a8796a9f60e20ce3cd",
+      "after_sha256": "602ed6f3d117f1a3ce254b7550f428068aa49995643fc7a8796a9f60e20ce3cd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/fixed_commit_code.zip",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/fixed_commit_code.zip",
+      "before_sha256": "2da0dea54cec27fe211e19d1b7882c543b680c72aabee0e6d6e3227145df13f7",
+      "after_sha256": "2da0dea54cec27fe211e19d1b7882c543b680c72aabee0e6d6e3227145df13f7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-015-idea-pilots-20261124/p0_sources/FIXED_TREE_CHECK.json",
+      "new": "research/archive/records/R-015-idea-pilots-20261124/p0_sources/FIXED_TREE_CHECK.json",
+      "before_sha256": "ffdbad57c22f86eeb11333a15442d6b8a5ecb62db79699616a7f58e9e8002940",
+      "after_sha256": "ffdbad57c22f86eeb11333a15442d6b8a5ecb62db79699616a7f58e9e8002940"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-011-consolidation-20261120/REPORT.md",
+      "new": "research/archive/records/R-011-consolidation-20261120/REPORT.md",
+      "before_sha256": "a6df3eabdb4fee0b05e023140c41ad6fcb393541696e967a40ac0e545c7c43ad",
+      "after_sha256": "a6df3eabdb4fee0b05e023140c41ad6fcb393541696e967a40ac0e545c7c43ad"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/vript_candidate_table.csv",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/vript_candidate_table.csv",
+      "before_sha256": "a7914060a98db2dddb80dbf337576e30af2041ec779a8a489a03e5bac6612cf9",
+      "after_sha256": "a7914060a98db2dddb80dbf337576e30af2041ec779a8a489a03e5bac6612cf9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/REPORT.md",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/REPORT.md",
+      "before_sha256": "bdaa222ec41581e57a39904d4ed25e8be8c71014bc3bd1047746077259c436b8",
+      "after_sha256": "bdaa222ec41581e57a39904d4ed25e8be8c71014bc3bd1047746077259c436b8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_28.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_28.json",
+      "before_sha256": "45247c23910e61cb0d065c79f56d4ce8df04ee392acb3784de6388637232abab",
+      "after_sha256": "45247c23910e61cb0d065c79f56d4ce8df04ee392acb3784de6388637232abab"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/openvid_shared_source.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/openvid_shared_source.json",
+      "before_sha256": "c759a146b43ef67f4c71acad3ebb321467ca57e14bc55ee813abf52ccb769d85",
+      "after_sha256": "c759a146b43ef67f4c71acad3ebb321467ca57e14bc55ee813abf52ccb769d85"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/media_receipts.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/media_receipts.json",
+      "before_sha256": "f5601fc6574afb6b581ddc472908d7eb7814e0724d18600980f8644c96ebc8ef",
+      "after_sha256": "f5601fc6574afb6b581ddc472908d7eb7814e0724d18600980f8644c96ebc8ef"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_29.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_29.json",
+      "before_sha256": "558c0612cf78d7485176365750ba37e4205d498c013a2cafae32105a11c8fdd4",
+      "after_sha256": "558c0612cf78d7485176365750ba37e4205d498c013a2cafae32105a11c8fdd4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_25-27.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/media_receipts_replacements_25-27.json",
+      "before_sha256": "dc80956681335a18c0e9a0ad37147900a8d49f9aab6f192a7e621f0a4a7ae9bd",
+      "after_sha256": "dc80956681335a18c0e9a0ad37147900a8d49f9aab6f192a7e621f0a4a7ae9bd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/HANDOFF_G2_PREP.md",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/HANDOFF_G2_PREP.md",
+      "before_sha256": "a7458f66aea385b10bddf51742a6c65e44273e8f9025df814b8419b219d94ef5",
+      "after_sha256": "a7458f66aea385b10bddf51742a6c65e44273e8f9025df814b8419b219d94ef5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/select_anchors.py",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/select_anchors.py",
+      "before_sha256": "635a2e31b9b943afb29417a509ca37836c132f5182de2f1a97afecdb56ba0e09",
+      "after_sha256": "635a2e31b9b943afb29417a509ca37836c132f5182de2f1a97afecdb56ba0e09"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/verify_anchors.py",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/verify_anchors.py",
+      "before_sha256": "6502ecee993caa67c8ad5909409d0d68c242b0953b0d47914ce68fcee7e9f1e8",
+      "after_sha256": "6502ecee993caa67c8ad5909409d0d68c242b0953b0d47914ce68fcee7e9f1e8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/anchors.csv",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/anchors.csv",
+      "before_sha256": "7ec06a1d6aced0ff3f27c49a1245e63ab7167a840829ac89419d2d5f20c985a4",
+      "after_sha256": "7ec06a1d6aced0ff3f27c49a1245e63ab7167a840829ac89419d2d5f20c985a4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md",
+      "before_sha256": "8a011d6afad67649ff310a05040549f7cb3fbe6078929d55c288a746f9d86f7f",
+      "after_sha256": "8a011d6afad67649ff310a05040549f7cb3fbe6078929d55c288a746f9d86f7f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/SHA256SUMS",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/SHA256SUMS",
+      "before_sha256": "ea5cf6a8baf29b022e6cb5a893f1247841992a0606c119da0653741a9d433c25",
+      "after_sha256": "ea5cf6a8baf29b022e6cb5a893f1247841992a0606c119da0653741a9d433c25"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/selection_summary.json",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/selection_summary.json",
+      "before_sha256": "e5530f4049f30e2aad055df518b6eee486becf441d3ffbff62d5f1c998dc5db1",
+      "after_sha256": "e5530f4049f30e2aad055df518b6eee486becf441d3ffbff62d5f1c998dc5db1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/20_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/20_mid.jpg",
+      "before_sha256": "7233bf14576208c3e5ff818ce4188e4cbb4d09ab255102d266527a160c815c14",
+      "after_sha256": "7233bf14576208c3e5ff818ce4188e4cbb4d09ab255102d266527a160c815c14"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/16_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/16_mid.jpg",
+      "before_sha256": "409cbef6ec7e3c958747432e2e6b7bcea11b5f0fec037aceb643674935a0a395",
+      "after_sha256": "409cbef6ec7e3c958747432e2e6b7bcea11b5f0fec037aceb643674935a0a395"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/06_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/06_mid.jpg",
+      "before_sha256": "fd0fed26192cff5bcd7b5e27ffd7ca5d1614e9f1c763cc3c5eb7e1c7d05bcb28",
+      "after_sha256": "fd0fed26192cff5bcd7b5e27ffd7ca5d1614e9f1c763cc3c5eb7e1c7d05bcb28"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/29_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/29_mid.jpg",
+      "before_sha256": "55aa571e20aea768f848bf91a396772ddd5ebf57c9df61146fdffe3f8c436db9",
+      "after_sha256": "55aa571e20aea768f848bf91a396772ddd5ebf57c9df61146fdffe3f8c436db9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/07_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/07_mid.jpg",
+      "before_sha256": "6e8e9efffa7d59f409f788b33d5381223c32d8e276e6eb159761113bb3f2151f",
+      "after_sha256": "6e8e9efffa7d59f409f788b33d5381223c32d8e276e6eb159761113bb3f2151f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/17_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/17_mid.jpg",
+      "before_sha256": "b52152f4b4ad99d52ff52c810f91ad8ff62930c08247743de456d9a9fdeb9c44",
+      "after_sha256": "b52152f4b4ad99d52ff52c810f91ad8ff62930c08247743de456d9a9fdeb9c44"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/28_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/28_mid.jpg",
+      "before_sha256": "694c887c2cd76c0b863c58bd39bcfd75b1f841f62c7b3cf537a6a30389f7f25a",
+      "after_sha256": "694c887c2cd76c0b863c58bd39bcfd75b1f841f62c7b3cf537a6a30389f7f25a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/21_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/21_mid.jpg",
+      "before_sha256": "9e35a40079b1225e776645582ca371bdf0a9d03f541e5d4642e5e6776f18501c",
+      "after_sha256": "9e35a40079b1225e776645582ca371bdf0a9d03f541e5d4642e5e6776f18501c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/15_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/15_mid.jpg",
+      "before_sha256": "4521b29c23c0d563ffde7412eac041a4c4490c7c99adcafb0a4f4c3377e194c7",
+      "after_sha256": "4521b29c23c0d563ffde7412eac041a4c4490c7c99adcafb0a4f4c3377e194c7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/05_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/05_mid.jpg",
+      "before_sha256": "1b0ada161921c741ba3f0ec4a82ea1b1bbcd487e4c28b9a4fe0edc1584289eb5",
+      "after_sha256": "1b0ada161921c741ba3f0ec4a82ea1b1bbcd487e4c28b9a4fe0edc1584289eb5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/23_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/23_mid.jpg",
+      "before_sha256": "fa6f7eb58c97db7dceca7ddec86c9e6dd36453b2c79b479aa039fd7d9f412fed",
+      "after_sha256": "fa6f7eb58c97db7dceca7ddec86c9e6dd36453b2c79b479aa039fd7d9f412fed"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/22_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/22_mid.jpg",
+      "before_sha256": "0b161f48e4c460ba2578115a2771d09577c963395c08b96a090365ddc9172319",
+      "after_sha256": "0b161f48e4c460ba2578115a2771d09577c963395c08b96a090365ddc9172319"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/04_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/04_mid.jpg",
+      "before_sha256": "3ca30bc60113cfedce04813e043c174feef20d2bd66bf07838efb7db07007f9f",
+      "after_sha256": "3ca30bc60113cfedce04813e043c174feef20d2bd66bf07838efb7db07007f9f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/14_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/14_mid.jpg",
+      "before_sha256": "71caaa6363cc3545bdb5dc8bdfe2356a4b85e290c46cc5ba940e81199b532f92",
+      "after_sha256": "71caaa6363cc3545bdb5dc8bdfe2356a4b85e290c46cc5ba940e81199b532f92"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/11_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/11_mid.jpg",
+      "before_sha256": "f7a51f681d02dfe547e464b34fe079ebaf82c78fe2d80d10d92dcd19edadb2b1",
+      "after_sha256": "f7a51f681d02dfe547e464b34fe079ebaf82c78fe2d80d10d92dcd19edadb2b1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/01_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/01_mid.jpg",
+      "before_sha256": "adc8a2c2856f902327fd6526ff7b7b0f39ea0785c0caf531caa9b360deb93a6f",
+      "after_sha256": "adc8a2c2856f902327fd6526ff7b7b0f39ea0785c0caf531caa9b360deb93a6f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/27_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/27_mid.jpg",
+      "before_sha256": "ca07fbc6cf1df54508403a480d5241d274791f47f30abbe1db56922ed3a186da",
+      "after_sha256": "ca07fbc6cf1df54508403a480d5241d274791f47f30abbe1db56922ed3a186da"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/08_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/08_mid.jpg",
+      "before_sha256": "ea4cbbdeed9f705147c4a693b207b2fe4c0d78b670b538be7541c9b40e1f295d",
+      "after_sha256": "ea4cbbdeed9f705147c4a693b207b2fe4c0d78b670b538be7541c9b40e1f295d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/18_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/18_mid.jpg",
+      "before_sha256": "8aa66e0f1a5c632d61c6b3d41f5f3b6d1f4def141cc6ca6afa1cafad854c296c",
+      "after_sha256": "8aa66e0f1a5c632d61c6b3d41f5f3b6d1f4def141cc6ca6afa1cafad854c296c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/26_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/26_mid.jpg",
+      "before_sha256": "8348174dc87d1bc7534db89e11cd596052295dd142b05d348581ca132296f526",
+      "after_sha256": "8348174dc87d1bc7534db89e11cd596052295dd142b05d348581ca132296f526"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/19_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/19_mid.jpg",
+      "before_sha256": "437d8b717a9bc56ec350a74529567cf4479427716597655df2d201de5e4b856d",
+      "after_sha256": "437d8b717a9bc56ec350a74529567cf4479427716597655df2d201de5e4b856d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/09_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/09_mid.jpg",
+      "before_sha256": "2596c95031da758df94e9300e8d7749843f574bdeb3c921147d8ecea0c9314e0",
+      "after_sha256": "2596c95031da758df94e9300e8d7749843f574bdeb3c921147d8ecea0c9314e0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/10_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/10_mid.jpg",
+      "before_sha256": "8ed74c472461cf5de8a4b56cbaf1bc0b615d55f3498e89d8aed483b02758452c",
+      "after_sha256": "8ed74c472461cf5de8a4b56cbaf1bc0b615d55f3498e89d8aed483b02758452c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/24_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/24_mid.jpg",
+      "before_sha256": "4223e0440206cf4fcf67e813aedd0fb246a0b844e757055f00551d1113d0bea8",
+      "after_sha256": "4223e0440206cf4fcf67e813aedd0fb246a0b844e757055f00551d1113d0bea8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/12_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/12_mid.jpg",
+      "before_sha256": "f6f681e125659777af417f4e0b791907e3a780b1c2d8a0dcc742f08906246a1c",
+      "after_sha256": "f6f681e125659777af417f4e0b791907e3a780b1c2d8a0dcc742f08906246a1c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/02_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/02_mid.jpg",
+      "before_sha256": "12148866b85dbda7afbaa139fe8e99908fdd093b6b87f74358656686130a7892",
+      "after_sha256": "12148866b85dbda7afbaa139fe8e99908fdd093b6b87f74358656686130a7892"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/03_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/03_mid.jpg",
+      "before_sha256": "9505f36b9e65718d5eeeba481ac3962eb702254807b87a92abfe8f871f8e41df",
+      "after_sha256": "9505f36b9e65718d5eeeba481ac3962eb702254807b87a92abfe8f871f8e41df"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/13_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/13_mid.jpg",
+      "before_sha256": "335e5e03feafa498a7a8d670ac214d2b5f76f051724c6e3f6932a0983b80341d",
+      "after_sha256": "335e5e03feafa498a7a8d670ac214d2b5f76f051724c6e3f6932a0983b80341d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-012-g1-anchor-lock-20261121/frames/25_mid.jpg",
+      "new": "research/archive/records/R-012-g1-anchor-lock-20261121/frames/25_mid.jpg",
+      "before_sha256": "d70ee67a466eed80ea4afef25683046594e1e73c46d40c1dcf134215fd1dd60f",
+      "after_sha256": "d70ee67a466eed80ea4afef25683046594e1e73c46d40c1dcf134215fd1dd60f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-013-snn-prior-art-20261122/SOURCE.json",
+      "new": "research/archive/records/R-013-snn-prior-art-20261122/SOURCE.json",
+      "before_sha256": "c797a0959915295729e4257e16b7ed99087072c8c00d7d393008fa769b9770b5",
+      "after_sha256": "c797a0959915295729e4257e16b7ed99087072c8c00d7d393008fa769b9770b5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-013-snn-prior-art-20261122/REPORT.md",
+      "new": "research/archive/records/R-013-snn-prior-art-20261122/REPORT.md",
+      "before_sha256": "f65e92aa1ec3b052ca469f46eebeb5243f22e86b182fc02f3c6341c6d1775478",
+      "after_sha256": "f65e92aa1ec3b052ca469f46eebeb5243f22e86b182fc02f3c6341c6d1775478"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-010-generators-and-workflows-20261027/REPORT.md",
+      "new": "research/archive/records/R-010-generators-and-workflows-20261027/REPORT.md",
+      "before_sha256": "1248dd344be5e521aa338e16ea969bcd1118f975f294191b980501d083de9cb2",
+      "after_sha256": "1248dd344be5e521aa338e16ea969bcd1118f975f294191b980501d083de9cb2"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-006-probe-interpretation-20261026/remote_checks.json",
+      "new": "research/archive/records/R-006-probe-interpretation-20261026/remote_checks.json",
+      "before_sha256": "7889fc69b113d636e44af237c4c21fecffcee91e7bf19399257a0ff0be0d153b",
+      "after_sha256": "7889fc69b113d636e44af237c4c21fecffcee91e7bf19399257a0ff0be0d153b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-006-probe-interpretation-20261026/REPORT.md",
+      "new": "research/archive/records/R-006-probe-interpretation-20261026/REPORT.md",
+      "before_sha256": "1c267661974e5855c909a6ef019c35445d89c8829848bd77500373398ea7cd4a",
+      "after_sha256": "1c267661974e5855c909a6ef019c35445d89c8829848bd77500373398ea7cd4a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-006-probe-interpretation-20261026/SHA256SUMS",
+      "new": "research/archive/records/R-006-probe-interpretation-20261026/SHA256SUMS",
+      "before_sha256": "c3d89bc3c4cb415d0c0cd93b60404b1daccd5679c5ef72bcf24957a517d81eb0",
+      "after_sha256": "c3d89bc3c4cb415d0c0cd93b60404b1daccd5679c5ef72bcf24957a517d81eb0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-006-probe-interpretation-20261026/INPUT_HASHES.json",
+      "new": "research/archive/records/R-006-probe-interpretation-20261026/INPUT_HASHES.json",
+      "before_sha256": "aa878f924b1a7e58873fa83922f7b94d7757356ab7c738976ae6cf6e188f5edb",
+      "after_sha256": "aa878f924b1a7e58873fa83922f7b94d7757356ab7c738976ae6cf6e188f5edb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-008-detector-inventory-20261027/REPORT.md",
+      "new": "research/archive/records/R-008-detector-inventory-20261027/REPORT.md",
+      "before_sha256": "8ce08f94909517ac809febb7c40cce5bd174742e105b24a3f64eccc07a376ecd",
+      "after_sha256": "8ce08f94909517ac809febb7c40cce5bd174742e105b24a3f64eccc07a376ecd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026/variants.csv",
+      "new": "research/archive/records/R-005-anchor-audit-20261026/variants.csv",
+      "before_sha256": "ff92e7b8cf52a08eba2ba96d1124228d2d865d05527495aa8b7654e5e099ac37",
+      "after_sha256": "ff92e7b8cf52a08eba2ba96d1124228d2d865d05527495aa8b7654e5e099ac37"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026/anchors.csv",
+      "new": "research/archive/records/R-005-anchor-audit-20261026/anchors.csv",
+      "before_sha256": "7f6b92c3c668df11a378c56c393c8155fdba34a1c61f11f29db665caf7299415",
+      "after_sha256": "7f6b92c3c668df11a378c56c393c8155fdba34a1c61f11f29db665caf7299415"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026/REVIEW.md",
+      "new": "research/archive/records/R-005-anchor-audit-20261026/REVIEW.md",
+      "before_sha256": "1c165b57129464f4f4e00715b856055f88c535c5112cf1d5b70cb794ed172321",
+      "after_sha256": "101e774fafbe549b6a91750e72ed67dd9807a97e16c75d044554c690f5b6c5ad"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026/SHA256SUMS",
+      "new": "research/archive/records/R-005-anchor-audit-20261026/SHA256SUMS",
+      "before_sha256": "09e34574c593a9183cffa2cd1ca09e599ff13a2193e4218b51d4a5b5139c0bcc",
+      "after_sha256": "09e34574c593a9183cffa2cd1ca09e599ff13a2193e4218b51d4a5b5139c0bcc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-005-anchor-audit-20261026/INPUT_HASHES.json",
+      "new": "research/archive/records/R-005-anchor-audit-20261026/INPUT_HASHES.json",
+      "before_sha256": "dc1726f73f0871da68815c6a3714cdd3f9620ceb8cce158e26183194f742304f",
+      "after_sha256": "dc1726f73f0871da68815c6a3714cdd3f9620ceb8cce158e26183194f742304f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/reanalysis_20261130.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/reanalysis_20261130.py",
+      "before_sha256": "b4b0c4eeaf6b841338933f4c5d5a41238abedf87d6ca35bce1769357e656f76f",
+      "after_sha256": "b4b0c4eeaf6b841338933f4c5d5a41238abedf87d6ca35bce1769357e656f76f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/REVIEW_20261202.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/REVIEW_20261202.md",
+      "before_sha256": "74e8a09824b00bfd3bcf546db6dee3bf1053548d0a839d6a84184eb3b300e821",
+      "after_sha256": "74e8a09824b00bfd3bcf546db6dee3bf1053548d0a839d6a84184eb3b300e821"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/REVIEW_20261130.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/REVIEW_20261130.md",
+      "before_sha256": "87ae341511f28819b2f9cae40fd858a6da57deb9aa860d2e253dd9e018b95833",
+      "after_sha256": "87ae341511f28819b2f9cae40fd858a6da57deb9aa860d2e253dd9e018b95833"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/EXPERIMENT_REVISION_20261209.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/EXPERIMENT_REVISION_20261209.md",
+      "before_sha256": "9a18cf4671a19af3e0f63ae9cf78f2e5a8b2abd809fc06d32e1fa0ff13f8ba9c",
+      "after_sha256": "9a18cf4671a19af3e0f63ae9cf78f2e5a8b2abd809fc06d32e1fa0ff13f8ba9c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/compare_evaluation_protocols.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/compare_evaluation_protocols.py",
+      "before_sha256": "4f84fd91b437170d793d7f8ad5df0a235e3fabbf354dabbf39690d1feb499246",
+      "after_sha256": "4f84fd91b437170d793d7f8ad5df0a235e3fabbf354dabbf39690d1feb499246"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/REANALYSIS_20261201.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/REANALYSIS_20261201.md",
+      "before_sha256": "34f7fed9812ef05f242eb5e0e06d1190d65ce01f68be41fe782d75b7146c9965",
+      "after_sha256": "34f7fed9812ef05f242eb5e0e06d1190d65ce01f68be41fe782d75b7146c9965"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/training_n2_diagnostics_20261201.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/training_n2_diagnostics_20261201.json",
+      "before_sha256": "583d02e46e66945a9a26a6b8f59409afb15e0e57fd538a4b4a5dd014344ee87a",
+      "after_sha256": "583d02e46e66945a9a26a6b8f59409afb15e0e57fd538a4b4a5dd014344ee87a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/TRAINING_20261201.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/TRAINING_20261201.md",
+      "before_sha256": "38acba5988bb428b10b876365a24e499213e155e2f6f5ed767cff4435f26bc9d",
+      "after_sha256": "38acba5988bb428b10b876365a24e499213e155e2f6f5ed767cff4435f26bc9d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/reanalysis_20261201_metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/reanalysis_20261201_metrics.json",
+      "before_sha256": "eb90e6cfbf21c6e5350fdab0de0bb02fe52c553d863dccd5526f6511186c5543",
+      "after_sha256": "eb90e6cfbf21c6e5350fdab0de0bb02fe52c553d863dccd5526f6511186c5543"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/reanalysis_20261130_output.txt",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/reanalysis_20261130_output.txt",
+      "before_sha256": "88e0c34f7b6e968cc7823adddfedce61cf7b613a45a428dac7dfda42b291907c",
+      "after_sha256": "88e0c34f7b6e968cc7823adddfedce61cf7b613a45a428dac7dfda42b291907c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/PLAN.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/PLAN.md",
+      "before_sha256": "f435b0bec2b3de1336026174e5ee681ec270efbf17e6b6ff1dbae13872b363a5",
+      "after_sha256": "6b2bdba6caf435d54c6f4f0f6870540aea94b80a294518c2877fa059940de518"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/EVALUATION_GATE_20261201.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/EVALUATION_GATE_20261201.md",
+      "before_sha256": "5c1e8565f9c0f607cccb9a625665dba34d9e13728f2c99d071e0b2d6c207d6a4",
+      "after_sha256": "430e002e0d61ba0b45651ddc8e4ce43d58f1442ac12da0138cf71c557c870188"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/reanalysis_20261201.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/reanalysis_20261201.py",
+      "before_sha256": "2d6dee49ef34027a99dbc8eac11bc04e0a115d7bd98fb9b60839c2500078f487",
+      "after_sha256": "2d6dee49ef34027a99dbc8eac11bc04e0a115d7bd98fb9b60839c2500078f487"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/training_n2_metrics_20261201.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/training_n2_metrics_20261201.json",
+      "before_sha256": "eabd64fd431a8de29737626c94faea9b57a0d9abe225eb22cfa2bdcfcd578367",
+      "after_sha256": "eabd64fd431a8de29737626c94faea9b57a0d9abe225eb22cfa2bdcfcd578367"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/evaluation_protocols.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/evaluation_protocols.json",
+      "before_sha256": "ef41c0f5432e95059f28d33543a063522be50cf0665b0cf91806e07fae21c952",
+      "after_sha256": "ef41c0f5432e95059f28d33543a063522be50cf0665b0cf91806e07fae21c952"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/training_n2_cadet_20261201.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/training_n2_cadet_20261201.json",
+      "before_sha256": "d68122977c1bd07a406c6aa8af75ab3dae7a864b660128a6d9418427241e80f4",
+      "after_sha256": "d68122977c1bd07a406c6aa8af75ab3dae7a864b660128a6d9418427241e80f4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h4/stream_summary.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h4/stream_summary.json",
+      "before_sha256": "a5e713d5b3509a07b9174e053330cd8b0cf08ce2cadd7ab1367dbbe95abbe8b7",
+      "after_sha256": "a5e713d5b3509a07b9174e053330cd8b0cf08ce2cadd7ab1367dbbe95abbe8b7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h4/IMPLEMENTATION_STATUS.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h4/IMPLEMENTATION_STATUS.md",
+      "before_sha256": "f2b890358691fe59d7ea01f6b4004fa8ad0bb5b82eba69f56b59f3189029b840",
+      "after_sha256": "f2b890358691fe59d7ea01f6b4004fa8ad0bb5b82eba69f56b59f3189029b840"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h4/pilot_summary.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h4/pilot_summary.json",
+      "before_sha256": "179df795301a297803276b15586f6d1698889e61fa0e17aa3c275f411f3c08eb",
+      "after_sha256": "179df795301a297803276b15586f6d1698889e61fa0e17aa3c275f411f3c08eb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h4/source_hashes.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h4/source_hashes.json",
+      "before_sha256": "4e04b7349f5c916ad34ee66db5c95c02ea2ec8a1f1cd0542e77ce738c7d335a7",
+      "after_sha256": "4e04b7349f5c916ad34ee66db5c95c02ea2ec8a1f1cd0542e77ce738c7d335a7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h4/PROTOCOL.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h4/PROTOCOL.md",
+      "before_sha256": "259a1384e4324e310f32e081b46cd6fb9eeacf8a9554d1ab6bf728502da3ef64",
+      "after_sha256": "259a1384e4324e310f32e081b46cd6fb9eeacf8a9554d1ab6bf728502da3ef64"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h2/REPORT.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h2/REPORT.md",
+      "before_sha256": "8e6498cd68401372554baebcf02ba2cdc3eb2a7d1622239c495238c24f550963",
+      "after_sha256": "8e6498cd68401372554baebcf02ba2cdc3eb2a7d1622239c495238c24f550963"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/science_h2/CONTRACT_DRAFT.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/science_h2/CONTRACT_DRAFT.md",
+      "before_sha256": "b58d55de76f26616c2703b09c4da6c06425f856663ee6fef6adfa1978e89fdbf",
+      "after_sha256": "b58d55de76f26616c2703b09c4da6c06425f856663ee6fef6adfa1978e89fdbf"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/remote_preflight.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/remote_preflight.json",
+      "before_sha256": "2ce89c8b6538fed4f475b829321b3efb9aa6070649fa21e9c96a39e7d0c52054",
+      "after_sha256": "2ce89c8b6538fed4f475b829321b3efb9aa6070649fa21e9c96a39e7d0c52054"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/audit.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/audit.py",
+      "before_sha256": "c035436bb61bcc91c4bd1e45918dbadf3e4ad20410fa1accfb1f31c28ca147d9",
+      "after_sha256": "c035436bb61bcc91c4bd1e45918dbadf3e4ad20410fa1accfb1f31c28ca147d9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/EXECUTION.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/EXECUTION.md",
+      "before_sha256": "7a033f42a7db8ab8dd400baeb95c30ca257f729f07ce04335f47328276b59945",
+      "after_sha256": "7a033f42a7db8ab8dd400baeb95c30ca257f729f07ce04335f47328276b59945"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/audit_results.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/audit_results.json",
+      "before_sha256": "e4e2b5edbfa6384c22aceb6f39f101242a848b8548f20077ae02fae1a15504ea",
+      "after_sha256": "e4e2b5edbfa6384c22aceb6f39f101242a848b8548f20077ae02fae1a15504ea"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/REVIEW.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/REVIEW.md",
+      "before_sha256": "b2277ccf689e9375f5e018fa82f2c35b5206f0e2a761e5ffdf2c3d0369e39f0a",
+      "after_sha256": "b2277ccf689e9375f5e018fa82f2c35b5206f0e2a761e5ffdf2c3d0369e39f0a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/execution_20261128/DISPATCH.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/execution_20261128/DISPATCH.md",
+      "before_sha256": "96653ce460d03a02cdab6ea1744c6e01ad32e4181ef3cc7d63af817f498299eb",
+      "after_sha256": "96653ce460d03a02cdab6ea1744c6e01ad32e4181ef3cc7d63af817f498299eb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h4/CONTRACT.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h4/CONTRACT.md",
+      "before_sha256": "5b883a1a8219dd33dd74b0aa70fbd727359bba907b542331b2e70791d53642a7",
+      "after_sha256": "5b883a1a8219dd33dd74b0aa70fbd727359bba907b542331b2e70791d53642a7"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/summary.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/summary.json",
+      "before_sha256": "a95ae8b7097983ff64bad917076a7914a28cd5014834c92057c9e2acbe4a33a4",
+      "after_sha256": "a95ae8b7097983ff64bad917076a7914a28cd5014834c92057c9e2acbe4a33a4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/paired_and_loss.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/paired_and_loss.json",
+      "before_sha256": "48eb253808251c1d048164fcc60267cf758a7b71dc3557985fa7caeca648299f",
+      "after_sha256": "48eb253808251c1d048164fcc60267cf758a7b71dc3557985fa7caeca648299f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/analysis_final.log",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/analysis_final.log",
+      "before_sha256": "3f65eb2d6baaa4d31e178f36fdcc07d9f92fb58855a398c839116ec0b9b315f6",
+      "after_sha256": "3f65eb2d6baaa4d31e178f36fdcc07d9f92fb58855a398c839116ec0b9b315f6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/full.log",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/full.log",
+      "before_sha256": "25821620df15410f9f4fb0277ad58c1aca715861598357a69b73031c3c1a2b0b",
+      "after_sha256": "25821620df15410f9f4fb0277ad58c1aca715861598357a69b73031c3c1a2b0b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/REPORT.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/REPORT.md",
+      "before_sha256": "4bc1632b64ca5a06677df1f13d8dce2111a2cc3b3bb50548992d1193c2ac63e4",
+      "after_sha256": "4bc1632b64ca5a06677df1f13d8dce2111a2cc3b3bb50548992d1193c2ac63e4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/summarize.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/summarize.py",
+      "before_sha256": "fe4d9fb7f9060ea497f9115ab83d7c63a189d6c64ea1af14e936bdc1fedc5306",
+      "after_sha256": "fe4d9fb7f9060ea497f9115ab83d7c63a189d6c64ea1af14e936bdc1fedc5306"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/smoke.log",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/smoke.log",
+      "before_sha256": "865510398503675d6d2e2bcfb33da5075f31765186ef28f3929a8b128f577486",
+      "after_sha256": "865510398503675d6d2e2bcfb33da5075f31765186ef28f3929a8b128f577486"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/probe.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/probe.py",
+      "before_sha256": "976ec42569540bb32e4886cb5c403a2c755de5a874a37afaf7dceb46da035651",
+      "after_sha256": "976ec42569540bb32e4886cb5c403a2c755de5a874a37afaf7dceb46da035651"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/PROTOCOL.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/PROTOCOL.json",
+      "before_sha256": "3f8ed08c644330979a9cce731c5490fcc382ba6cfa96da39f705a54d91dbe849",
+      "after_sha256": "3f8ed08c644330979a9cce731c5490fcc382ba6cfa96da39f705a54d91dbe849"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/paired.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/paired.py",
+      "before_sha256": "68df7ce7377548a6a35108d86ce57b54bb443bb1578ef13a7f78d677a8187613",
+      "after_sha256": "68df7ce7377548a6a35108d86ce57b54bb443bb1578ef13a7f78d677a8187613"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h3/analyze.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h3/analyze.py",
+      "before_sha256": "3285108d88a78b03d19492ededb6d6cf6bf274dc5ebbf11d6a5fc8494c577106",
+      "after_sha256": "3285108d88a78b03d19492ededb6d6cf6bf274dc5ebbf11d6a5fc8494c577106"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check_A.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check_A.json",
+      "before_sha256": "e85916b410423db36c4da76093bf0b3e21e5bb8893af1fb0c669e2f2209e10fc",
+      "after_sha256": "e85916b410423db36c4da76093bf0b3e21e5bb8893af1fb0c669e2f2209e10fc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/block_activity.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/block_activity.json",
+      "before_sha256": "eb70344952cfd5db057681bb61f27d97306efe8c36250dc2cb7a3224132c54ce",
+      "after_sha256": "eb70344952cfd5db057681bb61f27d97306efe8c36250dc2cb7a3224132c54ce"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_format.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_format.py",
+      "before_sha256": "0199ab0654d1fe3369c61cca3a757a29a3e7882a2afef85fe31614ea012382cc",
+      "after_sha256": "0199ab0654d1fe3369c61cca3a757a29a3e7882a2afef85fe31614ea012382cc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_format.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_format.json",
+      "before_sha256": "41eec2ff645399c416ded37f6526171a19ccc90a6c0f8a8f676a19202059d312",
+      "after_sha256": "41eec2ff645399c416ded37f6526171a19ccc90a6c0f8a8f676a19202059d312"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check.py",
+      "before_sha256": "67d41d9970243aa6cf16b188a7159738b230b35f6cd72b5500e29d7d900c667b",
+      "after_sha256": "67d41d9970243aa6cf16b188a7159738b230b35f6cd72b5500e29d7d900c667b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check_B.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/n3_check_B.json",
+      "before_sha256": "46ef099a7ad1242b979a04acdebaaa76180bef6a60aee402d573fc95f3cfc3ad",
+      "after_sha256": "46ef099a7ad1242b979a04acdebaaa76180bef6a60aee402d573fc95f3cfc3ad"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/check_20261202/block_activity.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/check_20261202/block_activity.py",
+      "before_sha256": "6513c78b6c5e35169c3db5233bdcbea0db07dc00cdfaf8fb0a14539b8488a363",
+      "after_sha256": "6513c78b6c5e35169c3db5233bdcbea0db07dc00cdfaf8fb0a14539b8488a363"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_summary.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_summary.py",
+      "before_sha256": "20c7d943c55234b2ca45a49c1f861d00d423549b1e917d8d32baa6154a912e7c",
+      "after_sha256": "20c7d943c55234b2ca45a49c1f861d00d423549b1e917d8d32baa6154a912e7c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_metrics.json",
+      "before_sha256": "aea95245392fca8f066a4aba27423ee1e370cfcc5fe1bb9e9de3e7a8a39b6b0f",
+      "after_sha256": "aea95245392fca8f066a4aba27423ee1e370cfcc5fe1bb9e9de3e7a8a39b6b0f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/pilot_metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/pilot_metrics.json",
+      "before_sha256": "0bf48af18406263886e1c413e5b043dda1696aaf515a7d94466d1b295da1a415",
+      "after_sha256": "0bf48af18406263886e1c413e5b043dda1696aaf515a7d94466d1b295da1a415"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_summary.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_summary.json",
+      "before_sha256": "7611b8047f13741044cf72869b9509f2785b7b795285a5a5aa6086f8ec1837d0",
+      "after_sha256": "7611b8047f13741044cf72869b9509f2785b7b795285a5a5aa6086f8ec1837d0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_sources.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/baseline_sources.json",
+      "before_sha256": "2cb9f8889b896afe95841af0fa0a816d8a07540b4c66af8af81e0e42713a5578",
+      "after_sha256": "2cb9f8889b896afe95841af0fa0a816d8a07540b4c66af8af81e0e42713a5578"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/README.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/README.md",
+      "before_sha256": "6d50b777f1600c9add2dfb77179d1ff14fe39ae436340773c436b60291c3d6ed",
+      "after_sha256": "76ed19ba8ffc355dcddf5307e30addac19ff5e28a545a2d707d9c2c0874d3d6f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/prediction_audit.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/prediction_audit.json",
+      "before_sha256": "58b000483c5895dd01b51ad8f886e20130a95106c147f537c12cc88e84f97acc",
+      "after_sha256": "58b000483c5895dd01b51ad8f886e20130a95106c147f537c12cc88e84f97acc"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/h2_software_checks.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/h2_software_checks.json",
+      "before_sha256": "7b198a86d0c69312cc4fc539571a0e46304f8fd49df1f8d2334bf5ff098b1ee3",
+      "after_sha256": "7b198a86d0c69312cc4fc539571a0e46304f8fd49df1f8d2334bf5ff098b1ee3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/DESIGN.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/DESIGN.md",
+      "before_sha256": "05f3bb0f82b95b47bb3eadaa0e1cc5a58f732827ece101c25ab1b674de8033f6",
+      "after_sha256": "05f3bb0f82b95b47bb3eadaa0e1cc5a58f732827ece101c25ab1b674de8033f6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i0d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i0d1.json",
+      "before_sha256": "9aa6d2c272468507892df3a3e291e40cd6e5e26f6fef39049106ad754a620341",
+      "after_sha256": "9aa6d2c272468507892df3a3e291e40cd6e5e26f6fef39049106ad754a620341"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i0d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i0d0.json",
+      "before_sha256": "373baf4c761a9a228648e1802969640e077dab4c474ef21bd389cb3955df14df",
+      "after_sha256": "373baf4c761a9a228648e1802969640e077dab4c474ef21bd389cb3955df14df"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/ann_reference.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/ann_reference.json",
+      "before_sha256": "f4c26157aa8b96a166b170b0773898b61c82b98291960473d0c1090cd5a874a0",
+      "after_sha256": "f4c26157aa8b96a166b170b0773898b61c82b98291960473d0c1090cd5a874a0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i1d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i1d1.json",
+      "before_sha256": "6ff881a5efdc6a3bf3575e6f36b79c121da604f5f0885a38cafbffc38af87a3f",
+      "after_sha256": "6ff881a5efdc6a3bf3575e6f36b79c121da604f5f0885a38cafbffc38af87a3f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i1d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/synthetic_smoke_receipts/i1d0.json",
+      "before_sha256": "b5f817c713bc7bf48a1f517317f9e87e7cccae08741a6e05a5148ff4cbcac5b4",
+      "after_sha256": "b5f817c713bc7bf48a1f517317f9e87e7cccae08741a6e05a5148ff4cbcac5b4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/sources_as_run.sha256",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/sources_as_run.sha256",
+      "before_sha256": "f4dcb2ccb7061dc20bee175d7e720a609b50f49a4f0e97536a14fa54d7437e2c",
+      "after_sha256": "f4dcb2ccb7061dc20bee175d7e720a609b50f49a4f0e97536a14fa54d7437e2c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/run.log",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/run.log",
+      "before_sha256": "e69f17bde2cd0b8fcd00b3f573f10fbc1729744ea8975886e371c21687e70393",
+      "after_sha256": "e69f17bde2cd0b8fcd00b3f573f10fbc1729744ea8975886e371c21687e70393"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/run_paired.sh",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/run_paired.sh",
+      "before_sha256": "501b91f9aea2a54c4e0f00046947c433cc36222e51ab57cc6bb5aa86c73ee87b",
+      "after_sha256": "501b91f9aea2a54c4e0f00046947c433cc36222e51ab57cc6bb5aa86c73ee87b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/metrics.json",
+      "before_sha256": "e697196bdae5b7379051abb43ff2924292ebe82d535eae402b9011b0ad05adb1",
+      "after_sha256": "e697196bdae5b7379051abb43ff2924292ebe82d535eae402b9011b0ad05adb1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i0d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i0d1.json",
+      "before_sha256": "b83c21856ae1eda8f2c02a4bf776d866d567083000f272169280f122b0759c97",
+      "after_sha256": "b83c21856ae1eda8f2c02a4bf776d866d567083000f272169280f122b0759c97"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i0d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i0d0.json",
+      "before_sha256": "47eaf85144db82d8edd737b05fe2ac28175882c1e34fa4fb21d5ed2589aa8800",
+      "after_sha256": "47eaf85144db82d8edd737b05fe2ac28175882c1e34fa4fb21d5ed2589aa8800"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/ann_reference.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/ann_reference.json",
+      "before_sha256": "f11f7493ff4ec79f82d35aec245aa81c56f852043475d4603540f9b969ce09be",
+      "after_sha256": "f11f7493ff4ec79f82d35aec245aa81c56f852043475d4603540f9b969ce09be"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i1d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i1d1.json",
+      "before_sha256": "4b142371061341795c64cb9a04e379cb50484da7ddf8ce8ad4be069ac1e557aa",
+      "after_sha256": "4b142371061341795c64cb9a04e379cb50484da7ddf8ce8ad4be069ac1e557aa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i1d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2026/i1d0.json",
+      "before_sha256": "06d651ff62674d5be79b9b988af7fa03db971d2b1231ba227ca0eed2374bae94",
+      "after_sha256": "06d651ff62674d5be79b9b988af7fa03db971d2b1231ba227ca0eed2374bae94"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/metrics.json",
+      "before_sha256": "6cdadc8aaa81b99fcc6e008933bd4fd5cae024e9f119ccb18e90e585c1af38c3",
+      "after_sha256": "6cdadc8aaa81b99fcc6e008933bd4fd5cae024e9f119ccb18e90e585c1af38c3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i0d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i0d1.json",
+      "before_sha256": "7bc22c154a9cb417a9ca2ffb7fc01ca2870393298284516442e16bc84c99a727",
+      "after_sha256": "7bc22c154a9cb417a9ca2ffb7fc01ca2870393298284516442e16bc84c99a727"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i0d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i0d0.json",
+      "before_sha256": "0f6d6d71069c4688158b97bf0f8b403a3721856f35b8cd75d55964b2100aedb6",
+      "after_sha256": "0f6d6d71069c4688158b97bf0f8b403a3721856f35b8cd75d55964b2100aedb6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/ann_reference.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/ann_reference.json",
+      "before_sha256": "a742e1c87f021e77c46c15213cbb00d2f2e8537de2e83907be3058b9bbd2e335",
+      "after_sha256": "a742e1c87f021e77c46c15213cbb00d2f2e8537de2e83907be3058b9bbd2e335"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i1d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i1d1.json",
+      "before_sha256": "2def4c03e492ee623e2bdc72cf48c87e9d23704fab7d19a250434e908f58376e",
+      "after_sha256": "2def4c03e492ee623e2bdc72cf48c87e9d23704fab7d19a250434e908f58376e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i1d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2027/i1d0.json",
+      "before_sha256": "6531cb7d9eccb70f294c1420d4cac657f17d4c4a7c1ffed3320dd6b8819b2885",
+      "after_sha256": "6531cb7d9eccb70f294c1420d4cac657f17d4c4a7c1ffed3320dd6b8819b2885"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/metrics.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/metrics.json",
+      "before_sha256": "c29e103e94bf74a7415e8fb5f576a059075fdacfbc81e63b8748608af2e90e9a",
+      "after_sha256": "c29e103e94bf74a7415e8fb5f576a059075fdacfbc81e63b8748608af2e90e9a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i0d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i0d1.json",
+      "before_sha256": "db1e6e747431707546e00dbebd99157bd627c0830938b9fe768da1029b8ff67a",
+      "after_sha256": "db1e6e747431707546e00dbebd99157bd627c0830938b9fe768da1029b8ff67a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i0d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i0d0.json",
+      "before_sha256": "80c7adc2062113e30fff9aa2545757f7eb9f3b0d393bec5178ec4d8a69ae25fa",
+      "after_sha256": "80c7adc2062113e30fff9aa2545757f7eb9f3b0d393bec5178ec4d8a69ae25fa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/ann_reference.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/ann_reference.json",
+      "before_sha256": "a663d13e76822bd38333e01a80006a84c4a50b2efc7e511ca44a1ad7b3499d56",
+      "after_sha256": "a663d13e76822bd38333e01a80006a84c4a50b2efc7e511ca44a1ad7b3499d56"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i1d1.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i1d1.json",
+      "before_sha256": "4da7e54604062e39177194098fc08927e6c6f48675eeb24e239315abe0f6c4e6",
+      "after_sha256": "4da7e54604062e39177194098fc08927e6c6f48675eeb24e239315abe0f6c4e6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i1d0.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/delivery_20261130/paired_run/seed2025/i1d0.json",
+      "before_sha256": "c6d65e1d71f5f76067e3ecd2b1259d38c3e26427b1a2d77bbf68a59753b1e150",
+      "after_sha256": "c6d65e1d71f5f76067e3ecd2b1259d38c3e26427b1a2d77bbf68a59753b1e150"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/independent_review/REVIEW.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/independent_review/REVIEW.md",
+      "before_sha256": "538d84636522aabd3741689740ec8d4c5ecc079922009342fb7671c9f7cacc4b",
+      "after_sha256": "538d84636522aabd3741689740ec8d4c5ecc079922009342fb7671c9f7cacc4b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/measure.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/measure.py",
+      "before_sha256": "73870a14bd26cd84bf122e5a788c250ebccfaf09ff007b3002fd324424ad392a",
+      "after_sha256": "73870a14bd26cd84bf122e5a788c250ebccfaf09ff007b3002fd324424ad392a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/tests.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/tests.json",
+      "before_sha256": "89946b3dfa6f731db9d41ddf5fedba04b577da5c01d34175bc16db9d743c3a07",
+      "after_sha256": "89946b3dfa6f731db9d41ddf5fedba04b577da5c01d34175bc16db9d743c3a07"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/REPORT.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/REPORT.md",
+      "before_sha256": "1ca75c03a40b2b263ee259d54069a391995f3dc92d001de26eba63548dcf9b57",
+      "after_sha256": "1ca75c03a40b2b263ee259d54069a391995f3dc92d001de26eba63548dcf9b57"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/run.log",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/run.log",
+      "before_sha256": "305861cbc770f1e79af07992b4b49e683ba8b2f98274e5a4d4877a2b29ef00a1",
+      "after_sha256": "305861cbc770f1e79af07992b4b49e683ba8b2f98274e5a4d4877a2b29ef00a1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/ov_asymmetry.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/ov_asymmetry.json",
+      "before_sha256": "39355396723918000412f8328578096cadf504da08d9954353e1696618637ca1",
+      "after_sha256": "39355396723918000412f8328578096cadf504da08d9954353e1696618637ca1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/h1/summarize.py",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/h1/summarize.py",
+      "before_sha256": "3569558f4e443cd010b5be17b3d0d84e3e26b45d69736076484531f97bdf8532",
+      "after_sha256": "3569558f4e443cd010b5be17b3d0d84e3e26b45d69736076484531f97bdf8532"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/sources/mast_v3_text.txt",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/sources/mast_v3_text.txt",
+      "before_sha256": "165d39237481ec33f6491b8ffd8328566be735bb9fe72343b7550855c2f96f7f",
+      "after_sha256": "165d39237481ec33f6491b8ffd8328566be735bb9fe72343b7550855c2f96f7f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/sampling_diagnostic.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/sampling_diagnostic.json",
+      "before_sha256": "2c6eb2cf0b44d32f4b839ec976aea67402aafa6aeb833afe1c8f5a5de7c4aa1a",
+      "after_sha256": "2c6eb2cf0b44d32f4b839ec976aea67402aafa6aeb833afe1c8f5a5de7c4aa1a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/development_summary.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/development_summary.json",
+      "before_sha256": "4cd4e5f22b23f618d15fa4b5adc64241879590f6b8a4697ef72a1de2ef1d5727",
+      "after_sha256": "4cd4e5f22b23f618d15fa4b5adc64241879590f6b8a4697ef72a1de2ef1d5727"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/matched_3fps_receipt.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/matched_3fps_receipt.json",
+      "before_sha256": "4a3382419815bb48c0d20fda7cecefde79f560d5daa97631b68fd0c99996b5ce",
+      "after_sha256": "4a3382419815bb48c0d20fda7cecefde79f560d5daa97631b68fd0c99996b5ce"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/pika_complete.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/pika_complete.json",
+      "before_sha256": "35f41a71fa520a009923d20dec738d433f59af70587da078b42b49c55bd56dc6",
+      "after_sha256": "35f41a71fa520a009923d20dec738d433f59af70587da078b42b49c55bd56dc6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/val_complete.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/val_complete.json",
+      "before_sha256": "12f9e7059954e362a8b90abfcbd6472ac304f78c074e92bf741ded9b823568ec",
+      "after_sha256": "12f9e7059954e362a8b90abfcbd6472ac304f78c074e92bf741ded9b823568ec"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/README.md",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/README.md",
+      "before_sha256": "39ed18ed4076a3a60b5a692bb778b8d71fa147f8d87a34e671b58c067cd8ec12",
+      "after_sha256": "39ed18ed4076a3a60b5a692bb778b8d71fa147f8d87a34e671b58c067cd8ec12"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/val_full_complete.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/val_full_complete.json",
+      "before_sha256": "7c186fff3220d73104093e3c05dc318f2e69b7113340090f8a1185fe729a6ff3",
+      "after_sha256": "7c186fff3220d73104093e3c05dc318f2e69b7113340090f8a1185fe729a6ff3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/expanded_receipt.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/expanded_receipt.json",
+      "before_sha256": "7b350c9331649645b5aadcb3cf407d89a9ae2fa04a184ea5e246d56b60ad6bb6",
+      "after_sha256": "7b350c9331649645b5aadcb3cf407d89a9ae2fa04a184ea5e246d56b60ad6bb6"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/lineage_check.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/lineage_check.json",
+      "before_sha256": "63e5e8ad774610490c44fd9543738ab72f0a9d8008ed191bee9bedc68e233ed5",
+      "after_sha256": "63e5e8ad774610490c44fd9543738ab72f0a9d8008ed191bee9bedc68e233ed5"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/receipt.json",
+      "new": "research/records/R-016-snn-robustness-plan-20261127/genvideo_20261201/receipt.json",
+      "before_sha256": "97306caf2e83953ae5d6873efced5b3b6239513f592ca30fbeff932da995441c",
+      "after_sha256": "97306caf2e83953ae5d6873efced5b3b6239513f592ca30fbeff932da995441c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/REPORT.md",
+      "new": "research/records/R-017-project-cloud-sync-20261204/REPORT.md",
+      "before_sha256": "5dc014f11079aa065bd7d690300f898ac62c19feffa908c6d3516186dacf8211",
+      "after_sha256": "5dc014f11079aa065bd7d690300f898ac62c19feffa908c6d3516186dacf8211"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/CODE_COMPARISON.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/CODE_COMPARISON.json",
+      "before_sha256": "3a5a2a56d6fb6072bcaa80bd350d932adec62b4de23d1e15e3e4d7207241f2e1",
+      "after_sha256": "3a5a2a56d6fb6072bcaa80bd350d932adec62b4de23d1e15e3e4d7207241f2e1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/CLOUD_AUDIT.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/CLOUD_AUDIT.json",
+      "before_sha256": "db9b540dd50cebab270ba9304a35b06693d33bbbc7332d428bb102cad46a2d9e",
+      "after_sha256": "db9b540dd50cebab270ba9304a35b06693d33bbbc7332d428bb102cad46a2d9e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/VERIFICATION.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/VERIFICATION.json",
+      "before_sha256": "f7c9f441bc4eb06c111c3995eeb2762ea80da67eb6bdbf274828404a53b5dbe4",
+      "after_sha256": "f7c9f441bc4eb06c111c3995eeb2762ea80da67eb6bdbf274828404a53b5dbe4"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_robust_h2/test_h2_boundaries_h4.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_robust_h2/test_h2_boundaries_h4.py",
+      "before_sha256": "797d2b1e4dceec3d4dd67e4f2ed3bba27fec48558bd3d080066d69505cbae903",
+      "after_sha256": "797d2b1e4dceec3d4dd67e4f2ed3bba27fec48558bd3d080066d69505cbae903"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/run.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/run.py",
+      "before_sha256": "7b3b0a34eaf757f425a6290c56a3a8f4b32aa2954a8e03d81ae8d717656cf646",
+      "after_sha256": "7b3b0a34eaf757f425a6290c56a3a8f4b32aa2954a8e03d81ae8d717656cf646"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/paired_manifest.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/paired_manifest.py",
+      "before_sha256": "131b366fc7bd44b211b467a47c7bf7e2ee107148ec7fb4e19cf5a59fa48edf2b",
+      "after_sha256": "131b366fc7bd44b211b467a47c7bf7e2ee107148ec7fb4e19cf5a59fa48edf2b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/features.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/features.py",
+      "before_sha256": "943529a4c5e09c2027ec14e7fe290db43a21e1192b30d48823662cf722b8b4aa",
+      "after_sha256": "943529a4c5e09c2027ec14e7fe290db43a21e1192b30d48823662cf722b8b4aa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/model.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/model.py",
+      "before_sha256": "afa7fe8958655269cd5b1961cef556e2c583ec5a974e80b3960a76581bcb4b3b",
+      "after_sha256": "afa7fe8958655269cd5b1961cef556e2c583ec5a974e80b3960a76581bcb4b3b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/evaluate.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/evaluate.py",
+      "before_sha256": "6b1a1d4985ea8d3f24a6840bc27cd9e8355686f0c8005a33f1dfba457bd6874b",
+      "after_sha256": "6b1a1d4985ea8d3f24a6840bc27cd9e8355686f0c8005a33f1dfba457bd6874b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/prepare_matched.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline_genvideo_3fps/prepare_matched.py",
+      "before_sha256": "f1b1c8837cb91fd14caf8ce6721e5a1ed0f5b4c7035dc67f720868136f96d5be",
+      "after_sha256": "f1b1c8837cb91fd14caf8ce6721e5a1ed0f5b4c7035dc67f720868136f96d5be"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/run.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/run.py",
+      "before_sha256": "536c3ca2a3927ce0badf4046dc0c1745303b31c85bca44d77811cacff1462086",
+      "after_sha256": "536c3ca2a3927ce0badf4046dc0c1745303b31c85bca44d77811cacff1462086"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/paired_manifest.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/paired_manifest.py",
+      "before_sha256": "131b366fc7bd44b211b467a47c7bf7e2ee107148ec7fb4e19cf5a59fa48edf2b",
+      "after_sha256": "131b366fc7bd44b211b467a47c7bf7e2ee107148ec7fb4e19cf5a59fa48edf2b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/features.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/features.py",
+      "before_sha256": "87c3ebd882c579bbb552b7f5fd1813eb71a5773188b3593632c76f6cf42dfdaa",
+      "after_sha256": "87c3ebd882c579bbb552b7f5fd1813eb71a5773188b3593632c76f6cf42dfdaa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/evaluate.py",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/research-code/snn_mast_baseline/evaluate.py",
+      "before_sha256": "6b1a1d4985ea8d3f24a6840bc27cd9e8355686f0c8005a33f1dfba457bd6874b",
+      "after_sha256": "6b1a1d4985ea8d3f24a6840bc27cd9e8355686f0c8005a33f1dfba457bd6874b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/prelim_p2_native_20261125/P2_READOUT_SUMMARY.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/prelim_p2_native_20261125/P2_READOUT_SUMMARY.json",
+      "before_sha256": "0621b888671313c882142e7907cc572458e89c86e00a86c8ffe4d9da8a496d6e",
+      "after_sha256": "0621b888671313c882142e7907cc572458e89c86e00a86c8ffe4d9da8a496d6e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/stages.log",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/stages.log",
+      "before_sha256": "ca2ced1ef952c28170eba4f16d63458577b3937c0316ee3c61b19455ba89903e",
+      "after_sha256": "ca2ced1ef952c28170eba4f16d63458577b3937c0316ee3c61b19455ba89903e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/inputs.sha256",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/inputs.sha256",
+      "before_sha256": "b813774e923934a45bc6108293c743d6410fc2405010afec1bc5215a389268a9",
+      "after_sha256": "b813774e923934a45bc6108293c743d6410fc2405010afec1bc5215a389268a9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43_metrics.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43_metrics.json",
+      "before_sha256": "2d8655d1ed30368e894836e57011cca6aebcac5f70fbe2271279f6dfb191e1d8",
+      "after_sha256": "2d8655d1ed30368e894836e57011cca6aebcac5f70fbe2271279f6dfb191e1d8"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17_metrics.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17_metrics.json",
+      "before_sha256": "9897abee255c7995392581b167b508c367d5696616d08efb87d6aaef865f21d0",
+      "after_sha256": "9897abee255c7995392581b167b508c367d5696616d08efb87d6aaef865f21d0"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59_metrics.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59_metrics.json",
+      "before_sha256": "a70e5a58ecbb6cca484aaefdb5568b3821eb2dc2831ab830b5418370f2b184b9",
+      "after_sha256": "a70e5a58ecbb6cca484aaefdb5568b3821eb2dc2831ab830b5418370f2b184b9"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29_metrics.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29_metrics.json",
+      "before_sha256": "11bdf2b4553e7e59b4e6f67c73a985886aa804a4c5690bc0de5b865eea355c7e",
+      "after_sha256": "11bdf2b4553e7e59b4e6f67c73a985886aa804a4c5690bc0de5b865eea355c7e"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71_metrics.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71_metrics.json",
+      "before_sha256": "de5ec64e5cf90655862e71a315bf580bbf32470110b00c35b521e160c3ff6c12",
+      "after_sha256": "de5ec64e5cf90655862e71a315bf580bbf32470110b00c35b521e160c3ff6c12"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i0d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i0d1.json",
+      "before_sha256": "56b191aab9569ea49809126e1beaaac7f59377909ac49fefa191aee316858b99",
+      "after_sha256": "56b191aab9569ea49809126e1beaaac7f59377909ac49fefa191aee316858b99"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i0d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i0d0.json",
+      "before_sha256": "f1ab9f0278183c686707a938d80e7c7e414815f17ca2f33a16fb2ae2138d6d54",
+      "after_sha256": "f1ab9f0278183c686707a938d80e7c7e414815f17ca2f33a16fb2ae2138d6d54"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/ann_reference.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/ann_reference.json",
+      "before_sha256": "dbb032b85896743ce1b377c86c2ac793efbbd2fb71afe84ad539747bd1847dfb",
+      "after_sha256": "dbb032b85896743ce1b377c86c2ac793efbbd2fb71afe84ad539747bd1847dfb"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i1d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i1d1.json",
+      "before_sha256": "0edec67c6613c0589d082c59abb9877f2f0e7cddd39dbb5e4be9047311583c7c",
+      "after_sha256": "0edec67c6613c0589d082c59abb9877f2f0e7cddd39dbb5e4be9047311583c7c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i1d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed71/i1d0.json",
+      "before_sha256": "743bcaabb30e4261230d539efdb47838af5b9dc457a54dea6621eef335fa608f",
+      "after_sha256": "743bcaabb30e4261230d539efdb47838af5b9dc457a54dea6621eef335fa608f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i0d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i0d1.json",
+      "before_sha256": "77b2393a10d9ba472650011a1f83b50ab0d18fdf6fd18d426db67cb2e576f3fa",
+      "after_sha256": "77b2393a10d9ba472650011a1f83b50ab0d18fdf6fd18d426db67cb2e576f3fa"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i0d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i0d0.json",
+      "before_sha256": "01e88ae7e044ecaca93892b5699faaa6caaf136dcba06001f8dc696e2ccac409",
+      "after_sha256": "01e88ae7e044ecaca93892b5699faaa6caaf136dcba06001f8dc696e2ccac409"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/ann_reference.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/ann_reference.json",
+      "before_sha256": "d30bebf0b328fcbb7d73ca3da46d3d5681c3c9d56aaa4c333c929e41b4b00597",
+      "after_sha256": "d30bebf0b328fcbb7d73ca3da46d3d5681c3c9d56aaa4c333c929e41b4b00597"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i1d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i1d1.json",
+      "before_sha256": "8b1bdacd3e33ec7605ad32e7c6938dd5a0138f497b7208aa657dadc3351800df",
+      "after_sha256": "8b1bdacd3e33ec7605ad32e7c6938dd5a0138f497b7208aa657dadc3351800df"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i1d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed17/i1d0.json",
+      "before_sha256": "d43ff242de2f1bc9455ba0c19c8a7beedc4aa527d76c4e3589a7d2c7f8d1cfed",
+      "after_sha256": "d43ff242de2f1bc9455ba0c19c8a7beedc4aa527d76c4e3589a7d2c7f8d1cfed"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i0d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i0d1.json",
+      "before_sha256": "992de78ecc5885a2a32019b63e4335cebb595bb5d9ba78a2eea6276c312681bd",
+      "after_sha256": "992de78ecc5885a2a32019b63e4335cebb595bb5d9ba78a2eea6276c312681bd"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i0d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i0d0.json",
+      "before_sha256": "3c0f325f65b1cb9d4ba2ac01b8324f7972ccb00925a704fcded65022daa93d69",
+      "after_sha256": "3c0f325f65b1cb9d4ba2ac01b8324f7972ccb00925a704fcded65022daa93d69"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/ann_reference.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/ann_reference.json",
+      "before_sha256": "03e8778c591c99e2560571a63df4299b7e7b3d5da95a2406e373e1040180428c",
+      "after_sha256": "03e8778c591c99e2560571a63df4299b7e7b3d5da95a2406e373e1040180428c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i1d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i1d1.json",
+      "before_sha256": "4efe14a3ea5bd3d1a0694e5cb6541e099b51e34e1a35efdc13a1323835eef21a",
+      "after_sha256": "4efe14a3ea5bd3d1a0694e5cb6541e099b51e34e1a35efdc13a1323835eef21a"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i1d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed43/i1d0.json",
+      "before_sha256": "d30e63ad3b8f3aa5abb8cb1539fcda8ca97d5aa2bad6505440d1c4db2771b9be",
+      "after_sha256": "d30e63ad3b8f3aa5abb8cb1539fcda8ca97d5aa2bad6505440d1c4db2771b9be"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i0d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i0d1.json",
+      "before_sha256": "e1b0b6adbb5b4a7043ca159a04bf874c7b4499228863ed1de02b539298898fea",
+      "after_sha256": "e1b0b6adbb5b4a7043ca159a04bf874c7b4499228863ed1de02b539298898fea"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i0d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i0d0.json",
+      "before_sha256": "4f308d129b862a06251e0264fc17d905887f8144aa2ef0ceb906870dce3e59e1",
+      "after_sha256": "4f308d129b862a06251e0264fc17d905887f8144aa2ef0ceb906870dce3e59e1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/ann_reference.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/ann_reference.json",
+      "before_sha256": "640a308909aa971e6dd2c32a644ac806f64d846654e9efe7d2b6863c2fc67876",
+      "after_sha256": "640a308909aa971e6dd2c32a644ac806f64d846654e9efe7d2b6863c2fc67876"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i1d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i1d1.json",
+      "before_sha256": "a049cdd1831b4aa0f7180799141a35860cf031990cce877173195e1be23e470d",
+      "after_sha256": "a049cdd1831b4aa0f7180799141a35860cf031990cce877173195e1be23e470d"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i1d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed29/i1d0.json",
+      "before_sha256": "d83b43e97ac01997faf90a92d4bf1d398482a426c877e4b9c565443cf4fb7625",
+      "after_sha256": "d83b43e97ac01997faf90a92d4bf1d398482a426c877e4b9c565443cf4fb7625"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i0d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i0d1.json",
+      "before_sha256": "42d6026353f9e39025ecaa0fbd42c9701829a171ff6c297d79835e09a1a11211",
+      "after_sha256": "42d6026353f9e39025ecaa0fbd42c9701829a171ff6c297d79835e09a1a11211"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i0d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i0d0.json",
+      "before_sha256": "ff07bc84744260636272619cab29b74e203781c3223cc978cc6c206b97c45b5b",
+      "after_sha256": "ff07bc84744260636272619cab29b74e203781c3223cc978cc6c206b97c45b5b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/ann_reference.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/ann_reference.json",
+      "before_sha256": "f7759235a23063b2fdb71912ef046a708b1be74b0c5a7864fcf716982e0902d3",
+      "after_sha256": "f7759235a23063b2fdb71912ef046a708b1be74b0c5a7864fcf716982e0902d3"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i1d1.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i1d1.json",
+      "before_sha256": "ad2a2e845d481f34f916f3b168a11b34b48cfad79788305e69ad5337a670a913",
+      "after_sha256": "ad2a2e845d481f34f916f3b168a11b34b48cfad79788305e69ad5337a670a913"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i1d0.json",
+      "new": "research/records/R-017-project-cloud-sync-20261204/cloud_snapshot/runs/r016_training_20261201/n3/seed59/i1d0.json",
+      "before_sha256": "4d0afb6ad221d592d517d53225687c41630c3c58c9665e46899f9ab1b44d27de",
+      "after_sha256": "4d0afb6ad221d592d517d53225687c41630c3c58c9665e46899f9ab1b44d27de"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-004-data-and-drama-20261025/REPORT.md",
+      "new": "research/archive/records/R-004-data-and-drama-20261025/REPORT.md",
+      "before_sha256": "d5c9b6cd141b837af6f0db0431211a24b0be3ca28714a7b4fc3a446b0f1d07c1",
+      "after_sha256": "d5c9b6cd141b837af6f0db0431211a24b0be3ca28714a7b4fc3a446b0f1d07c1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-004-data-and-drama-20261025/remote_receipt.json",
+      "new": "research/archive/records/R-004-data-and-drama-20261025/remote_receipt.json",
+      "before_sha256": "d0c0674d444d3ac9eeb7136628406720c600b2d83f952548f608110af382f006",
+      "after_sha256": "d0c0674d444d3ac9eeb7136628406720c600b2d83f952548f608110af382f006"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-004-data-and-drama-20261025/SHA256SUMS",
+      "new": "research/archive/records/R-004-data-and-drama-20261025/SHA256SUMS",
+      "before_sha256": "2e93e3f1fb71e276f081c2672b9ef80a50874c9311dec2e0df345b7db1ce6f67",
+      "after_sha256": "2e93e3f1fb71e276f081c2672b9ef80a50874c9311dec2e0df345b7db1ce6f67"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-004-data-and-drama-20261025/INPUT_HASHES.json",
+      "new": "research/archive/records/R-004-data-and-drama-20261025/INPUT_HASHES.json",
+      "before_sha256": "f553b3e8dce4dc5ea76b69efdcacd6bf66ec8876e1d286628c5dc2ebc9f6e25c",
+      "after_sha256": "f553b3e8dce4dc5ea76b69efdcacd6bf66ec8876e1d286628c5dc2ebc9f6e25c"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-007-ovpi-and-detector-status-20261027/REPORT.md",
+      "new": "research/archive/records/R-007-ovpi-and-detector-status-20261027/REPORT.md",
+      "before_sha256": "a1a1e31050c6ee2a6875af7ba3297452eda4859a7c8a433393ab294985263f5b",
+      "after_sha256": "a1a1e31050c6ee2a6875af7ba3297452eda4859a7c8a433393ab294985263f5b"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209/REPORT.md",
+      "new": "research/records/R-018-project-cloud-sync-20261209/REPORT.md",
+      "before_sha256": "80b316aae4ab34cff770b9e9a606778ee21387147f0d9faff6c2fb1a3f729da1",
+      "after_sha256": "80b316aae4ab34cff770b9e9a606778ee21387147f0d9faff6c2fb1a3f729da1"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209/CLOUD_AUDIT.json",
+      "new": "research/records/R-018-project-cloud-sync-20261209/CLOUD_AUDIT.json",
+      "before_sha256": "c6e5de384a1cf63bd1016b279f7b13a472e1b84c7e629bb731c263f22096994f",
+      "after_sha256": "c6e5de384a1cf63bd1016b279f7b13a472e1b84c7e629bb731c263f22096994f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209/SHA256SUMS",
+      "new": "research/records/R-018-project-cloud-sync-20261209/SHA256SUMS",
+      "before_sha256": "db70f6ce5c0d9e2799b8b8da98184a8722a82d01309b23fd6beaac42d4e5280f",
+      "after_sha256": "db70f6ce5c0d9e2799b8b8da98184a8722a82d01309b23fd6beaac42d4e5280f"
+    },
+    {
+      "old": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209/SERVER_SNAPSHOT.json",
+      "new": "research/records/R-018-project-cloud-sync-20261209/SERVER_SNAPSHOT.json",
+      "before_sha256": "c67a671fad7851b8b9a36c1d1781cb0bdfdbc6e2408314023e8e509af3f7c84b",
+      "after_sha256": "c67a671fad7851b8b9a36c1d1781cb0bdfdbc6e2408314023e8e509af3f7c84b"
+    },
+    {
+      "old": "research/docs/COMMUNICATION.md",
+      "new": "research/archive/framework/docs/COMMUNICATION.md",
+      "before_sha256": "cca627c7f4034a94d68e38840ba1ae3bdd1ffac802822e4cb638f9636871c6f8",
+      "after_sha256": "cca627c7f4034a94d68e38840ba1ae3bdd1ffac802822e4cb638f9636871c6f8"
+    },
+    {
+      "old": "research/docs/PRINCIPLES.md",
+      "new": "research/archive/framework/docs/PRINCIPLES.md",
+      "before_sha256": "8f73988d835df7d2d867bd10a058ef797d436d39e2b0796c971fd09ac4bcc447",
+      "after_sha256": "8f73988d835df7d2d867bd10a058ef797d436d39e2b0796c971fd09ac4bcc447"
+    },
+    {
+      "old": "research/docs/WORKFLOW.md",
+      "new": "research/archive/framework/docs/WORKFLOW.md",
+      "before_sha256": "e4665ff80417430697253251634029229b02d8ee639afabaf3f692f03dae83be",
+      "after_sha256": "e4665ff80417430697253251634029229b02d8ee639afabaf3f692f03dae83be"
+    },
+    {
+      "old": "research/docs/DECISIONS.md",
+      "new": "research/archive/framework/docs/DECISIONS.md",
+      "before_sha256": "ea0d22a8d907017a4457b6a68d23cc8387a87c05a9995e9bbf101bd727b408a7",
+      "after_sha256": "ea0d22a8d907017a4457b6a68d23cc8387a87c05a9995e9bbf101bd727b408a7"
+    },
+    {
+      "old": "research/docs/EVOLUTION.md",
+      "new": "research/archive/framework/docs/EVOLUTION.md",
+      "before_sha256": "0bc3d2fcbd8af2a8ac3eb37dfc9476b79fe5b43d8ba4c2ea05685381f779eeb5",
+      "after_sha256": "0bc3d2fcbd8af2a8ac3eb37dfc9476b79fe5b43d8ba4c2ea05685381f779eeb5"
+    },
+    {
+      "old": "research/scripts/new_project.py",
+      "new": "research/archive/framework/scripts/new_project.py",
+      "before_sha256": "3271a401bdc9ed45cee2083309a6b3f1cb56193ccfe37192bceff38ddb34069e",
+      "after_sha256": "3271a401bdc9ed45cee2083309a6b3f1cb56193ccfe37192bceff38ddb34069e"
+    },
+    {
+      "old": "research/templates/RESEARCH_RECORD.md",
+      "new": "research/archive/framework/templates/RESEARCH_RECORD.md",
+      "before_sha256": "1469d90504d61a74e701fbe1b7f56b87115c20b6052da65f3ed54c2f8ded69ed",
+      "after_sha256": "1469d90504d61a74e701fbe1b7f56b87115c20b6052da65f3ed54c2f8ded69ed"
+    },
+    {
+      "old": "research/templates/STATE.md",
+      "new": "research/archive/framework/templates/STATE.md",
+      "before_sha256": "8689ef6e4c3c4b6b5e98a394a591d4d17596a7a433234f88035daa75bd394fe4",
+      "after_sha256": "8689ef6e4c3c4b6b5e98a394a591d4d17596a7a433234f88035daa75bd394fe4"
+    },
+    {
+      "old": "research/templates/BRIEF.md",
+      "new": "research/archive/framework/templates/BRIEF.md",
+      "before_sha256": "dff4c1e55fdc94bf9027c61a5188417d2145adb7f0b5d5b99a77f03ea8c3373f",
+      "after_sha256": "dff4c1e55fdc94bf9027c61a5188417d2145adb7f0b5d5b99a77f03ea8c3373f"
+    },
+    {
+      "old": "research/templates/DECISION.md",
+      "new": "research/archive/framework/templates/DECISION.md",
+      "before_sha256": "e63bac6ad15ecab99527a2f6db95429453d94b9228fd6cf745f9ce89d42ade85",
+      "after_sha256": "e63bac6ad15ecab99527a2f6db95429453d94b9228fd6cf745f9ce89d42ade85"
+    },
+    {
+      "old": "research/templates/RETROSPECTIVE.md",
+      "new": "research/archive/framework/templates/RETROSPECTIVE.md",
+      "before_sha256": "9367398322ed85ce511dcdec213a22ac48b43ad9c105761ec1dd842ef648bbf2",
+      "after_sha256": "9367398322ed85ce511dcdec213a22ac48b43ad9c105761ec1dd842ef648bbf2"
+    }
+  ],
+  "note": "Historical JSON/CSV/code/hash receipts keep original bytes and recorded paths. Use prefix_moves to resolve paths. Original Markdown before link repair is in ORIGINAL_MARKDOWN.json; hashes certify original bytes, not revised navigation."
+}

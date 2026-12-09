@@ -14,7 +14,7 @@
 
 撤回 11/24 讨论第一轮中的一条建议：把"退化条件化的脉冲阈值与时间常数"和"伪事件阈值退化归一化"当作立题方式。
 
-依据：写那条建议时没有读项目历史。[9/07 反方审查](../../../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)已经判定，按噪声尺度调阈值有雷达 CFAR 先例，不能作为主要创新；并指出从含异常的残差估计尺度，会把伪迹本身当噪声吸收掉。[9/08 转向记录](../../../../../research-plan/PIVOT_DECISION_2026-09-08.md)里，有序记忆（GRU）没有胜过无序池化（配对差 −0.0322，区间 [−0.0678, 0.0012]）。
+依据：写那条建议时没有读项目历史。[9/07 反方审查](../../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)已经判定，按噪声尺度调阈值有雷达 CFAR 先例，不能作为主要创新；并指出从含异常的残差估计尺度，会把伪迹本身当噪声吸收掉。[9/08 转向记录](../../../../research-plan/PIVOT_DECISION_2026-09-08.md)里，有序记忆（GRU）没有胜过无序池化（配对差 −0.0322，区间 [−0.0678, 0.0012]）。
 
 行动变化：这两项降为 T4 的一个对照臂，不再作为贡献主张。
 
@@ -137,7 +137,7 @@ T3 和 T4 只能在 G2 门上根据 T1、T2 的结果决定做不做，最多做
 
 ## 来源
 
-项目内：[9/07 反方审查](../../../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)、[9/08 转向](../../../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[R-013](../R-013-snn-prior-art-20261122/REPORT.md)、[运行锁草案](../R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md)、[WORK_PLAN](../../../../../research-plan/WORK_PLAN.md)。
+项目内：[9/07 反方审查](../../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)、[9/08 转向](../../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[R-013](../R-013-snn-prior-art-20261122/REPORT.md)、[运行锁草案](../R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md)、[WORK_PLAN](../../../../research-plan/WORK_PLAN.md)。
 
 外部，全文已读：MAST（arXiv:2605.05895v3，本地 PDF）。
 

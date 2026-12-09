@@ -149,4 +149,4 @@ MAST 原文的 ANN 对照（注意力跨时空）另跑一遍，只用于对上�
 - Video as Natural Augmentation (VINA)：https://arxiv.org/pdf/2605.21977
 - Spiking Neural Networks for Frame-based and Event-based Single Object Localization：https://arxiv.org/pdf/2206.06506
 
-项目内：[9/07 反方审查](../../../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)、[9/08 转向](../../../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[R-013 近邻核查](../R-013-snn-prior-art-20261122/REPORT.md)、[11/27 核对](../R-015-idea-pilots-20261124/check_20261127/CHECK.md)、[WORK_PLAN](../../../../../research-plan/WORK_PLAN.md)。
+项目内：[9/07 反方审查](../../../research-plan/ADVERSARIAL_REVIEW_2026-09-07.md)、[9/08 转向](../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[R-013 近邻核查](../../archive/records/R-013-snn-prior-art-20261122/REPORT.md)、[11/27 核对](../../archive/records/R-015-idea-pilots-20261124/check_20261127/CHECK.md)、[WORK_PLAN](../../../research-plan/WORK_PLAN.md)。

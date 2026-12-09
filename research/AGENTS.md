@@ -1,6 +1,6 @@
 # 本项目沟通约定
 
-本目录只维护 `projects/motion-forensics/`。先读其 [BRIEF](projects/motion-forensics/BRIEF.md) 和 [STATE](projects/motion-forensics/STATE.md)，无需每次重读通用文档。
+本目录只维护当前研究项目。先读 [BRIEF](BRIEF.md) 和 [STATE](STATE.md)，无需每次重读通用文档。
 
 - 先讲交付或发现、它如何改变判断、下一步；日常沟通不强制填表。
 - 关键方向先明确“我倾向什么、现在做什么”，再给证据、置信程度、最强替代解释和改变判断的条件。观察、解释、预测分开。不得用循环圆滑表述回避取舍，也不得为显得果断而编造确定性或迎合用户。
@@ -9,4 +9,4 @@
 - 阶段结束维护 STATE；只为关键证据或决策创建记录。历史记录保留当时身份，不覆盖当前状态。
 - 根目录 AGENTS 和用户当前指令约束执行；模板、上游示例和旧计划不能自行建立任务、提醒或角色。
 
-框架原理与模板按需参考 `docs/`、`templates/`；固定来源及本地定制见 [UPSTREAM](UPSTREAM.md)。
+框架原理与模板已归档到 `archive/framework/`，只在需要时参考；固定来源及本地定制见 [UPSTREAM](archive/framework/UPSTREAM.md)。

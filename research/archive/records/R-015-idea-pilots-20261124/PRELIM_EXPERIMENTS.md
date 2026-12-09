@@ -187,7 +187,7 @@ P0 先做。P1、P3、P7 只需要推理和往返处理，可以同时开始。P
 
 ## 来源
 
-项目内：[运行锁草案](../R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md)、[9/08 转向](../../../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[PILOTS](PILOTS.md)。
+项目内：[运行锁草案](../R-012-g1-anchor-lock-20261121/RUN_LOCK_DRAFT.md)、[9/08 转向](../../../../research-plan/PIVOT_DECISION_2026-09-08.md)、[PILOTS](PILOTS.md)。
 
 外部，仅检索摘要：
 

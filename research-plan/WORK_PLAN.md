@@ -34,9 +34,9 @@
 
 ## 行动顺序
 
-日期是倒排，到期不自动放行。现阶段优先并行做 N1 同几何下的跨来源探针检验和 N2 干净正对照。N3 用扩大 GenVideo 清单运行四个匹配臂及 ANN 参考，并用干净开发门槛决定是否进入传播评估。N3 放行后优先比较固定阈值与历史分档阈值。累积和门控按独立对照判读。执行条件见 [12/01 研究假设与再分析](../research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/REANALYSIS_20261201.md)。
+日期是倒排，到期不自动放行。现阶段优先并行做 N1 同几何下的跨来源探针检验和 N2 干净正对照。N3 用扩大 GenVideo 清单运行四个匹配臂及 ANN 参考，并用干净开发门槛决定是否进入传播评估。N3 放行后优先比较固定阈值与历史分档阈值。累积和门控按独立对照判读。执行条件见 [12/01 研究假设与再分析](../research/records/R-016-snn-robustness-plan-20261127/REANALYSIS_20261201.md)。
 
-论文主张采用工作区现有评测合同。原生与统一输入分列，同协议报告强基线、逐生成器与逐真实来源、宏平均与最差组。用独立干净真实组固定 5% 和 1% FPR 阈值，传播后报告实际 FPR 和召回，以及祖先配对区间。TRACE 的测试内标定与真实 H.264 的对称 ΔAUROC 都作补充。历史门控需要超过历史分档阈值与匹配连续积分对照。见 [稿件对照和论文评测门槛](../research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/EVALUATION_GATE_20261201.md)。
+论文主张采用工作区现有评测合同。原生与统一输入分列，同协议报告强基线、逐生成器与逐真实来源、宏平均与最差组。用独立干净真实组固定 5% 和 1% FPR 阈值，传播后报告实际 FPR 和召回，以及祖先配对区间。TRACE 的测试内标定与真实 H.264 的对称 ΔAUROC 都作补充。历史门控需要超过历史分档阈值与匹配连续积分对照。见 [稿件对照和论文评测门槛](../research/records/R-016-snn-robustness-plan-20261127/EVALUATION_GATE_20261201.md)。
 
 | 时段 | 做什么 | 通过条件 |
 |---|---|---|
@@ -52,7 +52,7 @@
 - **两者都下降，且配对区间支持等效**。当前脉冲配置的额外收益有限，回到 SNN 时间尺度和判别证据讨论机制修订。
 - **下降幅度不同**：这是论文的核心发现，方法围绕差异的来源设计。
 
-12/09 的实验修订仍在讨论，见 [SNN 主干与时序判决实验修订](../research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/EXPERIMENT_REVISION_20261209.md)。
+12/09 的实验修订仍在讨论，见 [SNN 主干与时序判决实验修订](../research/records/R-016-snn-robustness-plan-20261127/EXPERIMENT_REVISION_20261209.md)。
 
 ## 投稿目标：IEEE ICME 2027（CCF-B）
 
@@ -70,4 +70,4 @@
 - **退路（"受控评测协议加混杂审计"稿）**：用户明确不要评测稿，不设退路。
 - **争取 CVPR 2027 的时间线（10/26）**：八个节点均未执行，截止已过。
 
-稳定问题见 [BRIEF](../research/projects/motion-forensics/BRIEF.md)，当前事实和运行状态只在 [STATE](../research/projects/motion-forensics/STATE.md) 维护。旧 116 项任务和规则仍[归档](archive/context-reset-20261018/README.md)，本地派发队列保持为空。
+稳定问题见 [BRIEF](../research/BRIEF.md)，当前事实和运行状态只在 [STATE](../research/STATE.md) 维护。旧 116 项任务和规则仍[归档](archive/context-reset-20261018/README.md)，本地派发队列保持为空。

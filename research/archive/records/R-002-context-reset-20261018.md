@@ -12,7 +12,7 @@
 
 ## 保存了什么
 
-[归档索引](../../../../research-plan/archive/context-reset-20261018/README.md)及 [manifest](../../../../research-plan/archive/context-reset-20261018/manifest.json) 保存清理前 18 个文件，共 665318 字节，包括本地接入后、清理前的入口和状态。每个文件有原路径、大小、SHA-256，使用 `.snapshot` 扩展防止旧指令被自动发现。
+[归档索引](../../../research-plan/archive/context-reset-20261018/README.md)及 [manifest](../../../research-plan/archive/context-reset-20261018/manifest.json) 保存清理前 18 个文件，共 665318 字节，包括本地接入后、清理前的入口和状态。每个文件有原路径、大小、SHA-256，使用 `.snapshot` 扩展防止旧指令被自动发现。
 
 研究基线为 `b4a7f8f16f47e2606371e9bd581fcd400a27657f`。科研代码、DEVLOG、实验报告、预测/结果、GSCL 原草案未改动。[R-001](R-001-context-intake-20261018.md) 保留第一次接入时的判断与哈希；它是历史记录，其关于“正式旧方案未改写”“D4 未决定”的状态已由本记录取代。
 

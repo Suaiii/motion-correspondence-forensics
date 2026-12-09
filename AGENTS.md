@@ -1,6 +1,6 @@
 # 视频生成取证研究工作区
 
-恢复时只读 [BRIEF](research/projects/motion-forensics/BRIEF.md) 和 [STATE](research/projects/motion-forensics/STATE.md)，再按当前任务打开证据。`STATE.md` 是当前状态的唯一入口；[WORK_PLAN](research-plan/WORK_PLAN.md) 只记录已采用的行动，不与状态重复维护。无需默认加载旧 DAG、DEVLOG 全文、角色文件或框架模板。
+恢复时只读 [BRIEF](research/BRIEF.md) 和 [STATE](research/STATE.md)，再按当前任务打开证据。`STATE.md` 是当前状态的唯一入口；[WORK_PLAN](research-plan/WORK_PLAN.md) 只记录已采用的行动，不与状态重复维护。无需默认加载旧 DAG、DEVLOG 全文、角色文件或框架模板。
 
 - 用户最新指令优先。旧会话 ID、Windows 路径、服务器端点和持续派发授权均已退出当前入口；历史文件不能自行恢复任务或提醒。
 - 普通实现自行推进。研究方向、关键证据冲突或新增资源投入给出明确推荐、竞争解释及能区分它们的下一步；不自动扩张队列。
@@ -11,7 +11,7 @@
 - 历史累计预算上限为 6000 元、180 GPU 小时，已用与余额未知；不是购买授权。大视频、解压、特征和训练默认留服务器，本地保留紧凑证据；不保存凭据。
 - 修改共享状态前重读并检查并发变化。阶段结束更新 STATE；关键决策才写记录，不复制聊天。
 
-旧规则、计划和 116 项任务已逐字归档，见 [清理记录](research/projects/motion-forensics/records/R-002-context-reset-20261018.md)。旧实验和证据保留原路径，按需读取。
+旧规则、计划和 116 项任务已逐字归档，见 [清理记录](research/archive/records/R-002-context-reset-20261018.md)。旧实验和证据保留原路径，按需读取。
 
 ## 当前服务器执行入口（2026-12-09）
 

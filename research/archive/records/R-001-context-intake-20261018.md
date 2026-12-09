@@ -41,17 +41,17 @@
 
 | 基线文件 | SHA-256 |
 |---|---|
-| [`AGENTS.md`](../../../../AGENTS.md) | `39c0a9f94265246725c29aa13c369d53fe030834c78f9766bc805cee24e613c1` |
-| [`research-plan/WORK_PLAN.md`](../../../../research-plan/WORK_PLAN.md) | `27f784d59c02d25319b7ae024715b873abe1a122c2d2160709734c05f17d0310` |
-| [`research-plan/task-hermes/project.json`](../../../../research-plan/task-hermes/project.json) | `e4d612669f7ed28690fe75d5d12d97b4069cd930577d976d962d62736d31671b` |
-| [`DEVLOG.md`](../../../../DEVLOG.md) | `5312c0b42f5ed30f3418f438590cd01e15df7ce1a39b607f7e51faa675619569` |
-| [`research-plan/CCFA_SPRINT_PLAN_V2_20261016.md`](../../../../research-plan/CCFA_SPRINT_PLAN_V2_20261016.md) | `3228bb5d697f9746f8c1a90acaa38693282b60fce50778929ac54ea54c9bbbd2` |
-| [`experiments/meta_shortcut_probe_20261016/REPORT.md`](../../../../experiments/meta_shortcut_probe_20261016/REPORT.md) | `2365640a7dc191e9d68ed29a9f6e304c3fc839debc006ec075a176dc8531df7e` |
-| [`experiments/meta_shortcut_probe_20261016/probe.py`](../../../../experiments/meta_shortcut_probe_20261016/probe.py) | `eff8b0139509f600c248c2f9fb10574c0fc4d0859ddca3f9750ab1ab0309af82` |
-| [`experiments/meta_shortcut_probe_20261016/real_vs_real.py`](../../../../experiments/meta_shortcut_probe_20261016/real_vs_real.py) | `4546b1bc923693e94f411f267e37f1b223a186946c46c7c7fe53403b87a9b408` |
-| [`experiments/meta_shortcut_probe_20261016/out/results.json`](../../../../experiments/meta_shortcut_probe_20261016/out/results.json) | `346058f7bd6955af8d3ed96a75fdec214b119065ed5d56408da867d5aa94abec` |
-| [`experiments/meta_shortcut_probe_20261016/out/real_vs_real.json`](../../../../experiments/meta_shortcut_probe_20261016/out/real_vs_real.json) | `377f85578ee4d4a2ed6b42c3d5d0af4efa11ebdc7cc74fc0281cd56471218cf0` |
-| [`server/runs/video_evidence_v1_prep/AL145_dense_baseline_quality_excluded_retry2_20261016/results.json`](../../../../server/runs/video_evidence_v1_prep/AL145_dense_baseline_quality_excluded_retry2_20261016/results.json) | `7dc21233dc4414c88fffd24aba90a0e61948fecb4ea59acfb07b46b4617d2dc3` |
+| [`AGENTS.md`](../../../AGENTS.md) | `39c0a9f94265246725c29aa13c369d53fe030834c78f9766bc805cee24e613c1` |
+| [`research-plan/WORK_PLAN.md`](../../../research-plan/WORK_PLAN.md) | `27f784d59c02d25319b7ae024715b873abe1a122c2d2160709734c05f17d0310` |
+| [`research-plan/task-hermes/project.json`](../../../research-plan/task-hermes/project.json) | `e4d612669f7ed28690fe75d5d12d97b4069cd930577d976d962d62736d31671b` |
+| [`DEVLOG.md`](../../../DEVLOG.md) | `5312c0b42f5ed30f3418f438590cd01e15df7ce1a39b607f7e51faa675619569` |
+| [`research-plan/CCFA_SPRINT_PLAN_V2_20261016.md`](../../../research-plan/CCFA_SPRINT_PLAN_V2_20261016.md) | `3228bb5d697f9746f8c1a90acaa38693282b60fce50778929ac54ea54c9bbbd2` |
+| [`experiments/meta_shortcut_probe_20261016/REPORT.md`](../../../experiments/meta_shortcut_probe_20261016/REPORT.md) | `2365640a7dc191e9d68ed29a9f6e304c3fc839debc006ec075a176dc8531df7e` |
+| [`experiments/meta_shortcut_probe_20261016/probe.py`](../../../experiments/meta_shortcut_probe_20261016/probe.py) | `eff8b0139509f600c248c2f9fb10574c0fc4d0859ddca3f9750ab1ab0309af82` |
+| [`experiments/meta_shortcut_probe_20261016/real_vs_real.py`](../../../experiments/meta_shortcut_probe_20261016/real_vs_real.py) | `4546b1bc923693e94f411f267e37f1b223a186946c46c7c7fe53403b87a9b408` |
+| [`experiments/meta_shortcut_probe_20261016/out/results.json`](../../../experiments/meta_shortcut_probe_20261016/out/results.json) | `346058f7bd6955af8d3ed96a75fdec214b119065ed5d56408da867d5aa94abec` |
+| [`experiments/meta_shortcut_probe_20261016/out/real_vs_real.json`](../../../experiments/meta_shortcut_probe_20261016/out/real_vs_real.json) | `377f85578ee4d4a2ed6b42c3d5d0af4efa11ebdc7cc74fc0281cd56471218cf0` |
+| [`server/runs/video_evidence_v1_prep/AL145_dense_baseline_quality_excluded_retry2_20261016/results.json`](../../../server/runs/video_evidence_v1_prep/AL145_dense_baseline_quality_excluded_retry2_20261016/results.json) | `7dc21233dc4414c88fffd24aba90a0e61948fecb4ea59acfb07b46b4617d2dc3` |
 
 ## 验证与交接
 

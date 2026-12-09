@@ -12,10 +12,10 @@
 
 | 已有证据 | 对这次审查的影响 | 仍需补齐 |
 |---|---|---|
-| [来源报告](../../../../../server/runs/v1_acceptance_20261009/data_audit/real_provenance_v1/delivery/REPORT.md)：Vript 2000 片段→828 官方源 ID；492 条动画/游戏类别待审核 | 可建立候选来源分组；不能把类别当制作标签 | 所选片段的制作来源证据、跨作品/素材关系、逐条审核 |
+| [来源报告](../../../../server/runs/v1_acceptance_20261009/data_audit/real_provenance_v1/delivery/REPORT.md)：Vript 2000 片段→828 官方源 ID；492 条动画/游戏类别待审核 | 可建立候选来源分组；不能把类别当制作标签 | 所选片段的制作来源证据、跨作品/素材关系、逐条审核 |
 | 同报告：OpenVid-HD 上游 URL/绝对裁剪仍缺；AEGIS DVF 原 URL 仍缺 | 不能凭发布包不同证明测试独立 | 祖先补证；缺证据的记录进入待核，不充作独立迁移主证据 |
-| [输入报告](../../../../../server/runs/v1_acceptance_20261009/baselines/input_qualification_v1/REPORT.md)：旧 B 版本只有 7 个共同时间点；实际 CPU 读取仅 12 个 fit 样本 | 不继承旧候选计数为本轮通过数；不重复帧补足输入 | 选定方法后现场解码并验证实际整数 PTS/time_base、采样映射 |
-| [视觉筛查](../../../../../server/runs/v1_acceptance_20261009/data_audit/visual_lineage_screen_v1/REPORT.md)：626 个候选 pair，筛查召回有限 | 已有边和候选须纳入所选样本的关系复核 | 未命中不等于独立；疑似跨角色关系未解前保守同组或待核 |
+| [输入报告](../../../../server/runs/v1_acceptance_20261009/baselines/input_qualification_v1/REPORT.md)：旧 B 版本只有 7 个共同时间点；实际 CPU 读取仅 12 个 fit 样本 | 不继承旧候选计数为本轮通过数；不重复帧补足输入 | 选定方法后现场解码并验证实际整数 PTS/time_base、采样映射 |
+| [视觉筛查](../../../../server/runs/v1_acceptance_20261009/data_audit/visual_lineage_screen_v1/REPORT.md)：626 个候选 pair，筛查召回有限 | 已有边和候选须纳入所选样本的关系复核 | 未命中不等于独立；疑似跨角色关系未解前保守同组或待核 |
 | [10/25 核查](../R-004-data-and-drama-20261025/REPORT.md)：AEGIS 等已暴露 | 仅作开发诊断 | 另设未暴露确认集；单类测试不计算 AUROC |
 
 本轮完成的是证据级预审和执行协议；本轮逐样本验收通过数为 0（尚未验收，不表示候选全部失败）。

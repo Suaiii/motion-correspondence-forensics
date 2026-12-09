@@ -1,5 +1,5 @@
 import json, pathlib, numpy as np, hashlib
-root=pathlib.Path(__file__).resolve().parents[2]; r=root/'research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127'; out={}
+root=pathlib.Path(__file__).resolve().parents[2]; r=root/'research/records/R-016-snn-robustness-plan-20261127'; out={}
 a=[json.loads(x) for x in (r/'h1/samples.jsonl').read_text().splitlines()]; b=[json.loads(x) for x in (r/'h3/responses.jsonl').read_text().splitlines()]
 out['input_sha256']={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [r/'h1/samples.jsonl',r/'h3/responses.jsonl']}
 out['h1_n']=len(a);out['h3_n']=len(b);out['groups']={g:len({v['split_group_id'] for v in a if v['generator']==g}) for g in sorted({v['generator'] for v in a})}
