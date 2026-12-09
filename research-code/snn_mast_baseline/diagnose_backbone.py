@@ -69,11 +69,11 @@ def trace(model, features, labels, independent=False):
         forward = block.forward
         names = ("q", "k", "v", "attention", "mlp_hidden", "mlp_output")
 
-        def observe(tokens, activate):
+        def observe(tokens, activate, **kwargs):
             modules[prefix]["stream_before_attention_rms"] = rms(tokens)
             activate = traced_activate(activate, (f"{prefix}.{name}" for name in names),
                                        getattr(model, "block_scale", 1.0))
-            return forward(tokens, activate)
+            return forward(tokens, activate, **kwargs)
 
         return observe
 

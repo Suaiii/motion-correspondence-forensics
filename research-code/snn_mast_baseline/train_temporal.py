@@ -18,7 +18,7 @@ ARMS = ("continuous", "atan", "rectangular", "scaled", "statistics", "semantic")
 FACTORIAL_ARMS = ("i0d0", "i0d1", "i1d0", "i1d1")
 
 
-def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=False):
+def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=False, block_output_scale=1.0):
     if arm == "statistics":
         return nn.Sequential(nn.Linear(112, 256), nn.GELU(), nn.Linear(256, 1))
     if arm == "semantic":
@@ -29,7 +29,8 @@ def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=Fals
                     video_dim=data["video"].shape[-1],
                     block_surrogate="rectangular" if arm == "rectangular" else "atan",
                     block_scale=scale if arm == "scaled" or factorial else 1.0,
-                    readout=readout, bypass_transform=bypass_transform)
+                    readout=readout, bypass_transform=bypass_transform,
+                    block_output_scale=block_output_scale)
 
 
 def score_batch(arm, model, data, indices, device):
@@ -60,6 +61,7 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--scale", type=float, default=2.0)
+    parser.add_argument("--block-output-scale", type=float, default=1.0)
     args = parser.parse_args()
     if args.epochs < 1 or (args.max_updates is not None and args.max_updates < 1):
         parser.error("training budgets must be positive")
@@ -84,7 +86,8 @@ def main():
         torch.manual_seed(args.seed)
         generator = torch.Generator().manual_seed(args.seed)
         model = make_scoring_model(arm, data, args.scale, readout=args.readout,
-                                   bypass_transform=args.bypass_transform).to(args.device)
+                                   bypass_transform=args.bypass_transform,
+                                   block_output_scale=args.block_output_scale).to(args.device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
         started = perf_counter()
@@ -128,7 +131,7 @@ def main():
         receipt = dict(arm=arm, seed=args.seed, updates=updates, epochs_configured=args.epochs,
                        batch_size=8, accumulation_steps=8, lr=args.lr, scale=args.scale,
                        readout=args.readout, bypass_transform=args.bypass_transform,
-                       cache_sha256=cache_hash, thresholds=thresholds, train_n=len(train),
+                       block_output_scale=args.block_output_scale, cache_sha256=cache_hash, thresholds=thresholds, train_n=len(train),
                        cal_n=len(cal), scored_n=len(scored), training_seconds=training_seconds)
         (args.output / f"{arm}.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
