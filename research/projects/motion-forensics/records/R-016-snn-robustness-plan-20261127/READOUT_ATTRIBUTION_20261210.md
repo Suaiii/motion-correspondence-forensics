@@ -24,3 +24,9 @@
 `compare.sh` 待四臂预测齐全后调用 `compare_readouts.py <trial目录> <paired_metrics.json>`。同一批评估祖先配对重采样 1,000 次，种子 69017，报告宏 AUROC、积分主效应、离散主效应和差中差，并逐项比较读出与变换对效应的影响。继续沿用 0.01 的最小有意义宏 AUROC 效应。整组为单种子开发诊断。
 
 已通过原模型默认输出逐项一致、无序无状态臂的置换不变性（固定前端置零的第一个位置）、旁路分支零活动，以及合成已知结果上的配对聚合。三个运行源文件哈希在云端 `source.sha256`。训练与结论待配对缓存和云端输出。
+
+## 语义融合掩盖对照
+
+从同一密集缓存单独训练一个冻结 X-CLIP 语义头，种子 17、10 轮。使用同一真实校准组标准化各路分数，将所有时序臂分别与这一个语义头等权融合。复算 `ema`、`unordered`、`unordered_scaled` 的四臂独立和融合 AUROC、积分和离散主效应、交互效应，以及融合相对独立出分的同祖先配对差。35 个校准祖先用于尺度标准化。该开发对照不读正式低误报工作点。
+
+云端 `fusion_masking_v1/launch.sh` 等待读出预测齐备，调用 `train_temporal.py <dense.pt> <seed17> --device cpu --seed 17 --epochs 10 --arms semantic`，再运行 `measure_fusion_masking.py <readout_v1> <semantic.jsonl> <metrics.json>`。默认 1,000 次同祖先抽样，种子 69017。合成同序分数的融合排名、因子与融合差值均通过预期检查。结果待读出队列完成。

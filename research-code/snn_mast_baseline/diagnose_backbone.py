@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import torch
+from torch.nn import functional as F
 
 from model import Detector, objective
 from run import FEATURES, audit_rows, digest
@@ -33,8 +34,15 @@ def activation_stats(before, after):
     }
 
 
-def trace(model, features, labels):
-    original_activate = model.activate
+def training_loss(model, features, labels, independent):
+    if independent:
+        temporal, _ = model.temporal_features(features[0])
+        return F.binary_cross_entropy_with_logits(model.auxiliary_head(temporal).squeeze(-1), labels)
+    return objective(model(*features), labels)
+
+
+def trace(model, features, labels, independent=False):
+    input_dynamics = model.input_dynamics
     modules = {}
     activations = {}
     batch_norm = model.fusion[1]
@@ -43,13 +51,14 @@ def trace(model, features, labels):
         "batches_before": batch_norm.num_batches_tracked.item(),
     }
 
-    def traced_activate(activate, names):
+    def traced_activate(activate, names, scale=1.0):
         names = iter(names)
 
         def observe(before):
             after = activate(before)
             name = next(names)
-            activations[name] = activation_stats(before, after)
+            # Thresholds are in quantizer units. The gradient hook is in upstream units.
+            activations[name] = activation_stats(before.detach() * scale, after)
             before.register_hook(lambda gradient: activations[name].update(pre_grad_rms=rms(gradient)))
             after.register_hook(lambda gradient: activations[name].update(post_grad_rms=rms(gradient)))
             return after
@@ -60,9 +69,10 @@ def trace(model, features, labels):
         forward = block.forward
         names = ("q", "k", "v", "attention", "mlp_hidden", "mlp_output")
 
-        def observe(tokens, _activate):
+        def observe(tokens, activate):
             modules[prefix]["stream_before_attention_rms"] = rms(tokens)
-            activate = traced_activate(original_activate, (f"{prefix}.{name}" for name in names))
+            activate = traced_activate(activate, (f"{prefix}.{name}" for name in names),
+                                       getattr(model, "block_scale", 1.0))
             return forward(tokens, activate)
 
         return observe
@@ -74,11 +84,15 @@ def trace(model, features, labels):
         return hook
 
     count = features[0].shape[1]
+
+    def observe_input(projected):
+        activate = traced_activate(model.activate, (f"input.{i}" for i in range(count)))
+        with patch.object(model, "activate", activate):
+            return input_dynamics(projected)
+
     model.zero_grad(set_to_none=True)
     with ExitStack() as stack:
-        stack.enter_context(patch.object(
-            model, "activate", traced_activate(original_activate, (f"input.{i}" for i in range(count)))
-        ))
+        stack.enter_context(patch.object(model, "input_dynamics", observe_input))
         for i, block in enumerate(model.blocks):
             prefix = f"block.{i}"
             modules[prefix] = {}
@@ -87,7 +101,7 @@ def trace(model, features, labels):
                 register = getattr(block, name).register_forward_hook
                 stack.callback(register(measure_into(modules[prefix], name)).remove)
         stack.callback(batch_norm.register_forward_hook(measure_into(normalization, "fusion")).remove)
-        loss = objective(model(*features), labels)
+        loss = training_loss(model, features, labels, independent)
         loss.backward()
     normalization["batches_after"] = batch_norm.num_batches_tracked.item()
     gradients = {
@@ -107,10 +121,13 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--seed", default=17, type=int)
     parser.add_argument("--updates", default=8, type=int)
+    parser.add_argument("--independent", action="store_true",
+                        help="compare ATan, rectangular and scaled under independent supervision")
+    parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     if args.updates < 1:
         parser.error("--updates must be positive")
-    torch.set_num_threads(2)
+    torch.set_num_threads(args.threads)
     data = torch.load(args.cache, weights_only=True, map_location="cpu")
     rows = data["rows"]
     audit_rows(rows)
@@ -124,30 +141,36 @@ def main():
 
     microbatch = order[:8]
     features, labels = batch_inputs(microbatch)
-    result = dict(seed=args.seed, input_cache_sha256=digest(args.cache),
+    lr = 1e-4 if args.independent else 1e-5
+    result = dict(seed=args.seed, input_cache_sha256=digest(args.cache), lr=lr,
+                  independent=args.independent, device=args.device, updates=args.updates,
                   diagnostic_rows=microbatch.tolist(), by_arm={})
-    for arm in ("i1d0", "i1d1", "ann_reference"):
+    arms = ("atan", "rectangular", "scaled") if args.independent else ("i1d0", "i1d1", "ann_reference")
+    for arm in arms:
         torch.manual_seed(args.seed)
-        model = Detector(integrate=arm.startswith("i1"), discrete=arm == "i1d1",
+        options = dict(block_surrogate="rectangular" if arm == "rectangular" else "atan",
+                       block_scale=2.0 if arm == "scaled" else 1.0) if args.independent else {}
+        model = Detector(integrate=args.independent or arm.startswith("i1"),
+                         discrete=args.independent or arm == "i1d1",
                          dense_reference=arm == "ann_reference",
-                         video_dim=data["video"].shape[-1]).to(args.device)
+                         video_dim=data["video"].shape[-1], **options).to(args.device)
         model.train()
         # Keep observational forwards from changing the replay's BatchNorm buffers.
-        measurements = {"initial": trace(deepcopy(model), features, labels)}
-        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
+        measurements = {"initial": trace(deepcopy(model), features, labels, args.independent)}
+        optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
         for group in order[:args.updates * 64].split(64):
             optimizer.zero_grad(set_to_none=True)
             for batch in group.split(8):
                 inputs, targets = batch_inputs(batch)
-                loss = objective(model(*inputs), targets)
+                loss = training_loss(model, inputs, targets, args.independent)
                 (loss * (len(batch) / len(group))).backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
-        measurements[f"after_{args.updates}_updates"] = trace(model, features, labels)
+        measurements[f"after_{args.updates}_updates"] = trace(model, features, labels, args.independent)
         weights = args.archive_seed / f"{arm}.pt"
         model.load_state_dict(torch.load(weights, weights_only=True, map_location="cpu"))
         measurements["archived_weight_sha256"] = digest(weights)
-        measurements["archived_eval"] = trace(model.eval(), features, labels)
+        measurements["archived_eval"] = trace(model.eval(), features, labels, args.independent)
         result["by_arm"][arm] = measurements
         print(arm, "done", flush=True)
     with args.output.open("x") as handle:

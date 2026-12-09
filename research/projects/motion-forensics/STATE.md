@@ -381,3 +381,5 @@ N2 配对候选的 455 条媒体已按哈希和祖先回接来源回执，三个
 MAST 式四臂的 EMA、位置读出、无序读出、倍尺度及残差变换旁路诊断已通过代码检查并排队，待同片配对缓存。对照保持同样读出投影容量，保留原输入复位，另与解耦复位的机制四臂配读。见 [末端读出与块内对照](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
 
 N2 的 455 条同片候选全部通过原始 PTS、共同时窗、统一几何与编码后八帧唯一性及四帧补齐检查，保留 105/35/35 个完整开发祖先。两套 X-CLIP 缓存等待共享 GPU。见 [整批配对资格](records/R-016-snn-robustness-plan-20261127/TEMPORAL_CONTROLS_20261210.md)。
+
+原同预算复现的连续臂已完成 3,060 次训练更新。独立监督下的尺度与代理梯度实测探针已启动，并加上同一语义头对四臂效应的融合复算。见 [主干探针](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md) 和 [读出与融合对照](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
