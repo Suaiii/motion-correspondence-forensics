@@ -15,3 +15,5 @@
 完整视频、权重、特征和大规模逐样本产物以云服务器为主；仓库保存源码、协议、摘要及哈希回执。云端执行代码与本地版本不一致时保留独立快照，避免覆盖研究历史。最终封存集不作为开发数据。
 
 GitHub 原首页的阶段汇总保留为 [历史快照](docs/project-status-20261016/README-historical-20261123.md)。
+
+参考论文、版本与阅读笔记入口见 [references/](references/README.md)，含BibTeX和许可已核对的MAST v3 PDF。
