@@ -69,24 +69,24 @@ def main():
     n_anc = int(ancestors.max()) + 1
     rng = np.random.default_rng(40617)
     probability = np.full(n_anc, 1 / n_anc)
-    point = np.empty((len(args.seeds), len(arms)))
+    point = np.empty((len(args.seeds), len(arms), len(groups)))
     batches = []
     for start in range(0, args.bootstrap + 1, 16):
         size = min(16, args.bootstrap + 1 - start)
         weights = rng.multinomial(n_anc, probability, size=size)
         if start == 0:
             weights[0] = 1
-        values = np.empty((size, len(args.seeds), len(arms)))
+        values = np.empty((size, *point.shape))
         for i, seed in enumerate(args.seeds):
             for j, arm in enumerate(arms):
-                values[:, i, j] = np.mean([weighted_auc(plan, weights)
-                                           for plan in plans[seed, arm]], axis=0)
+                values[:, i, j] = np.column_stack([weighted_auc(plan, weights)
+                                                    for plan in plans[seed, arm]])
         if start == 0:
             point[:] = values[0]
             values = values[1:]
         batches.append(values)
     bootstrap = np.concatenate(batches)
-    bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2))]
+    bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2, 3))]
     if len(bootstrap) < 0.9 * args.bootstrap:
         raise ValueError("too many ancestor draws omit a generator or class")
     if args.archived_factorial:
@@ -95,10 +95,14 @@ def main():
     else:
         names = ("scaled_minus_continuous", "scaled_minus_atan", "scaled_minus_statistics")
         contrasts = np.eye(4)[2] - np.eye(4)[[0, 1, 3]]
-    comparisons = {}
+    macro = point.mean(axis=-1)
+    worst = point.min(axis=-1)
+    macro_boot = bootstrap.mean(axis=-1)
+    worst_boot = bootstrap.min(axis=-1)
+    comparisons, worst_comparisons = {}, {}
     for name, contrast in zip(names, contrasts):
-        delta = point @ contrast
-        sampled = bootstrap @ contrast
+        delta = macro @ contrast
+        sampled = macro_boot @ contrast
         comparisons[name] = dict(
             by_seed=delta.tolist(), mean=float(delta.mean()),
             paired_95_interval=np.quantile(sampled.mean(axis=1), [.025, .975]).tolist(),
@@ -109,7 +113,15 @@ def main():
                 for a, b in combinations(range(len(args.seeds)), 2)
             ],
         )
-    output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=point.tolist(),
+        worst_delta = worst @ contrast
+        worst_sampled = (worst_boot @ contrast).mean(axis=1)
+        worst_comparisons[name] = dict(
+            by_seed=worst_delta.tolist(), mean=float(worst_delta.mean()),
+            paired_95_interval=np.quantile(worst_sampled, [.025, .975]).tolist(),
+        )
+    output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=macro.tolist(),
+                  generators=groups, by_seed_generator_auc=point.tolist(),
+                  by_seed_worst_auc=worst.tolist(), worst_comparisons=worst_comparisons,
                   bootstrap_seed=40617, bootstrap_draws=len(bootstrap), comparisons=comparisons,
                   bootstrap_scope="evaluation ancestors conditional on the listed training seeds",
                   predictions_sha256=hashes)
