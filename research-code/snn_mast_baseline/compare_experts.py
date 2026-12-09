@@ -10,10 +10,10 @@ from evaluate import auc
 from run import audit_rows, digest
 
 
-def read_scores(path):
+def read_scores(path, *, has_training=False):
     with path.open() as handle:
         rows = [json.loads(line) for line in handle]
-    audit_rows(rows, evaluation_only=True)
+    audit_rows(rows, evaluation_only=not has_training)
     scores = np.array([r["logit"] for r in rows], dtype=float)
     if not np.isfinite(scores).all() or any(r["condition"] != "original" for r in rows):
         raise ValueError("expected finite clean scores")

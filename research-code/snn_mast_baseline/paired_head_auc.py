@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from attribute_native_pairs import CONTRAST
 from compare_experts import read_scores
 from run import digest
 
@@ -34,17 +35,20 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--seeds", type=int, nargs="+", default=(17, 29, 43))
     parser.add_argument("--bootstrap", type=int, default=1000)
+    parser.add_argument("--archived-factorial", action="store_true",
+                        help="pair the original joint N3 four arms, including training rows in audit")
     args = parser.parse_args()
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
-    arms = ("continuous", "atan", "scaled", "statistics")
+    arms = (("i0d0", "i0d1", "i1d0", "i1d1") if args.archived_factorial
+            else ("continuous", "atan", "scaled", "statistics"))
     common_keys = None
     plans = {}
     hashes = {}
     for seed in args.seeds:
         for arm in arms:
             path = args.root / f"seed{seed}/{arm}.jsonl"
-            keys, scores = read_scores(path)
+            keys, scores = read_scores(path, has_training=args.archived_factorial)
             if common_keys is None:
                 common_keys = keys
                 evaluation = np.array([k[2] == "development_test" for k in keys])
@@ -82,13 +86,18 @@ def main():
     bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2))].mean(axis=1)
     if len(bootstrap) < 0.9 * args.bootstrap:
         raise ValueError("too many ancestor draws omit a generator or class")
+    if args.archived_factorial:
+        names = ("integration", "discretization", "interaction")
+        contrasts = CONTRAST
+    else:
+        names = ("scaled_minus_continuous", "scaled_minus_atan", "scaled_minus_statistics")
+        contrasts = np.eye(4)[2] - np.eye(4)[[0, 1, 3]]
     comparisons = {}
-    for other in ("continuous", "atan", "statistics"):
-        a, b = arms.index("scaled"), arms.index(other)
-        delta = point[:, a] - point[:, b]
-        comparisons[f"scaled_minus_{other}"] = dict(
+    for name, contrast in zip(names, contrasts):
+        delta = point @ contrast
+        comparisons[name] = dict(
             by_seed=delta.tolist(), mean=float(delta.mean()),
-            paired_95_interval=np.quantile(bootstrap[:, a] - bootstrap[:, b], [.025, .975]).tolist())
+            paired_95_interval=np.quantile(bootstrap @ contrast, [.025, .975]).tolist())
     output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=point.tolist(),
                   bootstrap_seed=40617, bootstrap_draws=len(bootstrap), comparisons=comparisons,
                   predictions_sha256=hashes)
