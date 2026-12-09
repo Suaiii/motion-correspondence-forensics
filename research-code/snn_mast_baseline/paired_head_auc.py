@@ -99,7 +99,7 @@ def main():
     worst = point.min(axis=-1)
     macro_boot = bootstrap.mean(axis=-1)
     worst_boot = bootstrap.min(axis=-1)
-    comparisons, worst_comparisons = {}, {}
+    comparisons, worst_comparisons, source_comparisons = {}, {}, {}
     for name, contrast in zip(names, contrasts):
         delta = macro @ contrast
         sampled = macro_boot @ contrast
@@ -119,9 +119,18 @@ def main():
             by_seed=worst_delta.tolist(), mean=float(worst_delta.mean()),
             paired_95_interval=np.quantile(worst_sampled, [.025, .975]).tolist(),
         )
+        source_delta = np.einsum("sag,a->sg", point, contrast)
+        source_sampled = np.einsum("bsag,a->bg", bootstrap, contrast) / len(args.seeds)
+        source_intervals = np.quantile(source_sampled, [.025, .975], axis=0).T
+        source_comparisons[name] = {
+            group: dict(by_seed=delta.tolist(), mean=float(delta.mean()),
+                        paired_95_interval=interval.tolist())
+            for group, delta, interval in zip(groups, source_delta.T, source_intervals)
+        }
     output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=macro.tolist(),
                   generators=groups, by_seed_generator_auc=point.tolist(),
                   by_seed_worst_auc=worst.tolist(), worst_comparisons=worst_comparisons,
+                  source_comparisons=source_comparisons,
                   bootstrap_seed=40617, bootstrap_draws=len(bootstrap), comparisons=comparisons,
                   bootstrap_scope="evaluation ancestors conditional on the listed training seeds",
                   predictions_sha256=hashes)
