@@ -413,3 +413,5 @@ N2 配对素材的原生网格审计发现，生成侧对 8 Hz 网格精确对�
 原 EMA 四臂补测了 35 个真实开发祖先内的原生选帧滞后与模型分数相关，密集训练和评估四臂 Spearman .036–.189。该观察未解除来源采样混杂。见 [读出与采样回执](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
 
 归档种子 17 的积分两臂在同祖先上复算，离散减连续的宏 AUROC 在辅助头为 −.0620，联合头为 +.0044。联合模型掩盖了辅助头差异，独立语义融合归因仍待对照。见 [配对回执](records/R-016-snn-robustness-plan-20261127/INDEPENDENT_HEADS_20261210.md)。
+
+306 步种子 29 的独立尺度臂宏 AUROC .8338，原 ATan .7611，与种子 17 的相对方向相反。尺度证据随种子变化，保持前置验收待定。见 [种子 29 回执](records/R-016-snn-robustness-plan-20261127/independent_306_seed29_20261210.json)。
