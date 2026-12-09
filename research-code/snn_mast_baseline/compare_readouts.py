@@ -22,10 +22,10 @@ COMPARISONS = {
 }
 
 
-def summarize(trials, output, draws):
+def summarize(trials, output, draws, *, trial_names=TRIALS, comparisons=COMPARISONS):
     reference = None
     plans, hashes = {}, {}
-    for trial in TRIALS:
+    for trial in trial_names:
         plans[trial] = []
         for arm in ARMS:
             path = trials / trial / f"{arm}.jsonl"
@@ -60,7 +60,7 @@ def summarize(trials, output, draws):
     if not valid[0] or valid.sum() < .9 * draws:
         raise ValueError("too many draws lost a class or source")
     valid[0] = False
-    comparisons = {name: values[a] - values[b] for name, (a, b) in COMPARISONS.items()}
+    comparisons = {name: values[a] - values[b] for name, (a, b) in comparisons.items()}
     metrics = {
         name: dict(point=sample[0].tolist(),
                    paired_95_interval=np.quantile(sample[valid], [.025, .975], axis=0).tolist())
