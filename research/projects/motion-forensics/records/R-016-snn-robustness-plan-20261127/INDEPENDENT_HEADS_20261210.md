@@ -28,3 +28,9 @@
 云端根为 `/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210`。六臂的训练回执和原始预测在 `independent_v1/seed17`。原聚合调用默认要求训练行，六臂完成后聚合退出。按实际预测合同加 `--evaluation-only` 复算成功，结果在 `independent_v1/metrics_eval_only.json`。融合脚本入口为 `compare_experts.py <时序预测> <语义预测> <聚合输出>`，四组输出在 `fusion_v1`。逐条预测留云端。
 
 已发起三种子 17、29、43、每臂 306 次更新的复核，连续、原 ATan、尺度、统计、语义按同一预算运行，入口为 `independent_306_v1/launch.sh`，等待同片配对缓存后进入共享 GPU 队列。这轮继续测独立判别与融合，并检验尺度收益能否跨种子稳定。原 N3 同预算复现已进入训练。主干科学门目前未通过，传播继续等待实测。
+
+## 同划分参照与数据资格补核
+
+- N3 原联合模型的种子 17 权重在原缓存上重评分。固定使用同一批 1,000 条校准真实、9,000 条开发真实及 8,484 条生成。四臂分别输出联合分数和已联合训练的辅助头分数，便于区分独立监督与融合的影响。云端 `archived_heads_v1/launch.sh` 已启动，命令为 `score_archived_heads.py <原 N3 缓存> <原 N3 seed17 目录> <输出目录> --device cpu --threads 4 --arms i1d1 i1d0 i0d0 i0d1`。代码调用归档模型，实际文件哈希随各臂回执。
+- 同一 N3 开发协议的统计和语义头另跑种子 17、29、43 各 10 轮，按现有批量应为每臂 3,060 次更新。云端 `reference_3060_v1/launch.sh` 使用 `train_temporal.py <原 N3 缓存> <种子目录> --epochs 10 --seed <种子> --device cpu --arms statistics semantic`。此运行用于测简单参照能否随预算继续提高，与 306 次更新的严格同预算比较一起读。两项 CPU 任务回执尚待落盘。
+- N2 的 455 条候选全部由原始 SHA-256 与祖先键唯一回接下载回执。train / calibration / development_test 分别为 105 / 35 / 35 个祖先，三个集合两两无相同祖先 ID。与 N3 清单也无相同祖先 ID 或相同原始文件 SHA-256。可复算命令为 `audit_development_split.py <原 N2 清单> <原 N3 清单> <AIGVDBench RECEIPT.json>`。见 [聚合回执](development_split_20261210.json) 和云端 `split_audit_v1/summary.json`。近重复、生成源图和既有曝光需继续按各自证据判断。N2 的 35 个真实校准祖先可以做开发机制对照，1% 工作点的经验分辨率只有 1/35，正式传播需独立且更大的真实校准集。

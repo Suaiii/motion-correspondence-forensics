@@ -1,0 +1,35 @@
+{
+  "input_hashes": {
+    "n2": "68b61b6f564656756ce1fb189b3635249938255367ff58711a36d55a34a572cc",
+    "n3": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "receipt": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed"
+  },
+  "rows_by_split_and_source": {
+    "train": {
+      "AIGVDBench_real": 105,
+      "HunyuanVideo": 105,
+      "Wan2.1_same_vae": 105
+    },
+    "calibration": {
+      "AIGVDBench_real": 35
+    },
+    "development_test": {
+      "AIGVDBench_real": 35,
+      "HunyuanVideo": 35,
+      "Wan2.1_same_vae": 35
+    }
+  },
+  "ancestors_by_split": {
+    "train": 105,
+    "calibration": 35,
+    "development_test": 35
+  },
+  "n2_ancestor_overlap_between_splits": {
+    "calibration:development_test": 0,
+    "calibration:train": 0,
+    "development_test:train": 0
+  },
+  "n2_n3_exact_ancestor_overlap": 0,
+  "n2_n3_exact_original_hash_overlap": 0,
+  "n2_receipt_joined_rows": 455
+}
