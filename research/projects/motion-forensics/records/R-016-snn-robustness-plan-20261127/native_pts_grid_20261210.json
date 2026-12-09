@@ -1,0 +1,62 @@
+{
+  "evidence_sha256": "c3d191f715c1f66139b37757becaa078d6b0d7b6f9822ae63c810fbfbd133f5c",
+  "groups": {
+    "AIGVDBench_real": {
+      "n": 175,
+      "native_avg_fps": {
+        "25/1": 50,
+        "2997/100": 72,
+        "2997/125": 33,
+        "30/1": 13,
+        "24/1": 7
+      },
+      "max_lag_ms": 41.58324991658325,
+      "dense_last_pts_ms": [
+        834.167501,
+        840.0,
+        866.666667,
+        867.534201,
+        875.0
+      ],
+      "sparse_last_pts_ms": [
+        709.042376,
+        720.0,
+        733.333333,
+        734.067401,
+        750.0
+      ]
+    },
+    "HunyuanVideo": {
+      "n": 140,
+      "native_avg_fps": {
+        "24/1": 140
+      },
+      "max_lag_ms": 0.0,
+      "dense_last_pts_ms": [
+        875.0
+      ],
+      "sparse_last_pts_ms": [
+        750.0
+      ]
+    },
+    "Wan2.1_same_vae": {
+      "n": 140,
+      "native_avg_fps": {
+        "16/1": 140
+      },
+      "max_lag_ms": 0.0,
+      "dense_last_pts_ms": [
+        875.0
+      ],
+      "sparse_last_pts_ms": [
+        750.0
+      ]
+    }
+  },
+  "timing_only_development": {
+    "score": "negative maximum lag from target grid",
+    "real_n": 35,
+    "generated_n": 70,
+    "auc": 0.9857142857142858
+  }
+}
