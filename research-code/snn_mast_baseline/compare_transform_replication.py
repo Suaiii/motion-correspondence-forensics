@@ -21,7 +21,7 @@ CONTRASTS = {
 }
 
 
-def compare(root, token_mean=None):
+def compare(root, token_mean=None, statistics_reference=None, seeds=SEEDS):
     cells_to_compare = CELLS
     contrasts = CONTRASTS
     if token_mean is not None:
@@ -29,20 +29,32 @@ def compare(root, token_mean=None):
                                  for mode, arm in CELLS)
         contrasts = {name.replace("bypass", "token_mean"): vector
                      for name, vector in CONTRASTS.items()}
+    if statistics_reference is not None:
+        cells_to_compare += (("statistics", "statistics"),)
+        contrasts = {name: [*vector, 0] for name, vector in contrasts.items()}
+        contrasts.update(
+            continuous_token_mean_minus_statistics=[0, 1, 0, 0, -1],
+            discrete_token_mean_minus_statistics=[0, 0, 0, 1, -1],
+        )
     reference = None
     runs, evidence = [], {}
     cache_hash = None
-    for seed in SEEDS:
+    for seed in seeds:
         cells = []
         for mode, arm in cells_to_compare:
-            folder = token_mean / f"seed{seed}" if mode == "token_mean" else root / f"seed{seed}_{mode}"
+            if mode in ("token_mean", "statistics"):
+                model_root = token_mean if mode == "token_mean" else statistics_reference
+                folder = model_root / f"seed{seed}"
+            else:
+                folder = root / f"seed{seed}_{mode}"
             path = folder / f"{arm}.jsonl"
             receipt = json.loads(path.with_suffix(".json").read_text())
             expected = dict(seed=seed, arm=arm, updates=306, epochs_configured=10,
-                            batch_size=8, accumulation_steps=8, lr=1e-4, scale=1.0,
-                            readout="token_mean" if mode == "token_mean" else "unordered",
-                            bypass_transform=mode == "bypass",
+                            batch_size=8, accumulation_steps=8, lr=1e-4,
                             train_n=19560, cal_n=1000, scored_n=18484)
+            if mode != "statistics":
+                expected.update(scale=1.0, readout="token_mean" if mode == "token_mean" else "unordered",
+                                bypass_transform=mode == "bypass")
             if any(receipt[key] != value for key, value in expected.items()):
                 raise ValueError(f"incompatible training receipt for {path}")
             if cache_hash is None:
@@ -82,6 +94,7 @@ def compare(root, token_mean=None):
     ])
     if not np.isfinite(boot).all():
         raise ValueError("a bootstrap draw omitted an evaluation class or generator")
+
     def paired_contrasts(observed, resampled):
         comparisons = {}
         for name, contrast in contrasts.items():
@@ -97,7 +110,7 @@ def compare(root, token_mean=None):
     worst = point.min(axis=-1)
     comparisons = paired_contrasts(macro, boot.mean(axis=-1))
     worst_comparisons = paired_contrasts(worst, boot.min(axis=-1))
-    return dict(seeds=SEEDS, cells=cells_to_compare, evaluation_ancestors=count,
+    return dict(seeds=seeds, cells=cells_to_compare, evaluation_ancestors=count,
                 real_n=int((~fake).sum()), generated_n=int(fake.sum()), generators=groups,
                 bootstrap_seed=40617, bootstrap_draws=len(boot), cache_sha256=cache_hash,
                 macro_auc=macro.tolist(), worst_auc=worst.tolist(),
@@ -108,8 +121,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("predictions", type=Path)
     parser.add_argument("--token-mean", type=Path, help="compare this run with the original unordered arms")
+    parser.add_argument("--statistics-reference", type=Path,
+                        help="also compare both token-mean arms with a matched statistics MLP")
+    parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
     args = parser.parse_args()
-    print(json.dumps(compare(args.predictions, args.token_mean), indent=2, allow_nan=False))
+    if args.statistics_reference is not None and args.token_mean is None:
+        parser.error("--statistics-reference requires --token-mean")
+    if len(set(args.seeds)) != len(args.seeds):
+        parser.error("seeds must be distinct")
+    result = compare(args.predictions, args.token_mean, args.statistics_reference, args.seeds)
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
