@@ -32,14 +32,16 @@ def report(logits, labels):
 
 def fit(arm, train, labels, test, test_labels, args, synthetic):
     torch.manual_seed(args.seed)
+    integrate = not arm.startswith("stateless_")
+    base_arm = arm.removeprefix("stateless_")
     if arm == "invariant":
         model = torch.nn.Sequential(torch.nn.Linear(112, 32), torch.nn.GELU(), torch.nn.Linear(32, 1))
     elif synthetic and arm != "statistics":
         from model import Detector
-        model = Detector(True, arm != "continuous", width=24, depth=2, heads=4,
+        model = Detector(integrate, base_arm != "continuous", width=24, depth=2, heads=4,
                          channel_width=4, readout="unordered" if args.interior_order else "ema",
-                         block_scale=2 if arm == "scaled" else 1,
-                         block_surrogate="rectangular" if arm == "rectangular" else "atan")
+                         block_scale=2 if base_arm == "scaled" else 1,
+                         block_surrogate="rectangular" if base_arm == "rectangular" else "atan")
     else:
         model = make_scoring_model(arm, train, 2)
     model.to(args.device)
@@ -59,8 +61,9 @@ def fit(arm, train, labels, test, test_labels, args, synthetic):
                 pairs = test_scores.reshape(-1, 2)
                 result["paired_margin_mean"] = (pairs[:, 1] - pairs[:, 0]).mean().item()
                 result["paired_correct_fraction"] = (pairs[:, 1] > pairs[:, 0]).float().mean().item()
-                if arm == "invariant":
-                    assert torch.equal(pairs[:, 1], pairs[:, 0])
+                if arm == "invariant" or not integrate:
+                    torch.testing.assert_close(pairs[:, 1], pairs[:, 0], rtol=0, atol=1e-6)
+                    result["max_absolute_pair_gap"] = (pairs[:, 1] - pairs[:, 0]).abs().max().item()
             return result
 
     before = evaluate()
@@ -107,6 +110,8 @@ def main():
         train, test = [inputs(order_pairs(seed, count, interior_only=args.interior_order), True)
                        for seed, count in ((args.seed, 32), (args.seed + 1, 48))]
         labels, test_labels = [torch.tensor([0., 1.], device=args.device).repeat(n) for n in (32, 48)]
+        if args.interior_order:
+            arms += tuple(f"stateless_{arm}" for arm in arms if arm != "statistics")
         arms += ("invariant",)
         result.update(control="equal_frame_multisets", fit_pairs=32, evaluation_pairs=48,
                       evaluation_seed=args.seed + 1, fixed_endpoints=args.interior_order,
