@@ -69,3 +69,7 @@ N3 训练划分固定每类四条、原尺寸模型、种子 17、256 步、学�
 为区分全块缩放与末端静默的影响，只将注意力聚合和 MLP 第二层输出在激活前乘以 2。Q/K/V、MLP 隐层和输入 LIF 使用原尺度。连续及离散积分臂使用同一改动，在原 N3 缓存上以种子 17、29、43 各训练 306 步、学习率 1e-4，并沿用 EMA 读出。启动参数为 train_temporal.py <N3 features.pt> <输出> --epochs 10 --max-updates 306 --seed <种子> --device cuda --scale 1 --block-output-scale 2 --arms i1d0 i1d1。云端 n3_output_scale_v1 保留启动脚本、源码哈希和原始训练产物。
 
 种子 17 的原诊断微批上，在 CPU 训练态初始化时，原尺度的注意力及 MLP 末端均全零。末端乘以 2 后，注意力仅一层出现非零输出，最大非零比例约 .00041%；MLP 末端八层非零，最大比例 .0135%。两处均未饱和。该干预在这个观测批次只产生了微量放电，尚未达到全块放大的活跃程度。它在训练后的活动与留出表现仍需核验。检查通过的项目包括旧权重严格加载、默认路径逐项相同、Q/K/V 输入不变、末端缩放、匹配初始化和有限梯度。见 [逐层初始化探针](block_output_scale_initial_20261210.json)。
+
+末端缩放种子 17 的连续积分臂已完成 306 次更新。对齐 1,000 条校准真实与 17,484 条开发评估的逐片身份后，宏 AUROC 为 .6632、最差来源 .5258，对应原连续参照 .6395 和 .4785。这里只记录单臂点估计。见 [首臂评分回执](block_output_scale_seed17_continuous_20261210.json)。
+
+云端 n3_terminal_working_points_v1/launch.sh 已启动，依次等待各个种子的评分回执，在原八条干净训练诊断片上对原 ATan、全块双倍尺度和末端双倍尺度的 306 步权重做 CPU 评估态放电及梯度探针。复算入口为 probe_n3_terminal_checkpoints.py <N3 features.pt> <repair_trace_v1/trace.json> <运行根目录> --seed <种子>。它核对输入缓存哈希、训练回执和权重哈希。固定阈值与同误报诊断在三种子就绪后由 compare_n3_working_points.py <运行根目录> --roc-diagnostic --terminal-scale 复算。默认参数在整批 N3 预测上重现了原校准与 ROC 回执，诊断调用也通过了模型前向和反向检查。放电和留出判别分别验收。

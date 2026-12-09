@@ -55,10 +55,9 @@ def evaluation_matched_rates(scores, real, group, weights, alpha):
     return rates
 
 
-def summarize(rates):
+def summarize(rates, arms, contrasts):
     effects = {}
-    arms = tuple(ARMS)
-    for a, b in CONTRASTS:
+    for a, b in contrasts:
         delta = rates[:, :, arms.index(a)] - rates[:, :, arms.index(b)]
         effects[f"{a}_minus_{b}"] = dict(
             by_seed=delta[0].tolist(), mean=delta[0].mean(axis=0).tolist(),
@@ -67,12 +66,25 @@ def summarize(rates):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False):
+def compare(root, roc_diagnostic=False, terminal_scale=False):
+    arms = dict(ARMS)
+    contrasts = CONTRASTS
+    if terminal_scale:
+        arms.update(continuous_terminal=("n3_output_scale_v1", "i1d0"),
+                    discrete_terminal=("n3_output_scale_v1", "i1d1"))
+        contrasts += (
+            ("continuous_terminal", "continuous"),
+            ("discrete_terminal", "atan"),
+            ("discrete_terminal", "continuous_terminal"),
+            ("discrete_terminal", "scaled"),
+            ("discrete_terminal", "statistics"),
+        )
+    arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
     for seed in SEEDS:
         scores = []
-        for name, (folder, arm) in ARMS.items():
+        for name, (folder, arm) in arms.items():
             path = root / folder / f"seed{seed}" / f"{arm}.jsonl"
             keys, values = read_scores(path)
             if reference is None:
@@ -113,15 +125,16 @@ def compare(root, roc_diagnostic=False):
         cutoff = np.sort(scores[cal], axis=0)[int(np.ceil((1 - alpha) * cal.sum())) - 1]
         decisions = scores[test] > cutoff
         counts = group_sum(decisions[..., None] & classes[:, None, None, :])
-        rates = (weights @ counts.reshape(n, -1)).reshape(-1, len(SEEDS), len(ARMS), 2)
+        rates = (weights @ counts.reshape(n, -1)).reshape(-1, len(SEEDS), len(arms), 2)
         rates /= denominators[:, None, None, :]
-        result = dict(thresholds=cutoff.tolist(), **summarize(rates))
+        result = dict(thresholds=cutoff.tolist(), **summarize(rates, arm_names, contrasts))
         if roc_diagnostic:
             result["evaluation_matched_roc_diagnostic"] = summarize(
-                evaluation_matched_rates(scores[test], real, group, weights, alpha)
+                evaluation_matched_rates(scores[test], real, group, weights, alpha),
+                arm_names, contrasts,
             )
         results[str(alpha)] = result
-    return dict(seeds=SEEDS, arms=list(ARMS), metrics=["fpr", "recall"], results=results,
+    return dict(seeds=SEEDS, arms=list(arms), metrics=["fpr", "recall"], results=results,
                 calibration_real_n=int(cal.sum()), evaluation_ancestors=n,
                 evaluation_real_n=int(real.sum()), evaluation_fake_n=int(fake.sum()),
                 bootstrap_seed=68917, bootstrap_draws=len(draws), predictions_sha256=hashes)
@@ -132,5 +145,8 @@ if __name__ == "__main__":
     parser.add_argument("runs", type=Path)
     parser.add_argument("--roc-diagnostic", action="store_true",
                         help="also describe ranking under equal evaluation-set false-positive limits")
+    parser.add_argument("--terminal-scale", action="store_true",
+                        help="include the terminal-only scaling runs and matched contrasts")
     args = parser.parse_args()
-    print(json.dumps(compare(args.runs, args.roc_diagnostic), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale),
+                     indent=2, allow_nan=False))
