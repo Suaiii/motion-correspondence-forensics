@@ -451,3 +451,5 @@ N3 同实测误报的开发 ROC 诊断确认，离散均值池化在 1%/5% 处�
 只放大注意力和 MLP 末端的匹配训练已开始。种子 17 初始化探针中，注意力只有一层出现微量放电，八层 MLP 末端最高非零比例 .0135%。工程恢复和独立判决仍待后续证据，传播评测仍等待前置验收。见 [末端缩放探针](records/R-016-snn-robustness-plan-20261127/block_output_scale_initial_20261210.json)。
 
 末端缩放的首个连续积分臂已评分，种子 17 宏 AUROC .6632、最差来源 .5258。已安排同批训练片的三种子权重探针与开发集固定阈值比较，离散臂仍在训练。见 [末端缩放回执](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。
+
+末端缩放种子 17 已完成。离散臂虽在训练后出现持续放电，宏 AUROC 相对原 ATan 仍低 .0449，祖先配对区间 [−.0533, −.0372]。见 [评分与探针](records/R-016-snn-robustness-plan-20261127/block_output_scale_seed17_paired_20261210.json)。

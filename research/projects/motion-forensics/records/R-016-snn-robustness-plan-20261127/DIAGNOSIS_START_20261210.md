@@ -73,3 +73,7 @@ N3 训练划分固定每类四条、原尺寸模型、种子 17、256 步、学�
 末端缩放种子 17 的连续积分臂已完成 306 次更新。对齐 1,000 条校准真实与 17,484 条开发评估的逐片身份后，宏 AUROC 为 .6632、最差来源 .5258，对应原连续参照 .6395 和 .4785。这里只记录单臂点估计。见 [首臂评分回执](block_output_scale_seed17_continuous_20261210.json)。
 
 云端 n3_terminal_working_points_v1/launch.sh 已启动，依次等待各个种子的评分回执，在原八条干净训练诊断片上对原 ATan、全块双倍尺度和末端双倍尺度的 306 步权重做 CPU 评估态放电及梯度探针。复算入口为 probe_n3_terminal_checkpoints.py <N3 features.pt> <repair_trace_v1/trace.json> <运行根目录> --seed <种子>。它核对输入缓存哈希、训练回执和权重哈希。固定阈值与同误报诊断在三种子就绪后由 compare_n3_working_points.py <运行根目录> --roc-diagnostic --terminal-scale 复算。默认参数在整批 N3 预测上重现了原校准与 ROC 回执，诊断调用也通过了模型前向和反向检查。放电和留出判别分别验收。
+
+种子 17 的两臂 306 步结果已成对核验。末端缩放离散积分宏 AUROC .6891、最差来源 .5640。相对原 ATan，宏 AUROC 差 −.0449 [−.0533, −.0372]，最差来源差 −.0420 [−.1145, −.0148]。离散相对同一末端缩放连续臂的宏 AUROC 差为 +.0260 [.0169, .0351]。在原八条训练片的 CPU 评估态探针上，末端缩放的注意力非零比例为 7.76%–13.41%，全块缩放为 23.25%–34.94%；末端缩放的 MLP 为 9.27%–43.24%。训练后虽有放电，首种子留出判别仍落后原 ATan。区间条件于单次训练，种子 29 和 43 仍待结果。
+
+复算入口为 paired_head_auc.py <independent_306_v1> <输出> --terminal-scale <n3_output_scale_v1> --seeds 17，沿用 1,000 次评估祖先配对。默认参数重现已有基线宏与最差组点估计和预测哈希。云端 n3_terminal_auc_v1/through_seed17.json 和 n3_terminal_working_points_v1/probe_seed17.json。见 [首种子评分与探针](block_output_scale_seed17_paired_20261210.json)。

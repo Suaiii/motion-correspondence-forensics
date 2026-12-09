@@ -38,19 +38,29 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--archived-factorial", action="store_true",
                         help="pair the original joint N3 four arms, including training rows in audit")
+    parser.add_argument("--terminal-scale", type=Path,
+                        help="also pair terminal-scaling runs from this directory")
     args = parser.parse_args()
+    if args.terminal_scale is not None and args.archived_factorial:
+        parser.error("--terminal-scale compares independent heads")
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("seeds must be distinct")
     arms = (("i0d0", "i0d1", "i1d0", "i1d1") if args.archived_factorial
             else ("continuous", "atan", "scaled", "statistics"))
+    terminal_arms = {"continuous_terminal": "i1d0", "discrete_terminal": "i1d1"}
+    if args.terminal_scale is not None:
+        arms += tuple(terminal_arms)
     common_keys = None
     plans = {}
     hashes = {}
     for seed in args.seeds:
         for arm in arms:
-            path = args.root / f"seed{seed}/{arm}.jsonl"
+            if arm in terminal_arms:
+                path = args.terminal_scale / f"seed{seed}/{terminal_arms[arm]}.jsonl"
+            else:
+                path = args.root / f"seed{seed}/{arm}.jsonl"
             keys, scores = read_scores(path, has_training=args.archived_factorial)
             if common_keys is None:
                 common_keys = keys
@@ -94,7 +104,14 @@ def main():
         contrasts = CONTRAST
     else:
         names = ("scaled_minus_continuous", "scaled_minus_atan", "scaled_minus_statistics")
-        contrasts = np.eye(4)[2] - np.eye(4)[[0, 1, 3]]
+        pairs = [(2, 0), (2, 1), (2, 3)]
+        if args.terminal_scale is not None:
+            names += ("continuous_terminal_minus_continuous", "discrete_terminal_minus_atan",
+                      "discrete_terminal_minus_continuous_terminal", "discrete_terminal_minus_scaled",
+                      "discrete_terminal_minus_statistics")
+            pairs += [(4, 0), (5, 1), (5, 4), (5, 2), (5, 3)]
+        basis = np.eye(len(arms))
+        contrasts = [basis[a] - basis[b] for a, b in pairs]
     macro = point.mean(axis=-1)
     worst = point.min(axis=-1)
     macro_boot = bootstrap.mean(axis=-1)
