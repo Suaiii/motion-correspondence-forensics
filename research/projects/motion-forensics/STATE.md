@@ -409,3 +409,5 @@ N2 配对素材的原生网格审计发现，生成侧对 8 Hz 网格精确对�
 种子 17 的 306 步祖先配对补算显示，尺度相对 ATan 宏 AUROC −.0241 [−.0311, −.0169]。密集输入上，保留位置时移除共享 EMA 的四臂差异区间仍宽。见 [首种子配对区间](records/R-016-snn-robustness-plan-20261127/paired_seed17_306_and_ema_20261210.json)。
 
 原 EMA 完整 MAST 式四臂完成密集和稀疏匹配重训与交叉评分。密集减稀疏的四臂宏 AUROC 点估计均为负，但区间均跨零。读出与融合归因继续等待剩余结果。见 [配对回执](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
+
+原 EMA 四臂补测了 35 个真实开发祖先内的原生选帧滞后与模型分数相关，密集训练和评估四臂 Spearman .036–.189。该观察未解除来源采样混杂。见 [读出与采样回执](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
