@@ -383,3 +383,5 @@ MAST 式四臂的 EMA、位置读出、无序读出、倍尺度及残差变换�
 N2 的 455 条同片候选全部通过原始 PTS、共同时窗、统一几何与编码后八帧唯一性及四帧补齐检查，保留 105/35/35 个完整开发祖先。两套 X-CLIP 缓存等待共享 GPU。见 [整批配对资格](records/R-016-snn-robustness-plan-20261127/TEMPORAL_CONTROLS_20261210.md)。
 
 原同预算复现的连续臂已完成 3,060 次训练更新。独立监督下的尺度与代理梯度实测探针已启动，并加上同一语义头对四臂效应的融合复算。见 [主干探针](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md) 和 [读出与融合对照](records/R-016-snn-robustness-plan-20261127/READOUT_ATTRIBUTION_20261210.md)。
+
+原预算连续积分臂 i1d0 完成评分，权重、逐条预测和训练回执的 SHA-256 均与 N3 归档一致。同预算离散臂已进入训练。见 [原预算复现回执](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。

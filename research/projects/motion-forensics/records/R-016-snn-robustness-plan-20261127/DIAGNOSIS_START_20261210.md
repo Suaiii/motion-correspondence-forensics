@@ -39,3 +39,15 @@
 在同一 N3 缓存、种子 17、微批量 8 与累积 8 的条件下，另对原 ATan、块内矩形、块内双倍尺度测初始化和第 8 次更新，再加载三臂的 128 步独立头权重作评估态观测。使用独立头 BCE 和学习率 1e-4。预激活以实际量化器输入为单位，梯度以量化尺度之前的张量为单位。观测脚本通过小模型逐项检查，三种配置的损失及所有参数梯度范数均与未插入探针的前反向一致。
 
 命令为 `diagnose_backbone.py <原 N3 缓存> <independent_v1/seed17> <trace.json> --independent --device cpu --threads 4 --updates 8`。云端 `repair_trace_v1` 中保留逐层原始观测与源码哈希。本轮记录运行入口与工程检查，活动和留出效果仍需结合已发起的复核。聚合入口 `summarize_repair_trace.py <trace.json>`，不包含诊断微批索引。
+
+## 原预算连续臂复现
+
+种子 17、原 N3 清单与缓存、10 轮共 3,060 次更新。连续积分臂 i1d0 已完成训练和评分。复现和原归档的三个文件逐一比较，SHA-256 完全一致。
+
+| 文件 | SHA-256 |
+|---|---|
+| i1d0.pt | 7c4a7cecd7d9ad8f8a13790ccb6639c089cbb0915883edd4075e0e0b8762c76c |
+| i1d0.jsonl | f6f62b14a1c6bb07189b15c8db0c5cf949e137c1d8a33dfc28ae2517e3f8198c |
+| i1d0.json | d43ff242de2f1bc9455ba0c19c8a7beedc4aa527d76c4e3589a7d2c7f8d1cfed |
+
+复现入口为云端 replay_seed17/launch.sh，产物在 replay_seed17/outputs。评测器单臂复算通过，结果见 replay_seed17/i1d0_evaluation.json。同预算离散积分臂已进入训练。
