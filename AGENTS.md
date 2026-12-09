@@ -12,3 +12,10 @@
 - 修改共享状态前重读并检查并发变化。阶段结束更新 STATE；关键决策才写记录，不复制聊天。
 
 旧规则、计划和 116 项任务已逐字归档，见 [清理记录](research/projects/motion-forensics/records/R-002-context-reset-20261018.md)。旧实验和证据保留原路径，按需读取。
+
+## 当前服务器执行入口（2026-12-09）
+
+- 主服务器：ssh -p 48643 root@connect.westb.seetacloud.com；项目 /root/autodl-tmp/cvpr27。
+- 本地项目：/Users/apple/Research/CVPR2027/motion-correspondence-forensics。
+- 用户已授权保存和使用登录信息。本机凭据文件为 ../.server-access.local.json（权限600）；只用于认证，不输出、不提交、不上传。跨机器执行须使用各自凭据配置。
+- 同步代码和报告时保留云端实验版本，不自动覆盖正在使用的目录；完整数据、权重和预测留云端。

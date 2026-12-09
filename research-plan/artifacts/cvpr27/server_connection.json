@@ -11,7 +11,7 @@
   "python_version": "3.12.3",
   "ssh_verified": true,
   "auth_method": "interactive_password",
-  "credentials_persisted": false,
+  "credentials_persisted": true,
   "batch_mode_auth_verified": false,
   "status": "connected_readonly_verified",
   "observed_at": "2026-11-22T12:19:57.440598+00:00",
@@ -32,8 +32,11 @@
   "previous_connection_snapshot": "server_connection_before_48643_20261122.json",
   "previous_connection_sha256": "760ab55e34c33e8078b0ea231cf856ad6c46a20edd8b62d9f08f942e0b53444d",
   "evidence": "research-plan/artifacts/cvpr27/server_connection_48643_20261122_readonly.json",
-  "connection_verified_date": "2026-11-28",
+  "connection_verified_date": "2026-12-09",
   "connection_verified_timezone": "Asia/Shanghai",
-  "connection_verification_scope": "Interactive password SSH succeeded; hostname and project directory existence only. Hardware and disk observations retain their original observation date.",
-  "ssh_command": "ssh -p 48643 root@connect.westb.seetacloud.com"
+  "connection_verification_scope": "Password SSH succeeded; file SHA comparison and new artifact scan in R-018.",
+  "ssh_command": "ssh -p 48643 root@connect.westb.seetacloud.com",
+  "local_credential_file": "../.server-access.local.json",
+  "credentials_storage_note": "User-authorized local-only file outside repository, mode 600; no credential value in repository.",
+  "latest_audit": "research/projects/motion-forensics/records/R-018-project-cloud-sync-20261209/CLOUD_AUDIT.json"
 }
