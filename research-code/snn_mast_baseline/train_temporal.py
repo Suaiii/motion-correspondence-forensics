@@ -15,17 +15,21 @@ from run import audit_rows, digest
 
 
 ARMS = ("continuous", "atan", "rectangular", "scaled", "statistics", "semantic")
+FACTORIAL_ARMS = ("i0d0", "i0d1", "i1d0", "i1d1")
 
 
-def make_scoring_model(arm, data, scale):
+def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=False):
     if arm == "statistics":
         return nn.Sequential(nn.Linear(112, 256), nn.GELU(), nn.Linear(256, 1))
     if arm == "semantic":
         return nn.Sequential(nn.Linear(data["video"].shape[-1], 256), nn.GELU(), nn.Linear(256, 1))
-    return Detector(integrate=True, discrete=arm != "continuous",
+    factorial = arm in FACTORIAL_ARMS
+    return Detector(integrate=arm.startswith("i1") if factorial else True,
+                    discrete=arm.endswith("d1") if factorial else arm != "continuous",
                     video_dim=data["video"].shape[-1],
                     block_surrogate="rectangular" if arm == "rectangular" else "atan",
-                    block_scale=scale if arm == "scaled" else 1.0)
+                    block_scale=scale if arm == "scaled" or factorial else 1.0,
+                    readout=readout, bypass_transform=bypass_transform)
 
 
 def score_batch(arm, model, data, indices, device):
@@ -47,7 +51,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--arms", choices=ARMS, nargs="+", default=ARMS)
+    parser.add_argument("--arms", choices=ARMS + FACTORIAL_ARMS, nargs="+", default=ARMS)
+    parser.add_argument("--readout", choices=("ema", "positions", "unordered"), default="ema")
+    parser.add_argument("--bypass-transform", action="store_true")
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--max-updates", type=int)
@@ -77,7 +83,8 @@ def main():
     for arm in args.arms:
         torch.manual_seed(args.seed)
         generator = torch.Generator().manual_seed(args.seed)
-        model = make_scoring_model(arm, data, args.scale).to(args.device)
+        model = make_scoring_model(arm, data, args.scale, readout=args.readout,
+                                   bypass_transform=args.bypass_transform).to(args.device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
         started = perf_counter()
@@ -119,7 +126,8 @@ def main():
                                              prediction=int(scores[i] > thresholds["0.05"]))) + "\n")
         torch.save(model.state_dict(), args.output / f"{arm}.pt")
         receipt = dict(arm=arm, seed=args.seed, updates=updates, epochs_configured=args.epochs,
-                       batch_size=8, accumulation_steps=8, lr=args.lr, scaled_arm_scale=args.scale,
+                       batch_size=8, accumulation_steps=8, lr=args.lr, scale=args.scale,
+                       readout=args.readout, bypass_transform=args.bypass_transform,
                        cache_sha256=cache_hash, thresholds=thresholds, train_n=len(train),
                        cal_n=len(cal), scored_n=len(scored), training_seconds=training_seconds)
         (args.output / f"{arm}.json").write_text(json.dumps(receipt, indent=2) + "\n")

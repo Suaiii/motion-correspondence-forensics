@@ -1,0 +1,26 @@
+# R-016 MAST 式末端读出与块内变换对照
+
+2026-12-10，北京时间。使用 `pairs_v1/cache/dense.pt`，沿用 N2 开发祖先划分与相同的 8 个独立源帧输入。四个积分 × 离散臂独立监督，种子 17，微批量 8、累积 8、10 轮。保持读出投影和分类头容量，按下表改动。
+
+| 试验 | 末端读出 | 块内设置 |
+|---|---|---|
+| ema | 原 EMA 与按位置的门统计 | 原 N3 |
+| positions | 原按位置的门统计，标量投影改用未做 EMA 的序列 | 原 N3 |
+| unordered | 两路投影前分别沿时间排序，宽度与位置版相同 | 原 N3 |
+| unordered_scaled | 同 unordered | 所有臂的块内预激活 ×2 |
+| unordered_bypass | 同 unordered | 去掉注意力和 MLP 残差变换，保留两层原 LayerNorm |
+
+`ema − positions` 对准共享末端 EMA，`positions − unordered` 检查显式位置和排序读出的差异。兼容两路投影宽度的排序读出丢失门统计的跨维同时性，因此后一差异也包含这部分信息变化。`unordered_scaled − unordered` 检查块活动尺度，`unordered − unordered_bypass` 检查残差变换对判别及四臂差异的贡献。这里保留原 N3 输入 LIF 的输出相关复位，离散化可改变后续状态。解耦复位的单点机制实验见 [原生帧配对](TEMPORAL_CONTROLS_20261210.md)。
+
+云端根目录 `/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210/readout_v1`。训练入口 `launch.sh` 等待配对缓存回执后，在原共享 GPU 锁下运行。每组命令为：
+
+```bash
+/root/miniconda3/bin/python train_temporal.py <dense.pt> <trial> \
+    --epochs 10 --seed 17 --device cuda --scale <1 或 2> \
+    --readout <ema|positions|unordered> [--bypass-transform] \
+    --arms i0d0 i0d1 i1d0 i1d1
+```
+
+`compare.sh` 待四臂预测齐全后调用 `compare_readouts.py <trial目录> <paired_metrics.json>`。同一批评估祖先配对重采样 1,000 次，种子 69017，报告宏 AUROC、积分主效应、离散主效应和差中差，并逐项比较读出与变换对效应的影响。继续沿用 0.01 的最小有意义宏 AUROC 效应。整组为单种子开发诊断。
+
+已通过原模型默认输出逐项一致、无序无状态臂的置换不变性（固定前端置零的第一个位置）、旁路分支零活动，以及合成已知结果上的配对聚合。三个运行源文件哈希在云端 `source.sha256`。训练与结论待配对缓存和云端输出。

@@ -44,9 +44,12 @@ class Block(nn.Module):
         self.attention_norm = nn.LayerNorm(width)
         self.mlp_norm = nn.LayerNorm(width)
 
-    def forward(self, tokens, activate):
+    def forward(self, tokens, activate, *, bypass_transform=False):
         batch, frames, patches, width = tokens.shape
         stream = tokens.flatten(1, 2) if self.dense_reference else tokens
+        if bypass_transform:
+            stream = self.mlp_norm(self.attention_norm(stream))
+            return stream.reshape_as(tokens), tokens.new_zeros(batch)
         q, k, v = (
             p.unflatten(-1, (self.heads, width // self.heads)).transpose(-2, -3)
             for p in self.qkv(stream).chunk(3, dim=-1)
@@ -69,7 +72,8 @@ class Block(nn.Module):
 class Detector(nn.Module):
     def __init__(self, integrate, discrete, video_dim=512, width=256, depth=8,
                  heads=4, channel_width=20, dense_reference=False,
-                 block_surrogate="atan", block_scale=1.0):
+                 block_surrogate="atan", block_scale=1.0,
+                 readout="ema", bypass_transform=False):
         super().__init__()
         self.integrate = integrate
         self.discrete = discrete
@@ -79,6 +83,10 @@ class Detector(nn.Module):
             raise ValueError("invalid block activation configuration")
         self.block_surrogate = block_surrogate
         self.block_scale = block_scale
+        if readout not in {"ema", "positions", "unordered"}:
+            raise ValueError("invalid temporal readout")
+        self.readout = readout
+        self.bypass_transform = bypass_transform
         self.log_tau = nn.Parameter(torch.zeros(7))
         self.log_threshold = nn.Parameter(torch.zeros(7))
         self.event_scale = nn.Parameter(torch.full((3,), math.log(math.expm1(1))))
@@ -130,26 +138,38 @@ class Detector(nn.Module):
         tokens = mixed.flatten(2).transpose(1, 2).unflatten(0, (batch, frames))
         layer_rms, layer_activity = [], []
         for block in self.blocks:
-            tokens, firing = block(tokens, self.activate_block)
+            if self.bypass_transform:
+                tokens, firing = block(tokens, self.activate_block, bypass_transform=True)
+            else:
+                tokens, firing = block(tokens, self.activate_block)
             if diagnostics:
                 layer_activity.append(firing)
                 layer_rms.append(tokens.detach().square().mean(dim=(1, 2, 3)).sqrt())
         gate = self.gate(tokens).squeeze(-1).sigmoid()
         statistics = torch.stack((gate.mean(-1), gate.amax(-1), gate.std(-1, unbiased=False)), -1)
-        drive = (statistics * self.anomaly_weights.softmax(0)).sum(-1)
-        running = torch.zeros_like(drive[:, 0])
-        trace = []
-        for step in drive.unbind(1):
-            running = 0.5 * (running + step)
-            trace.append(running)
-        temporal = torch.cat((self.anomaly_projection(torch.stack(trace, dim=1)),
-                              self.gate_projection(statistics.flatten(1))), dim=-1)
+        temporal = self.read_gate_statistics(statistics)
         observed = {}
         if diagnostics:
             observed.update(gate=gate, input_rate=activity.detach().mean(dim=(1, 3, 4, 5)),
                             layer_rms=torch.stack(layer_rms, dim=-1),
                             layer_activity=torch.stack(layer_activity, dim=-1))
         return temporal, observed
+
+    def read_gate_statistics(self, statistics):
+        drive = (statistics * self.anomaly_weights.softmax(0)).sum(-1)
+        if self.readout == "ema":
+            running = torch.zeros_like(drive[:, 0])
+            trace = []
+            for step in drive.unbind(1):
+                running = 0.5 * (running + step)
+                trace.append(running)
+            drive = torch.stack(trace, dim=1)
+        elif self.readout == "unordered":
+            # Preserve both projection widths while discarding original positions.
+            drive = drive.sort(dim=1).values
+            statistics = statistics.sort(dim=1).values
+        return torch.cat((self.anomaly_projection(drive),
+                          self.gate_projection(statistics.flatten(1))), dim=-1)
 
     def forward(self, residual, video, trajectory, diagnostics=False):
         temporal, observed = self.temporal_features(residual, diagnostics)
