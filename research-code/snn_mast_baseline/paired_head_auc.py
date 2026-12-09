@@ -1,0 +1,101 @@
+"""Estimate same-ancestor AUROC differences for independent head runs."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from compare_experts import read_scores
+from run import digest
+
+
+def auc_plan(scores, is_fake, ancestors):
+    sort = np.argsort(scores, kind="stable")
+    ranked = scores[sort]
+    starts = np.r_[0, np.flatnonzero(ranked[1:] != ranked[:-1]) + 1]
+    return ancestors[sort], is_fake[sort], starts
+
+
+def weighted_auc(plan, weights):
+    ancestors, fake, starts = plan
+    sample_weights = weights[:, ancestors]
+    negative = np.add.reduceat(sample_weights * ~fake, starts, axis=1)
+    positive = np.add.reduceat(sample_weights * fake, starts, axis=1)
+    credit = (negative.cumsum(axis=1) - .5 * negative) * positive
+    denominator = negative.sum(axis=1) * positive.sum(axis=1)
+    return np.divide(credit.sum(axis=1), denominator,
+                     out=np.full(len(weights), np.nan), where=denominator > 0)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--seeds", type=int, nargs="+", default=(17, 29, 43))
+    parser.add_argument("--bootstrap", type=int, default=1000)
+    args = parser.parse_args()
+    if args.bootstrap < 1:
+        parser.error("bootstrap must be positive")
+    arms = ("continuous", "atan", "scaled", "statistics")
+    common_keys = None
+    plans = {}
+    hashes = {}
+    for seed in args.seeds:
+        for arm in arms:
+            path = args.root / f"seed{seed}/{arm}.jsonl"
+            keys, scores = read_scores(path)
+            if common_keys is None:
+                common_keys = keys
+                evaluation = np.array([k[2] == "development_test" for k in keys])
+                rows = [k for k in keys if k[2] == "development_test"]
+                _, ancestors = np.unique([r[1] for r in rows], return_inverse=True)
+                labels = np.array([r[3] for r in rows], dtype=bool)
+                generators = np.array([r[4] or "" for r in rows])
+                groups = sorted(set(generators[labels]))
+                masks = [(~labels) | (generators == g) for g in groups]
+            elif keys != common_keys:
+                raise ValueError("score rows differ across runs")
+            plans[seed, arm] = [auc_plan(scores[evaluation][mask], labels[mask], ancestors[mask])
+                                for mask in masks]
+            hashes[f"{seed}/{arm}"] = digest(path)
+    n_anc = int(ancestors.max()) + 1
+    rng = np.random.default_rng(40617)
+    probability = np.full(n_anc, 1 / n_anc)
+    point = np.empty((len(args.seeds), len(arms)))
+    batches = []
+    for start in range(0, args.bootstrap + 1, 16):
+        size = min(16, args.bootstrap + 1 - start)
+        weights = rng.multinomial(n_anc, probability, size=size)
+        if start == 0:
+            weights[0] = 1
+        values = np.empty((size, len(args.seeds), len(arms)))
+        for i, seed in enumerate(args.seeds):
+            for j, arm in enumerate(arms):
+                values[:, i, j] = np.mean([weighted_auc(plan, weights)
+                                           for plan in plans[seed, arm]], axis=0)
+        if start == 0:
+            point[:] = values[0]
+            values = values[1:]
+        batches.append(values)
+    bootstrap = np.concatenate(batches)
+    bootstrap = bootstrap[np.isfinite(bootstrap).all(axis=(1, 2))].mean(axis=1)
+    if len(bootstrap) < 0.9 * args.bootstrap:
+        raise ValueError("too many ancestor draws omit a generator or class")
+    comparisons = {}
+    for other in ("continuous", "atan", "statistics"):
+        a, b = arms.index("scaled"), arms.index(other)
+        delta = point[:, a] - point[:, b]
+        comparisons[f"scaled_minus_{other}"] = dict(
+            by_seed=delta.tolist(), mean=float(delta.mean()),
+            paired_95_interval=np.quantile(bootstrap[:, a] - bootstrap[:, b], [.025, .975]).tolist())
+    output = dict(axes=arms, seeds=args.seeds, evaluation_ancestors=n_anc, by_seed_auc=point.tolist(),
+                  bootstrap_seed=40617, bootstrap_draws=len(bootstrap), comparisons=comparisons,
+                  predictions_sha256=hashes)
+    with args.output.open("x") as handle:
+        json.dump(output, handle, indent=2, allow_nan=False)
+        handle.write("\n")
+
+
+if __name__ == "__main__":
+    main()
