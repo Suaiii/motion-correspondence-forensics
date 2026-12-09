@@ -27,3 +27,7 @@
 云端为 `/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210/native_cohort_v1/result`，逐条 PTS 与哈希见 `windows.jsonl`。复算入口为 `qualify_native_cohort.py <原 N2 清单> <AIGVDBench RECEIPT.json> <输出> --workers 4`。同步仅包含 [聚合回执和证据哈希](native_cohort_20261210.json)。两套 X-CLIP 缓存由 GPU 队列生成，缓存内容仍待核验。主实例开发目录的扩展查找仍只定位到 Kinetics-400 训练注释和训练回执，尚无独立验证清单。
 
 配对特征缓存落盘后，云端 `cache_verification_v1/launch.sh` 运行 `verify_native_cache_pair.py <pairs_v1/cache> <native_cohort_v1/result>`。它对照素材资格回执，核对两个缓存的文件哈希、行身份和张量形状，逐片检查重复步的前四个像素通道一阶差分。合成缓存通过，修改缓存后被正确拒绝。云端整批核验正在等待提取完成。
+
+## 片内顺序效应的逐种子读数
+
+单点机制四臂完成后，云端 `native_order_v1/launch.sh` 等待 `attribution_v2/three_seed/metrics.json` 与两套缓存的独立核验，再用 `summarize_native_order.py <dense.pt> <three_seed> <输出 JSON>` 读取已保存预测。对密集和稀疏条件分别报告各个种子的四臂宏 AUROC、积分、离散与交互，并直接比较正常时序对测试时置换、正常时序对匹配置换重训。评估祖先共同重采样 1,000 次，区间条件于实际训练种子。测试时置换比较同时包含输入分布变化，匹配重训比较则回答给定任务与预算下训练时保留顺序是否有益。合成样例检验了无效应和指定单臂变化时的主效应、交互及配对区间，代码检查通过。真实结果待依赖完成。
