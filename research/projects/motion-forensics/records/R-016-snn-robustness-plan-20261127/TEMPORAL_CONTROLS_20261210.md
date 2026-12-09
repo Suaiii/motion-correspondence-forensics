@@ -25,3 +25,5 @@
 对 N2 全部 455 条候选完成一次独立 CPU 检查。训练 315、校准 35、开发评估 105 条均通过，三个划分保留 105/35/35 个完整祖先。每条核对原始文件哈希、ffprobe 帧整数 PTS/时基和 PyAV 选帧时基，八张帧在共同中心裁剪、224×224 缩放及 H.264 帧内 CRF 18 编码后仍有八个不同的解码内容哈希。稀疏输入的归一化帧哈希严格对应下标 0,0,2,2,4,4,6,6。这说明原生窗口可进入已暴露开发集的配对机制试验。共同编码控制了实验处理，源文件更早的编码历史仍可能存在。
 
 云端为 `/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210/native_cohort_v1/result`，逐条 PTS 与哈希见 `windows.jsonl`。复算入口为 `qualify_native_cohort.py <原 N2 清单> <AIGVDBench RECEIPT.json> <输出> --workers 4`。同步仅包含 [聚合回执和证据哈希](native_cohort_20261210.json)。两套 X-CLIP 缓存由 GPU 队列生成，缓存内容仍待核验。主实例开发目录的扩展查找仍只定位到 Kinetics-400 训练注释和训练回执，尚无独立验证清单。
+
+配对特征缓存落盘后，云端 `cache_verification_v1/launch.sh` 运行 `verify_native_cache_pair.py <pairs_v1/cache> <native_cohort_v1/result>`。它对照素材资格回执，核对两个缓存的文件哈希、行身份和张量形状，逐片检查重复步的前四个像素通道一阶差分。合成缓存通过，修改缓存后被正确拒绝。云端整批核验正在等待提取完成。
