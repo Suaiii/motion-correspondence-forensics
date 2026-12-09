@@ -56,3 +56,7 @@
 在原 EMA 的 35 个真实开发祖先中，原生网格最大滞后与密集训练、密集评估的四臂 logits 的 Spearman 相关为 .036 至 .189，全部 16 个训练与测试采样组合为 .015 至 .287。同一批真实样本只有 1 条精确对齐，滞后共五档。这是类内观察性检查，不能排除模型利用由采样偏差引起的非线性或跨类视觉线索。仅靠原始 PTS 的跨类 AUROC .9857 仍作为来源混杂证据。独立确认需要匹配原生采样条件或控制采样相位。
 
 复算入口为 check_sampling_score_association.py <native_cohort_v1/result/windows.jsonl> <native_mast_v2/ema_paired>，云端 sampling_score_v1/summary.json。逐预测哈希与 [原 EMA 配对回执](mast_ema_native_pairs_20261210.json) 一致，见 [类内相关聚合](sampling_score_association_20261210.json)。
+
+## 显式位置与无序读出
+
+同一密集缓存、种子 17、每臂 50 次更新。位置版减无序版的积分、离散、交互主读数分别为 −.0047 [−.0261, .0192]、−.0047 [−.0329, .0174]、−.0216 [−.0751, .0298]。三项均跨零，区间未完全落入 ±.01。无序读出逐维排序，也会改变门统计的跨维对应关系。这批 35 个开发祖先不足以区分位置效应与近似等效。配对聚合在云端 readout_v1/position_unordered_paired.json；使用 compare_readouts.summarize 选取 positions 和 unordered，1,000 次祖先配对抽样。见 [聚合与预测哈希](position_unordered_20261210.json)。
