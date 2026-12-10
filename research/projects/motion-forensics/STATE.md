@@ -492,4 +492,6 @@ Q/K/V 缩放的低误报召回差已按来源复算。Crafter、HotShot、Show_1
 
 换域真实校准候选跨 N3 与 AIGVDBench 的 39,350,304 个候选-参考对无指纹命中，6 条 N3 参考视频解码失败。历史 v1 4,471,488 对无命中；候选池内两对近似项的 4 条片暂缓。上游祖先尚未核实，不能将该候选池放行作为独立校准集。
 
+数据资格核查确认 GenVideo-Val 的真实侧为 MSR-VTT 10,000 条。当前 Kinetics 注释和分片回执均为训练用途，扩展清单有 Kinetics 训练项 9,780 条；未找到独立 Kinetics 验证清单或下载回执。详见[长预算与数据筛查记录](records/R-016-snn-robustness-plan-20261127/full_budget_and_data_screen_20261210.md)。
+
 根据种子 17 长预算与 306 步短程结果差异，已启动种子 29、43 的连续、ATan、全块双倍尺度匹配训练，各 3,060 更新，云端目录 `runs/r016_temporal_20261210/independent_long_seeds29_43_v1/`。启动脚本初次因预建输出目录退出，未开始训练，修复后种子 29 连续臂已启动，按 GPU 锁顺序串行。阶段指标、云端路径和回执见 [长预算与数据筛查记录](records/R-016-snn-robustness-plan-20261127/full_budget_and_data_screen_20261210.md) 与 [机器可读聚合](records/R-016-snn-robustness-plan-20261127/full_budget_and_data_screen_20261210.json)。受控传播评测仍因主干验收和独立校准资格不足而未启动。

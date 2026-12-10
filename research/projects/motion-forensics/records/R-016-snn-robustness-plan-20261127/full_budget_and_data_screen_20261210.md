@@ -13,6 +13,12 @@
 - OpenVid-HD 候选仅有测试片段名匹配和内容指纹筛查，官方源祖先与授权清单仍未闭合，且两组近似候选共 4 条继续排除。因此不能用于冻结正式 1%/5% 阈值。
 - 数据筛查通过的是内容哈希/感知近重复检查，祖先划分、几何/编码统一及本实验同片传播前后资格仍须各自核验。受控传播评测未启动。
 
+## GenVideo 与 Kinetics 划分核查
+
+- GenVideo-Val 压缩包回执确认真实侧为 10,000 条 MSR-VTT，另外 8,584 个媒体文件来自十个生成来源。回执在 [`val_full_complete.json`](genvideo_20261201/val_full_complete.json)，云端归档为 `data/genvideo_n3_20261201/upstream/GenVideo-Val.zip`。
+- 云端 `upstream/val_inventory.json` 和 `val_selection.json` 记录的是 GenVideo-Val ZIP 成员与抽样选择。唯一 Kinetics 注释文件 `data/genvideo_n3_20261201/upstream/k400_train_annotations.csv`、分片路径 `k400_train_path.txt` 均明确为训练划分。扩展清单 `development_full/manifest_matched_3fps_9780_per_label.jsonl` 有 9,780 条 `train/kinetics400`，扩展回执另记 10,081 个经过验收的候选。
+- 在主实例项目数据目录与回执中没有找到单独 Kinetics-400 验证集清单、验证下载路径或对应回执。当前真实校准/评估数据仍来自 MSR-VTT；已有 Kinetics/Pika 开发材料可用于原生帧机制诊断，但不能替代同域独立真实确认集。
+
 ## 已扩展的预算队列
 
 短程 306 更新三种子诊断完成后，种子 17 长预算显示预算会改变比较结果。已据此启动种子 29、43 的连续、原 ATan、全块双倍尺度匹配训练，每臂 3,060 更新，种子 17 作为既有参照，保持同 N3 特征缓存和开发切分。云端执行目录为 `runs/r016_temporal_20261210/independent_long_seeds29_43_v1/`，队列脚本 SHA-256 为 `b42042f66bd4ba6f4218a3caca83a5f4f933fa82470f4f2ae53ccfafb293d904`。起跑时种子 29 连续臂已进入训练。该队列结果完成后才会形成三种子长预算配对区间。

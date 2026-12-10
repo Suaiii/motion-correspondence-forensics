@@ -121,6 +121,22 @@
       "runs/r016_temporal_20261210/real_cal_historical_v1/results/summary.json"
     ]
   },
+  "dataset_qualification": {
+    "genvideo_val_archive": "data/genvideo_n3_20261201/upstream/GenVideo-Val.zip",
+    "genvideo_val_archive_sha256": "aba02ecd57528257249dd38b72b7a34c9d56bc75d4f2541a721b2778f1d864a6",
+    "verified_media": 18584,
+    "real_source": "MSR-VTT",
+    "real_media_n": 10000,
+    "generated_media_n": 8584,
+    "kinetics_annotations": "data/genvideo_n3_20261201/upstream/k400_train_annotations.csv",
+    "kinetics_annotation_sha256": "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+    "kinetics_shard_list": "data/genvideo_n3_20261201/upstream/k400_train_path.txt",
+    "development_full_manifest": "data/genvideo_n3_20261201/development_full/manifest_matched_3fps_9780_per_label.jsonl",
+    "development_full_manifest_sha256": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767",
+    "kinetics_train_manifest_rows": 9780,
+    "separate_kinetics_validation_manifest_or_receipt_found": false,
+    "qualification": "N3 real validation/evaluation source is MSR-VTT; Kinetics materials are training-only in current project records"
+  },
   "expanded_training_queue": {
     "seeds": [
       29,
