@@ -41,8 +41,9 @@ def main():
     parser.add_argument("--terminal-scale", type=Path,
                         help="also pair terminal-scaling runs from this directory")
     parser.add_argument("--rectangular", type=Path, help="include the matched rectangular surrogate")
+    parser.add_argument("--qkv-scale", type=Path, help="include matched Q/K/V-only runs")
     args = parser.parse_args()
-    if (args.terminal_scale is not None or args.rectangular is not None) and args.archived_factorial:
+    if any((args.terminal_scale, args.rectangular, args.qkv_scale)) and args.archived_factorial:
         parser.error("optional surrogate and scale comparisons require independent heads")
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
@@ -55,6 +56,9 @@ def main():
         arms += tuple(terminal_arms)
     if args.rectangular is not None:
         arms += ("rectangular",)
+    qkv_arms = {"continuous_qkv": "i1d0", "discrete_qkv": "i1d1"}
+    if args.qkv_scale is not None:
+        arms += tuple(qkv_arms)
     common_keys = None
     plans = {}
     hashes = {}
@@ -62,6 +66,8 @@ def main():
         for arm in arms:
             if arm in terminal_arms:
                 path = args.terminal_scale / f"seed{seed}/{terminal_arms[arm]}.jsonl"
+            elif arm in qkv_arms:
+                path = args.qkv_scale / f"seed{seed}/{qkv_arms[arm]}.jsonl"
             elif arm == "rectangular":
                 path = args.rectangular / f"seed{seed}/rectangular.jsonl"
             else:
@@ -119,6 +125,12 @@ def main():
             references = ("atan", "continuous", "statistics")
             names += tuple(f"rectangular_minus_{arm}" for arm in references)
             pairs += [(arms.index("rectangular"), arms.index(arm)) for arm in references]
+        if args.qkv_scale is not None:
+            qkv_pairs = [("continuous_qkv", "continuous")]
+            qkv_pairs += [("discrete_qkv", arm)
+                          for arm in ("atan", "continuous_qkv", "scaled", "statistics")]
+            names += tuple(f"{a}_minus_{b}" for a, b in qkv_pairs)
+            pairs += [(arms.index(a), arms.index(b)) for a, b in qkv_pairs]
         basis = np.eye(len(arms))
         contrasts = [basis[a] - basis[b] for a, b in pairs]
     macro = point.mean(axis=-1)

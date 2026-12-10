@@ -66,7 +66,7 @@ def summarize(rates, arms, contrasts):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False):
+def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False, qkv_scale=False):
     arms = dict(ARMS)
     contrasts = CONTRASTS
     if terminal_scale:
@@ -82,6 +82,12 @@ def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, recta
     if rectangular:
         arms["rectangular"] = ("n3_rectangular_306_v1", "rectangular")
         contrasts += tuple(("rectangular", arm) for arm in ("atan", "continuous", "statistics"))
+    if qkv_scale:
+        arms.update(continuous_qkv=("n3_qkv_scale_v1", "i1d0"),
+                    discrete_qkv=("n3_qkv_scale_v1", "i1d1"))
+        contrasts += (("continuous_qkv", "continuous"),)
+        contrasts += tuple(("discrete_qkv", arm)
+                           for arm in ("atan", "continuous_qkv", "scaled", "statistics"))
     arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
@@ -152,8 +158,9 @@ if __name__ == "__main__":
                         help="include the terminal-only scaling runs and matched contrasts")
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
     parser.add_argument("--rectangular", action="store_true", help="include the matched rectangular surrogate")
+    parser.add_argument("--qkv-scale", action="store_true", help="include matched Q/K/V-only runs")
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("seeds must be distinct")
-    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular),
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular, args.qkv_scale),
                      indent=2, allow_nan=False))
