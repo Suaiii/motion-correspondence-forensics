@@ -22,10 +22,11 @@ def read_jsonl(path):
         return [json.loads(line) for line in stream]
 
 
-def scores_path(root, train_density, seed, test_density, arm):
+def scores_path(root, train_density, seed, test_density, arm,
+                training_directory, counterpart_directory):
     if train_density == test_density:
-        return root / "training" / train_density / f"seed{seed}" / f"{arm}.jsonl"
-    return root / "cross_density" / train_density / f"seed{seed}" / f"{arm}.jsonl"
+        return root / training_directory / train_density / f"seed{seed}" / f"{arm}.jsonl"
+    return root / counterpart_directory / train_density / f"seed{seed}" / f"{arm}.jsonl"
 
 
 def paired_rows(reports):
@@ -222,6 +223,8 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=(17, 29, 43))
     parser.add_argument("--bootstrap", type=int, default=2000)
     parser.add_argument("--bootstrap-seed", type=int, default=681817)
+    parser.add_argument("--training-directory", default="training")
+    parser.add_argument("--counterpart-directory", default="cross_density")
     args = parser.parse_args()
     report = dict(seeds=args.seeds, heads=list(HEADS),
                   comparison="factorial mechanism effects include MAST terminal EMA readout and output-dependent LIF reset",
@@ -233,7 +236,8 @@ def main():
             cell_name = f"train_{train_density}_test_{test_density}"
             reports = []
             for seed in args.seeds:
-                files = [scores_path(args.run_root, train_density, seed, test_density, arm)
+                files = [scores_path(args.run_root, train_density, seed, test_density, arm,
+                                     args.training_directory, args.counterpart_directory)
                          for arm in HEADS[:-1]]
                 loaded = [read_jsonl(path) for path in files]
                 paired_rows(loaded)

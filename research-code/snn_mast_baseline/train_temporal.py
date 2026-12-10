@@ -59,6 +59,7 @@ def main():
     parser.add_argument("--seed", type=int, default=17)
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--max-updates", type=int)
+    parser.add_argument("--train-repeats-per-epoch", type=int, default=1)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--scale", type=float, default=2.0)
@@ -66,7 +67,8 @@ def main():
     parser.add_argument("--block-qkv-scale", type=float, default=1.0)
     parser.add_argument("--block-offset", type=float, default=0.0)
     args = parser.parse_args()
-    if args.epochs < 1 or (args.max_updates is not None and args.max_updates < 1):
+    if (args.epochs < 1 or (args.max_updates is not None and args.max_updates < 1)
+            or args.train_repeats_per_epoch < 1):
         parser.error("training budgets must be positive")
     torch.set_num_threads(2)
     data = torch.load(args.cache, weights_only=True, map_location="cpu")
@@ -97,19 +99,22 @@ def main():
         started = perf_counter()
         updates = 0
         for epoch in range(args.epochs):
-            order = train[torch.randperm(len(train), generator=generator)]
-            for group in order.split(64):
-                optimizer.zero_grad(set_to_none=True)
-                for batch in group.split(8):
-                    prediction = score_batch(arm, model, data, batch, args.device)
-                    target = labels[batch].to(args.device)
-                    (F.binary_cross_entropy_with_logits(prediction, target, reduction="sum")
-                     / len(group)).backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
-                optimizer.step()
-                updates += 1
-                if updates == 1 or updates % 100 == 0:
-                    print(arm, epoch + 1, updates, round(perf_counter() - started, 2), flush=True)
+            for _ in range(args.train_repeats_per_epoch):
+                order = train[torch.randperm(len(train), generator=generator)]
+                for group in order.split(64):
+                    optimizer.zero_grad(set_to_none=True)
+                    for batch in group.split(8):
+                        prediction = score_batch(arm, model, data, batch, args.device)
+                        target = labels[batch].to(args.device)
+                        (F.binary_cross_entropy_with_logits(prediction, target, reduction="sum")
+                         / len(group)).backward()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+                    optimizer.step()
+                    updates += 1
+                    if updates == 1 or updates % 100 == 0:
+                        print(arm, epoch + 1, updates, round(perf_counter() - started, 2), flush=True)
+                    if updates == args.max_updates:
+                        break
                 if updates == args.max_updates:
                     break
             scheduler.step()
@@ -133,6 +138,7 @@ def main():
                                              prediction=int(scores[i] > thresholds["0.05"]))) + "\n")
         torch.save(model.state_dict(), args.output / f"{arm}.pt")
         receipt = dict(arm=arm, seed=args.seed, updates=updates, epochs_configured=args.epochs,
+                       train_repeats_per_epoch=args.train_repeats_per_epoch,
                        batch_size=8, accumulation_steps=8, lr=args.lr, scale=args.scale,
                        readout=args.readout, bypass_transform=args.bypass_transform,
                        block_output_scale=args.block_output_scale, block_qkv_scale=args.block_qkv_scale,
