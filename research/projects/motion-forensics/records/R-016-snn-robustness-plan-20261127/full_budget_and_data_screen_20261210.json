@@ -165,6 +165,20 @@
     "updates_per_arm": 3060,
     "cloud_directory": "runs/r016_temporal_20261210/independent_long_seeds29_43_v1/",
     "launcher_sha256": "b42042f66bd4ba6f4218a3caca83a5f4f933fa82470f4f2ae53ccfafb293d904",
+    "status_as_of_2026-12-10T16:38:00+08:00": {
+      "seed29": {
+        "continuous": "3060 updates scored",
+        "atan": "3060 updates scored",
+        "scaled": "3060 updates scored"
+      },
+      "seed43": {
+        "continuous": "3060 updates scored",
+        "atan": "training at update 2900 of 3060",
+        "scaled": "queued after atan"
+      },
+      "three_seed_paired_report": "pending",
+      "queue_process_running": true
+    },
     "initial_status": "seed29 continuous started; other arms queued serially with the GPU lock",
     "reason": "the matched seed17 comparison showed a materially different head-to-head result at 3060 versus 306 updates"
   }
