@@ -111,3 +111,5 @@ N3 训练划分固定每类四条、原尺寸模型、种子 17、256 步、学�
 Q/K/V 缩放在首种子落盘后先复算种子 17，再对种子 17、29、43 统一复算。比较项包括离散候选相对原 ATan、匹配连续、全块双倍尺度和统计 MLP 的宏及最差组 AUROC，以及 1% 和 5% 的独立校准阈值读数。对齐开发实测误报的 ROC 作为排序诊断。云端 n3_qkv_paired_v1/launch.sh 使用 paired_head_auc.py <independent_306_v1> <输出> --qkv-scale <n3_qkv_scale_v1> 与 compare_n3_working_points.py <运行根目录> --qkv-scale --roc-diagnostic。两个入口可加 --seeds 17 复算首种子。未加入候选时，首种子的预测哈希、固定阈值和 ROC 点均重现。
 
 Q/K/V 缩放的训练后探针已排队。在相同八条诊断训练片上，对比三个种子的 Q/K/V 缩放离散臂、原 ATan 和全块双倍尺度。探针核对 N3 缓存、306 步权重回执和实际缩放配置，逐层记录评估态放电与梯度。云端 n3_qkv_checkpoint_probe_v1/launch.sh 在各种子评分落盘后调用 probe_n3_terminal_checkpoints.py <缓存> <初始化回执> <运行根目录> --seed <种子> --qkv-scale。小模型的带干预前向与反向探针已通过。
+
+种子 17 的 Q/K/V 双倍尺度连续积分臂完成 306 步。宏 AUROC 从 .6395 升至 .6978，最差来源 AUROC 从 .4785 升至 .5620。两组预测逐片身份一致，训练缓存、样本分母和预算一致。原参照哈希已与固定阈值回执核对。这是首种子连续臂的点估计。离散臂仍在训练。见 [训练与评分回执](n3_qkv_seed17_continuous_20261210.json)。
