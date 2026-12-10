@@ -20,6 +20,8 @@ def main():
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument("--block-offset", action="store_true", help="trace the fixed block offset")
     variant.add_argument("--qkv-scale", action="store_true", help="trace Q/K/V-only scaling instead of terminal scaling")
+    variant.add_argument("--long-run", type=Path,
+                         help="compare the three base arms at 306 and 3060 updates")
     args = parser.parse_args()
     torch.set_num_threads(2)
     initial = json.loads(args.initial_trace.read_text())
@@ -40,7 +42,13 @@ def main():
         "atan": ("independent_306_v1", "atan", 1.0, {}),
         "scaled": ("independent_306_v1", "scaled", 2.0, {}),
     }
-    if args.block_offset:
+    if args.long_run is not None:
+        variants["continuous"] = ("independent_306_v1", "continuous", 1.0, {})
+        variants.update({
+            f"{name}_3060": (args.long_run, arm, scale, {})
+            for name, (_, arm, scale, _) in variants.items()
+        })
+    elif args.block_offset:
         variants["offset"] = ("n3_block_offset_v1", "i1d1", 1.0, {"block_offset": 0.25})
     elif args.qkv_scale:
         variants["qkv"] = ("n3_qkv_scale_v1", "i1d1", 1.0, {"block_qkv_scale": 2.0})
@@ -48,10 +56,15 @@ def main():
         variants["terminal"] = ("n3_output_scale_v1", "i1d1", 1.0, {"block_output_scale": 2.0})
     results = {}
     for name, (folder, arm, scale, activation_options) in variants.items():
-        path = args.runs / folder / f"seed{args.seed}" / f"{arm}.pt"
+        long_budget = name.endswith("_3060")
+        if long_budget:
+            path = args.runs / folder / arm / f"{arm}.pt"
+        else:
+            path = args.runs / folder / f"seed{args.seed}" / f"{arm}.pt"
+        updates = 3060 if long_budget else 306
         receipt = json.loads(path.with_suffix(".json").read_text())
         if (receipt["seed"], receipt["arm"], receipt["updates"], receipt["cache_sha256"]) != (
-            args.seed, arm, 306, cache_hash
+            args.seed, arm, updates, cache_hash
         ):
             raise ValueError(f"incompatible checkpoint receipt: {path}")
         if activation_options:
@@ -63,7 +76,12 @@ def main():
                 recorded.setdefault("block_qkv_scale", 1.0)
             if any(recorded.get(key) != value for key, value in expected.items()):
                 raise ValueError(f"incompatible scaling configuration: {path}")
-        model = Detector(True, True, video_dim=video_dim, block_scale=scale,
+        if long_budget:
+            expected = dict(scale=2.0, readout="ema", bypass_transform=False,
+                            block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0)
+            if any(receipt.get(key) != value for key, value in expected.items()):
+                raise ValueError(f"incompatible long-training configuration: {path}")
+        model = Detector(True, arm != "continuous", video_dim=video_dim, block_scale=scale,
                          **activation_options).eval()
         model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
         values = trace(model, features, labels, independent=True)
