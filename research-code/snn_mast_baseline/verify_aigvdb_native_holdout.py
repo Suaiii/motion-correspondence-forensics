@@ -62,6 +62,7 @@ def main():
                   remaining_files=len(remaining), verified_ordered_sample_and_sha256=ordered_digest.hexdigest(),
                   verified_bytes=sum(row["bytes"] for row in verified),
                   remaining_manifest_sha256=hashlib.sha256(args.remaining_manifest.read_bytes()).hexdigest(),
+                  verified_media=verified,
                   failure_reasons=dict(__import__("collections").Counter(
                       item["reason"] for item in failures)),
                   first_failures=failures[:20])
