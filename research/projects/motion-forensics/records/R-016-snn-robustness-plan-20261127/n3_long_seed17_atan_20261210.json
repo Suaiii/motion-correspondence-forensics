@@ -1,0 +1,225 @@
+{
+  "seed": 17,
+  "arms": [
+    "continuous",
+    "atan"
+  ],
+  "metrics": [
+    "fpr",
+    "recall"
+  ],
+  "ancestors": 17484,
+  "draws": 1000,
+  "working_points": {
+    "0.01": {
+      "fixed": {
+        "by_seed": [
+          [
+            [
+              0.009111111111111111,
+              0.26449787835926447
+            ],
+            [
+              0.009666666666666667,
+              0.2446958981612447
+            ]
+          ]
+        ],
+        "comparisons": {
+          "atan_minus_continuous": {
+            "by_seed": [
+              [
+                0.0005555555555555557,
+                -0.019801980198019764
+              ]
+            ],
+            "mean": [
+              0.0005555555555555557,
+              -0.019801980198019764
+            ],
+            "paired_95_interval": [
+              [
+                -0.0016794116081846095,
+                0.003201591283153062
+              ],
+              [
+                -0.0277260714912181,
+                -0.011181846264369645
+              ]
+            ]
+          }
+        }
+      },
+      "evaluation_roc": {
+        "by_seed": [
+          [
+            [
+              0.01,
+              0.27322017916077324
+            ],
+            [
+              0.01,
+              0.24752475247524752
+            ]
+          ]
+        ],
+        "comparisons": {
+          "atan_minus_continuous": {
+            "by_seed": [
+              [
+                0.0,
+                -0.025695426685525713
+              ]
+            ],
+            "mean": [
+              0.0,
+              -0.025695426685525713
+            ],
+            "paired_95_interval": [
+              [
+                -0.00022338943207238503,
+                0.00022411663091197794
+              ],
+              [
+                -0.04678502190581466,
+                -0.0029557022201183317
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "0.05": {
+      "fixed": {
+        "by_seed": [
+          [
+            [
+              0.043333333333333335,
+              0.42126355492692125
+            ],
+            [
+              0.05011111111111111,
+              0.46404997642621404
+            ]
+          ]
+        ],
+        "comparisons": {
+          "atan_minus_continuous": {
+            "by_seed": [
+              [
+                0.006777777777777778,
+                0.04278642149929279
+              ]
+            ],
+            "mean": [
+              0.006777777777777778,
+              0.04278642149929279
+            ],
+            "paired_95_interval": [
+              [
+                0.001999337371279857,
+                0.011066869569038214
+              ],
+              [
+                0.03306764757977004,
+                0.05165581815971755
+              ]
+            ]
+          }
+        }
+      },
+      "evaluation_roc": {
+        "by_seed": [
+          [
+            [
+              0.05,
+              0.4335219236209335
+            ],
+            [
+              0.05,
+              0.4639321074964639
+            ]
+          ]
+        ],
+        "comparisons": {
+          "atan_minus_continuous": {
+            "by_seed": [
+              [
+                0.0,
+                0.030410183875530405
+              ]
+            ],
+            "mean": [
+              0.0,
+              0.030410183875530405
+            ],
+            "paired_95_interval": [
+              [
+                -0.0002236898766283059,
+                0.00022361860048718678
+              ],
+              [
+                0.015861049879252943,
+                0.044977267058209904
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "receipts": [
+    {
+      "arm": "continuous",
+      "seed": 17,
+      "updates": 3060,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 1.450118899345398,
+        "0.05": 0.18724632263183594
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 1427.3896406255662
+    },
+    {
+      "arm": "atan",
+      "seed": 17,
+      "updates": 3060,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 1.1755337715148926,
+        "0.05": -0.13500186800956726
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 3031.547536626458
+    }
+  ],
+  "predictions_sha256": {
+    "continuous": "8f06be45ad5d558be1caad2cc46e9132a096ff75c77a36154ea5ee5a5b9dac0b",
+    "atan": "90159ffe3a5a9df3d0c0610bd285f71e2bad6a91f4ba7f9b602c1540d4ee9e1c"
+  }
+}
