@@ -26,7 +26,10 @@ def main():
     parser.add_argument("n2_receipt", type=Path)
     parser.add_argument("historical", type=Path)
     parser.add_argument("--upstream-splits", type=Path, help="audit candidate origin IDs against published AIGVDBench split filenames")
+    parser.add_argument("--candidate-list", type=Path, help="write test-only filename candidates for content review")
     args = parser.parse_args()
+    if args.candidate_list is not None and args.upstream_splits is None:
+        parser.error("--candidate-list requires --upstream-splits")
     n3 = read_jsonl(args.n3)
     n2 = json.loads(args.n2_receipt.read_text())["files"]
     historical = read_jsonl(args.historical)
@@ -44,6 +47,7 @@ def main():
     excluded, evidence_levels, overlap = Counter(), Counter(), Counter()
     eligible_ids = set()
     eligible_hashes = set()
+    eligible_rows = {}
     for row in rows:
         candidate_id = youtube_id(row["source_video_id_candidate"])
         evidence_levels[row["source_video_id_evidence"]] += 1
@@ -72,6 +76,9 @@ def main():
             continue
         eligible_ids.add(candidate_id)
         eligible_hashes.add(row["sha256"])
+        eligible_rows[candidate_id] = {
+            "source_id": candidate_id, "path": row["path"], "sha256": row["sha256"],
+        }
     result = dict(
         real_rows=len(rows), available_candidates=len(eligible_ids), exclusions=excluded,
         overlaps_by_pool=overlap, candidate_ancestor_evidence=evidence_levels,
@@ -96,6 +103,11 @@ def main():
             split_file_sha256=source_hashes,
             evidence="candidate IDs derived from filenames",
         )
+        if args.candidate_list is not None:
+            test_only = sorted((eligible_ids & split_ids["test"]) - external)
+            with args.candidate_list.open("x") as handle:
+                for source_id in test_only:
+                    handle.write(json.dumps(eligible_rows[source_id]) + "\n")
     print(json.dumps(result, indent=2))
 
 
