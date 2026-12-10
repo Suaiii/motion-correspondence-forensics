@@ -519,3 +519,11 @@ OpenVidHD 换域真实校准候选来源审计新增官方 OpenVidHD 固定版�
 额外只读筛查了主实例已有的历史高帧率候选。`range_subset_v1` 的 1,500 真实 + 1,500 生成候选仍未验证祖先，真实侧有 202 个 ID 与上游训练重叠、56 个与上游验证重叠，生成侧无源 ID。`mech4fps` 的 267 行均为祖先未知且授权待核；`candidate200` 仅有 200 条祖先未知生成项。当前没有可替代 N3 开发集的合格独立确认池。细节和清单 SHA 见 [跨来源校准回执](records/R-016-snn-robustness-plan-20261127/OPENVIDHD_CROSS_SOURCE_CALIBRATION_20261210.md)。
 
 新原生时序留出队列已冻结来源与分区：固定 AIGVDBench revision 的官方 split 去除 train/val 重叠和 R-016 既有 10,304 个来源后，剩 1,987 个有 Real/Hunyuan/Wan 三 ZIP 同名成员的 test-only 来源。预分配 400 train、400 真实校准、1,000 三臂 development-test 祖先，187 个保留。4,600 个官方成员约 15.1 GB，云端传输已启动。传输完成后逐文件校验 ZIP CRC、长度、SHA，再核原生 PTS、1 秒 8 独立帧、公共几何编码，构造密集/稀疏配对缓存。选择清单和代码见[原生队列计划](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_PLAN_20261210.md)。该留出尚未评分，传播评测仍等待 SNN 主干门。
+
+## R-016 原生留出首次判读（12/11）
+
+AIGVDBench 固定 test-only 原生队列传输和资格审计完成。4,600 个媒体文件共 15.10 GB，逐项长度、ZIP CRC32 和 SHA256 全通过。源分区为 399 个完整训练祖先、400 个独立真实校准祖先和 1,000 个独立测试祖先，另有 187 个预留。共同时间窗内核验 8 个独立 PTS 帧，以相同归一化形成密集和偶数位复用稀疏缓存。详情见[原生队列资格及冻结 N3 判读](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_GATE_20261211.md)。
+
+冻结 N3 的三种子时序头在该测试集上的宏 AUROC 约为 .50，双倍尺度 SNN 均值 .5063，统计 MLP 均值 .4995，种子内配对区间覆盖零差和随机排序水平。1% 目标下双倍尺度实测 FPR/召回均值为 1.40%/1.31%；5% 目标下为 5.33%/5.21%。冻结 SNN 主干与融合独立留出门未通过，这是来源域泛化失败的诊断结果。统计指标副本 [AIGVDB 冻结 N3 聚合](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FROZEN_N3_METRICS_20261211.json)。
+
+数据资格通过，因此正在进行密集与稀疏配对四臂匹配重训，并含同输入统计 MLP 与冻结 X-CLIP 语义头。相同 N3 权重的稀疏条件评分及配对重训汇总待完成。主干门失败意味着不启动传播前后评测和压缩探针门控。主实例为 RTX 3080 Ti 12 GB，阶段运行时约 100 GB 可用数据盘，无扩容需求。对应运行与逐项证据位置见上述阶段判读记录。
