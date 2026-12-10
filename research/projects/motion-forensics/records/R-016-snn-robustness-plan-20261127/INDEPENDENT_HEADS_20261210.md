@@ -205,3 +205,7 @@
 池内标记的 2 对视频均以 19 个相对时间位置重新解码，将画面缩到 96×96，并在归一化像素上计算逐帧平均绝对误差。按相同相对时间对齐，两对的帧误差中位数分别为 .0187 和 .00646。两对均有明显的重复画面证据，涉及的 4 条先从拟用校准池中保留待查，仍需独立核验上游祖先。复算用 `review_calibration_pairs.py <候选清单> <池内命中 JSON>`，云端 `real_cal_pair_review_v1/summary.json`。见 [密集复查回执](real_calibration_pair_review_20261210.json)。
 
 历史 v1 干净视频的跨池筛查完成。1,008 条 OpenVid-HD 候选与 4,436 条历史视频共完成 4,471,488 对比较，文件核验和五帧解码无失败，按既定规则未检出疑似重复。该读数只覆盖历史清单的干净版本和固定五帧筛查，上游祖先核验与 N3、AIGVDBench 跨池筛查仍在进行。云端 real_cal_historical_v1/results/summary.json 的候选指纹和历史清单哈希已与原回执核对，命中及失败文件均为空。见 [历史 v1 筛查回执](real_calibration_historical_screen_20261210.json)。
+
+N3 与 AIGVDBench 的跨池首轮覆盖 39,044 条参考视频中的 39,038 条，按既定五帧规则未检出疑似重复。六条 WildScrape 视频定位采样帧失败，顺序解码后各有 51–117 帧可用，均少于容器报告值。按实际可解码序列重采样的 6,048 对也无命中。补测只验证可解码画面，缺帧处仍无法比较。候选祖先仍待独立核验。
+
+顺序复算使用 retry_calibration_reference_frames.py <候选指纹> <N3 清单> <AIGVDBench 下载回执> <失败回执>。云端保留 real_cal_cross_pool_v1 与 real_cal_cross_pool_retry_v1 的原始输出。见 [首轮与补测回执](real_calibration_cross_pool_20261210.json)。

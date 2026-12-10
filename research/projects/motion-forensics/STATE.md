@@ -469,3 +469,7 @@ OpenVid-HD 的两对池内命中经 19 帧复查仍呈高度相似，拟用校�
 初始化定位探针已完成。只放大 Q/K/V 使注意力跨层平均非零率达到 1.43%，全块放大为 9.16%。已启动同预算三种子连续与离散对照，独立时序验收仍待留出证据。见 [上游激活定位回执](records/R-016-snn-robustness-plan-20261127/n3_upstream_scale_initial_20261210.json)。
 
 OpenVid-HD 与历史 v1 干净视频的跨池筛查完成。4,471,488 对均已比较，解码无失败，按固定五帧规则无命中。N3、AIGVDBench 跨池核验仍在运行。见 [历史筛查回执](records/R-016-snn-robustness-plan-20261127/real_calibration_historical_screen_20261210.json)。
+
+Q/K/V 缩放三种子验收完成。相对原 ATan，离散臂宏 AUROC 平均提高 .0179，但 1% 校准目标下召回低 1.98 个百分点。最差来源仍落后于统计 MLP，独立时序主干未放行。见 [Q/K/V 验收回执](records/R-016-snn-robustness-plan-20261127/n3_qkv_three_seeds_20261210.json)。
+
+N3 与 AIGVDBench 跨池筛查完成。39,038 条参考片按原规则无命中，另六条 WildScrape 的可解码画面补测也无命中。上游祖先仍待核验，传播评测等待主干与数据验收。见 [跨池回执](records/R-016-snn-robustness-plan-20261127/real_calibration_cross_pool_20261210.json)。
