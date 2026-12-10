@@ -10,6 +10,7 @@ import torch
 
 from evaluate import auc
 from run import digest
+import train_temporal
 from train_temporal import make_scoring_model, score_batch, statistic_features
 
 
@@ -238,9 +239,11 @@ def main():
         bootstrap=dict(draws=args.bootstrap, seed_base=args.bootstrap_seed,
                        unit="paired YouTube source ancestor", interval_scope="conditional on frozen N3 checkpoints"),
         source_cache_sha256=digest(args.cache),
-        source_code_sha256={name: digest(Path(__file__).with_name(name))
-                            for name in ("score_aigvdb_native_holdout_frozen.py",
-                                         "model.py", "train_temporal.py")},
+        source_code_sha256={
+            "score_aigvdb_native_holdout_frozen.py": digest(Path(__file__)),
+            "model.py": digest(Path(train_temporal.__file__).with_name("model.py")),
+            "train_temporal.py": digest(Path(train_temporal.__file__)),
+        },
         per_seed=reports,
         raw_source_videos_features_weights_and_per_row_scores_cloud_only=True,
         interpretation="independent source-ancestor clean evaluation of N3-frozen heads; does not estimate propagation robustness",
