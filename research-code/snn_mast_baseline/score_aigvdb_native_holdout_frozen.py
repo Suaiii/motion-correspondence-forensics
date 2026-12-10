@@ -102,9 +102,10 @@ def macro_auc_intervals(ancestors, real, generated_by_arm, scores, draws, seed):
         class_group = group[real]
         if not np.array_equal(class_group, group[generated]):
             raise ValueError("paired test ancestors or class order differs across generators")
-        weighted_pairs = weights @ matrix
+        weighted_pairs = np.einsum("dr,rfh->dfh", weights, matrix)
         source_draws = weights.sum(axis=1)
-        values += (weighted_pairs * weights).sum(axis=1)[:, None] / (source_draws ** 2)[:, None]
+        values += (weighted_pairs * weights[:, :, None]).sum(axis=1) / (
+            source_draws ** 2)[:, None]
     values /= len(generated_by_arm)
     comparisons = {"scaled_minus_atan": (2, 1),
                    "scaled_minus_statistics": (2, 3),
