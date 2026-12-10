@@ -209,3 +209,9 @@
 N3 与 AIGVDBench 的跨池首轮覆盖 39,044 条参考视频中的 39,038 条，按既定五帧规则未检出疑似重复。六条 WildScrape 视频定位采样帧失败，顺序解码后各有 51–117 帧可用，均少于容器报告值。按实际可解码序列重采样的 6,048 对也无命中。补测只验证可解码画面，缺帧处仍无法比较。候选祖先仍待独立核验。
 
 顺序复算使用 retry_calibration_reference_frames.py <候选指纹> <N3 清单> <AIGVDBench 下载回执> <失败回执>。云端保留 real_cal_cross_pool_v1 与 real_cal_cross_pool_retry_v1 的原始输出。见 [首轮与补测回执](real_calibration_cross_pool_20261210.json)。
+
+### 独立时序头的完整预算对照
+
+短程 306 步结果已经用于筛选干预，但无法回答全块双倍尺度在完整训练预算下能否维持放电和提高判别。固定种子 17、N3 缓存、独立 EMA 读出与初始学习率 1e-4，匹配连续、原 ATan 和全块双倍尺度各训练 10 轮、最多 3,060 步，复用同种子、同缓存和同预算统计 MLP。先验证这一完整预算的种子，再判断是否值得复制。阈值仍由同一批 1,000 条独立干净真实片确定，1% 和 5% 各自冻结。
+
+每个时序臂用 `train_temporal.py <N3 缓存> <臂输出目录> --seed 17 --epochs 10 --max-updates 3060 --arms <continuous|atan|scaled>`。云端 `independent_long_seed17_v1/launch.sh` 将预测链接到同一 `seed17` 目录，逐臂评分后调用 `paired_head_auc.py <匹配目录> <回执> --seeds 17`。固定阈值与同误报诊断用 `compare_n3_working_points.py <运行根目录> --matched-run independent_long_seed17_v1 --seeds 17 --roc-diagnostic`。同误报分析使用开发集标签，仅用于定位排序差。复算入口已在旧 306 步四臂上逐项重现阈值、配对差和 ROC 点。原始权重、预测和运行源码哈希留在云端，完整预算结果待落盘。

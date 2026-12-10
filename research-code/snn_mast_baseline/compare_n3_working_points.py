@@ -66,7 +66,7 @@ def summarize(rates, arms, contrasts):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False, qkv_scale=False, block_offset=False):
+def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False, qkv_scale=False, block_offset=False, matched_run=None):
     arms = dict(ARMS)
     contrasts = CONTRASTS
     if terminal_scale:
@@ -94,6 +94,9 @@ def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, recta
         contrasts += (("continuous_offset", "continuous"),)
         contrasts += tuple(("discrete_offset", arm)
                            for arm in ("atan", "continuous_offset", "scaled", "statistics"))
+    if matched_run is not None:
+        arms = {arm: (matched_run, arm) for arm in ("continuous", "atan", "scaled", "statistics")}
+        contrasts = tuple((a, b) for a, b in CONTRASTS if a in arms and b in arms)
     arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
@@ -166,8 +169,13 @@ if __name__ == "__main__":
     parser.add_argument("--rectangular", action="store_true", help="include the matched rectangular surrogate")
     parser.add_argument("--qkv-scale", action="store_true", help="include matched Q/K/V-only runs")
     parser.add_argument("--block-offset", action="store_true", help="include the block offset runs")
+    parser.add_argument("--matched-run", type=Path,
+                        help="use the four base arms from a single matched run directory")
     args = parser.parse_args()
+    if args.matched_run is not None and any((args.terminal_scale, args.rectangular,
+                                             args.qkv_scale, args.block_offset)):
+        parser.error("--matched-run is only for the four base arms")
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("seeds must be distinct")
-    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular, args.qkv_scale, args.block_offset),
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular, args.qkv_scale, args.block_offset, args.matched_run),
                      indent=2, allow_nan=False))
