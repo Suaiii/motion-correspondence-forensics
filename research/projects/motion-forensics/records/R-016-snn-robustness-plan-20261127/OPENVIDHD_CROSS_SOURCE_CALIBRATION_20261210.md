@@ -33,3 +33,9 @@ SNN 单路阈值在换域真实集上选定后，迁回 N3 时比目标误报率
 - 独立统计 MLP 的 OpenVidHD 阈值迁移表现为 N3 目标点误报明显偏高，提示校准分数分布也随真实来源变化。OpenVidHD 源媒体原始 URL/hash 缺失，保留身份链证据边界。该池原生为 1080p H.264、23–30fps 异质源，尽管抽帧与 X-CLIP 预处理对齐 N3，采集几何和编码管线未完全匹配。
 
 完整聚合见 [机器可读回执](OPENVIDHD_CROSS_SOURCE_CALIBRATION_20261210.json)。完整缓存、逐片预测、阈值、运行日志、分数 JSONL 与原视频均留在云端目录 `runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/`。清单准备、缓存和评分代码随本阶段提交同步。对应代码 SHA-256 分别记录在机器可读回执中。云端先执行 `environment/venv/bin/python research-code/snn_mast_baseline/prepare_openvidhd_calibration_manifest.py <verified_clip_links.jsonl> <candidates.jsonl> <matches.json> <identity_audit.json> calibration_manifest.jsonl calibration_manifest_receipt.json`，再执行 `environment/venv/bin/python research-code/snn_mast_baseline/cache_real_calibration_cohort.py calibration_manifest.jsonl calibration_features.pt calibration_features_receipt.json --checkpoint /root/autodl-tmp/cvpr27/cache/xclip-base-patch16-d6184e3 --cache-batch-size 4`。云端评分命令为 `PYTHONPATH=independent_long_seed17_v1:../r016_training_20261201/code /root/miniconda3/bin/python independent_long_seed17_v1/score_openvidhd_calibration.py real_cal_openvid_manifest_v2/calibration_features.pt . real_cal_openvid_manifest_v2/cross_source_metrics_v3.json real_cal_openvid_manifest_v2/openvidhd_scores_v3.jsonl --bootstrap 2000`，基础仓库版本为 `8d53c4b72b7b88e6ef9839b4ea3de5f57ba2e346`。
+
+## 现有候选池的独立评估资格
+
+对主实例上其它已下载候选池做了只读来源筛查。历史扩展清单有 1,500 条 OpenVidHD 真实片和 1,500 条 AIGVDBench closed-source test-only 生成片，2,998 条通过文件级 QC。其 upstream-origin 回执仍标记来源祖先未验证，且 1,500 条真实片中有 202 个源 ID 与上游训练集重合、56 个与验证集重合；生成侧没有源 ID。它不进入独立确认评估。该清单的官方 split clip 名称不构成祖先级独立证据。
+
+另一个历史 `mech4fps` 清单共 267 条，90 条真实、177 条生成，所有行都标记 ancestry unknown 和 upstream terms pending。`candidate200` 只有生成样本且祖先未知；`combined_candidate130` 只有 30 条已核验 CC0 真实样本，其余 100 条为祖先未知生成样本。当前主实例这些候选均未提供一个通过来源与授权核验的独立平衡时序确认集。清单 SHA、计数和判定摘要记录在本页 JSON 回执中。

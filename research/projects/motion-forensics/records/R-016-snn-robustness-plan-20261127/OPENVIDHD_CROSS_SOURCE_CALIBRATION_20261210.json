@@ -805,5 +805,40 @@
     "scoring_command": "PYTHONPATH=independent_long_seed17_v1:../r016_training_20261201/code /root/miniconda3/bin/python independent_long_seed17_v1/score_openvidhd_calibration.py real_cal_openvid_manifest_v2/calibration_features.pt . real_cal_openvid_manifest_v2/cross_source_metrics_v3.json real_cal_openvid_manifest_v2/openvidhd_scores_v3.jsonl --bootstrap 2000",
     "output_receipt": "cross_source_metrics_v3.json",
     "raw_scores_cloud_only": true
+  },
+  "onsite_alternative_pool_screening": {
+    "range_subset_v1": {
+      "cloud_manifest": "data/video_evidence_expansion_20261008/range_subset_v1/manifest.jsonl",
+      "manifest_sha256": "dc34d1e863c052cc951eceeea520e94e11b2edef26010544c2e2bfa8365ea4e3",
+      "rows": 3000,
+      "real_rows": 1500,
+      "fake_rows": 1500,
+      "qc_pass": 2998,
+      "real_upstream_train_source_id_overlaps": 202,
+      "real_upstream_validation_source_id_overlaps": 56,
+      "fake_source_ids_available": false,
+      "ancestor_status": "not_verified",
+      "formal_final_set": false,
+      "license_status": "upstream_not_individually_verified",
+      "decision": "not_qualified_as_independent_confirmatory_evaluation",
+      "upstream_origin_audit_sha256": "6fe15960d30708b03bf864e22b6c2ad65e3c4508c68cbc79d00dceb0e9dcfb19"
+    },
+    "mech4fps_manifest_fixed": {
+      "cloud_manifest": "data/mech4fps_manifest_fixed.jsonl",
+      "manifest_sha256": "01f844f05939ee41934f175e839afda588f7227639ee13c9c7d2a6eed3ed73bd",
+      "rows": 267,
+      "real_rows": 90,
+      "fake_rows": 177,
+      "ancestor_status": "unknown_for_all_rows",
+      "license_status": "upstream_terms_pending_for_all_rows",
+      "decision": "not_qualified_for_independent_evaluation"
+    },
+    "candidate200_and_combined_candidate130": {
+      "candidate200_manifest_sha256": "8e8d1636e3ef7af7a411193e490ba363f1a5e6c30c3fc48e84401166cd51fd24",
+      "combined_candidate130_manifest_sha256": "eab13b368b2ed7fc6c2d4aea39eb3fafce5458f5f7c65c15287ce5d16b07af8d",
+      "candidate200_labels": "200 generated-only rows with unknown ancestry",
+      "combined_candidate130": "30 verified CC0 real rows plus 100 generated rows with unknown ancestry",
+      "decision": "insufficient_source-qualified_balanced_ancestors"
+    }
   }
 }
