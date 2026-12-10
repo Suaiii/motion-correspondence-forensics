@@ -97,3 +97,9 @@ N3 训练划分固定每类四条、原尺寸模型、种子 17、256 步、学�
 矩形减原 ATan 的宏 AUROC 逐种子为 +.0139、−.0090、−.0437，均值 −.0130，祖先配对 95% 区间 [−.0167, −.0093]。矩形的最差来源均值比原 ATan 低 .0193 [−.0285, −.0031]，比同预算统计 MLP 低 .0700 [−.0917, −.0493]。在 1% 独立校准目标下，相对原 ATan 少召回 5.71 个百分点 [−6.16, −5.29]，误报差的区间跨零。对齐开发实测误报时仍少召回 6.04 个百分点。区间条件于三次训练。初期梯度增强未转化为稳定的留出改进，矩形代理单独替换未通过验收。
 
 训练使用归档 independent_v1/train_temporal.py，参数为 --epochs 10 --max-updates 306 --seed <种子> --device cuda --arms rectangular。云端 n3_rectangular_306_v1 留存启动脚本、权重与预测。n3_rectangular_paired_v1 使用 paired_head_auc.py <independent_306_v1> <输出> --rectangular <n3_rectangular_306_v1> 和 compare_n3_working_points.py <运行根目录> --rectangular --roc-diagnostic。已核对三份训练回执、预测哈希、逐臂评分和旧参照结果。见 [三种子配对回执](rectangular_306_three_seeds_20261210.json)。
+
+### 初始化时的上游激活定位
+
+在同一 N3 缓存、种子与八条训练片上，比较原尺度、仅 Q/K/V 双倍、仅 MLP 隐层双倍、同时放大两处以及整个块双倍。探针在每次前向临时干预，输入 LIF 与判决头使用原配置。记录各层非零率、饱和率和权重梯度范数中位数。回执中的 pre_max 指干预乘数之前的张量，非零率与饱和率来自干预之后的实际输出。这项初始化探针用于定位放电来源，主干修复仍需独立留出验收。
+
+云端 n3_upstream_scale_probe_v1 使用 probe_n3_upstream_scale.py <N3 features.pt> <repair_trace_v1/trace.json>。固定训练片与缓存哈希由原探针回执核验。原始探针输出留在云端。
