@@ -17,6 +17,7 @@ def main():
     parser.add_argument("initial_trace", type=Path)
     parser.add_argument("runs", type=Path)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--qkv-scale", action="store_true", help="trace Q/K/V-only scaling instead of terminal scaling")
     args = parser.parse_args()
     torch.set_num_threads(2)
     initial = json.loads(args.initial_trace.read_text())
@@ -33,25 +34,31 @@ def main():
     video_dim = data["video"].shape[-1]
     del data
 
-    variants = (
-        ("atan", "independent_306_v1", "atan", 1.0, 1.0),
-        ("scaled", "independent_306_v1", "scaled", 2.0, 1.0),
-        ("terminal", "n3_output_scale_v1", "i1d1", 1.0, 2.0),
-    )
+    variants = {
+        "atan": ("independent_306_v1", "atan", 1.0, {}),
+        "scaled": ("independent_306_v1", "scaled", 2.0, {}),
+    }
+    if args.qkv_scale:
+        variants["qkv"] = ("n3_qkv_scale_v1", "i1d1", 1.0, {"block_qkv_scale": 2.0})
+    else:
+        variants["terminal"] = ("n3_output_scale_v1", "i1d1", 1.0, {"block_output_scale": 2.0})
     results = {}
-    for name, folder, arm, scale, terminal_scale in variants:
+    for name, (folder, arm, scale, activation_options) in variants.items():
         path = args.runs / folder / f"seed{args.seed}" / f"{arm}.pt"
         receipt = json.loads(path.with_suffix(".json").read_text())
         if (receipt["seed"], receipt["arm"], receipt["updates"], receipt["cache_sha256"]) != (
             args.seed, arm, 306, cache_hash
         ):
             raise ValueError(f"incompatible checkpoint receipt: {path}")
-        if name == "terminal" and (
-            receipt["scale"], receipt["block_output_scale"], receipt["readout"], receipt["bypass_transform"]
-        ) != (1.0, 2.0, "ema", False):
-            raise ValueError(f"incompatible terminal scale configuration: {path}")
+        if activation_options:
+            expected = dict(scale=1.0, block_output_scale=1.0, block_qkv_scale=1.0,
+                            readout="ema", bypass_transform=False)
+            expected.update(activation_options)
+            recorded = {"block_qkv_scale": 1.0, **receipt} if name == "terminal" else receipt
+            if any(recorded.get(key) != value for key, value in expected.items()):
+                raise ValueError(f"incompatible scaling configuration: {path}")
         model = Detector(True, True, video_dim=video_dim, block_scale=scale,
-                         block_output_scale=terminal_scale).eval()
+                         **activation_options).eval()
         model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
         values = trace(model, features, labels, independent=True)
         results[name] = dict(checkpoint_sha256=digest(path), trace=values)

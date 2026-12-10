@@ -109,3 +109,5 @@ N3 训练划分固定每类四条、原尺寸模型、种子 17、256 步、学�
 以相同 N3 缓存、EMA 读出和 306 步预算，连续与离散积分臂按种子 17、29、43 比较 Q/K/V 单独双倍尺度。参数为原末端缩放命令中将 --block-output-scale 2 换为 --block-qkv-scale 2。云端 n3_qkv_scale_v1 保存命令、源码哈希与产物。旧权重严格加载与默认输出检查通过，单块干预的分数和 QKV 梯度与探针实现逐项一致。留出结果待检验。
 
 Q/K/V 缩放在首种子落盘后先复算种子 17，再对种子 17、29、43 统一复算。比较项包括离散候选相对原 ATan、匹配连续、全块双倍尺度和统计 MLP 的宏及最差组 AUROC，以及 1% 和 5% 的独立校准阈值读数。对齐开发实测误报的 ROC 作为排序诊断。云端 n3_qkv_paired_v1/launch.sh 使用 paired_head_auc.py <independent_306_v1> <输出> --qkv-scale <n3_qkv_scale_v1> 与 compare_n3_working_points.py <运行根目录> --qkv-scale --roc-diagnostic。两个入口可加 --seeds 17 复算首种子。未加入候选时，首种子的预测哈希、固定阈值和 ROC 点均重现。
+
+Q/K/V 缩放的训练后探针已排队。在相同八条诊断训练片上，对比三个种子的 Q/K/V 缩放离散臂、原 ATan 和全块双倍尺度。探针核对 N3 缓存、306 步权重回执和实际缩放配置，逐层记录评估态放电与梯度。云端 n3_qkv_checkpoint_probe_v1/launch.sh 在各种子评分落盘后调用 probe_n3_terminal_checkpoints.py <缓存> <初始化回执> <运行根目录> --seed <种子> --qkv-scale。小模型的带干预前向与反向探针已通过。
