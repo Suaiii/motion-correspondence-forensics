@@ -54,7 +54,6 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--audit-workers", type=int, default=8)
-    parser.add_argument("--cache-batch-size", type=int, default=4)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--minimum-train-ancestors", type=int, default=300)
     parser.add_argument("--minimum-calibration-ancestors", type=int, default=300)
