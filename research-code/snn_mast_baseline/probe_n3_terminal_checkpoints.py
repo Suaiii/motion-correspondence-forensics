@@ -17,7 +17,9 @@ def main():
     parser.add_argument("initial_trace", type=Path)
     parser.add_argument("runs", type=Path)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--qkv-scale", action="store_true", help="trace Q/K/V-only scaling instead of terminal scaling")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--block-offset", action="store_true", help="trace the fixed block offset")
+    variant.add_argument("--qkv-scale", action="store_true", help="trace Q/K/V-only scaling instead of terminal scaling")
     args = parser.parse_args()
     torch.set_num_threads(2)
     initial = json.loads(args.initial_trace.read_text())
@@ -38,7 +40,9 @@ def main():
         "atan": ("independent_306_v1", "atan", 1.0, {}),
         "scaled": ("independent_306_v1", "scaled", 2.0, {}),
     }
-    if args.qkv_scale:
+    if args.block_offset:
+        variants["offset"] = ("n3_block_offset_v1", "i1d1", 1.0, {"block_offset": 0.25})
+    elif args.qkv_scale:
         variants["qkv"] = ("n3_qkv_scale_v1", "i1d1", 1.0, {"block_qkv_scale": 2.0})
     else:
         variants["terminal"] = ("n3_output_scale_v1", "i1d1", 1.0, {"block_output_scale": 2.0})
@@ -52,9 +56,11 @@ def main():
             raise ValueError(f"incompatible checkpoint receipt: {path}")
         if activation_options:
             expected = dict(scale=1.0, block_output_scale=1.0, block_qkv_scale=1.0,
-                            readout="ema", bypass_transform=False)
+                            block_offset=0.0, readout="ema", bypass_transform=False)
             expected.update(activation_options)
-            recorded = {"block_qkv_scale": 1.0, **receipt} if name == "terminal" else receipt
+            recorded = {"block_offset": 0.0, **receipt} if name != "offset" else receipt
+            if name == "terminal":
+                recorded.setdefault("block_qkv_scale", 1.0)
             if any(recorded.get(key) != value for key, value in expected.items()):
                 raise ValueError(f"incompatible scaling configuration: {path}")
         model = Detector(True, True, video_dim=video_dim, block_scale=scale,

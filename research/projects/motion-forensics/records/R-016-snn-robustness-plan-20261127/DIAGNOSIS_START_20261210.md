@@ -137,3 +137,7 @@ Q/K/V 缩放的训练后探针已排队。在相同八条诊断训练片上，�
 首种子完成 306 步后，离散偏移臂相对原 ATan 的宏 AUROC 差为 −.0382 [−.0467, −.0305]，1% 独立校准目标下召回差为 −5.63 个百分点 [−6.35, −4.93]，实测误报差区间跨零。相对同样偏移的连续臂宏 AUROC 高 .0711，但该连续臂相对原连续参照下降 .0148。区间条件于种子 17 及现有校准阈值，另外两个种子仍待验收。见 [评分回执](n3_block_offset_seed17_20261210.json)。
 
 复算由云端 n3_block_offset_paired_v1/launch.sh 执行，对 paired_head_auc.py 指定 --block-offset <n3_block_offset_v1>，对 compare_n3_working_points.py 指定 --block-offset --roc-diagnostic。首种子的逐臂 AUROC、训练回执、预测哈希和已有基线阈值均已核验。
+
+块内固定偏移的三种子对照已结束。离散偏移相对原 ATan 的宏 AUROC 平均差为 +.0101 [.0061, .0140]，种子 17、29、43 的差值分别为 −.0382、+.0761、−.0075。相对统计 MLP，最差来源 AUROC 平均低 .0367 [−.0676, −.0186]。在 1% 独立校准目标下，比原 ATan 少召回 .72 个百分点 [−1.13, −.30]，实测误报差的区间跨零。对齐开发集实测误报后，召回低 1.90 个百分点 [−3.16, −.23]。区间以这三次训练为条件。固定偏移未通过独立时序验收。
+
+权重探针使用相同八条训练片，复算用 `probe_n3_terminal_checkpoints.py <缓存> <原探针回执> <运行根目录> --seed <种子> --block-offset`。已核对六份训练回执、逐臂评分、预测哈希、独立校准阈值和九份探针权重。完整产物留在云端 n3_block_offset_v1、n3_block_offset_paired_v1 和 n3_block_offset_checkpoint_probe_v1。见 [三种子回执](n3_block_offset_three_seeds_20261210.json)。

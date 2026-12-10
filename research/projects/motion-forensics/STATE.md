@@ -477,3 +477,5 @@ N3 与 AIGVDBench 跨池筛查完成。39,038 条参考片按原规则无命中�
 Q/K/V 缩放的低误报召回差已按来源复算。Crafter、HotShot、Show_1 与 Lavie 合计约占 1% 校准目标净下降的 85%。该诊断仍来自 N3 开发划分，主干未放行。见 [逐来源回执](records/R-016-snn-robustness-plan-20261127/n3_qkv_recall_by_source_20261210.json)。
 
 块内固定偏移对照已启动。种子 17 的初始化放电小幅恢复，但 306 步离散臂相对原 ATan 宏 AUROC 低 .0382，1% 校准目标召回低 5.63 个百分点。其余种子继续执行，传播仍等待验收。见 [首种子回执](records/R-016-snn-robustness-plan-20261127/n3_block_offset_seed17_20261210.json)。
+
+块内固定偏移三种子对照完成。宏 AUROC 平均比原 ATan 高 .0101，两个种子下降，1% 校准目标下召回平均低 .72 个百分点。固定偏移未通过独立时序验收，传播仍待主干和数据放行。见 [三种子回执](records/R-016-snn-robustness-plan-20261127/n3_block_offset_three_seeds_20261210.json)。
