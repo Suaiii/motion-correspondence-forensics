@@ -53,7 +53,7 @@ def bootstrap_delta(real_dense, fake_dense, real_sparse, fake_sparse,
     return delta
 
 
-def summarize_seed(dense_rows, sparse_rows, draws, seed):
+def summarize_seed(dense_rows, sparse_rows, draws, training_seed, bootstrap_seed):
     keys = [(row["sample_id"], row["ancestor_id"], row["split"], row["label"],
              row.get("generator"), row.get("real_source")) for row in dense_rows]
     sparse_keys = [(row["sample_id"], row["ancestor_id"], row["split"], row["label"],
@@ -88,7 +88,7 @@ def summarize_seed(dense_rows, sparse_rows, draws, seed):
             real_sparse, fake_sparse = sparse[real], sparse[fake]
             paired_delta = bootstrap_delta(
                 real_dense, fake_dense, real_sparse, fake_sparse, draws,
-                seed + HEADS.index(head) * 13)
+                bootstrap_seed + HEADS.index(head) * 13)
             generator_deltas.append(paired_delta)
             generator_results[name] = dict(
                 dense_auc=auc(real_dense, fake_dense),
@@ -105,7 +105,7 @@ def summarize_seed(dense_rows, sparse_rows, draws, seed):
             sparse_minus_dense_95=np.quantile(macro_delta, [.025, .975]).tolist(),
             per_generator=generator_results,
         )
-    return dict(seed=seed, test_ancestors=len(set(ancestors[evaluation])), heads=result)
+    return dict(seed=training_seed, test_ancestors=len(set(ancestors[evaluation])), heads=result)
 
 
 def main():
@@ -125,7 +125,7 @@ def main():
     for seed in args.seeds:
         dense = [row for row in dense_all if row["seed"] == seed]
         sparse = [row for row in sparse_all if row["seed"] == seed]
-        rows.append(summarize_seed(dense, sparse, args.bootstrap,
+        rows.append(summarize_seed(dense, sparse, args.bootstrap, seed,
                                    args.bootstrap_seed + seed))
     result = dict(
         contrast="same frozen N3 weights scored on source-paired dense and sparse feature caches",
