@@ -461,3 +461,5 @@ N3 同实测误报的开发 ROC 诊断确认，离散均值池化在 1%/5% 处�
 OpenVid-HD 的 1,203 条换域真实候选中，有 195 条的文件名来源 ID 同时见于 AIGVDBench 上游训练或验证清单。仅见于上游 test 的 1,008 条仍待独立祖先与近重复核验，尚未用于校准或确认。见 [来源划分核验](records/R-016-snn-robustness-plan-20261127/real_calibration_upstream_20261210.json)。
 
 换域真实候选的池内近重复筛查在跑，跨池核验已排到其后。云端已核对 N3 的 38,044 条原片与 AIGVDBench 开发回执的 1,000 条文件在位。该步骤不读取封存集或模型分数，候选仍待祖先与内容复核。见 [校准候选内容筛查](records/R-016-snn-robustness-plan-20261127/INDEPENDENT_HEADS_20261210.md)。
+
+OpenVid-HD 候选池内筛查完成，1,008 条均通过文件核验与五帧解码，507,528 对中标记 2 对待复核。1,008 条候选均唯一匹配官方测试清单片段名，上游祖先仍待核验。跨 N3、AIGVDBench 和历史 v1 的内容筛查已进入执行。见 [校准候选筛查](records/R-016-snn-robustness-plan-20261127/INDEPENDENT_HEADS_20261210.md)。
