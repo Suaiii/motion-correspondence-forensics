@@ -66,7 +66,7 @@ def summarize(rates, arms, contrasts):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False, qkv_scale=False):
+def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False, qkv_scale=False, block_offset=False):
     arms = dict(ARMS)
     contrasts = CONTRASTS
     if terminal_scale:
@@ -88,6 +88,12 @@ def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, recta
         contrasts += (("continuous_qkv", "continuous"),)
         contrasts += tuple(("discrete_qkv", arm)
                            for arm in ("atan", "continuous_qkv", "scaled", "statistics"))
+    if block_offset:
+        arms.update(continuous_offset=("n3_block_offset_v1", "i1d0"),
+                    discrete_offset=("n3_block_offset_v1", "i1d1"))
+        contrasts += (("continuous_offset", "continuous"),)
+        contrasts += tuple(("discrete_offset", arm)
+                           for arm in ("atan", "continuous_offset", "scaled", "statistics"))
     arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
@@ -159,8 +165,9 @@ if __name__ == "__main__":
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
     parser.add_argument("--rectangular", action="store_true", help="include the matched rectangular surrogate")
     parser.add_argument("--qkv-scale", action="store_true", help="include matched Q/K/V-only runs")
+    parser.add_argument("--block-offset", action="store_true", help="include the block offset runs")
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("seeds must be distinct")
-    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular, args.qkv_scale),
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular, args.qkv_scale, args.block_offset),
                      indent=2, allow_nan=False))

@@ -51,14 +51,14 @@ def trace(model, features, labels, independent=False):
         "batches_before": batch_norm.num_batches_tracked.item(),
     }
 
-    def traced_activate(activate, names, scale=1.0):
+    def traced_activate(activate, names, scale=1.0, offset=0.0):
         names = iter(names)
 
         def observe(before):
             after = activate(before)
             name = next(names)
             # Thresholds are in quantizer units. The gradient hook is in upstream units.
-            activations[name] = activation_stats(before.detach() * scale, after)
+            activations[name] = activation_stats(before.detach() * scale + offset, after)
             before.register_hook(lambda gradient: activations[name].update(pre_grad_rms=rms(gradient)))
             after.register_hook(lambda gradient: activations[name].update(post_grad_rms=rms(gradient)))
             return after
@@ -72,7 +72,8 @@ def trace(model, features, labels, independent=False):
         def observe(tokens, activate, **kwargs):
             modules[prefix]["stream_before_attention_rms"] = rms(tokens)
             activate = traced_activate(activate, (f"{prefix}.{name}" for name in names),
-                                       getattr(model, "block_scale", 1.0))
+                                       getattr(model, "block_scale", 1.0),
+                                       getattr(model, "block_offset", 0.0))
             return forward(tokens, activate, **kwargs)
 
         return observe

@@ -74,7 +74,7 @@ class Detector(nn.Module):
     def __init__(self, integrate, discrete, video_dim=512, width=256, depth=8,
                  heads=4, channel_width=20, dense_reference=False,
                  block_surrogate="atan", block_scale=1.0,
-                 readout="ema", bypass_transform=False, block_output_scale=1.0, block_qkv_scale=1.0):
+                 readout="ema", bypass_transform=False, block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0):
         super().__init__()
         self.integrate = integrate
         self.discrete = discrete
@@ -90,6 +90,9 @@ class Detector(nn.Module):
         if not math.isfinite(block_qkv_scale) or block_qkv_scale <= 0:
             raise ValueError("block Q/K/V scale must be finite and positive")
         self.block_qkv_scale = block_qkv_scale
+        if not 0 <= block_offset < 0.5:
+            raise ValueError("block offset must be in [0, 0.5)")
+        self.block_offset = block_offset
         if readout not in {"ema", "positions", "unordered", "token_mean"}:
             raise ValueError("invalid temporal readout")
         self.readout = readout
@@ -119,6 +122,8 @@ class Detector(nn.Module):
 
     def activate_block(self, value):
         value = value * self.block_scale
+        if self.block_offset:
+            value = value + self.block_offset
         if self.discrete and self.block_surrogate == "rectangular":
             return RectangularMultispike.apply(value)
         return self.activate(value)

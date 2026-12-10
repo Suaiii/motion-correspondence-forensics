@@ -42,8 +42,9 @@ def main():
                         help="also pair terminal-scaling runs from this directory")
     parser.add_argument("--rectangular", type=Path, help="include the matched rectangular surrogate")
     parser.add_argument("--qkv-scale", type=Path, help="include matched Q/K/V-only runs")
+    parser.add_argument("--block-offset", type=Path, help="include the block offset runs")
     args = parser.parse_args()
-    if any((args.terminal_scale, args.rectangular, args.qkv_scale)) and args.archived_factorial:
+    if any((args.terminal_scale, args.rectangular, args.qkv_scale, args.block_offset)) and args.archived_factorial:
         parser.error("optional surrogate and scale comparisons require independent heads")
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
@@ -59,6 +60,9 @@ def main():
     qkv_arms = {"continuous_qkv": "i1d0", "discrete_qkv": "i1d1"}
     if args.qkv_scale is not None:
         arms += tuple(qkv_arms)
+    offset_arms = {"continuous_offset": "i1d0", "discrete_offset": "i1d1"}
+    if args.block_offset is not None:
+        arms += tuple(offset_arms)
     common_keys = None
     plans = {}
     hashes = {}
@@ -68,6 +72,8 @@ def main():
                 path = args.terminal_scale / f"seed{seed}/{terminal_arms[arm]}.jsonl"
             elif arm in qkv_arms:
                 path = args.qkv_scale / f"seed{seed}/{qkv_arms[arm]}.jsonl"
+            elif arm in offset_arms:
+                path = args.block_offset / f"seed{seed}/{offset_arms[arm]}.jsonl"
             elif arm == "rectangular":
                 path = args.rectangular / f"seed{seed}/rectangular.jsonl"
             else:
@@ -131,6 +137,12 @@ def main():
                           for arm in ("atan", "continuous_qkv", "scaled", "statistics")]
             names += tuple(f"{a}_minus_{b}" for a, b in qkv_pairs)
             pairs += [(arms.index(a), arms.index(b)) for a, b in qkv_pairs]
+        if args.block_offset is not None:
+            offset_pairs = [("continuous_offset", "continuous")]
+            offset_pairs += [("discrete_offset", arm)
+                             for arm in ("atan", "continuous_offset", "scaled", "statistics")]
+            names += tuple(f"{a}_minus_{b}" for a, b in offset_pairs)
+            pairs += [(arms.index(a), arms.index(b)) for a, b in offset_pairs]
         basis = np.eye(len(arms))
         contrasts = [basis[a] - basis[b] for a, b in pairs]
     macro = point.mean(axis=-1)
