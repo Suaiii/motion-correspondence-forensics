@@ -66,7 +66,7 @@ def summarize(rates, arms, contrasts):
     return dict(by_seed=rates[0].tolist(), comparisons=effects)
 
 
-def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS):
+def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS, rectangular=False):
     arms = dict(ARMS)
     contrasts = CONTRASTS
     if terminal_scale:
@@ -79,6 +79,9 @@ def compare(root, roc_diagnostic=False, terminal_scale=False, seeds=SEEDS):
             ("discrete_terminal", "scaled"),
             ("discrete_terminal", "statistics"),
         )
+    if rectangular:
+        arms["rectangular"] = ("n3_rectangular_306_v1", "rectangular")
+        contrasts += tuple(("rectangular", arm) for arm in ("atan", "continuous", "statistics"))
     arm_names = tuple(arms)
     reference = None
     runs, hashes = [], {}
@@ -148,8 +151,9 @@ if __name__ == "__main__":
     parser.add_argument("--terminal-scale", action="store_true",
                         help="include the terminal-only scaling runs and matched contrasts")
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS, default=SEEDS)
+    parser.add_argument("--rectangular", action="store_true", help="include the matched rectangular surrogate")
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("seeds must be distinct")
-    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds),
+    print(json.dumps(compare(args.runs, args.roc_diagnostic, args.terminal_scale, args.seeds, args.rectangular),
                      indent=2, allow_nan=False))

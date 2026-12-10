@@ -40,9 +40,10 @@ def main():
                         help="pair the original joint N3 four arms, including training rows in audit")
     parser.add_argument("--terminal-scale", type=Path,
                         help="also pair terminal-scaling runs from this directory")
+    parser.add_argument("--rectangular", type=Path, help="include the matched rectangular surrogate")
     args = parser.parse_args()
-    if args.terminal_scale is not None and args.archived_factorial:
-        parser.error("--terminal-scale compares independent heads")
+    if (args.terminal_scale is not None or args.rectangular is not None) and args.archived_factorial:
+        parser.error("optional surrogate and scale comparisons require independent heads")
     if args.bootstrap < 1:
         parser.error("bootstrap must be positive")
     if len(set(args.seeds)) != len(args.seeds):
@@ -52,6 +53,8 @@ def main():
     terminal_arms = {"continuous_terminal": "i1d0", "discrete_terminal": "i1d1"}
     if args.terminal_scale is not None:
         arms += tuple(terminal_arms)
+    if args.rectangular is not None:
+        arms += ("rectangular",)
     common_keys = None
     plans = {}
     hashes = {}
@@ -59,6 +62,8 @@ def main():
         for arm in arms:
             if arm in terminal_arms:
                 path = args.terminal_scale / f"seed{seed}/{terminal_arms[arm]}.jsonl"
+            elif arm == "rectangular":
+                path = args.rectangular / f"seed{seed}/rectangular.jsonl"
             else:
                 path = args.root / f"seed{seed}/{arm}.jsonl"
             keys, scores = read_scores(path, has_training=args.archived_factorial)
@@ -110,6 +115,10 @@ def main():
                       "discrete_terminal_minus_continuous_terminal", "discrete_terminal_minus_scaled",
                       "discrete_terminal_minus_statistics")
             pairs += [(4, 0), (5, 1), (5, 4), (5, 2), (5, 3)]
+        if args.rectangular is not None:
+            references = ("atan", "continuous", "statistics")
+            names += tuple(f"rectangular_minus_{arm}" for arm in references)
+            pairs += [(arms.index("rectangular"), arms.index(arm)) for arm in references]
         basis = np.eye(len(arms))
         contrasts = [basis[a] - basis[b] for a, b in pairs]
     macro = point.mean(axis=-1)
