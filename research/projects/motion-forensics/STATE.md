@@ -517,3 +517,5 @@ OpenVidHD 换域真实校准候选来源审计新增官方 OpenVidHD 固定版�
 按 N3 三种子长预算实测外推，四臂机制模型在同等 3,060 更新、三训练种子下约需 7.44 GPU 小时。现阶段不追加该组训练：旧 N3 五种子四臂主效应均低于 .01，原生配对实验仅 35 个留出祖先，追加训练不能补评估祖先数；主干门也未通过。优先补足源隔离且有足够原生帧的评估队列。主实例当时为 RTX 3080 Ti 12 GB，数据盘 350 GB、约 114 GB 可用，不需容量扩展。见[三种子长预算及扩训估时](records/R-016-snn-robustness-plan-20261127/LONG_BUDGET_THREE_SEED_20261210.md)。
 
 额外只读筛查了主实例已有的历史高帧率候选。`range_subset_v1` 的 1,500 真实 + 1,500 生成候选仍未验证祖先，真实侧有 202 个 ID 与上游训练重叠、56 个与上游验证重叠，生成侧无源 ID。`mech4fps` 的 267 行均为祖先未知且授权待核；`candidate200` 仅有 200 条祖先未知生成项。当前没有可替代 N3 开发集的合格独立确认池。细节和清单 SHA 见 [跨来源校准回执](records/R-016-snn-robustness-plan-20261127/OPENVIDHD_CROSS_SOURCE_CALIBRATION_20261210.md)。
+
+新原生时序留出队列已冻结来源与分区：固定 AIGVDBench revision 的官方 split 去除 train/val 重叠和 R-016 既有 10,304 个来源后，剩 1,987 个有 Real/Hunyuan/Wan 三 ZIP 同名成员的 test-only 来源。预分配 400 train、400 真实校准、1,000 三臂 development-test 祖先，187 个保留。4,600 个官方成员约 15.1 GB，云端传输已启动。传输完成后逐文件校验 ZIP CRC、长度、SHA，再核原生 PTS、1 秒 8 独立帧、公共几何编码，构造密集/稀疏配对缓存。选择清单和代码见[原生队列计划](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_PLAN_20261210.md)。该留出尚未评分，传播评测仍等待 SNN 主干门。

@@ -1,0 +1,88 @@
+{
+  "official_revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+  "selection_salt": "r016-native-holdout-v1",
+  "selection": "SHA256-sorted source IDs after excluding official train/val overlaps and prior R-016 source IDs",
+  "official_split_sha256": {
+    "train": "46fcf59f24b742af7c6c3e9d4907b9c9dba451c6c8ca1dcd7016949202d07012",
+    "val": "2f9cba82d02f97c1c26a2f59694c24151683c29eae12f2e6c739574005e5f84f",
+    "test": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7"
+  },
+  "official_test_sources_excluded_by_train_or_validation_overlap": 474,
+  "prior_source_ids_excluded": 10304,
+  "candidate_common_video_members": 1987,
+  "requested_ancestor_counts": {
+    "train": 400,
+    "calibration": 400,
+    "development_test": 1000
+  },
+  "assigned_source_ancestors": 1800,
+  "split_rows": {
+    "train": 1200,
+    "calibration": 400,
+    "development_test": 3000
+  },
+  "arm_rows": {
+    "real": 1800,
+    "HunyuanVideo": 1400,
+    "Wan2.1": 1400
+  },
+  "manifest_sha256": "bdc3154fb74a05d82ff821c107f61c4d425fbfdf6a58171e78a3f1092d833efd",
+  "archive_catalog_sha256": {
+    "real": "f73d8017952c6cf6144a4870b5defb76c863bf4ff5d1e8e045c3d1c3711d70c5",
+    "HunyuanVideo": "5be6e0a1abf1340a36a334cfb8e8cff6eef604537016d80592b56544a6f0da17",
+    "Wan2.1": "18d9810951657574be81958b3abec86cb15fa0fdf07c71c6d3919fa279754027"
+  },
+  "prior_source_id_ledger_sha256": "ca3fd6d0b6927d0d16d52a96fc491c157a3907fe928f75dcd87615804ce656a1",
+  "prior_source_ledger_inputs": [
+    "N3 manifest",
+    "N2 manifest",
+    "H1 native PTS sample ledger",
+    "H3 source response ledger",
+    "AIGVDBench 325-ancestor calibration manifest"
+  ],
+  "selected_archive_uncompressed_bytes": 15102453368,
+  "selected_archive_compressed_bytes": 15100438814,
+  "source_cohort": {
+    "candidate_ancestors_with_exact_real_hunyuan_wan_test_members": 1987,
+    "planned_ancestors": {
+      "train": 400,
+      "real_calibration": 400,
+      "development_test": 1000
+    },
+    "reserve_ancestors_not_assigned": 187,
+    "development_test_rows": {
+      "real": 1000,
+      "HunyuanVideo": 1000,
+      "Wan2.1": 1000
+    },
+    "calibration_rows": {
+      "real": 400
+    },
+    "train_rows": {
+      "real": 400,
+      "HunyuanVideo": 400,
+      "Wan2.1": 400
+    },
+    "selection_policy": "exclude official train/val source-prefix overlaps and all previously used R-016 source IDs, SHA256-sort remaining official test-only source IDs with fixed salt, assign first 400 train, next 400 calibration, next 1000 development_test"
+  },
+  "transfer": {
+    "cloud_run_root": "/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210/aigvdb_native_holdout_v1",
+    "selected_files": 4600,
+    "uncompressed_bytes": 15102453368,
+    "compressed_bytes": 15100438814,
+    "media_stays_cloud_only": true,
+    "transfer_method": "HTTP byte-range ZIP member extraction with central-directory CRC32 and size checks, streamed to cloud over SSH tar",
+    "smoke_test": {
+      "files": 3,
+      "bytes": 5160354,
+      "official_member": "ShlUtyM8d6Y_4_0to142.mp4",
+      "passed": true
+    },
+    "status_at_plan_commit": "transfer in progress"
+  },
+  "selector_source_sha256": "d2eff8fbebc64c60b18d9c673642a890c814f6cbdf746d1f580b7158d09a6ebe",
+  "indexer_source_sha256": "509eb0bc6cd2a1a54eba3bdd80ff5c4c3d7de7cba35b2512da4eebd3fe069dbc",
+  "transfer_source_sha256": "8051d3737d35c93f1f672c68781b05e0a937f73f84bc4a8c444f5ee3fb2ab642",
+  "verifier_source_sha256": "ddce97add40e14490a8d36425a0b97b6c8db6be73fe17b8dc6eaf4facfa46690",
+  "requirements_sha256": "a53b3831f1ba5848dff750e491f576f874690302d110ffab3f667cd800e27044"
+}
