@@ -1,0 +1,809 @@
+{
+  "experiment": "R-016 OpenVidHD cross-source threshold transport",
+  "date": "2026-12-10",
+  "calibration_pool": {
+    "clips": 1004,
+    "unique_source_ancestors": 1004,
+    "split": "calibration",
+    "label": "real",
+    "source": "OpenVidHD official member clips cross-checked against AIGVDBench official test-only source IDs",
+    "excluded_within_pool_near_duplicate_clips": 4,
+    "official_upstream_source_urls_or_original_media_hashes_available": false,
+    "sampling": "same matched_3fps decoder contract as N3, 4 distinct native frames repeated to 8 steps",
+    "manifest_sha256": "84c62d63887da52fde5b63a376bb467848f4c19a48cc650773b449d99ac518df",
+    "features_sha256": "21ba94a3cdc41e21d867586685bb2c3d539b5f98b9d52c1ac83c5106a32fefaf",
+    "xclip_revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+    "xclip_weight_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  },
+  "model_heads": [
+    "continuous",
+    "atan",
+    "scaled",
+    "statistics",
+    "semantic",
+    "equal_weight_fusion"
+  ],
+  "per_seed": [
+    {
+      "seed": 17,
+      "working_points": {
+        "0.01": {
+          "continuous": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.00011111111111111112,
+            "n3_development_recall": 0.02157001414427157,
+            "fpr_95": [
+              0.01763937637793961,
+              0.023468334990533857
+            ],
+            "recall_95": [
+              0.018680433558599743,
+              0.024825996576313365
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.00022222222222222223,
+            "n3_development_recall": 0.03606789250353607,
+            "fpr_95": [
+              0.030335742276619157,
+              0.0382299296322762
+            ],
+            "recall_95": [
+              0.032414207179282756,
+              0.04048882882686917
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0003333333333333333,
+            "n3_development_recall": 0.03418198962753418,
+            "fpr_95": [
+              0.028876778872558764,
+              0.0363452807192273
+            ],
+            "recall_95": [
+              0.030745618228984944,
+              0.038556671674544435
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.02811111111111111,
+            "n3_development_recall": 0.01768033946251768,
+            "fpr_95": [
+              0.040323879666145195,
+              0.04910355950205821
+            ],
+            "recall_95": [
+              0.042650866112353206,
+              0.05217401569549306
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.006888888888888889,
+            "n3_development_recall": 0.09370579915134371,
+            "fpr_95": [
+              0.08895834973796973,
+              0.1016651798988998
+            ],
+            "recall_95": [
+              0.09500876847666123,
+              0.10730552311593279
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.00022222222222222223,
+            "n3_development_recall": 0.09441301272984441,
+            "fpr_95": [
+              0.08307182157452496,
+              0.0956328208963076
+            ],
+            "recall_95": [
+              0.08827706242512479,
+              0.10092996821873491
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                -0.005505328320535196,
+                0.002246058283845373
+              ],
+              "recall": [
+                -0.005773836046547771,
+                0.0024024622154029695
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.017637058671579952,
+                -0.006365398325666439
+              ],
+              "recall": [
+                -0.018691723359371026,
+                -0.0067794294986521664
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                -0.012516167141110323,
+                0.00044764227069218454
+              ],
+              "recall": [
+                -0.013305260664359372,
+                0.0004774632051623865
+              ]
+            }
+          }
+        },
+        "0.05": {
+          "continuous": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0013333333333333333,
+            "n3_development_recall": 0.11657237152286658,
+            "fpr_95": [
+              0.10410438651443701,
+              0.11824730574212057
+            ],
+            "recall_95": [
+              0.11137013483441788,
+              0.12464880855974354
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0012222222222222222,
+            "n3_development_recall": 0.09936350777934937,
+            "fpr_95": [
+              0.08831367888918826,
+              0.10173877550525261
+            ],
+            "recall_95": [
+              0.09431415729781474,
+              0.10718508038339374
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0011111111111111111,
+            "n3_development_recall": 0.10077793493635077,
+            "fpr_95": [
+              0.0896905870688686,
+              0.10336267906345162
+            ],
+            "recall_95": [
+              0.09602202214419388,
+              0.10869596981170432
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.058,
+            "n3_development_recall": 0.07637906647807638,
+            "fpr_95": [
+              0.12273255915355527,
+              0.13732887677906147
+            ],
+            "recall_95": [
+              0.13016764998289043,
+              0.1453407387603325
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.03388888888888889,
+            "n3_development_recall": 0.26555869872701554,
+            "fpr_95": [
+              0.272156950145986,
+              0.2968053855587715
+            ],
+            "recall_95": [
+              0.2909359016723697,
+              0.3119593664189509
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0023333333333333335,
+            "n3_development_recall": 0.23844884488448845,
+            "fpr_95": [
+              0.21618912070092958,
+              0.2385699334130518
+            ],
+            "recall_95": [
+              0.23208814211464981,
+              0.2500595951328505
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                -0.0041995217209776555,
+                0.006555649777870257
+              ],
+              "recall": [
+                -0.004505225771768955,
+                0.007034898237374141
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.042239779613494524,
+                -0.025071455127898042
+              ],
+              "recall": [
+                -0.04499042817126381,
+                -0.02638868851332783
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                -0.06642903903915115,
+                -0.047989333442399286
+              ],
+              "recall": [
+                -0.07033110355773542,
+                -0.05069622033920101
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "working_points": {
+        "0.01": {
+          "continuous": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0,
+            "n3_development_recall": 0.03418198962753418,
+            "fpr_95": [
+              0.02860179457322682,
+              0.03595286126647123
+            ],
+            "recall_95": [
+              0.030442638195301686,
+              0.03806119178693638
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0,
+            "n3_development_recall": 0.026638378123526638,
+            "fpr_95": [
+              0.021869161231303808,
+              0.028501200637543845
+            ],
+            "recall_95": [
+              0.02326358985266524,
+              0.030260984253949116
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.00011111111111111112,
+            "n3_development_recall": 0.027345591702027345,
+            "fpr_95": [
+              0.022456916766519612,
+              0.02933717715503441
+            ],
+            "recall_95": [
+              0.023834353386353875,
+              0.031157804022918043
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.02822222222222222,
+            "n3_development_recall": 0.017444601603017446,
+            "fpr_95": [
+              0.04027610180797176,
+              0.048994046658515915
+            ],
+            "recall_95": [
+              0.042664963369984495,
+              0.05213993330516517
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.007555555555555556,
+            "n3_development_recall": 0.09983498349834984,
+            "fpr_95": [
+              0.09488949161167003,
+              0.10859340196995763
+            ],
+            "recall_95": [
+              0.10115128201466174,
+              0.11427994818467756
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0003333333333333333,
+            "n3_development_recall": 0.1265912305516266,
+            "fpr_95": [
+              0.11212476794104344,
+              0.12780848492860203
+            ],
+            "recall_95": [
+              0.11971991943521547,
+              0.13449875555261503
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                -0.0033643495787994493,
+                0.004658140300473887
+              ],
+              "recall": [
+                -0.003535661420601903,
+                0.004931054112063121
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.02405056330583053,
+                -0.013594300113793603
+              ],
+              "recall": [
+                -0.02543765999428916,
+                -0.014427384843988762
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                0.011279272878909724,
+                0.02494961460958589
+              ],
+              "recall": [
+                0.012035672468230507,
+                0.02656423687305059
+              ]
+            }
+          }
+        },
+        "0.05": {
+          "continuous": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.00044444444444444447,
+            "n3_development_recall": 0.08651579443658651,
+            "fpr_95": [
+              0.07580620316904284,
+              0.08813693250828472
+            ],
+            "recall_95": [
+              0.08110630548085819,
+              0.09300454930682304
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.00044444444444444447,
+            "n3_development_recall": 0.09417727487034418,
+            "fpr_95": [
+              0.08270157234156343,
+              0.09559043843683968
+            ],
+            "recall_95": [
+              0.08842273889584089,
+              0.10090995086418524
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0012222222222222222,
+            "n3_development_recall": 0.11374351720886375,
+            "fpr_95": [
+              0.10137809449552994,
+              0.1157973224649705
+            ],
+            "recall_95": [
+              0.10800934399769832,
+              0.1220379957291289
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.05577777777777778,
+            "n3_development_recall": 0.07201791607732201,
+            "fpr_95": [
+              0.11660776812789574,
+              0.13117377882185036
+            ],
+            "recall_95": [
+              0.12338240034601879,
+              0.13874870879937812
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.033666666666666664,
+            "n3_development_recall": 0.2686232909005186,
+            "fpr_95": [
+              0.2749325749769747,
+              0.29941250387183216
+            ],
+            "recall_95": [
+              0.29422009112443354,
+              0.3147755158495529
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.002111111111111111,
+            "n3_development_recall": 0.2408062234794908,
+            "fpr_95": [
+              0.21847978404007845,
+              0.23982072898518206
+            ],
+            "recall_95": [
+              0.23370185205958632,
+              0.2522886008718186
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                0.013043394177593483,
+                0.025300477042153036
+              ],
+              "recall": [
+                0.013919662805524058,
+                0.026765331343929364
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.024471557783794087,
+                -0.006559654523643943
+              ],
+              "recall": [
+                -0.026013601694329327,
+                -0.00684457323784437
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                -0.06753238386275541,
+                -0.04873206715671821
+              ],
+              "recall": [
+                -0.07165519121116193,
+                -0.051594291175831725
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "working_points": {
+        "0.01": {
+          "continuous": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0,
+            "n3_development_recall": 0.031235266383781234,
+            "fpr_95": [
+              0.025923358101312976,
+              0.03304593238602044
+            ],
+            "recall_95": [
+              0.02766212456420583,
+              0.03484245180322534
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0003333333333333333,
+            "n3_development_recall": 0.04431871758604432,
+            "fpr_95": [
+              0.037659898568778515,
+              0.04621495888125447
+            ],
+            "recall_95": [
+              0.04014768490820762,
+              0.04889127800946241
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0,
+            "n3_development_recall": 0.025106082036775106,
+            "fpr_95": [
+              0.020434898187593264,
+              0.026791042145262525
+            ],
+            "recall_95": [
+              0.021838367029647227,
+              0.02831420734063982
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.025333333333333333,
+            "n3_development_recall": 0.017562470532767563,
+            "fpr_95": [
+              0.03753076811078627,
+              0.04627365918558747
+            ],
+            "recall_95": [
+              0.03968849775141777,
+              0.04912262316095227
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.007333333333333333,
+            "n3_development_recall": 0.10136727958510136,
+            "fpr_95": [
+              0.09608291996057296,
+              0.10999123563527685
+            ],
+            "recall_95": [
+              0.10267891586089592,
+              0.11625473971739825
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.0099601593625498,
+            "n3_development_fpr": 0.0005555555555555556,
+            "n3_development_recall": 0.12635549269212634,
+            "fpr_95": [
+              0.11254689497634486,
+              0.12765168489676107
+            ],
+            "recall_95": [
+              0.12031857552990537,
+              0.13453019531835975
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                -0.022449838150638543,
+                -0.014257127696392525
+              ],
+              "recall": [
+                -0.023683932610273167,
+                -0.015179771175481475
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.02327441214225057,
+                -0.013102801505611984
+              ],
+              "recall": [
+                -0.024838230411704087,
+                -0.013901881800754648
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                0.009861581821613332,
+                0.02366963164323934
+              ],
+              "recall": [
+                0.010549601977545089,
+                0.02501943122268196
+              ]
+            }
+          }
+        },
+        "0.05": {
+          "continuous": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0003333333333333333,
+            "n3_development_recall": 0.10113154172560113,
+            "fpr_95": [
+              0.08900847452965123,
+              0.10232949920762141
+            ],
+            "recall_95": [
+              0.09495509492531784,
+              0.10804228492836467
+            ]
+          },
+          "atan": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0005555555555555556,
+            "n3_development_recall": 0.10785007072135785,
+            "fpr_95": [
+              0.09531581734944972,
+              0.10937891804126716
+            ],
+            "recall_95": [
+              0.10164069965994689,
+              0.11506898592227663
+            ]
+          },
+          "scaled": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0008888888888888889,
+            "n3_development_recall": 0.11032531824611033,
+            "fpr_95": [
+              0.09773709313314546,
+              0.11208837459667105
+            ],
+            "recall_95": [
+              0.1044826605320209,
+              0.11815096166214466
+            ]
+          },
+          "statistics": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.052222222222222225,
+            "n3_development_recall": 0.07201791607732201,
+            "fpr_95": [
+              0.11283104863723095,
+              0.12758307134978827
+            ],
+            "recall_95": [
+              0.11983889224429652,
+              0.13517399511387784
+            ]
+          },
+          "semantic": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.034444444444444444,
+            "n3_development_recall": 0.2706270627062706,
+            "fpr_95": [
+              0.2778393362552022,
+              0.3022301057285493
+            ],
+            "recall_95": [
+              0.2968841164026467,
+              0.31746685539310177
+            ]
+          },
+          "equal_weight_fusion": {
+            "calibration_fpr": 0.049800796812749,
+            "n3_development_fpr": 0.0028888888888888888,
+            "n3_development_recall": 0.24587458745874588,
+            "fpr_95": [
+              0.2234775264719153,
+              0.24589674822505692
+            ],
+            "recall_95": [
+              0.23934036439903805,
+              0.25852296781131606
+            ]
+          },
+          "paired_deltas_95": {
+            "scaled_minus_atan": {
+              "fpr": [
+                -0.0034199194803530807,
+                0.008692713880615205
+              ],
+              "recall": [
+                -0.003593382053895553,
+                0.009235499401480232
+              ]
+            },
+            "scaled_minus_statistics": {
+              "fpr": [
+                -0.02471860516442287,
+                -0.006302173030919281
+              ],
+              "recall": [
+                -0.026377605086541866,
+                -0.0066799132201268
+              ]
+            },
+            "fusion_minus_semantic": {
+              "fpr": [
+                -0.06413936046842861,
+                -0.04562693120023015
+              ],
+              "recall": [
+                -0.06805147831124328,
+                -0.04817253778308026
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mean_across_seeds": {
+    "0.01": {
+      "continuous": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 3.7037037037037037e-05,
+        "n3_development_recall": 0.028995756718528994
+      },
+      "atan": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 0.00018518518518518518,
+        "n3_development_recall": 0.03567499607103568
+      },
+      "scaled": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 0.00014814814814814815,
+        "n3_development_recall": 0.028877887788778877
+      },
+      "statistics": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 0.02722222222222222,
+        "n3_development_recall": 0.017562470532767563
+      },
+      "semantic": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 0.00725925925925926,
+        "n3_development_recall": 0.0983026874115983
+      },
+      "equal_weight_fusion": {
+        "calibration_fpr": 0.0099601593625498,
+        "n3_development_fpr": 0.00037037037037037035,
+        "n3_development_recall": 0.11578657865786579
+      }
+    },
+    "0.05": {
+      "continuous": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.0007037037037037037,
+        "n3_development_recall": 0.10140656922835141
+      },
+      "atan": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.0007407407407407407,
+        "n3_development_recall": 0.10046361779035047
+      },
+      "scaled": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.001074074074074074,
+        "n3_development_recall": 0.10828225679710829
+      },
+      "statistics": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.05533333333333334,
+        "n3_development_recall": 0.07347163287757347
+      },
+      "semantic": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.034,
+        "n3_development_recall": 0.2682696841112683
+      },
+      "equal_weight_fusion": {
+        "calibration_fpr": 0.049800796812749,
+        "n3_development_fpr": 0.0024444444444444444,
+        "n3_development_recall": 0.2417098852742417
+      }
+    }
+  },
+  "source_prediction_sha256": "15516de8c5ab77d003475f402136f186a4dd17dbd513b861418ba156b5f85544",
+  "full_metrics_sha256": "35d2cf67ad16d9795224e217ad17f63be6d6c9e5d57275b257bf48dd33907ac5",
+  "calibration_scores_stored_cloud_only": true,
+  "scope": "Threshold transport sensitivity on the existing N3 development evaluation. It is not an independent confirmation set, and its paired intervals condition on each trained seed.",
+  "source_code_sha256": {
+    "prepare_openvidhd_calibration_manifest.py": "c954a5ed476dcd07025030756c8ec794ae6674e7e0ab838328be9b44f37d07fd",
+    "cache_real_calibration_cohort.py": "4072aa19d03bf7c9f67489c7ce5cc9f546dbc3225cba868b49f29099039e9dd2",
+    "score_openvidhd_calibration.py": "b67d81a4805470c5e50e8224372a980f59f1d882f1f94c6fb940ac46dba507df",
+    "model.py": "999a7c3e755009167e4d7d4abd288f917dcb29b092a8fab55abfe02ebd00b9c8",
+    "train_temporal.py": "6d9f69823ef7242d7d983f32268b2c9a9bc4dfc0cfa233b036aad83e0111e3dc",
+    "features.py": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
+    "run.py": "b271ce74409c76ebb02a4bff32037f6504c37aa55583e847e7d6f08854b0cc69"
+  },
+  "run": {
+    "cloud_root": "/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210/real_cal_openvid_manifest_v2",
+    "base_repository_commit": "8d53c4b72b7b88e6ef9839b4ea3de5f57ba2e346",
+    "split": "OpenVidHD AIGVDBench official test-only source IDs, used only for real calibration",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "bootstrap_draws_per_seed_and_working_point": 2000,
+    "training_cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+    "scoring_command": "PYTHONPATH=independent_long_seed17_v1:../r016_training_20261201/code /root/miniconda3/bin/python independent_long_seed17_v1/score_openvidhd_calibration.py real_cal_openvid_manifest_v2/calibration_features.pt . real_cal_openvid_manifest_v2/cross_source_metrics_v3.json real_cal_openvid_manifest_v2/openvidhd_scores_v3.jsonl --bootstrap 2000",
+    "output_receipt": "cross_source_metrics_v3.json",
+    "raw_scores_cloud_only": true
+  }
+}
