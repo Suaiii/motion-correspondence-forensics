@@ -57,6 +57,10 @@ def main():
         raise ValueError("calibration ancestor IDs must match their source video IDs")
     if any(row.get("sampling_policy") != "matched_3fps" for row in rows):
         raise ValueError("all calibration items must use the N3 matched 3 fps sampler")
+    real_sources = {row["real_source"] for row in rows}
+    if len(real_sources) != 1:
+        raise ValueError("calibration cohort must contain exactly one real-data source")
+    real_source, = real_sources
 
     torch.set_num_threads(args.threads)
     backbone = load_backbone(args.checkpoint, args.device)
@@ -89,7 +93,7 @@ def main():
         clips=len(rows),
         ancestors=len({row["ancestor_id"] for row in rows}),
         split="calibration",
-        real_source="OpenVidHD_AIGVDBench_test_only",
+        real_source=real_source,
         sampler="features.decode(match_three_fps=True)",
         selected_steps=8,
         unique_source_frames_per_clip=4,

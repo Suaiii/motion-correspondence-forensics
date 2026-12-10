@@ -96,17 +96,21 @@ def threshold(values, alpha):
 def clustered_intervals(ancestors, real, fake, detections, draws, seed):
     unique, group = np.unique(ancestors, return_inverse=True)
     n = len(unique)
-    counts = np.zeros((n, 2 + detections.shape[1]), dtype=float)
+    counts = np.zeros((n, 2 + 2 * detections.shape[1]), dtype=float)
     np.add.at(counts[:, 0], group, real.astype(float))
     np.add.at(counts[:, 1], group, fake.astype(float))
-    np.add.at(counts[:, 2:], group, detections.astype(float))
+    np.add.at(counts[:, 2:2 + detections.shape[1]], group,
+              detections * real[:, None])
+    np.add.at(counts[:, 2 + detections.shape[1]:], group,
+              detections * fake[:, None])
     rng = np.random.default_rng(seed)
     weights = rng.multinomial(n, np.full(n, 1 / n), size=draws)
     totals = weights @ counts[:, :2]
-    detected = weights @ counts[:, 2:]
+    false_positives = weights @ counts[:, 2:2 + detections.shape[1]]
+    true_positives = weights @ counts[:, 2 + detections.shape[1]:]
     valid = (totals[:, 0] > 0) & (totals[:, 1] > 0)
-    fpr = detected[valid] / totals[valid, 0, None]
-    recall = detected[valid] / totals[valid, 1, None]
+    fpr = false_positives[valid] / totals[valid, 0, None]
+    recall = true_positives[valid] / totals[valid, 1, None]
     comparisons = {"scaled_minus_atan": (2, 1), "scaled_minus_statistics": (2, 3),
                    "fusion_minus_semantic": (5, 4)}
     return dict(

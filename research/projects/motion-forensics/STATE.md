@@ -510,7 +510,9 @@ N2 原生密度配对机制结果维持小效应解释。匹配重训密集减�
 
 OpenVidHD 换域真实校准候选来源审计新增官方 OpenVidHD 固定版本成员索引。1,008 个官方 test-only clip 名称全部命中 433,523 项 OpenVidHD 成员索引，前缀 ID 均与文件名和 AIGVDBench source ID 字段一致，且 1,008 个来源 ID 唯一。它们与 N3 的祖先 ID/SHA 及 AIGVDBench 已用开发 receipt 的真实祖先 ID/SHA 均无重合。池内两对近似视频涉及 4 个不同来源，排除后剩 1,004 个校准候选。原始 URL 与源媒体 SHA 未包含在 OpenVidHD 官方成员索引中，这项源 ID 证据边界保留。来源身份审计见[审计回执](records/R-016-snn-robustness-plan-20261127/REAL_CALIBRATION_OPENVID_AUDIT_20261210.md)。
 
-1,004 个 OpenVidHD 来源现已按 N3 的 3fps 抽帧合同完成 X-CLIP 特征提取，并对三种子长预算 SNN、统计头、冻结语义头和等权融合分别冻结 1%/5% 校准阈值。迁回 N3 开发评估后，双倍尺度 SNN 三种子均值 FPR/召回为 1% 目标下 .015%/2.89%，5% 目标下 .107%/10.83%，表现为跨来源阈值明显偏保守，不能当作独立确认。完整祖先配对区间和限制见[跨来源校准阶段回执](records/R-016-snn-robustness-plan-20261127/OPENVIDHD_CROSS_SOURCE_CALIBRATION_20261210.md)。主干宏 AUROC 均值 .8307 仍低于约 .85 门槛，传播评测和压缩探针门控未启动。
+1,004 个 OpenVidHD 来源已按 N3 的 3fps 抽帧合同完成 X-CLIP 特征提取并冻结阈值。另从 AIGVDBench 官方 test-only 真侧筛得 325 个来源祖先，删除跨入 train/val、N3、N2、H1 与 H3 已用来源后，按相同采样与 X-CLIP 预处理完成校准。迁回 N3 开发评估后，双倍尺度 SNN 三种子均值 FPR/召回在 OpenVidHD 校准阈值下为 1% 目标 `.015%/2.89%`、5% 目标 `.107%/10.83%`；AIGVDBench 阈值下为 `.011%/3.67%`、`.122%/12.05%`。两套外部真实池均有明显阈值迁移，且都没有新生成评估祖先，因此不能作为独立时序判决验收。详情见[OpenVidHD 校准回执](records/R-016-snn-robustness-plan-20261127/OPENVIDHD_CROSS_SOURCE_CALIBRATION_20261210.md)和[AIGVDBench 校准回执](records/R-016-snn-robustness-plan-20261127/AIGVDB_REAL_CALIBRATION_20261210.md)。
+
+跨来源评分器复核发现旧祖先 bootstrap 区间错误地混合了真假两类的检测数。点估计与冻结阈值不受影响，但旧跨来源逐类区间作废。评分器已修复并重跑，OpenVidHD 以 `cross_source_metrics_v4.json`、AIGVDBench 以 `transport_metrics_v3.json` 的类分离祖先区间为准。修正版通过合成类分离检查；旧云端产物保留且标记由新版取代。
 
 按 N3 三种子长预算实测外推，四臂机制模型在同等 3,060 更新、三训练种子下约需 7.44 GPU 小时。现阶段不追加该组训练：旧 N3 五种子四臂主效应均低于 .01，原生配对实验仅 35 个留出祖先，追加训练不能补评估祖先数；主干门也未通过。优先补足源隔离且有足够原生帧的评估队列。主实例当时为 RTX 3080 Ti 12 GB，数据盘 350 GB、约 114 GB 可用，不需容量扩展。见[三种子长预算及扩训估时](records/R-016-snn-robustness-plan-20261127/LONG_BUDGET_THREE_SEED_20261210.md)。
 
