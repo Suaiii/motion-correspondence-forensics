@@ -465,3 +465,5 @@ OpenVid-HD 的 1,203 条换域真实候选中，有 195 条的文件名来源 ID
 OpenVid-HD 候选池内筛查完成，1,008 条均通过文件核验与五帧解码，507,528 对中标记 2 对待复核。1,008 条候选均唯一匹配官方测试清单片段名，上游祖先仍待核验。跨 N3、AIGVDBench 和历史 v1 的内容筛查已进入执行。见 [校准候选筛查](records/R-016-snn-robustness-plan-20261127/INDEPENDENT_HEADS_20261210.md)。
 
 OpenVid-HD 的两对池内命中经 19 帧复查仍呈高度相似，拟用校准时先保留这 4 条待查。跨池核验继续运行，数据与主干放行条件尚未满足。见 [密集复查回执](records/R-016-snn-robustness-plan-20261127/real_calibration_pair_review_20261210.json)。
+
+初始化定位探针已完成。只放大 Q/K/V 使注意力跨层平均非零率达到 1.43%，全块放大为 9.16%。已启动同预算三种子连续与离散对照，独立时序验收仍待留出证据。见 [上游激活定位回执](records/R-016-snn-robustness-plan-20261127/n3_upstream_scale_initial_20261210.json)。

@@ -44,7 +44,7 @@ class Block(nn.Module):
         self.attention_norm = nn.LayerNorm(width)
         self.mlp_norm = nn.LayerNorm(width)
 
-    def forward(self, tokens, activate, *, bypass_transform=False, output_scale=1.0):
+    def forward(self, tokens, activate, *, bypass_transform=False, output_scale=1.0, qkv_scale=1.0):
         batch, frames, patches, width = tokens.shape
         stream = tokens.flatten(1, 2) if self.dense_reference else tokens
         if bypass_transform:
@@ -57,7 +57,7 @@ class Block(nn.Module):
         if self.dense_reference:
             attention = F.scaled_dot_product_attention(q, k, v)
         else:
-            q, k, v = (activate(p) for p in (q, k, v))
+            q, k, v = (activate(p if qkv_scale == 1.0 else p * qkv_scale) for p in (q, k, v))
             attention = q @ (k.transpose(-1, -2) @ v) / patches
             attention = activate(attention if output_scale == 1.0 else attention * output_scale)
         attention = attention.transpose(-2, -3).flatten(-2)
@@ -74,7 +74,7 @@ class Detector(nn.Module):
     def __init__(self, integrate, discrete, video_dim=512, width=256, depth=8,
                  heads=4, channel_width=20, dense_reference=False,
                  block_surrogate="atan", block_scale=1.0,
-                 readout="ema", bypass_transform=False, block_output_scale=1.0):
+                 readout="ema", bypass_transform=False, block_output_scale=1.0, block_qkv_scale=1.0):
         super().__init__()
         self.integrate = integrate
         self.discrete = discrete
@@ -87,6 +87,9 @@ class Detector(nn.Module):
         if not math.isfinite(block_output_scale) or block_output_scale <= 0:
             raise ValueError("block output scale must be finite and positive")
         self.block_output_scale = block_output_scale
+        if not math.isfinite(block_qkv_scale) or block_qkv_scale <= 0:
+            raise ValueError("block Q/K/V scale must be finite and positive")
+        self.block_qkv_scale = block_qkv_scale
         if readout not in {"ema", "positions", "unordered", "token_mean"}:
             raise ValueError("invalid temporal readout")
         self.readout = readout
@@ -148,8 +151,9 @@ class Detector(nn.Module):
         for block in self.blocks:
             if self.bypass_transform:
                 tokens, firing = block(tokens, self.activate_block, bypass_transform=True)
-            elif self.block_output_scale != 1.0:
-                tokens, firing = block(tokens, self.activate_block, output_scale=self.block_output_scale)
+            elif self.block_output_scale != 1.0 or self.block_qkv_scale != 1.0:
+                tokens, firing = block(tokens, self.activate_block, output_scale=self.block_output_scale,
+                                       qkv_scale=self.block_qkv_scale)
             else:
                 tokens, firing = block(tokens, self.activate_block)
             if diagnostics:
