@@ -43,6 +43,15 @@ class RangeClient:
                     expected = f"bytes {start}-{end}/{self.size}"
                     content_range = response.headers.get("Content-Range")
                     if response.status_code != 206 or content_range != expected:
+                        status = response.status_code
+                        if status == 403 or status == 429 or status >= 500:
+                            with self._lock:
+                                self.current_url = self.base_url
+                            if attempt == 5:
+                                response.raise_for_status()
+                                raise ValueError(f"unexpected range response {status} {content_range}")
+                            time.sleep(min(2 ** attempt, 12))
+                            continue
                         raise ValueError(f"unexpected range response {response.status_code} {content_range}")
                     with self._lock:
                         if self.current_url == current_url:
