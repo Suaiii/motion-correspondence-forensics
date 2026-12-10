@@ -11,6 +11,7 @@ from audit_native_windows import file_hash, read_jsonl, select_frames
 
 
 YOUTUBE = re.compile(r"[A-Za-z0-9_-]{11}")
+UPSTREAM_CLIP = re.compile(r"^([A-Za-z0-9_-]{11})_\d+_")
 
 
 def youtube_id(value):
@@ -24,6 +25,7 @@ def main():
     parser.add_argument("n3", type=Path)
     parser.add_argument("n2_receipt", type=Path)
     parser.add_argument("historical", type=Path)
+    parser.add_argument("--upstream-splits", type=Path, help="audit candidate origin IDs against published AIGVDBench split filenames")
     args = parser.parse_args()
     n3 = read_jsonl(args.n3)
     n2 = json.loads(args.n2_receipt.read_text())["files"]
@@ -73,9 +75,27 @@ def main():
     result = dict(
         real_rows=len(rows), available_candidates=len(eligible_ids), exclusions=excluded,
         overlaps_by_pool=overlap, candidate_ancestor_evidence=evidence_levels,
-        sha256={name: file_hash(path) for name, path in vars(args).items()},
+        sha256={name: file_hash(getattr(args, name))
+                for name in ("candidate", "n3", "n2_receipt", "historical")},
         status="receipt_based_inventory",
     )
+    if args.upstream_splits is not None:
+        split_ids, source_hashes = {}, {}
+        for split in ("train", "val", "test"):
+            path = args.upstream_splits / f"Split_{split}.jsonl"
+            matches = [UPSTREAM_CLIP.match(row["Video_id"]) for row in read_jsonl(path)]
+            split_ids[split] = {match[1] for match in matches if match}
+            source_hashes[split] = file_hash(path)
+        external = split_ids["train"] | split_ids["val"]
+        result["upstream_filename_audit"] = dict(
+            distinct_ids={name: len(ids) for name, ids in split_ids.items()},
+            available_overlaps={name: len(eligible_ids & ids) for name, ids in split_ids.items()},
+            available_with_train_or_val_origin=len(eligible_ids & external),
+            available_with_test_only_origin=len((eligible_ids & split_ids["test"]) - external),
+            available_unmatched=len(eligible_ids - set.union(*split_ids.values())),
+            split_file_sha256=source_hashes,
+            evidence="candidate IDs derived from filenames",
+        )
     print(json.dumps(result, indent=2))
 
 

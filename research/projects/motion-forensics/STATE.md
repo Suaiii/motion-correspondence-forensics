@@ -457,3 +457,5 @@ N3 同实测误报的开发 ROC 诊断确认，离散均值池化在 1%/5% 处�
 末端缩放的三种子验收已完成。离散臂相对匹配连续臂宏 AUROC +.0305，但相对原 ATan 宏 AUROC 差 −.0006，1% 校准目标召回低 1.12 个百分点，相对统计 MLP 最差来源低 .0487。末端缩放未通过验收，传播评测仍等待前置条件。见 [末端缩放三种子结论](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。
 
 矩形代理的 306 步三种子验收已完成。离散矩形相对原 ATan 的宏 AUROC 平均低 .0130，1% 校准目标下召回低 5.71 个百分点。矩形代理单独替换未通过验收，传播评测仍等待合格主干与数据。见 [矩形代理验收](records/R-016-snn-robustness-plan-20261127/DIAGNOSIS_START_20261210.md)。
+
+OpenVid-HD 的 1,203 条换域真实候选中，有 195 条的文件名来源 ID 同时见于 AIGVDBench 上游训练或验证清单。仅见于上游 test 的 1,008 条仍待独立祖先与近重复核验，尚未用于校准或确认。见 [来源划分核验](records/R-016-snn-robustness-plan-20261127/real_calibration_upstream_20261210.json)。
