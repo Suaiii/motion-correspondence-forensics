@@ -532,5 +532,7 @@ AIGVDBench 固定 test-only 原生队列传输和资格审计完成。4,600 个�
 
 四臂短程匹配重训完成，每头 190 更新，三个种子、两种密度、四个机制臂及统计/语义对照共 36 组。测试宏 AUROC 整体约 .49–.505；因素主效应均值多数低于 `.01`，少数超过该幅度的点估计配对区间仍跨零。短程总训练约 54 分钟。按实测耗时已启动完整 3,060 更新预算，计划保留 10 epoch cosine 调度，对小训练分区每 epoch 重复 17 次打乱采样。预计约 14.6 GPU 小时，输出单列，不覆盖短程材料。详见[短程四臂判读](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FACTORIAL_SHORT_20261211.md)与[聚合指标](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FACTORIAL_SHORT_20261211.json)。完整预算队列尚在运行，传播前后与压缩探针评测仍未启动。
 
+更正以上状态：完整预算 36/36 组及 36 组对侧密度评分均已完成，实际累计训练时间 14.59 GPU 小时。四个训练/测试密度单元的 SNN 宏 AUROC 为 .497–.507，均未通过约 .85 独立来源主干门。完整预算积分、离散效应均未达到 `.01`，交互效应只有密集训练/稀疏测试单元均值略超 `.01`，三个种子配对区间均跨零且有种子方向不一致。独立校准后的实测 SNN 召回仍低，时序判决验收未通过。传播评测和压缩探针门控保持未启动。完整阶段报告和聚合见[原生完整预算判读](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FACTORIAL_FULL3060_20261211.md)与[机器指标](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FACTORIAL_FULL3060_20261211.json)。
+
 
 同一 N3 权重的密度诊断已补齐。双倍尺度 SNN 三种子稀疏减密集宏 AUROC 点差为 −.0136、−.0155、−.0267，三种子祖先配对区间均跨零；统计 MLP 点差约 +.0025 且区间跨零。方向上支持继续检验输入稀疏假设，但不足以确认密度效应。密集/稀疏四臂匹配重训现已按顺序重新启动。详见[原生队列阶段判读](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_GATE_20261211.md)及[同权重密度聚合](records/R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_FROZEN_DENSITY_20261211.json)。
