@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "paired_eval_ancestors": 1000,
+  "code_commit": "8ec79aeedf9ac82e454a26ee56a2acea59ba212c",
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/r016_p08_followup_20261212_v2",
+  "checkpoint_receipts": 39,
+  "raw_summary_sha256": "2aa3886290a8fe241630e5d49177ce75b8be7ec925ddf7370856fe2c97510fdf",
+  "paired_feature_identity": {
+    "HunyuanVideo": {
+      "rows": 1000,
+      "video_identical": 1000,
+      "residual_identical": 1000,
+      "trajectory_identical": 1000
+    },
+    "Wan2.1": {
+      "rows": 1000,
+      "video_identical": 1000,
+      "residual_identical": 1000,
+      "trajectory_identical": 1000
+    },
+    "real": {
+      "rows": 1000,
+      "video_identical": 23,
+      "residual_identical": 23,
+      "trajectory_identical": 23
+    }
+  },
+  "comparison": "exact equality of every element in each per-video tensor"
+}
