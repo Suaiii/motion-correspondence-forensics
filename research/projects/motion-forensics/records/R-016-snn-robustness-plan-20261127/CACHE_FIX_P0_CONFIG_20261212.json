@@ -1,0 +1,27 @@
+{
+  "plan": "PLAN_AFTER_CACHE_FIX_20261212.md",
+  "plan_ref": "c2fef5656b26df6bfa8e5d5710010412b0232c1b",
+  "new_run": "runs/r016_cache_fix_20261212_v1",
+  "old_run": "runs/r016_temporal_20261210",
+  "native_cohort": "aigvdb_native_holdout_v1",
+  "checkpoint": "cache/xclip-base-patch16-d6184e3",
+  "reference_weight_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+  "audit_seed": 17,
+  "old_sample_n": 30,
+  "per_stratum_n": 10,
+  "atol": 0.0002,
+  "rtol": 0.0002,
+  "expected_rows": 4597,
+  "expected_ancestors": {
+    "train": 399,
+    "calibration": 400,
+    "development_test": 1000
+  },
+  "semantic_min_auroc": 0.7,
+  "shortcut_max_auroc": 0.6,
+  "historical_paths": [
+    "pairs_v1/cache",
+    "real_cal_openvid_manifest_v2",
+    "real_cal_aigvdb_v1"
+  ]
+}
