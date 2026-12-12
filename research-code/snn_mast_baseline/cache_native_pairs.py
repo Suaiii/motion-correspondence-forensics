@@ -83,7 +83,7 @@ def interpolate_grid(row, *, native_trace=None):
     return pixels
 
 
-def normalize_pixels(pixels):
+def normalize_pixels(pixels, *, profile=None):
     if len(pixels) != 8:
         raise ValueError("incomplete dense decode")
     side = pixels[0].shape[0]
@@ -94,13 +94,17 @@ def normalize_pixels(pixels):
                "-vf", "scale=224:224:flags=bicubic,setsar=1", "-filter_threads", "1",
                "-threads", "1", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-g", "1",
                "-pix_fmt", "yuv420p", "-f", "h264", "pipe:1"]
+    started = perf_counter()
     coded = subprocess.run(command, input=np.stack(pixels).tobytes(), capture_output=True,
                            check=True, timeout=60).stdout
+    encoded = perf_counter()
     decoded = subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-threads", "1", "-f", "h264", "-i", "pipe:0",
          "-filter_threads", "1", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"],
         input=coded, capture_output=True, check=True, timeout=60,
     ).stdout
+    if profile is not None:
+        profile.update(ffmpeg_encode=encoded-started, ffmpeg_decode=perf_counter()-encoded)
     frames = np.frombuffer(decoded, dtype=np.uint8).reshape(8, 224, 224, 3)
     if len({frame.tobytes() for frame in frames}) != 8:
         raise ValueError("duplicate content after common encode")

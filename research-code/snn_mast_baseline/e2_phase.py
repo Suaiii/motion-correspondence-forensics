@@ -41,7 +41,7 @@ def pairs(frames):
     return np.abs(x[1:]-x[:-1]).mean(axis=(1,2,3))
 
 
-def reextract(row, offsets, epsilon, *, native_trace=None, grid_trace=None):
+def reextract(row, offsets, epsilon, *, native_trace=None, grid_trace=None, normalizer=normalize_pixels):
     started = perf_counter()
     path = Path(row['path'])
     if digest(path) != row['expected_sha256']:
@@ -79,7 +79,7 @@ def reextract(row, offsets, epsilon, *, native_trace=None, grid_trace=None):
         array=np.stack(pixels)
         if grid_trace is not None:
             grid_trace(offset, array)
-        processed=normalize_pixels(pixels)
+        processed=normalizer(pixels)
         final=processed.permute(0,2,3,1).mul(255).round().byte().numpy()
         info.append(dict(offset=str(offset), brackets=brackets, weights=list(map(str,weights)),
                          lag_seconds=[float(offset+Fraction(j,8)-(pts[lo]-pts[0])) for j,(lo,hi) in enumerate(brackets)],
