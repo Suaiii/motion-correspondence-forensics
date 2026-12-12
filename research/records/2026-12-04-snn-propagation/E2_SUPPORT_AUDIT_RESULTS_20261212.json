@@ -1,0 +1,365 @@
+{
+  "code_commit": "2198d5603196373aa5d8cb7506971bb921d4982c",
+  "config_sha256": "2ea47925933ce86e7eb395de4cfbac52f5b1578dda669605cdad2355ad76bd01",
+  "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+  "native": {
+    "complete": 1000,
+    "support": {
+      "real+HunyuanVideo": {
+        "fps": {
+          "count": 23,
+          "denominator": 1000,
+          "fraction": 0.023
+        },
+        "relative_selected_pts": {
+          "count": 23,
+          "denominator": 1000,
+          "fraction": 0.023
+        },
+        "geometry": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "codec_family": {
+          "count": 1000,
+          "denominator": 1000,
+          "fraction": 1.0
+        },
+        "fps_and_pts": {
+          "count": 23,
+          "denominator": 1000,
+          "fraction": 0.023
+        },
+        "fps_pts_geometry_codec": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        }
+      },
+      "real+Wan2.1": {
+        "fps": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "relative_selected_pts": {
+          "count": 23,
+          "denominator": 1000,
+          "fraction": 0.023
+        },
+        "geometry": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "codec_family": {
+          "count": 1000,
+          "denominator": 1000,
+          "fraction": 1.0
+        },
+        "fps_and_pts": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "fps_pts_geometry_codec": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        }
+      },
+      "HunyuanVideo+Wan2.1": {
+        "fps": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "relative_selected_pts": {
+          "count": 1000,
+          "denominator": 1000,
+          "fraction": 1.0
+        },
+        "geometry": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "codec_family": {
+          "count": 1000,
+          "denominator": 1000,
+          "fraction": 1.0
+        },
+        "fps_and_pts": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "fps_pts_geometry_codec": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        }
+      },
+      "real+HunyuanVideo+Wan2.1": {
+        "fps": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "relative_selected_pts": {
+          "count": 23,
+          "denominator": 1000,
+          "fraction": 0.023
+        },
+        "geometry": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "codec_family": {
+          "count": 1000,
+          "denominator": 1000,
+          "fraction": 1.0
+        },
+        "fps_and_pts": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        },
+        "fps_pts_geometry_codec": {
+          "count": 0,
+          "denominator": 1000,
+          "fraction": 0.0
+        }
+      }
+    },
+    "by_role": {
+      "real": {
+        "fps": {
+          "25/1": 265,
+          "2997/125": 243,
+          "2997/100": 401,
+          "30/1": 68,
+          "24/1": 23
+        },
+        "time_base": {
+          "1/12800": 265,
+          "1/11988": 644,
+          "1/15360": 68,
+          "1/12288": 23
+        },
+        "codec_family": {
+          "h264": 1000
+        },
+        "geometry": {
+          "(1920, 1080, '1:1', 'yuv420p')": 998,
+          "(1080, 1080, '1:1', 'yuv420p')": 2
+        },
+        "qualified_one_second": 1000
+      },
+      "HunyuanVideo": {
+        "fps": {
+          "24/1": 1000
+        },
+        "time_base": {
+          "1/12288": 1000
+        },
+        "codec_family": {
+          "h264": 1000
+        },
+        "geometry": {
+          "(960, 544, 'unknown', 'yuv420p')": 1000
+        },
+        "qualified_one_second": 1000
+      },
+      "Wan2.1": {
+        "fps": {
+          "16/1": 1000
+        },
+        "time_base": {
+          "1/16384": 1000
+        },
+        "codec_family": {
+          "h264": 1000
+        },
+        "geometry": {
+          "(832, 480, 'unknown', 'yuv420p')": 1000
+        },
+        "qualified_one_second": 1000
+      }
+    },
+    "limitation": "Selected audit PTS are necessary checks, not complete native bracket histories. Codec family is not encoding history."
+  },
+  "old_dose": {
+    "complete": 60,
+    "role_dose_quantiles": {
+      "real": [
+        2.255453586578369,
+        3.1413919925689697,
+        5.212109470367433
+      ],
+      "HunyuanVideo": [
+        1.513754665851593,
+        2.5163408517837524,
+        4.917668199539185
+      ],
+      "Wan2.1": [
+        1.9495102882385253,
+        3.233507513999939,
+        5.9782990455627445
+      ]
+    },
+    "global_intersection": [
+      2.255453586578369,
+      4.917668199539185
+    ],
+    "support": {
+      "real": {
+        "in_global_intersection": {
+          "count": 45,
+          "denominator": 60,
+          "fraction": 0.75
+        },
+        "pair_or_role_intersection": [
+          2.255453586578369,
+          5.212109470367433
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 48,
+          "denominator": 60,
+          "fraction": 0.8
+        }
+      },
+      "HunyuanVideo": {
+        "in_global_intersection": {
+          "count": 32,
+          "denominator": 60,
+          "fraction": 0.5333333333333333
+        },
+        "pair_or_role_intersection": [
+          1.513754665851593,
+          4.917668199539185
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 48,
+          "denominator": 60,
+          "fraction": 0.8
+        }
+      },
+      "Wan2.1": {
+        "in_global_intersection": {
+          "count": 43,
+          "denominator": 60,
+          "fraction": 0.7166666666666667
+        },
+        "pair_or_role_intersection": [
+          1.9495102882385253,
+          5.9782990455627445
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 48,
+          "denominator": 60,
+          "fraction": 0.8
+        }
+      },
+      "real+HunyuanVideo": {
+        "in_global_intersection": {
+          "count": 27,
+          "denominator": 60,
+          "fraction": 0.45
+        },
+        "pair_or_role_intersection": [
+          2.255453586578369,
+          4.917668199539185
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 27,
+          "denominator": 60,
+          "fraction": 0.45
+        }
+      },
+      "real+Wan2.1": {
+        "in_global_intersection": {
+          "count": 31,
+          "denominator": 60,
+          "fraction": 0.5166666666666667
+        },
+        "pair_or_role_intersection": [
+          2.255453586578369,
+          5.212109470367433
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 35,
+          "denominator": 60,
+          "fraction": 0.5833333333333334
+        }
+      },
+      "HunyuanVideo+Wan2.1": {
+        "in_global_intersection": {
+          "count": 23,
+          "denominator": 60,
+          "fraction": 0.38333333333333336
+        },
+        "pair_or_role_intersection": [
+          1.9495102882385253,
+          4.917668199539185
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 30,
+          "denominator": 60,
+          "fraction": 0.5
+        }
+      },
+      "real+HunyuanVideo+Wan2.1": {
+        "in_global_intersection": {
+          "count": 18,
+          "denominator": 60,
+          "fraction": 0.3
+        },
+        "pair_or_role_intersection": [
+          2.255453586578369,
+          4.917668199539185
+        ],
+        "in_pair_or_role_intersection": {
+          "count": 18,
+          "denominator": 60,
+          "fraction": 0.3
+        }
+      }
+    },
+    "near_repeat_motion_proxy": {
+      "real": {
+        "native_near_repeat_fraction_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.14814814814814814
+        ],
+        "dose_pearson_with_native_near_repeat_proxy": -0.26998118863397014,
+        "dose_below": 6,
+        "dose_above": 9
+      },
+      "HunyuanVideo": {
+        "native_near_repeat_fraction_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.6454545454545456
+        ],
+        "dose_pearson_with_native_near_repeat_proxy": -0.4254264753898372,
+        "dose_below": 22,
+        "dose_above": 6
+      },
+      "Wan2.1": {
+        "native_near_repeat_fraction_p10_p50_p90": [
+          0.0,
+          0.0,
+          0.006666666666666762
+        ],
+        "dose_pearson_with_native_near_repeat_proxy": -0.3424215771667123,
+        "dose_below": 8,
+        "dose_above": 9
+      }
+    },
+    "limitation": "Near-repeat rate proxies low short-interval motion and also depends on native fps; not an independent motion control."
+  }
+}
