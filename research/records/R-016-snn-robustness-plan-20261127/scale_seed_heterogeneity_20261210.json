@@ -1,0 +1,108 @@
+{
+  "axes": [
+    "continuous",
+    "atan",
+    "scaled",
+    "statistics"
+  ],
+  "seeds": [
+    29,
+    17
+  ],
+  "evaluation_ancestors": 17484,
+  "by_seed_auc": [
+    [
+      0.7651796796768768,
+      0.7610658670631004,
+      0.8338411560702866,
+      0.7430375214477343
+    ],
+    [
+      0.6394750154006202,
+      0.7340200446651732,
+      0.7099670242040907,
+      0.7155592275476166
+    ]
+  ],
+  "bootstrap_seed": 40617,
+  "bootstrap_draws": 1000,
+  "comparisons": {
+    "scaled_minus_continuous": {
+      "by_seed": [
+        0.0686614763934098,
+        0.07049200880347051
+      ],
+      "mean": 0.06957674259844016,
+      "paired_95_interval": [
+        0.06357861408572703,
+        0.07521801557930242
+      ],
+      "between_seed_differences": [
+        {
+          "seed_a": 29,
+          "seed_b": 17,
+          "difference_a_minus_b": -0.0018305324100607034,
+          "paired_95_interval": [
+            -0.012396330237904743,
+            0.008600519051442396
+          ]
+        }
+      ]
+    },
+    "scaled_minus_atan": {
+      "by_seed": [
+        0.07277528900718622,
+        -0.024053020461082486
+      ],
+      "mean": 0.024361134273051865,
+      "paired_95_interval": [
+        0.018900247718713434,
+        0.029473539701154745
+      ],
+      "between_seed_differences": [
+        {
+          "seed_a": 29,
+          "seed_b": 17,
+          "difference_a_minus_b": 0.0968283094682687,
+          "paired_95_interval": [
+            0.08592241792674586,
+            0.10767551339271174
+          ]
+        }
+      ]
+    },
+    "scaled_minus_statistics": {
+      "by_seed": [
+        0.09080363462255236,
+        -0.005592203343525837
+      ],
+      "mean": 0.042605715639513264,
+      "paired_95_interval": [
+        0.03334513776465488,
+        0.05166118972315013
+      ],
+      "between_seed_differences": [
+        {
+          "seed_a": 29,
+          "seed_b": 17,
+          "difference_a_minus_b": 0.0963958379660782,
+          "paired_95_interval": [
+            0.08637448639922368,
+            0.10679824987293364
+          ]
+        }
+      ]
+    }
+  },
+  "bootstrap_scope": "evaluation ancestors conditional on the listed training seeds",
+  "predictions_sha256": {
+    "29/continuous": "19413497aba5cbf4330fa6d23d2d76ed0a8d81b48f5ff0ba7a09e7aa3b01052b",
+    "29/atan": "f0f7b1dce86bd44367d102c371099f4213d93971d8b7e2cecd17e4ede2fa517f",
+    "29/scaled": "e760ca743fac2545921f82e1d4f521e5ed0a13571d50dfdb283a28add045a0ff",
+    "29/statistics": "e074516c675629c8f53854ced4ddc3a41e52f109a5109f6aaa8caeb97ccffc01",
+    "17/continuous": "98f059cfc0ae0814a8ee5dff490a1db1009678e23ee169516a4ff9574750a78a",
+    "17/atan": "5a4b966baf7a6982670d4e76acc82d276da2a5c7959b574ac82437c2c2e5e083",
+    "17/scaled": "d330df1ac4788c4b8c099c85e0bb74411a4f70f3c437acd0150901b8453dd486",
+    "17/statistics": "7553551ba6a26c2817ff810c0f29f03d579fc03754d63dbc1688073a96aae8ed"
+  }
+}

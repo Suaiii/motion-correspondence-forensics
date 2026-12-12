@@ -1,0 +1,131 @@
+{
+  "seed": 17,
+  "training_clips": 8,
+  "probe_sha256": "40c8b44a62e4069736b44b25e019a2a4f66dd42841a348bb192969e2e0370a9f",
+  "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+  "by_arm": {
+    "atan": {
+      "checkpoint_sha256": "9ea1f99a60c8decb869ca8ced9a9182f23c75134650c9ff49cda7e266b3d2166",
+      "sites": {
+        "q": {
+          "mean_active": 0.3129102811217308,
+          "max_saturated": 0.0027895558159798384
+        },
+        "k": {
+          "mean_active": 0.32107481360435486,
+          "max_saturated": 0.007230797782540321
+        },
+        "v": {
+          "mean_active": 0.28674257546663284,
+          "max_saturated": 0.002217195462435484
+        },
+        "attention": {
+          "mean_active": 0.11714990437030792,
+          "max_saturated": 0.032983895391225815
+        },
+        "mlp_hidden": {
+          "mean_active": 0.29526469111442566,
+          "max_saturated": 6.514568667626008e-05
+        },
+        "mlp_output": {
+          "mean_active": 0.16986071318387985,
+          "max_saturated": 0.0
+        }
+      },
+      "median_gradient_l2": {
+        "qkv.weight": 0.04911084286868572,
+        "fc1.weight": 0.011928798165172338,
+        "fc2.weight": 0.00879238871857524
+      }
+    },
+    "scaled": {
+      "checkpoint_sha256": "f301345207605f4be2244fc4b6f2a736fa6c4f464baabeee69b0f8e45480f9c0",
+      "sites": {
+        "q": {
+          "mean_active": 0.36570432037115097,
+          "max_saturated": 0.016114216297864914
+        },
+        "k": {
+          "mean_active": 0.36203256249427795,
+          "max_saturated": 0.021470051258802414
+        },
+        "v": {
+          "mean_active": 0.35068799555301666,
+          "max_saturated": 0.01386058609932661
+        },
+        "attention": {
+          "mean_active": 0.29311230778694153,
+          "max_saturated": 0.09471161663532257
+        },
+        "mlp_hidden": {
+          "mean_active": 0.3541456013917923,
+          "max_saturated": 0.020948510617017746
+        },
+        "mlp_output": {
+          "mean_active": 0.20338915288448334,
+          "max_saturated": 0.003928048070520163
+        }
+      },
+      "median_gradient_l2": {
+        "qkv.weight": 0.0972086638212204,
+        "fc1.weight": 0.025693400762975216,
+        "fc2.weight": 0.032414406538009644
+      }
+    },
+    "terminal": {
+      "checkpoint_sha256": "055566bd81d57a23a9b44149759157926a69956a9e75723b7d37452d66fd4f45",
+      "sites": {
+        "q": {
+          "mean_active": 0.28273846209049225,
+          "max_saturated": 0.001175238168798387
+        },
+        "k": {
+          "mean_active": 0.28536801040172577,
+          "max_saturated": 0.0011307074455544353
+        },
+        "v": {
+          "mean_active": 0.26387304067611694,
+          "max_saturated": 0.0003808469045907259
+        },
+        "attention": {
+          "mean_active": 0.11259293556213379,
+          "max_saturated": 0.028092676773667336
+        },
+        "mlp_hidden": {
+          "mean_active": 0.2769026607275009,
+          "max_saturated": 5.605269507213961e-06
+        },
+        "mlp_output": {
+          "mean_active": 0.24029238522052765,
+          "max_saturated": 0.0023887790739536285
+        }
+      },
+      "median_gradient_l2": {
+        "qkv.weight": 0.13771262764930725,
+        "fc1.weight": 0.037259165197610855,
+        "fc2.weight": 0.03894663043320179
+      }
+    }
+  },
+  "reference_compatibility": {
+    "continuous": {
+      "initialization_equal": true,
+      "train_eval_exact_scores": true,
+      "gradients_equal": true
+    },
+    "atan": {
+      "initialization_equal": true,
+      "train_eval_exact_scores": true,
+      "gradients_equal": true
+    },
+    "scaled": {
+      "initialization_equal": true,
+      "train_eval_exact_scores": true,
+      "gradients_equal": true
+    }
+  },
+  "model_source_sha256": {
+    "independent_v1": "0125b4a11c1ce42698bd5964ce0ee61873d869fddd1194d8d7ffb61fcb244ceb",
+    "n3_output_scale_v1": "a693f1d13b77e73b55364607a9b90526512661a7e42b4e1ea7bd18d5313c2833"
+  }
+}

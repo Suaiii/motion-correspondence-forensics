@@ -1,0 +1,519 @@
+{
+  "withdrawal_20261212": {"status": "withdrawn", "reason": "original-media audit demonstrated misaligned cache rows", "evidence": "CACHE_FIX_OLD_ALIGNMENT_20261212.json"},
+  "contrast": "same frozen N3 weights scored on source-paired dense and sparse feature caches",
+  "bootstrap": {
+    "draws": 2000,
+    "seed_base": 881216,
+    "unit": "paired YouTube source ancestor",
+    "conditional_on": "frozen N3 checkpoints"
+  },
+  "dense_scores_sha256": "d7aa8c6cbb64ff558ebf6d85cfa38e5bdcfdf98a87f2ee1c4a7a135d7e318550",
+  "sparse_scores_sha256": "e7fd6bbbcd49309d758adceb688be3b8e3016e7aa5565abe416bb11822e4152d",
+  "per_seed": [
+    {
+      "seed": 17,
+      "test_ancestors": 1000,
+      "heads": {
+        "continuous": {
+          "dense_macro_auc": 0.49106150000000004,
+          "sparse_macro_auc": 0.49356425000000004,
+          "sparse_minus_dense": 0.002502749999999998,
+          "sparse_minus_dense_95": [
+            -0.017671650000000007,
+            0.02290792499999995
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.4899315,
+              "sparse_auc": 0.488941,
+              "sparse_minus_dense_95": [
+                -0.025482624999999978,
+                0.02255403749999999
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4921915,
+              "sparse_auc": 0.4981875,
+              "sparse_minus_dense_95": [
+                -0.01642104999999996,
+                0.027750299999999995
+              ]
+            }
+          }
+        },
+        "atan": {
+          "dense_macro_auc": 0.50536475,
+          "sparse_macro_auc": 0.50059875,
+          "sparse_minus_dense": -0.004766000000000048,
+          "sparse_minus_dense_95": [
+            -0.034513850000000026,
+            0.02334082499999996
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.508029,
+              "sparse_auc": 0.509235,
+              "sparse_minus_dense_95": [
+                -0.03167917499999998,
+                0.03326147500000003
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5027005,
+              "sparse_auc": 0.4919625,
+              "sparse_minus_dense_95": [
+                -0.04540265000000005,
+                0.02332924999999996
+              ]
+            }
+          }
+        },
+        "scaled": {
+          "dense_macro_auc": 0.50508325,
+          "sparse_macro_auc": 0.49145825,
+          "sparse_minus_dense": -0.013624999999999998,
+          "sparse_minus_dense_95": [
+            -0.04460523749999999,
+            0.019566162499999984
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.50802,
+              "sparse_auc": 0.489044,
+              "sparse_minus_dense_95": [
+                -0.05380525000000005,
+                0.02056305
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5021465,
+              "sparse_auc": 0.4938725,
+              "sparse_minus_dense_95": [
+                -0.042466500000000025,
+                0.02742927499999997
+              ]
+            }
+          }
+        },
+        "statistics": {
+          "dense_macro_auc": 0.49947575,
+          "sparse_macro_auc": 0.5021232499999999,
+          "sparse_minus_dense": 0.002647499999999914,
+          "sparse_minus_dense_95": [
+            -0.013339500000000028,
+            0.01823662499999999
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.499289,
+              "sparse_auc": 0.5001935,
+              "sparse_minus_dense_95": [
+                -0.018083375000000016,
+                0.01995212500000001
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4996625,
+              "sparse_auc": 0.504053,
+              "sparse_minus_dense_95": [
+                -0.013534087499999962,
+                0.022188399999999987
+              ]
+            }
+          }
+        },
+        "semantic": {
+          "dense_macro_auc": 0.48453425,
+          "sparse_macro_auc": 0.48456525,
+          "sparse_minus_dense": 3.100000000000325e-05,
+          "sparse_minus_dense_95": [
+            -0.002630074999999993,
+            0.0028191624999999877
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.484857,
+              "sparse_auc": 0.485082,
+              "sparse_minus_dense_95": [
+                -0.0028922999999999766,
+                0.0033985250000000077
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4842115,
+              "sparse_auc": 0.4840485,
+              "sparse_minus_dense_95": [
+                -0.0033372999999999793,
+                0.0029800249999999834
+              ]
+            }
+          }
+        },
+        "equal_weight_fusion": {
+          "dense_macro_auc": 0.49162875,
+          "sparse_macro_auc": 0.48665175,
+          "sparse_minus_dense": -0.004977000000000009,
+          "sparse_minus_dense_95": [
+            -0.026865775000000026,
+            0.017212062500000007
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.493659,
+              "sparse_auc": 0.484435,
+              "sparse_minus_dense_95": [
+                -0.03396449999999996,
+                0.016160625
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4895985,
+              "sparse_auc": 0.4888685,
+              "sparse_minus_dense_95": [
+                -0.02525214999999999,
+                0.022296699999999968
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "test_ancestors": 1000,
+      "heads": {
+        "continuous": {
+          "dense_macro_auc": 0.4955135,
+          "sparse_macro_auc": 0.48204525,
+          "sparse_minus_dense": -0.013468250000000015,
+          "sparse_minus_dense_95": [
+            -0.044958850000000015,
+            0.016834118749999995
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.497173,
+              "sparse_auc": 0.47794,
+              "sparse_minus_dense_95": [
+                -0.05389153749999996,
+                0.014880612499999963
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.493854,
+              "sparse_auc": 0.4861505,
+              "sparse_minus_dense_95": [
+                -0.044157262499999954,
+                0.025747312499999984
+              ]
+            }
+          }
+        },
+        "atan": {
+          "dense_macro_auc": 0.50446825,
+          "sparse_macro_auc": 0.47777075,
+          "sparse_minus_dense": -0.02669749999999993,
+          "sparse_minus_dense_95": [
+            -0.05591578749999997,
+            0.0033188124999999845
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.50953,
+              "sparse_auc": 0.465536,
+              "sparse_minus_dense_95": [
+                -0.078798525,
+                -0.007505375000000016
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4994065,
+              "sparse_auc": 0.4900055,
+              "sparse_minus_dense_95": [
+                -0.044254700000000015,
+                0.024125275000000012
+              ]
+            }
+          }
+        },
+        "scaled": {
+          "dense_macro_auc": 0.49643349999999997,
+          "sparse_macro_auc": 0.48096525,
+          "sparse_minus_dense": -0.015468249999999961,
+          "sparse_minus_dense_95": [
+            -0.04115109999999999,
+            0.010650681250000007
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.49886,
+              "sparse_auc": 0.473254,
+              "sparse_minus_dense_95": [
+                -0.05581809999999998,
+                0.004099424999999984
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.494007,
+              "sparse_auc": 0.4886765,
+              "sparse_minus_dense_95": [
+                -0.03435422500000007,
+                0.023101262500000046
+              ]
+            }
+          }
+        },
+        "statistics": {
+          "dense_macro_auc": 0.49886025,
+          "sparse_macro_auc": 0.5014615,
+          "sparse_minus_dense": 0.0026012499999999994,
+          "sparse_minus_dense_95": [
+            -0.017159487499999952,
+            0.022578831249999994
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.499843,
+              "sparse_auc": 0.4993645,
+              "sparse_minus_dense_95": [
+                -0.022768249999999983,
+                0.021986849999999954
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4978775,
+              "sparse_auc": 0.5035585,
+              "sparse_minus_dense_95": [
+                -0.015462575000000003,
+                0.02741734999999997
+              ]
+            }
+          }
+        },
+        "semantic": {
+          "dense_macro_auc": 0.48472275,
+          "sparse_macro_auc": 0.48483725,
+          "sparse_minus_dense": 0.00011450000000001737,
+          "sparse_minus_dense_95": [
+            -0.0026021624999999935,
+            0.002770575000000029
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.485098,
+              "sparse_auc": 0.485466,
+              "sparse_minus_dense_95": [
+                -0.0027573250000000105,
+                0.0035360750000000365
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4843475,
+              "sparse_auc": 0.4842085,
+              "sparse_minus_dense_95": [
+                -0.003239025000000047,
+                0.002818075000000042
+              ]
+            }
+          }
+        },
+        "equal_weight_fusion": {
+          "dense_macro_auc": 0.48788725,
+          "sparse_macro_auc": 0.47741425,
+          "sparse_minus_dense": -0.01047300000000001,
+          "sparse_minus_dense_95": [
+            -0.028082900000000008,
+            0.006154174999999983
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.489817,
+              "sparse_auc": 0.47228,
+              "sparse_minus_dense_95": [
+                -0.037875800000000015,
+                0.00250704999999999
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4859575,
+              "sparse_auc": 0.4825485,
+              "sparse_minus_dense_95": [
+                -0.024244724999999988,
+                0.01698344999999997
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "test_ancestors": 1000,
+      "heads": {
+        "continuous": {
+          "dense_macro_auc": 0.50829075,
+          "sparse_macro_auc": 0.49344675,
+          "sparse_minus_dense": -0.014844000000000024,
+          "sparse_minus_dense_95": [
+            -0.046126287500000036,
+            0.013459012499999957
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.499006,
+              "sparse_auc": 0.494633,
+              "sparse_minus_dense_95": [
+                -0.04127712499999998,
+                0.029692674999999946
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5175755,
+              "sparse_auc": 0.4922605,
+              "sparse_minus_dense_95": [
+                -0.06074632500000004,
+                0.008644224999999985
+              ]
+            }
+          }
+        },
+        "atan": {
+          "dense_macro_auc": 0.51466725,
+          "sparse_macro_auc": 0.49669125000000003,
+          "sparse_minus_dense": -0.017975999999999992,
+          "sparse_minus_dense_95": [
+            -0.04733282500000002,
+            0.009455112499999934
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.524637,
+              "sparse_auc": 0.492512,
+              "sparse_minus_dense_95": [
+                -0.06488115000000005,
+                -0.00211484999999998
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5046975,
+              "sparse_auc": 0.5008705,
+              "sparse_minus_dense_95": [
+                -0.036751225000000005,
+                0.02810464999999996
+              ]
+            }
+          }
+        },
+        "scaled": {
+          "dense_macro_auc": 0.51737275,
+          "sparse_macro_auc": 0.49071175,
+          "sparse_minus_dense": -0.026661000000000046,
+          "sparse_minus_dense_95": [
+            -0.06312024999999999,
+            0.008764587499999966
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.515583,
+              "sparse_auc": 0.487433,
+              "sparse_minus_dense_95": [
+                -0.07052019999999999,
+                0.01151632499999997
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5191625,
+              "sparse_auc": 0.4939905,
+              "sparse_minus_dense_95": [
+                -0.06763704999999995,
+                0.01584854999999999
+              ]
+            }
+          }
+        },
+        "statistics": {
+          "dense_macro_auc": 0.50027575,
+          "sparse_macro_auc": 0.5025357500000001,
+          "sparse_minus_dense": 0.0022600000000000398,
+          "sparse_minus_dense_95": [
+            -0.015384012499999968,
+            0.020264537499999926
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.50064,
+              "sparse_auc": 0.499962,
+              "sparse_minus_dense_95": [
+                -0.020787100000000027,
+                0.020062974999999962
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4999115,
+              "sparse_auc": 0.5051095,
+              "sparse_minus_dense_95": [
+                -0.014703874999999965,
+                0.025416849999999977
+              ]
+            }
+          }
+        },
+        "semantic": {
+          "dense_macro_auc": 0.48466425,
+          "sparse_macro_auc": 0.48475674999999996,
+          "sparse_minus_dense": 9.249999999993985e-05,
+          "sparse_minus_dense_95": [
+            -0.002672887499999995,
+            0.0026724625000000054
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.485108,
+              "sparse_auc": 0.485396,
+              "sparse_minus_dense_95": [
+                -0.003077324999999996,
+                0.0033028000000000206
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.4842205,
+              "sparse_auc": 0.4841175,
+              "sparse_minus_dense_95": [
+                -0.003173349999999982,
+                0.003050399999999995
+              ]
+            }
+          }
+        },
+        "equal_weight_fusion": {
+          "dense_macro_auc": 0.50248425,
+          "sparse_macro_auc": 0.48352425,
+          "sparse_minus_dense": -0.018959999999999977,
+          "sparse_minus_dense_95": [
+            -0.04471303750000001,
+            0.007703174999999991
+          ],
+          "per_generator": {
+            "HunyuanVideo": {
+              "dense_auc": 0.500355,
+              "sparse_auc": 0.480048,
+              "sparse_minus_dense_95": [
+                -0.04911777499999994,
+                0.01000159999999998
+              ]
+            },
+            "Wan2.1": {
+              "dense_auc": 0.5046135,
+              "sparse_auc": 0.4870005,
+              "sparse_minus_dense_95": [
+                -0.04733127499999996,
+                0.012404375000000011
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "raw_predictions_remain_cloud_only": true
+}

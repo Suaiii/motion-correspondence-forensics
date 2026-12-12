@@ -1,0 +1,185 @@
+{
+  "record_date": "2026-12-10",
+  "branch": "r016/snn-temporal-diagnostics",
+  "source_commit": "58140b24ee599c9fd75ec42370d45a3e7293b5b8",
+  "cloud_run_root": "/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210",
+  "goal_status": "active",
+  "full_budget_seed17": {
+    "dataset": "N3",
+    "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+    "updates_per_arm": 3060,
+    "train_n": 19560,
+    "calibration_n": 1000,
+    "development_test_ancestors": 17484,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 40617,
+    "macro_auc": {
+      "continuous": 0.7583860888560496,
+      "atan": 0.8016890829640417,
+      "scaled": 0.8177291298814693,
+      "statistics": 0.7635243550479867
+    },
+    "worst_generator_auc": {
+      "continuous": 0.6081805555555555,
+      "atan": 0.6908492063492063,
+      "scaled": 0.712688492063492,
+      "statistics": 0.7213947619047619
+    },
+    "scaled_minus_atan": {
+      "macro_auc": 0.016040046917427553,
+      "macro_auc_ancestor_paired_95_interval": [
+        0.01092962177230202,
+        0.02122794288490858
+      ],
+      "worst_generator_auc": 0.021839285714285728,
+      "worst_generator_ancestor_paired_95_interval": [
+        -0.015162890831387587,
+        0.051107028669925426
+      ]
+    },
+    "fixed_threshold_operating_points": {
+      "calibration_target_1pct": {
+        "scaled_fpr": 0.008777777777777778,
+        "scaled_recall": 0.29431871758604433,
+        "atan_fpr": 0.009666666666666667,
+        "atan_recall": 0.2446958981612447
+      },
+      "calibration_target_5pct": {
+        "scaled_fpr": 0.052222222222222225,
+        "scaled_recall": 0.5024752475247525,
+        "atan_fpr": 0.05011111111111111,
+        "atan_recall": 0.46404997642621404
+      }
+    },
+    "acceptance": "not passed: scaled temporal macro AUROC 0.8177 is below the approximately 0.85 held-out gate, only one training seed is available, and the worst-source interval crosses zero; thresholds were frozen on a separate 1000-ancestor MSR-VTT calibration split, while cross-source calibration remains unresolved",
+    "remote_artifacts": "runs/r016_temporal_20261210/independent_long_seed17_v1/"
+  },
+  "budget_comparison_306_vs_3060_seed17": {
+    "macro_auc": {
+      "atan_budget_effect": {
+        "delta": 0.06766903829886861,
+        "paired_95_interval": [
+          0.057107070007075565,
+          0.07844052330159657
+        ]
+      },
+      "scaled_budget_effect": {
+        "delta": 0.10776210567737854,
+        "paired_95_interval": [
+          0.09693868093026169,
+          0.11802955266232
+        ]
+      },
+      "change_in_scaled_minus_atan": {
+        "delta": 0.04009306737850993,
+        "paired_95_interval": [
+          0.030942711839758774,
+          0.049373907347410734
+        ]
+      }
+    },
+    "worst_generator_auc": {
+      "atan_budget_effect": {
+        "delta": 0.08479742703533022,
+        "paired_95_interval": [
+          0.015499506993194346,
+          0.14040589964579822
+        ]
+      },
+      "scaled_budget_effect": {
+        "delta": 0.13086706349206345,
+        "paired_95_interval": [
+          0.07559626121980818,
+          0.20154564117718096
+        ]
+      },
+      "change_in_scaled_minus_atan": {
+        "delta": 0.04606963645673323,
+        "paired_95_interval": [
+          0.0050811210210505746,
+          0.13793948721983876
+        ]
+      }
+    }
+  },
+  "calibration_candidate_cross_pool_screen": {
+    "candidate_clips": 1008,
+    "decoded_candidates": 1008,
+    "reference_clips": 39044,
+    "decoded_references": 39038,
+    "candidate_reference_pairs": 39350304,
+    "flagged_pairs": 0,
+    "unresolved_decode_failures": 6,
+    "historical_pairs": 4471488,
+    "historical_flags": 0,
+    "within_candidate_pool_flags": 2,
+    "within_candidate_pool_holdout_clips": 4,
+    "ancestry_independence_verified": false,
+    "n3_separate_ancestor_calibration_split": {
+      "qualified_for_n3_thresholds": true,
+      "real_source": "MSR-VTT",
+      "real_ancestors": 1000,
+      "disjoint_from_training_and_development_evaluation": true
+    },
+    "external_candidate_pool_qualified_for_cross_source_calibration": false,
+    "cloud_artifacts": [
+      "runs/r016_temporal_20261210/real_cal_cross_pool_v1/results/summary.json",
+      "runs/r016_temporal_20261210/real_cal_historical_v1/results/summary.json"
+    ]
+  },
+  "dataset_qualification": {
+    "genvideo_val_archive": "data/genvideo_n3_20261201/upstream/GenVideo-Val.zip",
+    "genvideo_val_archive_sha256": "aba02ecd57528257249dd38b72b7a34c9d56bc75d4f2541a721b2778f1d864a6",
+    "verified_media": 18584,
+    "real_source": "MSR-VTT",
+    "real_media_n": 10000,
+    "generated_media_n": 8584,
+    "n3_calibration_partition": {
+      "real_source": "MSR-VTT",
+      "real_ancestors": 1000,
+      "disjoint_from_training_and_development_evaluation": true,
+      "thresholds_frozen_for": [
+        "1% target false-positive rate",
+        "5% target false-positive rate"
+      ]
+    },
+    "kinetics_annotations": "data/genvideo_n3_20261201/upstream/k400_train_annotations.csv",
+    "kinetics_annotation_sha256": "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+    "kinetics_shard_list": "data/genvideo_n3_20261201/upstream/k400_train_path.txt",
+    "development_full_manifest": "data/genvideo_n3_20261201/development_full/manifest_matched_3fps_9780_per_label.jsonl",
+    "development_full_manifest_sha256": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767",
+    "kinetics_train_manifest_rows": 9780,
+    "separate_kinetics_validation_manifest_or_receipt_found": false,
+    "qualification": "N3 real validation/evaluation source is MSR-VTT; Kinetics materials are training-only in current project records"
+  },
+  "expanded_training_queue": {
+    "seeds": [
+      29,
+      43
+    ],
+    "arms": [
+      "continuous",
+      "atan",
+      "scaled"
+    ],
+    "updates_per_arm": 3060,
+    "cloud_directory": "runs/r016_temporal_20261210/independent_long_seeds29_43_v1/",
+    "launcher_sha256": "b42042f66bd4ba6f4218a3caca83a5f4f933fa82470f4f2ae53ccfafb293d904",
+    "status_as_of_2026-12-10T16:38:00+08:00": {
+      "seed29": {
+        "continuous": "3060 updates scored",
+        "atan": "3060 updates scored",
+        "scaled": "3060 updates scored"
+      },
+      "seed43": {
+        "continuous": "3060 updates scored",
+        "atan": "training at update 2900 of 3060",
+        "scaled": "queued after atan"
+      },
+      "three_seed_paired_report": "pending",
+      "queue_process_running": true
+    },
+    "initial_status": "seed29 continuous started; other arms queued serially with the GPU lock",
+    "reason": "the matched seed17 comparison showed a materially different head-to-head result at 3060 versus 306 updates"
+  }
+}

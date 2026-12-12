@@ -1,0 +1,42 @@
+{
+  "real_rows": 1500,
+  "available_candidates": 1203,
+  "exclusions": {
+    "exact_id_or_hash_overlap": 296,
+    "invalid_candidate_receipt": 1
+  },
+  "overlaps_by_pool": {
+    "aig_dev_receipt": 296
+  },
+  "candidate_ancestor_evidence": {
+    "archive_filename_only": 1500
+  },
+  "sha256": {
+    "candidate": "16db713744179ff51c0351d812c4c7b42019761aa3e5534ef3a33f64482ca14f",
+    "n3": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "n2_receipt": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+    "historical": "0687ca7b63d95776d341a3702a13ec96594fa9f323ca41c1714fd7d57f557d47"
+  },
+  "status": "receipt_based_inventory",
+  "upstream_filename_audit": {
+    "distinct_ids": {
+      "train": 12952,
+      "val": 2951,
+      "test": 2953
+    },
+    "available_overlaps": {
+      "train": 165,
+      "val": 46,
+      "test": 1203
+    },
+    "available_with_train_or_val_origin": 195,
+    "available_with_test_only_origin": 1008,
+    "available_unmatched": 0,
+    "split_file_sha256": {
+      "train": "46fcf59f24b742af7c6c3e9d4907b9c9dba451c6c8ca1dcd7016949202d07012",
+      "val": "2f9cba82d02f97c1c26a2f59694c24151683c29eae12f2e6c739574005e5f84f",
+      "test": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7"
+    },
+    "evidence": "candidate IDs derived from filenames"
+  }
+}

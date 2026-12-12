@@ -1,0 +1,45 @@
+{
+  "axes": [
+    "i1d0/logit",
+    "i1d0/auxiliary",
+    "i1d1/logit",
+    "i1d1/auxiliary"
+  ],
+  "by_head_macro_auc": [
+    0.8215106288258456,
+    0.7705839999494517,
+    0.8259097657374264,
+    0.7085710642047824
+  ],
+  "evaluation_clips": 17484,
+  "evaluation_ancestors": 17484,
+  "bootstrap_seed": 40617,
+  "bootstrap_draws": 1000,
+  "predictions_sha256": {
+    "i1d0": "972a56f09462420b162ff8e0f25b5c0b489497c03bc9af181ef2d9f23151ad72",
+    "i1d1": "8814247b21ac5fbccd4e97ef58244445314740f86baf7046b5f3f97b7a5e9ce6"
+  },
+  "comparisons": {
+    "joint_discrete_minus_continuous": {
+      "estimate": 0.004399136911580781,
+      "paired_95_interval": [
+        0.003107868708447542,
+        0.005796473229476611
+      ]
+    },
+    "auxiliary_discrete_minus_continuous": {
+      "estimate": -0.06201293574466926,
+      "paired_95_interval": [
+        -0.06876096318413419,
+        -0.05574155418535637
+      ]
+    },
+    "change_in_discrete_effect_joint_minus_auxiliary": {
+      "estimate": 0.06641207265625004,
+      "paired_95_interval": [
+        0.06081514757675648,
+        0.07214681862386009
+      ]
+    }
+  }
+}

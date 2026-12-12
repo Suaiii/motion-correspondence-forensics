@@ -1,0 +1,79 @@
+{
+  "seed": 29,
+  "continuous_token_mean": {
+    "receipt": {
+      "arm": "i1d0",
+      "seed": 29,
+      "updates": 306,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 1.0,
+      "readout": "token_mean",
+      "bypass_transform": false,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 1.6864300966262817,
+        "0.05": 0.8786602020263672
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 138.71810983121395
+    },
+    "predictions_sha256": "c44f2f0bbb656de2374e528e3eab0962b4871f87fd2d59b40fd173712190ad51",
+    "macro_auc": 0.7642697863743744,
+    "worst_auc": 0.6541181746031746
+  },
+  "continuous_unordered": {
+    "receipt": {
+      "arm": "i1d0",
+      "seed": 29,
+      "updates": 306,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 1.0,
+      "readout": "unordered",
+      "bypass_transform": false,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 0.6057543158531189,
+        "0.05": 0.3100649416446686
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 144.1408636160195
+    },
+    "predictions_sha256": "06bb622428a0f449fe6016d5df0fd80d0b8256050165c006c173f0735003bd60",
+    "macro_auc": 0.8071593394494734,
+    "worst_auc": 0.6758166922683052
+  },
+  "statistics": {
+    "receipt": {
+      "arm": "statistics",
+      "seed": 29,
+      "updates": 306,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scaled_arm_scale": 2.0,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 1.772296667098999,
+        "0.05": 0.763957142829895
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 2.428966287523508
+    },
+    "predictions_sha256": "e074516c675629c8f53854ced4ddc3a41e52f109a5109f6aaa8caeb97ccffc01",
+    "macro_auc": 0.7430375214477343,
+    "worst_auc": 0.6939320634920635
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "receipt": {
+    "arm": "i1d0",
+    "seed": 17,
+    "updates": 306,
+    "epochs_configured": 10,
+    "batch_size": 8,
+    "accumulation_steps": 8,
+    "lr": 0.0001,
+    "scale": 1.0,
+    "readout": "ema",
+    "bypass_transform": false,
+    "block_output_scale": 2.0,
+    "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+    "thresholds": {
+      "0.01": 0.8495025038719177,
+      "0.05": 0.47878706455230713
+    },
+    "train_n": 19560,
+    "cal_n": 1000,
+    "scored_n": 18484,
+    "training_seconds": 143.50579005479813
+  },
+  "predictions_sha256": "f8d19c248340ad5cd3a5827672dafa58fd833af9e114a72c909deb3cc0741654",
+  "calibration_n": 1000,
+  "real_n": 9000,
+  "fake_n": 8484,
+  "generator_macro_auc": 0.6631593278218314,
+  "worst_generator_auc": 0.5257728174603175,
+  "operating_points": {
+    "1%": {
+      "fp": 143,
+      "tp": 1498,
+      "fpr": 0.01588888888888889,
+      "recall": 0.17656765676567657,
+      "fpr_by_real_source": {
+        "msrvtt": 0.01588888888888889
+      }
+    },
+    "5%": {
+      "fp": 416,
+      "tp": 2625,
+      "fpr": 0.04622222222222222,
+      "recall": 0.3094059405940594,
+      "fpr_by_real_source": {
+        "msrvtt": 0.04622222222222222
+      }
+    }
+  }
+}

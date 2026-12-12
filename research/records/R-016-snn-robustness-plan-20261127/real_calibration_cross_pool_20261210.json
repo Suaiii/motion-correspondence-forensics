@@ -1,0 +1,94 @@
+{
+  "initial": {
+    "candidate_clips": 1008,
+    "decoded_candidates": 1008,
+    "references": {
+      "N3/train": 19560,
+      "N3/calibration": 1000,
+      "N3/development_test": 17484,
+      "AIG/development_receipt": 1000
+    },
+    "decoded_references": {
+      "N3/train": 19560,
+      "N3/calibration": 1000,
+      "N3/development_test": 17478,
+      "AIG/development_receipt": 1000
+    },
+    "compared_pairs": {
+      "N3/train": 19716480,
+      "N3/calibration": 1008000,
+      "N3/development_test": 17617824,
+      "AIG/development_receipt": 1008000
+    },
+    "flagged_pairs": {
+      "N3/train": 0,
+      "N3/calibration": 0,
+      "N3/development_test": 0,
+      "AIG/development_receipt": 0
+    },
+    "failures_by_pool": {
+      "N3/development_test": 6
+    },
+    "max_hamming_distance": 6,
+    "minimum_matching_frames": 3,
+    "inputs_sha256": {
+      "fingerprints": "9c3a4ec3b5bfaf282eaea943e90aff52c63b24ab6b7a770479d3c1c382f12030",
+      "n3": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+      "aig_receipt": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed"
+    }
+  },
+  "sequential_retry": {
+    "fingerprints_sha256": "9c3a4ec3b5bfaf282eaea943e90aff52c63b24ab6b7a770479d3c1c382f12030",
+    "failures_sha256": "bb28dba0d469eb309d6f7ff230bd57fc9ee03f49a195ffc1b467e8be85914d5a",
+    "references": [
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "1094f79b8bd9c7ba3c5a14fed18afaf8b1e6e6c3d8a5c7c58321c2a02388174c",
+        "reported_frames": 194,
+        "decoded_frames": 99,
+        "compared_pairs": 1008,
+        "flagged": []
+      },
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "f28f8e3daa33a4b1d474e186610219151198c00aaef8ef92cdb1f86c4fc0e5c1",
+        "reported_frames": 63,
+        "decoded_frames": 51,
+        "compared_pairs": 1008,
+        "flagged": []
+      },
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "aca359017430092262096b11c9af0d87b0c3fcdbbcd3dbc53ee00f21b059f14f",
+        "reported_frames": 143,
+        "decoded_frames": 114,
+        "compared_pairs": 1008,
+        "flagged": []
+      },
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "9267512b0f155a1a92cc30a46bc24e16180f7605bd0dd18082d68191d0bbfa6b",
+        "reported_frames": 83,
+        "decoded_frames": 67,
+        "compared_pairs": 1008,
+        "flagged": []
+      },
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "08f8061ceb9b1c727b4e3d73943bd192c551cc829336a6b6c79633ffbf12b6f6",
+        "reported_frames": 58,
+        "decoded_frames": 52,
+        "compared_pairs": 1008,
+        "flagged": []
+      },
+      {
+        "pool": "N3/development_test",
+        "media_sha256": "dca69f5a35bf89bd9815e1f36b58452ddb257a3c0628684ef95ec34d66db7f24",
+        "reported_frames": 144,
+        "decoded_frames": 117,
+        "compared_pairs": 1008,
+        "flagged": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,2599 @@
+{
+  "seed": 17,
+  "input_cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+  "lr": 0.0001,
+  "device": "cpu",
+  "updates": 8,
+  "arms": {
+    "atan": {
+      "weights_sha256": "7a52395548fdac2c388a72dcdb574413862e231577bc5a5fc35767073492ad8f",
+      "phases": {
+        "initial": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 0,
+            "fusion": {
+              "input_rms": 0.1526564061641693,
+              "output_rms": 0.9977812170982361
+            },
+            "batches_after": 1
+          },
+          "loss": 0.6836699843406677,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.29559949040412903,
+                "pre_rms": 0.01700485683977604,
+                "pre_negative_or_zero": 0.2662854790687561,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2662854790687561,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 8.347178095391428e-07,
+                "pre_grad_rms": 7.286349301693917e-08
+              },
+              "mlp": {
+                "pre_min": -0.33974337577819824,
+                "pre_max": 0.3473755121231079,
+                "pre_rms": 0.06984798610210419,
+                "pre_negative_or_zero": 0.49248364567756653,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49248364567756653,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2793849464287632e-06,
+                "pre_grad_rms": 9.397547273692908e-08
+              },
+              "qkv_grad_l2": 3.9251000998774543e-05,
+              "fc2_grad_l2": 0.0005541651626117527,
+              "attention_projection_rms": 0.03618326783180237,
+              "residual_stream_rms": 0.9977812170982361
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15625,
+                "pre_rms": 0.01793522946536541,
+                "pre_negative_or_zero": 0.27075910568237305,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27075910568237305,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.716390086898173e-07,
+                "pre_grad_rms": 6.724472001451431e-08
+              },
+              "mlp": {
+                "pre_min": -0.3174293637275696,
+                "pre_max": 0.3507700562477112,
+                "pre_rms": 0.06988245993852615,
+                "pre_negative_or_zero": 0.508280873298645,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.508280873298645,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2787461400876055e-06,
+                "pre_grad_rms": 9.304764603257354e-08
+              },
+              "qkv_grad_l2": 4.59871043858584e-05,
+              "fc2_grad_l2": 0.0005440603708848357,
+              "attention_projection_rms": 0.03742941841483116,
+              "residual_stream_rms": 0.9999950528144836
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.18813775479793549,
+                "pre_rms": 0.016968855634331703,
+                "pre_negative_or_zero": 0.26385498046875,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26385498046875,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.253065064105613e-07,
+                "pre_grad_rms": 6.325724655198428e-08
+              },
+              "mlp": {
+                "pre_min": -0.33100152015686035,
+                "pre_max": 0.35321786999702454,
+                "pre_rms": 0.07078805565834045,
+                "pre_negative_or_zero": 0.48806482553482056,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.48806482553482056,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2803171784980805e-06,
+                "pre_grad_rms": 9.870011297152814e-08
+              },
+              "qkv_grad_l2": 4.294499012758024e-05,
+              "fc2_grad_l2": 0.0005688355886377394,
+              "attention_projection_rms": 0.03493143990635872,
+              "residual_stream_rms": 0.9999950528144836
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.20288583636283875,
+                "pre_rms": 0.01437513716518879,
+                "pre_negative_or_zero": 0.2717515528202057,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2717515528202057,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.210368835330883e-07,
+                "pre_grad_rms": 6.282373021804233e-08
+              },
+              "mlp": {
+                "pre_min": -0.3047501742839813,
+                "pre_max": 0.3214032053947449,
+                "pre_rms": 0.07109864056110382,
+                "pre_negative_or_zero": 0.4751761257648468,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4751761257648468,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2815345371564035e-06,
+                "pre_grad_rms": 1.0044976761491853e-07
+              },
+              "qkv_grad_l2": 3.874580215779133e-05,
+              "fc2_grad_l2": 0.0005606025224551558,
+              "attention_projection_rms": 0.03487638756632805,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.14931441843509674,
+                "pre_rms": 0.01708962582051754,
+                "pre_negative_or_zero": 0.268645316362381,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.268645316362381,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.577360747745843e-07,
+                "pre_grad_rms": 6.525966256276661e-08
+              },
+              "mlp": {
+                "pre_min": -0.3493010401725769,
+                "pre_max": 0.294131875038147,
+                "pre_rms": 0.06853131949901581,
+                "pre_negative_or_zero": 0.5105018019676208,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5105018019676208,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.279707248613704e-06,
+                "pre_grad_rms": 9.236243414534329e-08
+              },
+              "qkv_grad_l2": 5.07210788782686e-05,
+              "fc2_grad_l2": 0.000500761263538152,
+              "attention_projection_rms": 0.03491441532969475,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15051020681858063,
+                "pre_rms": 0.015010284259915352,
+                "pre_negative_or_zero": 0.27580758929252625,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27580758929252625,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.436213991240948e-07,
+                "pre_grad_rms": 6.558198606398946e-08
+              },
+              "mlp": {
+                "pre_min": -0.3156382441520691,
+                "pre_max": 0.3405473232269287,
+                "pre_rms": 0.06953109055757523,
+                "pre_negative_or_zero": 0.4759020209312439,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4759020209312439,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2811899523512693e-06,
+                "pre_grad_rms": 9.47194109812699e-08
+              },
+              "qkv_grad_l2": 4.2892846977338195e-05,
+              "fc2_grad_l2": 0.000545985356438905,
+              "attention_projection_rms": 0.03503991290926933,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.1238839253783226,
+                "pre_rms": 0.012614472769200802,
+                "pre_negative_or_zero": 0.2682345509529114,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2682345509529114,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.191583790699951e-07,
+                "pre_grad_rms": 6.24775893243168e-08
+              },
+              "mlp": {
+                "pre_min": -0.315781831741333,
+                "pre_max": 0.31808120012283325,
+                "pre_rms": 0.06901796162128448,
+                "pre_negative_or_zero": 0.4858333170413971,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4858333170413971,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2834420886065345e-06,
+                "pre_grad_rms": 9.320480387486896e-08
+              },
+              "qkv_grad_l2": 3.605857273214497e-05,
+              "fc2_grad_l2": 0.000510097888763994,
+              "attention_projection_rms": 0.035433001816272736,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.14445152878761292,
+                "pre_rms": 0.01594405248761177,
+                "pre_negative_or_zero": 0.26305124163627625,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26305124163627625,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.843224014119187e-07,
+                "pre_grad_rms": 5.982217743394358e-08
+              },
+              "mlp": {
+                "pre_min": -0.34695422649383545,
+                "pre_max": 0.30080553889274597,
+                "pre_rms": 0.06553299725055695,
+                "pre_negative_or_zero": 0.4885440766811371,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4885440766811371,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2822721373595414e-06,
+                "pre_grad_rms": 9.32399899511438e-08
+              },
+              "qkv_grad_l2": 2.9568282116088085e-05,
+              "fc2_grad_l2": 0.0005033969064243138,
+              "attention_projection_rms": 0.03487217053771019,
+              "residual_stream_rms": 0.9999949932098389
+            }
+          ]
+        },
+        "after_8_updates": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 64,
+            "fusion": {
+              "input_rms": 0.15284931659698486,
+              "output_rms": 0.9977696537971497
+            },
+            "batches_after": 65
+          },
+          "loss": 0.6827515959739685,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.34295281767845154,
+                "pre_rms": 0.017351288348436356,
+                "pre_negative_or_zero": 0.2655947804450989,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2655947804450989,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 8.014001195988385e-07,
+                "pre_grad_rms": 7.008228664062699e-08
+              },
+              "mlp": {
+                "pre_min": -0.34245020151138306,
+                "pre_max": 0.33118516206741333,
+                "pre_rms": 0.07036617398262024,
+                "pre_negative_or_zero": 0.49141740798950195,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49141740798950195,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2192260783194797e-06,
+                "pre_grad_rms": 9.163755265717555e-08
+              },
+              "qkv_grad_l2": 3.229118010494858e-05,
+              "fc2_grad_l2": 0.0004623246204573661,
+              "attention_projection_rms": 0.03616861253976822,
+              "residual_stream_rms": 0.9977696537971497
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.18176020681858063,
+                "pre_rms": 0.01766069605946541,
+                "pre_negative_or_zero": 0.26979750394821167,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26979750394821167,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.353630735451588e-07,
+                "pre_grad_rms": 6.38777422068415e-08
+              },
+              "mlp": {
+                "pre_min": -0.32760754227638245,
+                "pre_max": 0.3560863137245178,
+                "pre_rms": 0.07062520831823349,
+                "pre_negative_or_zero": 0.5046053528785706,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5046053528785706,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2188589835204766e-06,
+                "pre_grad_rms": 9.091904473734758e-08
+              },
+              "qkv_grad_l2": 5.1744686061283574e-05,
+              "fc2_grad_l2": 0.00047326888306997716,
+              "attention_projection_rms": 0.037414852529764175,
+              "residual_stream_rms": 0.9999919533729553
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15322066843509674,
+                "pre_rms": 0.017287271097302437,
+                "pre_negative_or_zero": 0.26456186175346375,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26456186175346375,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.912817980264663e-07,
+                "pre_grad_rms": 5.999827834557436e-08
+              },
+              "mlp": {
+                "pre_min": -0.34811779856681824,
+                "pre_max": 0.33017224073410034,
+                "pre_rms": 0.07094025611877441,
+                "pre_negative_or_zero": 0.49715375900268555,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49715375900268555,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2207343615955324e-06,
+                "pre_grad_rms": 9.350090834914226e-08
+              },
+              "qkv_grad_l2": 4.070983413839713e-05,
+              "fc2_grad_l2": 0.00047180007095448673,
+              "attention_projection_rms": 0.03493127599358559,
+              "residual_stream_rms": 0.9999911785125732
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.1696428507566452,
+                "pre_rms": 0.014307321980595589,
+                "pre_negative_or_zero": 0.27402356266975403,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27402356266975403,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.87136036958691e-07,
+                "pre_grad_rms": 5.98641207716355e-08
+              },
+              "mlp": {
+                "pre_min": -0.3160615861415863,
+                "pre_max": 0.32343536615371704,
+                "pre_rms": 0.07179959863424301,
+                "pre_negative_or_zero": 0.47811421751976013,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.47811421751976013,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2222262739669532e-06,
+                "pre_grad_rms": 9.459482441798173e-08
+              },
+              "qkv_grad_l2": 3.636367910075933e-05,
+              "fc2_grad_l2": 0.0004936018376611173,
+              "attention_projection_rms": 0.034888021647930145,
+              "residual_stream_rms": 0.9999924302101135
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.1667729616165161,
+                "pre_rms": 0.016005538403987885,
+                "pre_negative_or_zero": 0.26733335852622986,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26733335852622986,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.219417739179335e-07,
+                "pre_grad_rms": 6.227389093282909e-08
+              },
+              "mlp": {
+                "pre_min": -0.36147886514663696,
+                "pre_max": 0.2982616722583771,
+                "pre_rms": 0.06978032737970352,
+                "pre_negative_or_zero": 0.5143410563468933,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5143410563468933,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2204608310639742e-06,
+                "pre_grad_rms": 8.85583233412035e-08
+              },
+              "qkv_grad_l2": 4.548771903500892e-05,
+              "fc2_grad_l2": 0.0004490526334848255,
+              "attention_projection_rms": 0.03492431342601776,
+              "residual_stream_rms": 0.999992847442627
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.19044961035251617,
+                "pre_rms": 0.014822231605648994,
+                "pre_negative_or_zero": 0.2761436104774475,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2761436104774475,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.090596341186028e-07,
+                "pre_grad_rms": 6.246606432114277e-08
+              },
+              "mlp": {
+                "pre_min": -0.3134281039237976,
+                "pre_max": 0.34104567766189575,
+                "pre_rms": 0.06968789547681808,
+                "pre_negative_or_zero": 0.4771305024623871,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4771305024623871,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2211602324896376e-06,
+                "pre_grad_rms": 9.080585527954099e-08
+              },
+              "qkv_grad_l2": 5.462102126330137e-05,
+              "fc2_grad_l2": 0.0004614790668711066,
+              "attention_projection_rms": 0.03506648540496826,
+              "residual_stream_rms": 0.9999938607215881
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15298150479793549,
+                "pre_rms": 0.01272241584956646,
+                "pre_negative_or_zero": 0.2577654719352722,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2577654719352722,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.860919370410556e-07,
+                "pre_grad_rms": 5.968531269218147e-08
+              },
+              "mlp": {
+                "pre_min": -0.3097708523273468,
+                "pre_max": 0.34537747502326965,
+                "pre_rms": 0.07037244737148285,
+                "pre_negative_or_zero": 0.4836360514163971,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4836360514163971,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2240973319421755e-06,
+                "pre_grad_rms": 8.905279713644632e-08
+              },
+              "qkv_grad_l2": 3.674098479677923e-05,
+              "fc2_grad_l2": 0.00046816564281471074,
+              "attention_projection_rms": 0.03543601930141449,
+              "residual_stream_rms": 0.9999960660934448
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.16143175959587097,
+                "pre_rms": 0.016002655029296875,
+                "pre_negative_or_zero": 0.263702392578125,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.263702392578125,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.526929610117804e-07,
+                "pre_grad_rms": 5.704439942633144e-08
+              },
+              "mlp": {
+                "pre_min": -0.3302708864212036,
+                "pre_max": 0.3174227178096771,
+                "pre_rms": 0.06613413244485855,
+                "pre_negative_or_zero": 0.4969930946826935,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4969930946826935,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2230532320245402e-06,
+                "pre_grad_rms": 8.922747696260558e-08
+              },
+              "qkv_grad_l2": 3.199628190486692e-05,
+              "fc2_grad_l2": 0.0004496850015129894,
+              "attention_projection_rms": 0.034867819398641586,
+              "residual_stream_rms": 0.9999966621398926
+            }
+          ]
+        },
+        "archived_eval": {
+          "batch_norm": {
+            "train": false,
+            "batches_before": 1024,
+            "fusion": {
+              "input_rms": 0.15172924101352692,
+              "output_rms": 0.994267463684082
+            },
+            "batches_after": 1024
+          },
+          "loss": 0.6735260486602783,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 4.260522842407227,
+                "pre_rms": 0.30287736654281616,
+                "pre_negative_or_zero": 0.2986680567264557,
+                "pre_below_first_spike": 0.9196045398712158,
+                "pre_at_or_above_last_spike": 6.010094512021169e-05,
+                "pre_outside_atan_support": 0.2986699342727661,
+                "post_zero": 0.9196045398712158,
+                "post_one": 6.010094512021169e-05,
+                "post_rms": 0.0818466916680336,
+                "post_grad_rms": 3.403797336432035e-06,
+                "pre_grad_rms": 3.589169068618503e-07
+              },
+              "mlp": {
+                "pre_min": -0.410538911819458,
+                "pre_max": 0.8073607087135315,
+                "pre_rms": 0.1751435548067093,
+                "pre_negative_or_zero": 0.34338629245758057,
+                "pre_below_first_spike": 0.9935159683227539,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.34338629245758057,
+                "post_zero": 0.9935159683227539,
+                "post_one": 0.0,
+                "post_rms": 0.020130902528762817,
+                "post_grad_rms": 2.2263775463216007e-06,
+                "pre_grad_rms": 2.988478797760763e-07
+              },
+              "qkv_grad_l2": 0.006489764899015427,
+              "fc2_grad_l2": 0.0020698956213891506,
+              "attention_projection_rms": 0.07216889411211014,
+              "residual_stream_rms": 0.994267463684082
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.685427188873291,
+                "pre_rms": 0.17558689415454865,
+                "pre_negative_or_zero": 0.29967358708381653,
+                "pre_below_first_spike": 0.9719583988189697,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.29967358708381653,
+                "post_zero": 0.9719583988189697,
+                "post_one": 0.0,
+                "post_rms": 0.0443614237010479,
+                "post_grad_rms": 2.6164875635004137e-06,
+                "pre_grad_rms": 3.897193892044015e-07
+              },
+              "mlp": {
+                "pre_min": -0.5196332931518555,
+                "pre_max": 0.9173135757446289,
+                "pre_rms": 0.20224153995513916,
+                "pre_negative_or_zero": 0.33883136510849,
+                "pre_below_first_spike": 0.9710992574691772,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.33883136510849,
+                "post_zero": 0.9710992574691772,
+                "post_one": 0.0,
+                "post_rms": 0.0425005666911602,
+                "post_grad_rms": 2.150594809791073e-06,
+                "pre_grad_rms": 3.160070036756224e-07
+              },
+              "qkv_grad_l2": 0.006026496645063162,
+              "fc2_grad_l2": 0.002197969239205122,
+              "attention_projection_rms": 0.051902152597904205,
+              "residual_stream_rms": 0.9997418522834778
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 1.8620854616165161,
+                "pre_rms": 0.16235214471817017,
+                "pre_negative_or_zero": 0.2964437007904053,
+                "pre_below_first_spike": 0.9720346927642822,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2964437007904053,
+                "post_zero": 0.9720346927642822,
+                "post_one": 0.0,
+                "post_rms": 0.04219216853380203,
+                "post_grad_rms": 2.2798838017479284e-06,
+                "pre_grad_rms": 3.210593035873899e-07
+              },
+              "mlp": {
+                "pre_min": -0.45949333906173706,
+                "pre_max": 0.8591597080230713,
+                "pre_rms": 0.2014540135860443,
+                "pre_negative_or_zero": 0.3743472993373871,
+                "pre_below_first_spike": 0.9813606142997742,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3743472993373871,
+                "post_zero": 0.9813606142997742,
+                "post_one": 0.0,
+                "post_rms": 0.03413153812289238,
+                "post_grad_rms": 2.0946579297742574e-06,
+                "pre_grad_rms": 2.8802179485865054e-07
+              },
+              "qkv_grad_l2": 0.0036907512694597244,
+              "fc2_grad_l2": 0.001695918501354754,
+              "attention_projection_rms": 0.04798738285899162,
+              "residual_stream_rms": 0.9997667670249939
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.5168209075927734,
+                "pre_rms": 0.19033247232437134,
+                "pre_negative_or_zero": 0.2870810329914093,
+                "pre_below_first_spike": 0.9643234014511108,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2870810329914093,
+                "post_zero": 0.9643234014511108,
+                "post_one": 0.0,
+                "post_rms": 0.049404680728912354,
+                "post_grad_rms": 2.5240162813133793e-06,
+                "pre_grad_rms": 3.793016674080718e-07
+              },
+              "mlp": {
+                "pre_min": -0.4867042303085327,
+                "pre_max": 0.8803324699401855,
+                "pre_rms": 0.1996140331029892,
+                "pre_negative_or_zero": 0.3628125786781311,
+                "pre_below_first_spike": 0.9773347973823547,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3628125786781311,
+                "post_zero": 0.9773344993591309,
+                "post_one": 0.0,
+                "post_rms": 0.03763768821954727,
+                "post_grad_rms": 2.035061015703832e-06,
+                "pre_grad_rms": 2.914543415499793e-07
+              },
+              "qkv_grad_l2": 0.005545094609260559,
+              "fc2_grad_l2": 0.0018583856290206313,
+              "attention_projection_rms": 0.05095544457435608,
+              "residual_stream_rms": 0.9999407529830933
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.2216198444366455,
+                "pre_rms": 0.16569364070892334,
+                "pre_negative_or_zero": 0.28825750946998596,
+                "pre_below_first_spike": 0.9716130495071411,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.28825750946998596,
+                "post_zero": 0.9716130495071411,
+                "post_one": 0.0,
+                "post_rms": 0.04262882471084595,
+                "post_grad_rms": 1.9448104922048515e-06,
+                "pre_grad_rms": 2.783875174827699e-07
+              },
+              "mlp": {
+                "pre_min": -0.4410473704338074,
+                "pre_max": 0.9875656366348267,
+                "pre_rms": 0.2258634716272354,
+                "pre_negative_or_zero": 0.36880242824554443,
+                "pre_below_first_spike": 0.9529384970664978,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.36880242824554443,
+                "post_zero": 0.9529384970664978,
+                "post_one": 0.0,
+                "post_rms": 0.05423417687416077,
+                "post_grad_rms": 1.9766678178712027e-06,
+                "pre_grad_rms": 2.968749015508365e-07
+              },
+              "qkv_grad_l2": 0.003119578817859292,
+              "fc2_grad_l2": 0.0016893091378733516,
+              "attention_projection_rms": 0.045474376529455185,
+              "residual_stream_rms": 1.0000642538070679
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.44722580909729,
+                "pre_rms": 0.17073944211006165,
+                "pre_negative_or_zero": 0.3087201714515686,
+                "pre_below_first_spike": 0.9808349609375,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3087201714515686,
+                "post_zero": 0.9808349609375,
+                "post_one": 0.0,
+                "post_rms": 0.041293464601039886,
+                "post_grad_rms": 2.4004318674997194e-06,
+                "pre_grad_rms": 3.2554157769482117e-07
+              },
+              "mlp": {
+                "pre_min": -0.4691619277000427,
+                "pre_max": 1.0221617221832275,
+                "pre_rms": 0.20862647891044617,
+                "pre_negative_or_zero": 0.3581044673919678,
+                "pre_below_first_spike": 0.9718706011772156,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3581044673919678,
+                "post_zero": 0.9718706011772156,
+                "post_one": 0.0,
+                "post_rms": 0.041929569095373154,
+                "post_grad_rms": 1.9189546947018243e-06,
+                "pre_grad_rms": 2.6945562581204285e-07
+              },
+              "qkv_grad_l2": 0.004215331748127937,
+              "fc2_grad_l2": 0.0014162209117785096,
+              "attention_projection_rms": 0.051182180643081665,
+              "residual_stream_rms": 1.0003509521484375
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.404655694961548,
+                "pre_rms": 0.1671314388513565,
+                "pre_negative_or_zero": 0.30614206194877625,
+                "pre_below_first_spike": 0.9791471362113953,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.30614206194877625,
+                "post_zero": 0.9791471362113953,
+                "post_one": 0.0,
+                "post_rms": 0.0398658812046051,
+                "post_grad_rms": 2.107306499965489e-06,
+                "pre_grad_rms": 2.806469012739399e-07
+              },
+              "mlp": {
+                "pre_min": -0.44367504119873047,
+                "pre_max": 0.8970965147018433,
+                "pre_rms": 0.216048926115036,
+                "pre_negative_or_zero": 0.37040555477142334,
+                "pre_below_first_spike": 0.9628227353096008,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.37040555477142334,
+                "post_zero": 0.9628227353096008,
+                "post_one": 0.0,
+                "post_rms": 0.04820351302623749,
+                "post_grad_rms": 1.869947027444141e-06,
+                "pre_grad_rms": 2.659689357642492e-07
+              },
+              "qkv_grad_l2": 0.003738892264664173,
+              "fc2_grad_l2": 0.0014113872312009335,
+              "attention_projection_rms": 0.047481752932071686,
+              "residual_stream_rms": 1.0004605054855347
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.144850015640259,
+                "pre_rms": 0.2088635265827179,
+                "pre_negative_or_zero": 0.3181684911251068,
+                "pre_below_first_spike": 0.9680923223495483,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3181684911251068,
+                "post_zero": 0.9680923223495483,
+                "post_one": 0.0,
+                "post_rms": 0.05336394160985947,
+                "post_grad_rms": 2.3240293103299337e-06,
+                "pre_grad_rms": 2.926252022916742e-07
+              },
+              "mlp": {
+                "pre_min": -0.5125699043273926,
+                "pre_max": 1.0316828489303589,
+                "pre_rms": 0.22449804842472076,
+                "pre_negative_or_zero": 0.36067572236061096,
+                "pre_below_first_spike": 0.9570094347000122,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.36067572236061096,
+                "post_zero": 0.9570094347000122,
+                "post_one": 0.0,
+                "post_rms": 0.051835402846336365,
+                "post_grad_rms": 1.8152483107769513e-06,
+                "pre_grad_rms": 2.58648157114294e-07
+              },
+              "qkv_grad_l2": 0.0035411000717431307,
+              "fc2_grad_l2": 0.0012948752846568823,
+              "attention_projection_rms": 0.05878297612071037,
+              "residual_stream_rms": 1.0006306171417236
+            }
+          ]
+        }
+      }
+    },
+    "rectangular": {
+      "weights_sha256": "fe3ed318f4bba6a28ec9bd53d31e5a45a82760dada346b0ea53818c1edf79be8",
+      "phases": {
+        "initial": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 0,
+            "fusion": {
+              "input_rms": 0.1526564061641693,
+              "output_rms": 0.9977812170982361
+            },
+            "batches_after": 1
+          },
+          "loss": 0.6836699843406677,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.29559949040412903,
+                "pre_rms": 0.01700485683977604,
+                "pre_negative_or_zero": 0.2662854790687561,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2662854790687561,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 8.345398896381084e-07,
+                "pre_grad_rms": 2.0105831310957e-07
+              },
+              "mlp": {
+                "pre_min": -0.33974337577819824,
+                "pre_max": 0.3473755121231079,
+                "pre_rms": 0.06984798610210419,
+                "pre_negative_or_zero": 0.49248364567756653,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49248364567756653,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2785864100806066e-06,
+                "pre_grad_rms": 2.2393372489659669e-07
+              },
+              "qkv_grad_l2": 0.0001196540761156939,
+              "fc2_grad_l2": 0.001311277155764401,
+              "attention_projection_rms": 0.03618326783180237,
+              "residual_stream_rms": 0.9977812170982361
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15625,
+                "pre_rms": 0.01793522946536541,
+                "pre_negative_or_zero": 0.27075910568237305,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27075910568237305,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.707874374318635e-07,
+                "pre_grad_rms": 1.8376496768723882e-07
+              },
+              "mlp": {
+                "pre_min": -0.3174293637275696,
+                "pre_max": 0.3507700562477112,
+                "pre_rms": 0.06988245993852615,
+                "pre_negative_or_zero": 0.508280873298645,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.508280873298645,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2784441878466168e-06,
+                "pre_grad_rms": 2.2425301438033785e-07
+              },
+              "qkv_grad_l2": 0.00014370519784279168,
+              "fc2_grad_l2": 0.0013038223842158914,
+              "attention_projection_rms": 0.03742941841483116,
+              "residual_stream_rms": 0.9999950528144836
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.18813775479793549,
+                "pre_rms": 0.016968855634331703,
+                "pre_negative_or_zero": 0.26385498046875,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26385498046875,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.257311835928704e-07,
+                "pre_grad_rms": 1.72581167134922e-07
+              },
+              "mlp": {
+                "pre_min": -0.33100152015686035,
+                "pre_max": 0.35321786999702454,
+                "pre_rms": 0.07078805565834045,
+                "pre_negative_or_zero": 0.48806482553482056,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.48806482553482056,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.280093556488282e-06,
+                "pre_grad_rms": 2.348889438508195e-07
+              },
+              "qkv_grad_l2": 0.00013386752107180655,
+              "fc2_grad_l2": 0.0013591209426522255,
+              "attention_projection_rms": 0.03493143990635872,
+              "residual_stream_rms": 0.9999950528144836
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.20288583636283875,
+                "pre_rms": 0.01437513716518879,
+                "pre_negative_or_zero": 0.2717515528202057,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2717515528202057,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.212560717562155e-07,
+                "pre_grad_rms": 1.7239977978533716e-07
+              },
+              "mlp": {
+                "pre_min": -0.3047501742839813,
+                "pre_max": 0.3214032053947449,
+                "pre_rms": 0.07109864056110382,
+                "pre_negative_or_zero": 0.4751761257648468,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4751761257648468,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2814605270250468e-06,
+                "pre_grad_rms": 2.368343672287665e-07
+              },
+              "qkv_grad_l2": 0.0001237833930645138,
+              "fc2_grad_l2": 0.0013162409886717796,
+              "attention_projection_rms": 0.03487638756632805,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.14931441843509674,
+                "pre_rms": 0.01708962582051754,
+                "pre_negative_or_zero": 0.268645316362381,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.268645316362381,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.572932645416586e-07,
+                "pre_grad_rms": 1.795593647102578e-07
+              },
+              "mlp": {
+                "pre_min": -0.3493010401725769,
+                "pre_max": 0.294131875038147,
+                "pre_rms": 0.06853131949901581,
+                "pre_negative_or_zero": 0.5105018019676208,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5105018019676208,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2796992905350635e-06,
+                "pre_grad_rms": 2.2237323094032035e-07
+              },
+              "qkv_grad_l2": 0.00014628926874138415,
+              "fc2_grad_l2": 0.0012099650921300054,
+              "attention_projection_rms": 0.03491441532969475,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15051020681858063,
+                "pre_rms": 0.015010284259915352,
+                "pre_negative_or_zero": 0.27580758929252625,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27580758929252625,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.436391911141982e-07,
+                "pre_grad_rms": 1.7975767718780844e-07
+              },
+              "mlp": {
+                "pre_min": -0.3156382441520691,
+                "pre_max": 0.3405473232269287,
+                "pre_rms": 0.06953109055757523,
+                "pre_negative_or_zero": 0.4759020209312439,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4759020209312439,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2808701512767584e-06,
+                "pre_grad_rms": 2.2834012725070352e-07
+              },
+              "qkv_grad_l2": 0.00013384770136326551,
+              "fc2_grad_l2": 0.0013171773171052337,
+              "attention_projection_rms": 0.03503991290926933,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.1238839253783226,
+                "pre_rms": 0.012614472769200802,
+                "pre_negative_or_zero": 0.2682345509529114,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2682345509529114,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.191425765995518e-07,
+                "pre_grad_rms": 1.7221347548002086e-07
+              },
+              "mlp": {
+                "pre_min": -0.315781831741333,
+                "pre_max": 0.31808120012283325,
+                "pre_rms": 0.06901796162128448,
+                "pre_negative_or_zero": 0.4858333170413971,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4858333170413971,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.283140477426059e-06,
+                "pre_grad_rms": 2.2488231365969114e-07
+              },
+              "qkv_grad_l2": 0.00011238698789384216,
+              "fc2_grad_l2": 0.0012239450588822365,
+              "attention_projection_rms": 0.035433001816272736,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.14445152878761292,
+                "pre_rms": 0.01594405248761177,
+                "pre_negative_or_zero": 0.26305124163627625,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26305124163627625,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.84205474499322e-07,
+                "pre_grad_rms": 1.6461680729662476e-07
+              },
+              "mlp": {
+                "pre_min": -0.34695422649383545,
+                "pre_max": 0.30080553889274597,
+                "pre_rms": 0.06553299725055695,
+                "pre_negative_or_zero": 0.4885440766811371,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4885440766811371,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2822721373595414e-06,
+                "pre_grad_rms": 2.2737761184998817e-07
+              },
+              "qkv_grad_l2": 9.22835897654295e-05,
+              "fc2_grad_l2": 0.0012293356703594327,
+              "attention_projection_rms": 0.03487217053771019,
+              "residual_stream_rms": 0.9999949932098389
+            }
+          ]
+        },
+        "after_8_updates": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 64,
+            "fusion": {
+              "input_rms": 0.15286624431610107,
+              "output_rms": 0.9978037476539612
+            },
+            "batches_after": 65
+          },
+          "loss": 0.682752788066864,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.32015305757522583,
+                "pre_rms": 0.017207300290465355,
+                "pre_negative_or_zero": 0.2675628662109375,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2675628662109375,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 8.083178499873611e-07,
+                "pre_grad_rms": 1.9471572443308105e-07
+              },
+              "mlp": {
+                "pre_min": -0.3103785514831543,
+                "pre_max": 0.3102513253688812,
+                "pre_rms": 0.07010702788829803,
+                "pre_negative_or_zero": 0.49086248874664307,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49086248874664307,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2292804285607417e-06,
+                "pre_grad_rms": 2.1792494919736782e-07
+              },
+              "qkv_grad_l2": 0.0001072847589966841,
+              "fc2_grad_l2": 0.001138136605732143,
+              "attention_projection_rms": 0.03616264835000038,
+              "residual_stream_rms": 0.9978037476539612
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15999680757522583,
+                "pre_rms": 0.017524762079119682,
+                "pre_negative_or_zero": 0.27515271306037903,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.27515271306037903,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.417511938001553e-07,
+                "pre_grad_rms": 1.7738831559199753e-07
+              },
+              "mlp": {
+                "pre_min": -0.33946406841278076,
+                "pre_max": 0.3431917130947113,
+                "pre_rms": 0.07078858464956284,
+                "pre_negative_or_zero": 0.5039747357368469,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5039747357368469,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2287573554203846e-06,
+                "pre_grad_rms": 2.177852564955174e-07
+              },
+              "qkv_grad_l2": 0.0001517783966846764,
+              "fc2_grad_l2": 0.001188074704259634,
+              "attention_projection_rms": 0.037417054176330566,
+              "residual_stream_rms": 0.9999934434890747
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15991708636283875,
+                "pre_rms": 0.016231412068009377,
+                "pre_negative_or_zero": 0.26498132944107056,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26498132944107056,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.989845928728755e-07,
+                "pre_grad_rms": 1.6595319607404235e-07
+              },
+              "mlp": {
+                "pre_min": -0.35645514726638794,
+                "pre_max": 0.33268624544143677,
+                "pre_rms": 0.07119544595479965,
+                "pre_negative_or_zero": 0.49367132782936096,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49367132782936096,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2318541848799214e-06,
+                "pre_grad_rms": 2.2377480490831658e-07
+              },
+              "qkv_grad_l2": 0.00011180584988323972,
+              "fc2_grad_l2": 0.0011528140166774392,
+              "attention_projection_rms": 0.03492826223373413,
+              "residual_stream_rms": 0.9999924898147583
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.23485331237316132,
+                "pre_rms": 0.014609813690185547,
+                "pre_negative_or_zero": 0.26838934421539307,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26838934421539307,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.93739536927751e-07,
+                "pre_grad_rms": 1.6574377070810442e-07
+              },
+              "mlp": {
+                "pre_min": -0.31012845039367676,
+                "pre_max": 0.30912232398986816,
+                "pre_rms": 0.07144922763109207,
+                "pre_negative_or_zero": 0.4740230143070221,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4740230143070221,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2338385886323522e-06,
+                "pre_grad_rms": 2.2721846448803262e-07
+              },
+              "qkv_grad_l2": 0.00011899020319106057,
+              "fc2_grad_l2": 0.0011649900116026402,
+              "attention_projection_rms": 0.03488554432988167,
+              "residual_stream_rms": 0.999992847442627
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.15322066843509674,
+                "pre_rms": 0.017005842179059982,
+                "pre_negative_or_zero": 0.26946428418159485,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.26946428418159485,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.290098551493429e-07,
+                "pre_grad_rms": 1.7231431570507993e-07
+              },
+              "mlp": {
+                "pre_min": -0.32852500677108765,
+                "pre_max": 0.30257678031921387,
+                "pre_rms": 0.06995347142219543,
+                "pre_negative_or_zero": 0.5105755925178528,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5105755925178528,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2327813010415412e-06,
+                "pre_grad_rms": 2.17358447685001e-07
+              },
+              "qkv_grad_l2": 0.00014335974992718548,
+              "fc2_grad_l2": 0.0011479660170152783,
+              "attention_projection_rms": 0.034926459193229675,
+              "residual_stream_rms": 0.9999929070472717
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.16836734116077423,
+                "pre_rms": 0.01537109911441803,
+                "pre_negative_or_zero": 0.2779048979282379,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2779048979282379,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 7.178593364187691e-07,
+                "pre_grad_rms": 1.725977227806652e-07
+              },
+              "mlp": {
+                "pre_min": -0.34492748975753784,
+                "pre_max": 0.33407318592071533,
+                "pre_rms": 0.07012239843606949,
+                "pre_negative_or_zero": 0.47836148738861084,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.47836148738861084,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.233413968293462e-06,
+                "pre_grad_rms": 2.202975508680538e-07
+              },
+              "qkv_grad_l2": 0.0001610251929378137,
+              "fc2_grad_l2": 0.0011290241964161396,
+              "attention_projection_rms": 0.03506625443696976,
+              "residual_stream_rms": 0.9999933242797852
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.12021683901548386,
+                "pre_rms": 0.013049883767962456,
+                "pre_negative_or_zero": 0.2599456310272217,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2599456310272217,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.934664611435437e-07,
+                "pre_grad_rms": 1.6568334615385538e-07
+              },
+              "mlp": {
+                "pre_min": -0.3118073344230652,
+                "pre_max": 0.34709203243255615,
+                "pre_rms": 0.07004833966493607,
+                "pre_negative_or_zero": 0.4851457178592682,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4851457178592682,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.2363141195237404e-06,
+                "pre_grad_rms": 2.1657365323335398e-07
+              },
+              "qkv_grad_l2": 0.00010611915058689192,
+              "fc2_grad_l2": 0.0011381556978449225,
+              "attention_projection_rms": 0.03543808311223984,
+              "residual_stream_rms": 0.9999980330467224
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 0.21380740404129028,
+                "pre_rms": 0.015766141936182976,
+                "pre_negative_or_zero": 0.2680576741695404,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2680576741695404,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 6.588651899619435e-07,
+                "pre_grad_rms": 1.581988868792905e-07
+              },
+              "mlp": {
+                "pre_min": -0.3589535355567932,
+                "pre_max": 0.31477296352386475,
+                "pre_rms": 0.06608712673187256,
+                "pre_negative_or_zero": 0.4897124767303467,
+                "pre_below_first_spike": 1.0,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4897124767303467,
+                "post_zero": 1.0,
+                "post_one": 0.0,
+                "post_rms": 0.0,
+                "post_grad_rms": 1.235870399796113e-06,
+                "pre_grad_rms": 2.2056850923490856e-07
+              },
+              "qkv_grad_l2": 9.97676033875905e-05,
+              "fc2_grad_l2": 0.001139777828939259,
+              "attention_projection_rms": 0.03486845642328262,
+              "residual_stream_rms": 0.9999983906745911
+            }
+          ]
+        },
+        "archived_eval": {
+          "batch_norm": {
+            "train": false,
+            "batches_before": 1024,
+            "fusion": {
+              "input_rms": 0.1509801149368286,
+              "output_rms": 0.9962557554244995
+            },
+            "batches_after": 1024
+          },
+          "loss": 0.6830697655677795,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 4.819036960601807,
+                "pre_rms": 0.29834359884262085,
+                "pre_negative_or_zero": 0.2964324951171875,
+                "pre_below_first_spike": 0.9215620160102844,
+                "pre_at_or_above_last_spike": 2.8026347536069807e-06,
+                "pre_outside_atan_support": 0.29643312096595764,
+                "post_zero": 0.9215620160102844,
+                "post_one": 2.8026347536069807e-06,
+                "post_rms": 0.07950931787490845,
+                "post_grad_rms": 3.7898996652074857e-06,
+                "pre_grad_rms": 8.416612899964093e-07
+              },
+              "mlp": {
+                "pre_min": -0.4255492091178894,
+                "pre_max": 0.6675547361373901,
+                "pre_rms": 0.15275707840919495,
+                "pre_negative_or_zero": 0.3727002739906311,
+                "pre_below_first_spike": 0.9992411136627197,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3727002739906311,
+                "post_zero": 0.9992411136627197,
+                "post_one": 0.0,
+                "post_rms": 0.006886994931846857,
+                "post_grad_rms": 2.498212779755704e-06,
+                "pre_grad_rms": 5.363107220546226e-07
+              },
+              "qkv_grad_l2": 0.00644399831071496,
+              "fc2_grad_l2": 0.0041816686280071735,
+              "attention_projection_rms": 0.06923597306013107,
+              "residual_stream_rms": 0.9962557554244995
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.667649984359741,
+                "pre_rms": 0.16082698106765747,
+                "pre_negative_or_zero": 0.2957629859447479,
+                "pre_below_first_spike": 0.9800312519073486,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2957629859447479,
+                "post_zero": 0.9800312519073486,
+                "post_one": 0.0,
+                "post_rms": 0.038914989680051804,
+                "post_grad_rms": 2.8454908260755474e-06,
+                "pre_grad_rms": 6.467267894549877e-07
+              },
+              "mlp": {
+                "pre_min": -0.4640120267868042,
+                "pre_max": 0.7129364013671875,
+                "pre_rms": 0.16709737479686737,
+                "pre_negative_or_zero": 0.3811321556568146,
+                "pre_below_first_spike": 0.9954859018325806,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3811321556568146,
+                "post_zero": 0.9954859018325806,
+                "post_one": 0.0,
+                "post_rms": 0.016796782612800598,
+                "post_grad_rms": 2.359027803322533e-06,
+                "pre_grad_rms": 5.191639615986787e-07
+              },
+              "qkv_grad_l2": 0.006648201961070299,
+              "fc2_grad_l2": 0.0038347551599144936,
+              "attention_projection_rms": 0.049668096005916595,
+              "residual_stream_rms": 1.0000039339065552
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.0640146732330322,
+                "pre_rms": 0.1646549105644226,
+                "pre_negative_or_zero": 0.2964355945587158,
+                "pre_below_first_spike": 0.9727303385734558,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2964355945587158,
+                "post_zero": 0.9727303385734558,
+                "post_one": 0.0,
+                "post_rms": 0.04172623157501221,
+                "post_grad_rms": 2.5571694095560815e-06,
+                "pre_grad_rms": 5.88156638059445e-07
+              },
+              "mlp": {
+                "pre_min": -0.44735658168792725,
+                "pre_max": 0.7254958748817444,
+                "pre_rms": 0.172805517911911,
+                "pre_negative_or_zero": 0.40017202496528625,
+                "pre_below_first_spike": 0.9971179366111755,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.40017202496528625,
+                "post_zero": 0.9971179366111755,
+                "post_one": 0.0,
+                "post_rms": 0.013421164825558662,
+                "post_grad_rms": 2.2497144982480677e-06,
+                "pre_grad_rms": 4.7239922196240514e-07
+              },
+              "qkv_grad_l2": 0.005895691458135843,
+              "fc2_grad_l2": 0.003352343337610364,
+              "attention_projection_rms": 0.048512402921915054,
+              "residual_stream_rms": 1.000071406364441
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.4155771732330322,
+                "pre_rms": 0.23825262486934662,
+                "pre_negative_or_zero": 0.28342607617378235,
+                "pre_below_first_spike": 0.948759138584137,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.28342607617378235,
+                "post_zero": 0.948759138584137,
+                "post_one": 0.0,
+                "post_rms": 0.06243924796581268,
+                "post_grad_rms": 2.7083779059466906e-06,
+                "pre_grad_rms": 6.289390626079694e-07
+              },
+              "mlp": {
+                "pre_min": -0.45259976387023926,
+                "pre_max": 0.7110515832901001,
+                "pre_rms": 0.169571191072464,
+                "pre_negative_or_zero": 0.3867604732513428,
+                "pre_below_first_spike": 0.9961884021759033,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3867604732513428,
+                "post_zero": 0.9961884021759033,
+                "post_one": 0.0,
+                "post_rms": 0.015434505417943,
+                "post_grad_rms": 2.1402463517006254e-06,
+                "pre_grad_rms": 4.561651678613998e-07
+              },
+              "qkv_grad_l2": 0.009072631597518921,
+              "fc2_grad_l2": 0.003053840482607484,
+              "attention_projection_rms": 0.055988751351833344,
+              "residual_stream_rms": 1.000335454940796
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.595982074737549,
+                "pre_rms": 0.19808347523212433,
+                "pre_negative_or_zero": 0.2934940755367279,
+                "pre_below_first_spike": 0.9607774615287781,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.2934940755367279,
+                "post_zero": 0.9607774615287781,
+                "post_one": 0.0,
+                "post_rms": 0.051513753831386566,
+                "post_grad_rms": 2.2514068405143917e-06,
+                "pre_grad_rms": 5.309717039381212e-07
+              },
+              "mlp": {
+                "pre_min": -0.41769713163375854,
+                "pre_max": 0.8181576728820801,
+                "pre_rms": 0.18647316098213196,
+                "pre_negative_or_zero": 0.40031060576438904,
+                "pre_below_first_spike": 0.9899204969406128,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.40031060576438904,
+                "post_zero": 0.9899204969406128,
+                "post_one": 0.0,
+                "post_rms": 0.02509920299053192,
+                "post_grad_rms": 2.03813033294864e-06,
+                "pre_grad_rms": 4.333093386321707e-07
+              },
+              "qkv_grad_l2": 0.005390258971601725,
+              "fc2_grad_l2": 0.0027088511269539595,
+              "attention_projection_rms": 0.053506795316934586,
+              "residual_stream_rms": 1.0004246234893799
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.9427614212036133,
+                "pre_rms": 0.1796833723783493,
+                "pre_negative_or_zero": 0.31116998195648193,
+                "pre_below_first_spike": 0.9810193181037903,
+                "pre_at_or_above_last_spike": 2.5223713237210177e-05,
+                "pre_outside_atan_support": 0.31116998195648193,
+                "post_zero": 0.9810193181037903,
+                "post_one": 2.5223713237210177e-05,
+                "post_rms": 0.04370349645614624,
+                "post_grad_rms": 2.593700173747493e-06,
+                "pre_grad_rms": 5.835609613313864e-07
+              },
+              "mlp": {
+                "pre_min": -0.42329299449920654,
+                "pre_max": 0.7412474155426025,
+                "pre_rms": 0.17449165880680084,
+                "pre_negative_or_zero": 0.3824254274368286,
+                "pre_below_first_spike": 0.9946924448013306,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3824254274368286,
+                "post_zero": 0.9946924448013306,
+                "post_one": 0.0,
+                "post_rms": 0.018213262781500816,
+                "post_grad_rms": 1.9426856852078345e-06,
+                "pre_grad_rms": 4.166432177044044e-07
+              },
+              "qkv_grad_l2": 0.005968976765871048,
+              "fc2_grad_l2": 0.0025915782898664474,
+              "attention_projection_rms": 0.05448974296450615,
+              "residual_stream_rms": 1.000657558441162
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.215162515640259,
+                "pre_rms": 0.17522232234477997,
+                "pre_negative_or_zero": 0.3092782199382782,
+                "pre_below_first_spike": 0.9790786504745483,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3092782199382782,
+                "post_zero": 0.9790786504745483,
+                "post_one": 0.0,
+                "post_rms": 0.042918216437101364,
+                "post_grad_rms": 2.3484567464038264e-06,
+                "pre_grad_rms": 5.174331931812048e-07
+              },
+              "mlp": {
+                "pre_min": -0.4254853129386902,
+                "pre_max": 0.7505370378494263,
+                "pre_rms": 0.18284599483013153,
+                "pre_negative_or_zero": 0.40274733304977417,
+                "pre_below_first_spike": 0.9923291802406311,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.40274733304977417,
+                "post_zero": 0.9923291802406311,
+                "post_one": 0.0,
+                "post_rms": 0.021895792335271835,
+                "post_grad_rms": 1.8683500684346654e-06,
+                "pre_grad_rms": 3.8809352531643526e-07
+              },
+              "qkv_grad_l2": 0.004605715163052082,
+              "fc2_grad_l2": 0.0024674697779119015,
+              "attention_projection_rms": 0.05176858603954315,
+              "residual_stream_rms": 1.0007222890853882
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 3.2275190353393555,
+                "pre_rms": 0.22493962943553925,
+                "pre_negative_or_zero": 0.3263341188430786,
+                "pre_below_first_spike": 0.9602078795433044,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.3263341188430786,
+                "post_zero": 0.9602078795433044,
+                "post_one": 0.0,
+                "post_rms": 0.0602426640689373,
+                "post_grad_rms": 2.4733667487453204e-06,
+                "pre_grad_rms": 5.359330543797114e-07
+              },
+              "mlp": {
+                "pre_min": -0.4848928451538086,
+                "pre_max": 0.8314523696899414,
+                "pre_rms": 0.18864569067955017,
+                "pre_negative_or_zero": 0.38783013820648193,
+                "pre_below_first_spike": 0.9882180094718933,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.38783013820648193,
+                "post_zero": 0.9882180094718933,
+                "post_one": 0.0,
+                "post_rms": 0.027136189863085747,
+                "post_grad_rms": 1.786006237125548e-06,
+                "pre_grad_rms": 3.7584248957500677e-07
+              },
+              "qkv_grad_l2": 0.0042536696419119835,
+              "fc2_grad_l2": 0.002302491571754217,
+              "attention_projection_rms": 0.06926700472831726,
+              "residual_stream_rms": 1.000817894935608
+            }
+          ]
+        }
+      }
+    },
+    "scaled": {
+      "weights_sha256": "584ab5597c2abb5aad75322d5c86c850df5dd8f84b888fbaa26a27acd67dda68",
+      "phases": {
+        "initial": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 0,
+            "fusion": {
+              "input_rms": 0.1526564061641693,
+              "output_rms": 0.9977812170982361
+            },
+            "batches_after": 1
+          },
+          "loss": 0.683706521987915,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 4.161670684814453,
+                "pre_rms": 0.31018003821372986,
+                "pre_negative_or_zero": 0.17260804772377014,
+                "pre_below_first_spike": 0.9056832194328308,
+                "pre_at_or_above_last_spike": 5.293865797284525e-06,
+                "pre_outside_atan_support": 0.17260867357254028,
+                "post_zero": 0.9056832194328308,
+                "post_one": 5.293865797284525e-06,
+                "post_rms": 0.08024225383996964,
+                "post_grad_rms": 8.355465865861333e-07,
+                "pre_grad_rms": 2.3906801516204723e-07
+              },
+              "mlp": {
+                "pre_min": -1.2000360488891602,
+                "pre_max": 1.1173456907272339,
+                "pre_rms": 0.25048089027404785,
+                "pre_negative_or_zero": 0.4874974489212036,
+                "pre_below_first_spike": 0.9743176102638245,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4874974489212036,
+                "post_zero": 0.9743176102638245,
+                "post_one": 0.0,
+                "post_rms": 0.04006433114409447,
+                "post_grad_rms": 1.2593112614922575e-06,
+                "pre_grad_rms": 2.991937435581349e-07
+              },
+              "qkv_grad_l2": 0.0015925035113468766,
+              "fc2_grad_l2": 0.0035809967666864395,
+              "attention_projection_rms": 0.059099406003952026,
+              "residual_stream_rms": 0.9977812170982361
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.625,
+                "pre_rms": 0.3190595507621765,
+                "pre_negative_or_zero": 0.1891488879919052,
+                "pre_below_first_spike": 0.8888973593711853,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.1891488879919052,
+                "post_zero": 0.8888973593711853,
+                "post_one": 0.0,
+                "post_rms": 0.0854925662279129,
+                "post_grad_rms": 7.582845569231722e-07,
+                "pre_grad_rms": 2.4181861135730287e-07
+              },
+              "mlp": {
+                "pre_min": -1.122212529182434,
+                "pre_max": 1.1711386442184448,
+                "pre_rms": 0.24669237434864044,
+                "pre_negative_or_zero": 0.50905841588974,
+                "pre_below_first_spike": 0.9804267287254333,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.50905841588974,
+                "post_zero": 0.9804267287254333,
+                "post_one": 0.0,
+                "post_rms": 0.03497614338994026,
+                "post_grad_rms": 1.2632168591153459e-06,
+                "pre_grad_rms": 2.917432766480488e-07
+              },
+              "qkv_grad_l2": 0.0019805876072496176,
+              "fc2_grad_l2": 0.0033375988714396954,
+              "attention_projection_rms": 0.06193932890892029,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.8974809646606445,
+                "pre_rms": 0.31169945001602173,
+                "pre_negative_or_zero": 0.18194891512393951,
+                "pre_below_first_spike": 0.894782543182373,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.18194891512393951,
+                "post_zero": 0.894782543182373,
+                "post_one": 0.0,
+                "post_rms": 0.0824497789144516,
+                "post_grad_rms": 7.184154924289032e-07,
+                "pre_grad_rms": 2.311413282996e-07
+              },
+              "mlp": {
+                "pre_min": -1.2530291080474854,
+                "pre_max": 1.1102104187011719,
+                "pre_rms": 0.252176433801651,
+                "pre_negative_or_zero": 0.49746111035346985,
+                "pre_below_first_spike": 0.9769144058227539,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49746111035346985,
+                "post_zero": 0.9769144058227539,
+                "post_one": 0.0,
+                "post_rms": 0.03798487409949303,
+                "post_grad_rms": 1.2672036291405675e-06,
+                "pre_grad_rms": 3.1645743092667544e-07
+              },
+              "qkv_grad_l2": 0.001826500054448843,
+              "fc2_grad_l2": 0.003487410256639123,
+              "attention_projection_rms": 0.06004119664430618,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.859215497970581,
+                "pre_rms": 0.28584256768226624,
+                "pre_negative_or_zero": 0.1881723254919052,
+                "pre_below_first_spike": 0.9100781083106995,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.1881723254919052,
+                "post_zero": 0.9100781083106995,
+                "post_one": 0.0,
+                "post_rms": 0.07599946856498718,
+                "post_grad_rms": 7.148371992116154e-07,
+                "pre_grad_rms": 2.2430948831697606e-07
+              },
+              "mlp": {
+                "pre_min": -1.0854640007019043,
+                "pre_max": 1.1821506023406982,
+                "pre_rms": 0.255026638507843,
+                "pre_negative_or_zero": 0.4681113064289093,
+                "pre_below_first_spike": 0.9688315987586975,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4681113064289093,
+                "post_zero": 0.9688315987586975,
+                "post_one": 0.0,
+                "post_rms": 0.044136445969343185,
+                "post_grad_rms": 1.272455619982793e-06,
+                "pre_grad_rms": 3.33521626316724e-07
+              },
+              "qkv_grad_l2": 0.0018110324162989855,
+              "fc2_grad_l2": 0.0036563430912792683,
+              "attention_projection_rms": 0.05563174560666084,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.290816307067871,
+                "pre_rms": 0.29748672246932983,
+                "pre_negative_or_zero": 0.1787729114294052,
+                "pre_below_first_spike": 0.9019050002098083,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.1787729114294052,
+                "post_zero": 0.9019050002098083,
+                "post_one": 0.0,
+                "post_rms": 0.07846828550100327,
+                "post_grad_rms": 7.533785719715524e-07,
+                "pre_grad_rms": 2.2439260760620527e-07
+              },
+              "mlp": {
+                "pre_min": -1.149183988571167,
+                "pre_max": 1.0458765029907227,
+                "pre_rms": 0.24290719628334045,
+                "pre_negative_or_zero": 0.5260152816772461,
+                "pre_below_first_spike": 0.9805229306221008,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5260152816772461,
+                "post_zero": 0.9805229306221008,
+                "post_one": 0.0,
+                "post_rms": 0.0348900631070137,
+                "post_grad_rms": 1.2738726127281552e-06,
+                "pre_grad_rms": 2.856398850781261e-07
+              },
+              "qkv_grad_l2": 0.0020145613234490156,
+              "fc2_grad_l2": 0.0030902125872671604,
+              "attention_projection_rms": 0.057316284626722336,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.3726084232330322,
+                "pre_rms": 0.2857494354248047,
+                "pre_negative_or_zero": 0.18005713820457458,
+                "pre_below_first_spike": 0.9091463685035706,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.18005713820457458,
+                "post_zero": 0.9091463685035706,
+                "post_one": 0.0,
+                "post_rms": 0.07909516245126724,
+                "post_grad_rms": 7.38671303679439e-07,
+                "pre_grad_rms": 2.415038693470706e-07
+              },
+              "mlp": {
+                "pre_min": -1.1218318939208984,
+                "pre_max": 1.1783432960510254,
+                "pre_rms": 0.24704912304878235,
+                "pre_negative_or_zero": 0.4872090816497803,
+                "pre_below_first_spike": 0.9753473997116089,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4872090816497803,
+                "post_zero": 0.9753473997116089,
+                "post_one": 0.0,
+                "post_rms": 0.0392528660595417,
+                "post_grad_rms": 1.2757991498801857e-06,
+                "pre_grad_rms": 2.9414906066449475e-07
+              },
+              "qkv_grad_l2": 0.0017988323234021664,
+              "fc2_grad_l2": 0.0032149283215403557,
+              "attention_projection_rms": 0.056697309017181396,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 1.9175701141357422,
+                "pre_rms": 0.2395126223564148,
+                "pre_negative_or_zero": 0.16467565298080444,
+                "pre_below_first_spike": 0.9361307621002197,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.16467565298080444,
+                "post_zero": 0.9361307621002197,
+                "post_one": 0.0,
+                "post_rms": 0.06394609063863754,
+                "post_grad_rms": 7.154109766815964e-07,
+                "pre_grad_rms": 2.134220835614542e-07
+              },
+              "mlp": {
+                "pre_min": -1.1418061256408691,
+                "pre_max": 1.1943511962890625,
+                "pre_rms": 0.2431575506925583,
+                "pre_negative_or_zero": 0.4795348644256592,
+                "pre_below_first_spike": 0.9776533246040344,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4795348644256592,
+                "post_zero": 0.9776533246040344,
+                "post_one": 0.0,
+                "post_rms": 0.03737199306488037,
+                "post_grad_rms": 1.2779325970768696e-06,
+                "pre_grad_rms": 2.916063692737225e-07
+              },
+              "qkv_grad_l2": 0.0016563792014494538,
+              "fc2_grad_l2": 0.003241500351577997,
+              "attention_projection_rms": 0.05106179416179657,
+              "residual_stream_rms": 0.9999949932098389
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.7160396575927734,
+                "pre_rms": 0.3061888813972473,
+                "pre_negative_or_zero": 0.17548324167728424,
+                "pre_below_first_spike": 0.92075115442276,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.17548324167728424,
+                "post_zero": 0.92075115442276,
+                "post_one": 0.0,
+                "post_rms": 0.0768691673874855,
+                "post_grad_rms": 6.823821649959427e-07,
+                "pre_grad_rms": 2.098398397265555e-07
+              },
+              "mlp": {
+                "pre_min": -1.154170036315918,
+                "pre_max": 1.032744288444519,
+                "pre_rms": 0.22808341681957245,
+                "pre_negative_or_zero": 0.49024030566215515,
+                "pre_below_first_spike": 0.9847060441970825,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49024030566215515,
+                "post_zero": 0.9847060441970825,
+                "post_one": 0.0,
+                "post_rms": 0.030917206779122353,
+                "post_grad_rms": 1.2796430155503913e-06,
+                "pre_grad_rms": 2.852534635167103e-07
+              },
+              "qkv_grad_l2": 0.0014541411073878407,
+              "fc2_grad_l2": 0.0031060276087373495,
+              "attention_projection_rms": 0.05664423480629921,
+              "residual_stream_rms": 0.9999949932098389
+            }
+          ]
+        },
+        "after_8_updates": {
+          "batch_norm": {
+            "train": true,
+            "batches_before": 64,
+            "fusion": {
+              "input_rms": 0.15252931416034698,
+              "output_rms": 0.9977853298187256
+            },
+            "batches_after": 65
+          },
+          "loss": 0.6810503005981445,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 4.315848350524902,
+                "pre_rms": 0.3018714189529419,
+                "pre_negative_or_zero": 0.17297488451004028,
+                "pre_below_first_spike": 0.9013808965682983,
+                "pre_at_or_above_last_spike": 5.293865797284525e-06,
+                "pre_outside_atan_support": 0.17297518253326416,
+                "post_zero": 0.9013808965682983,
+                "post_one": 5.293865797284525e-06,
+                "post_rms": 0.08139458298683167,
+                "post_grad_rms": 7.794176326569868e-07,
+                "pre_grad_rms": 2.1493725910204375e-07
+              },
+              "mlp": {
+                "pre_min": -1.1629080772399902,
+                "pre_max": 1.2613871097564697,
+                "pre_rms": 0.25231027603149414,
+                "pre_negative_or_zero": 0.4895038306713104,
+                "pre_below_first_spike": 0.9721981883049011,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4895038306713104,
+                "post_zero": 0.9721981883049011,
+                "post_one": 0.0,
+                "post_rms": 0.041684698313474655,
+                "post_grad_rms": 1.1049464774259832e-06,
+                "pre_grad_rms": 2.684774926819955e-07
+              },
+              "qkv_grad_l2": 0.0012538282899186015,
+              "fc2_grad_l2": 0.0023423396050930023,
+              "attention_projection_rms": 0.059558287262916565,
+              "residual_stream_rms": 0.9977853298187256
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.8657524585723877,
+                "pre_rms": 0.3247785270214081,
+                "pre_negative_or_zero": 0.19079869985580444,
+                "pre_below_first_spike": 0.8799681663513184,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.19079869985580444,
+                "post_zero": 0.8799681663513184,
+                "post_one": 0.0,
+                "post_rms": 0.08920098841190338,
+                "post_grad_rms": 6.795057174713293e-07,
+                "pre_grad_rms": 2.1361846336276358e-07
+              },
+              "mlp": {
+                "pre_min": -1.1110074520111084,
+                "pre_max": 1.1780548095703125,
+                "pre_rms": 0.24865612387657166,
+                "pre_negative_or_zero": 0.5040146112442017,
+                "pre_below_first_spike": 0.97833251953125,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5040146112442017,
+                "post_zero": 0.97833251953125,
+                "post_one": 0.0,
+                "post_rms": 0.03679969534277916,
+                "post_grad_rms": 1.1051647561544087e-06,
+                "pre_grad_rms": 2.676365511433687e-07
+              },
+              "qkv_grad_l2": 0.0019849096424877644,
+              "fc2_grad_l2": 0.002187518635764718,
+              "attention_projection_rms": 0.06419805437326431,
+              "residual_stream_rms": 1.0000115633010864
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.6809630393981934,
+                "pre_rms": 0.3107130229473114,
+                "pre_negative_or_zero": 0.18780797719955444,
+                "pre_below_first_spike": 0.8932327032089233,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.18780797719955444,
+                "post_zero": 0.8932327032089233,
+                "post_one": 0.0,
+                "post_rms": 0.0828172042965889,
+                "post_grad_rms": 6.274364636738028e-07,
+                "pre_grad_rms": 2.016206792632147e-07
+              },
+              "mlp": {
+                "pre_min": -1.194680094718933,
+                "pre_max": 1.1622352600097656,
+                "pre_rms": 0.2539859712123871,
+                "pre_negative_or_zero": 0.5044082403182983,
+                "pre_below_first_spike": 0.9759412407875061,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5044082403182983,
+                "post_zero": 0.9759412407875061,
+                "post_one": 0.0,
+                "post_rms": 0.03877720981836319,
+                "post_grad_rms": 1.1099073162768036e-06,
+                "pre_grad_rms": 2.7573403826863796e-07
+              },
+              "qkv_grad_l2": 0.0016187733272090554,
+              "fc2_grad_l2": 0.0022764038294553757,
+              "attention_projection_rms": 0.059956617653369904,
+              "residual_stream_rms": 1.0000052452087402
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.889030694961548,
+                "pre_rms": 0.29338929057121277,
+                "pre_negative_or_zero": 0.19262757897377014,
+                "pre_below_first_spike": 0.9121103286743164,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.19262757897377014,
+                "post_zero": 0.9121103286743164,
+                "post_one": 0.0,
+                "post_rms": 0.07621606439352036,
+                "post_grad_rms": 6.346718350869196e-07,
+                "pre_grad_rms": 2.0566066893934476e-07
+              },
+              "mlp": {
+                "pre_min": -1.080198049545288,
+                "pre_max": 1.2581536769866943,
+                "pre_rms": 0.25887998938560486,
+                "pre_negative_or_zero": 0.4709821343421936,
+                "pre_below_first_spike": 0.966730535030365,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4709821343421936,
+                "post_zero": 0.966730535030365,
+                "post_one": 0.0,
+                "post_rms": 0.045599788427352905,
+                "post_grad_rms": 1.1145327789563453e-06,
+                "pre_grad_rms": 2.8933089879501495e-07
+              },
+              "qkv_grad_l2": 0.001608531572856009,
+              "fc2_grad_l2": 0.0025448903907090425,
+              "attention_projection_rms": 0.054925285279750824,
+              "residual_stream_rms": 1.0000146627426147
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.8345024585723877,
+                "pre_rms": 0.2875577211380005,
+                "pre_negative_or_zero": 0.1795676052570343,
+                "pre_below_first_spike": 0.8984085321426392,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.1795676052570343,
+                "post_zero": 0.8984085321426392,
+                "post_one": 0.0,
+                "post_rms": 0.08139637857675552,
+                "post_grad_rms": 6.655994297943835e-07,
+                "pre_grad_rms": 1.9898554626252007e-07
+              },
+              "mlp": {
+                "pre_min": -1.1468660831451416,
+                "pre_max": 1.1204286813735962,
+                "pre_rms": 0.24703624844551086,
+                "pre_negative_or_zero": 0.5243181586265564,
+                "pre_below_first_spike": 0.9789139032363892,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.5243181586265564,
+                "post_zero": 0.9789139032363892,
+                "post_one": 0.0,
+                "post_rms": 0.03630262613296509,
+                "post_grad_rms": 1.114234351007326e-06,
+                "pre_grad_rms": 2.5120803570644057e-07
+              },
+              "qkv_grad_l2": 0.0015206097159534693,
+              "fc2_grad_l2": 0.0020640722941607237,
+              "attention_projection_rms": 0.058648742735385895,
+              "residual_stream_rms": 1.0000016689300537
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.4461097717285156,
+                "pre_rms": 0.286379337310791,
+                "pre_negative_or_zero": 0.18426856398582458,
+                "pre_below_first_spike": 0.9067497849464417,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.18426856398582458,
+                "post_zero": 0.9067497849464417,
+                "post_one": 0.0,
+                "post_rms": 0.0775638297200203,
+                "post_grad_rms": 6.562456178471621e-07,
+                "pre_grad_rms": 2.1473422862072766e-07
+              },
+              "mlp": {
+                "pre_min": -1.0771222114562988,
+                "pre_max": 1.16338312625885,
+                "pre_rms": 0.25124895572662354,
+                "pre_negative_or_zero": 0.4881059229373932,
+                "pre_below_first_spike": 0.9737754464149475,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4881059229373932,
+                "post_zero": 0.9737754464149475,
+                "post_one": 0.0,
+                "post_rms": 0.04048500210046768,
+                "post_grad_rms": 1.1153995274071349e-06,
+                "pre_grad_rms": 2.6284098453288607e-07
+              },
+              "qkv_grad_l2": 0.0019218645757064223,
+              "fc2_grad_l2": 0.002349275629967451,
+              "attention_projection_rms": 0.055816978216171265,
+              "residual_stream_rms": 1.0000075101852417
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.00972580909729,
+                "pre_rms": 0.2438371330499649,
+                "pre_negative_or_zero": 0.16894656419754028,
+                "pre_below_first_spike": 0.9424852728843689,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.16894656419754028,
+                "post_zero": 0.9424852728843689,
+                "post_one": 0.0,
+                "post_rms": 0.0602973997592926,
+                "post_grad_rms": 6.406260126823327e-07,
+                "pre_grad_rms": 1.9552847163595288e-07
+              },
+              "mlp": {
+                "pre_min": -1.1400293111801147,
+                "pre_max": 1.2219914197921753,
+                "pre_rms": 0.24695032835006714,
+                "pre_negative_or_zero": 0.48524412512779236,
+                "pre_below_first_spike": 0.9769003987312317,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.48524412512779236,
+                "post_zero": 0.9769003987312317,
+                "post_one": 0.0,
+                "post_rms": 0.037996403872966766,
+                "post_grad_rms": 1.1177228316228138e-06,
+                "pre_grad_rms": 2.546195503327908e-07
+              },
+              "qkv_grad_l2": 0.0014007330173626542,
+              "fc2_grad_l2": 0.0021667522378265858,
+              "attention_projection_rms": 0.04982784390449524,
+              "residual_stream_rms": 1.0000107288360596
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 2.6903698444366455,
+                "pre_rms": 0.3153233230113983,
+                "pre_negative_or_zero": 0.17742982506752014,
+                "pre_below_first_spike": 0.9044214487075806,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.17742982506752014,
+                "post_zero": 0.9044214487075806,
+                "post_one": 0.0,
+                "post_rms": 0.08672598004341125,
+                "post_grad_rms": 6.15223314071045e-07,
+                "pre_grad_rms": 1.8962347780870914e-07
+              },
+              "mlp": {
+                "pre_min": -1.1597065925598145,
+                "pre_max": 1.1273117065429688,
+                "pre_rms": 0.23215912282466888,
+                "pre_negative_or_zero": 0.49459683895111084,
+                "pre_below_first_spike": 0.9837656021118164,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.49459683895111084,
+                "post_zero": 0.9837656021118164,
+                "post_one": 0.0,
+                "post_rms": 0.03185358643531799,
+                "post_grad_rms": 1.1190326176802046e-06,
+                "pre_grad_rms": 2.5047896201613185e-07
+              },
+              "qkv_grad_l2": 0.0013165201526135206,
+              "fc2_grad_l2": 0.0022053776774555445,
+              "attention_projection_rms": 0.060760729014873505,
+              "residual_stream_rms": 1.0000052452087402
+            }
+          ]
+        },
+        "archived_eval": {
+          "batch_norm": {
+            "train": false,
+            "batches_before": 1024,
+            "fusion": {
+              "input_rms": 0.15068140625953674,
+              "output_rms": 0.9924978613853455
+            },
+            "batches_after": 1024
+          },
+          "loss": 0.5739673972129822,
+          "layers": [
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 10.668526649475098,
+                "pre_rms": 0.749518096446991,
+                "pre_negative_or_zero": 0.19055455923080444,
+                "pre_below_first_spike": 0.7521741986274719,
+                "pre_at_or_above_last_spike": 0.0052378131076693535,
+                "pre_outside_atan_support": 0.1934792697429657,
+                "post_zero": 0.7521741986274719,
+                "post_one": 0.0052378131076693535,
+                "post_rms": 0.18797951936721802,
+                "post_grad_rms": 2.767846581264166e-06,
+                "pre_grad_rms": 1.0003067245634156e-06
+              },
+              "mlp": {
+                "pre_min": -1.2750446796417236,
+                "pre_max": 1.5091183185577393,
+                "pre_rms": 0.33859920501708984,
+                "pre_negative_or_zero": 0.4237826466560364,
+                "pre_below_first_spike": 0.9025056958198547,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4237826466560364,
+                "post_zero": 0.9025053977966309,
+                "post_one": 0.0,
+                "post_rms": 0.07806070148944855,
+                "post_grad_rms": 3.2460407055623364e-06,
+                "pre_grad_rms": 9.860548288997961e-07
+              },
+              "qkv_grad_l2": 0.053379304707050323,
+              "fc2_grad_l2": 0.018080133944749832,
+              "attention_projection_rms": 0.1270919293165207,
+              "residual_stream_rms": 0.9924978613853455
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 9.213170051574707,
+                "pre_rms": 0.6667789816856384,
+                "pre_negative_or_zero": 0.18843390047550201,
+                "pre_below_first_spike": 0.7447273135185242,
+                "pre_at_or_above_last_spike": 0.0031037621665745974,
+                "pre_outside_atan_support": 0.19019614160060883,
+                "post_zero": 0.7447273135185242,
+                "post_one": 0.0031037621665745974,
+                "post_rms": 0.17172342538833618,
+                "post_grad_rms": 3.0851874726067763e-06,
+                "pre_grad_rms": 1.1012015193045954e-06
+              },
+              "mlp": {
+                "pre_min": -1.2721421718597412,
+                "pre_max": 1.5558079481124878,
+                "pre_rms": 0.33560794591903687,
+                "pre_negative_or_zero": 0.4248274266719818,
+                "pre_below_first_spike": 0.8974817991256714,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4248274266719818,
+                "post_zero": 0.8974817991256714,
+                "post_one": 0.0,
+                "post_rms": 0.08004651963710785,
+                "post_grad_rms": 3.0498927117150743e-06,
+                "pre_grad_rms": 9.329662589152576e-07
+              },
+              "qkv_grad_l2": 0.041686564683914185,
+              "fc2_grad_l2": 0.016121642664074898,
+              "attention_projection_rms": 0.11526574194431305,
+              "residual_stream_rms": 1.0000908374786377
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 9.059471130371094,
+                "pre_rms": 0.8380522131919861,
+                "pre_negative_or_zero": 0.18823647499084473,
+                "pre_below_first_spike": 0.7108839154243469,
+                "pre_at_or_above_last_spike": 0.008663566783070564,
+                "pre_outside_atan_support": 0.1932905614376068,
+                "post_zero": 0.7108839154243469,
+                "post_one": 0.008663566783070564,
+                "post_rms": 0.21072392165660858,
+                "post_grad_rms": 2.867717967092176e-06,
+                "pre_grad_rms": 1.0857692132049124e-06
+              },
+              "mlp": {
+                "pre_min": -1.3135871887207031,
+                "pre_max": 1.6404154300689697,
+                "pre_rms": 0.3603895902633667,
+                "pre_negative_or_zero": 0.42516621947288513,
+                "pre_below_first_spike": 0.876274585723877,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.42516621947288513,
+                "post_zero": 0.876274585723877,
+                "post_one": 0.0,
+                "post_rms": 0.08793789148330688,
+                "post_grad_rms": 2.8718402518279618e-06,
+                "pre_grad_rms": 9.732972330311895e-07
+              },
+              "qkv_grad_l2": 0.03910412639379501,
+              "fc2_grad_l2": 0.01557711698114872,
+              "attention_projection_rms": 0.13930942118167877,
+              "residual_stream_rms": 0.9999913573265076
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 9.355708122253418,
+                "pre_rms": 0.9014498591423035,
+                "pre_negative_or_zero": 0.19030886888504028,
+                "pre_below_first_spike": 0.6543314456939697,
+                "pre_at_or_above_last_spike": 0.008488246239721775,
+                "pre_outside_atan_support": 0.19467660784721375,
+                "post_zero": 0.6543314456939697,
+                "post_one": 0.008488246239721775,
+                "post_rms": 0.22483563423156738,
+                "post_grad_rms": 2.7539533675735584e-06,
+                "pre_grad_rms": 1.0023346703746938e-06
+              },
+              "mlp": {
+                "pre_min": -1.4205796718597412,
+                "pre_max": 1.5967943668365479,
+                "pre_rms": 0.3621378242969513,
+                "pre_negative_or_zero": 0.4064492881298065,
+                "pre_below_first_spike": 0.8687949776649475,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4064492881298065,
+                "post_zero": 0.8687949776649475,
+                "post_one": 0.0,
+                "post_rms": 0.09055784344673157,
+                "post_grad_rms": 2.6330492346460233e-06,
+                "pre_grad_rms": 8.381121006095782e-07
+              },
+              "qkv_grad_l2": 0.035404857248067856,
+              "fc2_grad_l2": 0.01220463402569294,
+              "attention_projection_rms": 0.14267218112945557,
+              "residual_stream_rms": 1.0000282526016235
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 10.605070114135742,
+                "pre_rms": 0.9099093675613403,
+                "pre_negative_or_zero": 0.17950439453125,
+                "pre_below_first_spike": 0.6943079233169556,
+                "pre_at_or_above_last_spike": 0.012516255490481853,
+                "pre_outside_atan_support": 0.1855599582195282,
+                "post_zero": 0.6943079233169556,
+                "post_one": 0.012516255490481853,
+                "post_rms": 0.2254953682422638,
+                "post_grad_rms": 2.8584531719388906e-06,
+                "pre_grad_rms": 1.073638372872665e-06
+              },
+              "mlp": {
+                "pre_min": -1.2946054935455322,
+                "pre_max": 1.8779160976409912,
+                "pre_rms": 0.4172147512435913,
+                "pre_negative_or_zero": 0.4333770275115967,
+                "pre_below_first_spike": 0.8265383839607239,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4333770275115967,
+                "post_zero": 0.8265383839607239,
+                "post_one": 0.0,
+                "post_rms": 0.10424762219190598,
+                "post_grad_rms": 2.3524007701780647e-06,
+                "pre_grad_rms": 7.96198776242818e-07
+              },
+              "qkv_grad_l2": 0.03056454285979271,
+              "fc2_grad_l2": 0.0121855977922678,
+              "attention_projection_rms": 0.15883828699588776,
+              "residual_stream_rms": 0.9999490976333618
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 12.058195114135742,
+                "pre_rms": 0.9286200404167175,
+                "pre_negative_or_zero": 0.18916818499565125,
+                "pre_below_first_spike": 0.6985981464385986,
+                "pre_at_or_above_last_spike": 0.011892513372004032,
+                "pre_outside_atan_support": 0.19692930579185486,
+                "post_zero": 0.6985981464385986,
+                "post_one": 0.011892513372004032,
+                "post_rms": 0.22326014935970306,
+                "post_grad_rms": 2.4322696390299825e-06,
+                "pre_grad_rms": 8.619268214715703e-07
+              },
+              "mlp": {
+                "pre_min": -1.307669758796692,
+                "pre_max": 2.0020182132720947,
+                "pre_rms": 0.4204961955547333,
+                "pre_negative_or_zero": 0.4162672460079193,
+                "pre_below_first_spike": 0.8081375360488892,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.4162672460079193,
+                "post_zero": 0.8081375360488892,
+                "post_one": 0.0,
+                "post_rms": 0.10975106060504913,
+                "post_grad_rms": 2.1134112557774642e-06,
+                "pre_grad_rms": 7.282529281837924e-07
+              },
+              "qkv_grad_l2": 0.022701416164636612,
+              "fc2_grad_l2": 0.01083582267165184,
+              "attention_projection_rms": 0.16282419860363007,
+              "residual_stream_rms": 0.9999281167984009
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 11.07605266571045,
+                "pre_rms": 1.1333364248275757,
+                "pre_negative_or_zero": 0.19401083886623383,
+                "pre_below_first_spike": 0.6423072218894958,
+                "pre_at_or_above_last_spike": 0.022614460438489914,
+                "pre_outside_atan_support": 0.2090388685464859,
+                "post_zero": 0.6423072218894958,
+                "post_one": 0.022614460438489914,
+                "post_rms": 0.268354207277298,
+                "post_grad_rms": 2.4123467028402956e-06,
+                "pre_grad_rms": 9.540895007376093e-07
+              },
+              "mlp": {
+                "pre_min": -1.5900297164916992,
+                "pre_max": 2.390533924102783,
+                "pre_rms": 0.556144654750824,
+                "pre_negative_or_zero": 0.42406603693962097,
+                "pre_below_first_spike": 0.7392170429229736,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.42406603693962097,
+                "post_zero": 0.739216685295105,
+                "post_one": 0.0,
+                "post_rms": 0.13609565794467926,
+                "post_grad_rms": 1.7138992234322359e-06,
+                "pre_grad_rms": 6.182448260005913e-07
+              },
+              "qkv_grad_l2": 0.035807181149721146,
+              "fc2_grad_l2": 0.008690199814736843,
+              "attention_projection_rms": 0.19666427373886108,
+              "residual_stream_rms": 0.9999277591705322
+            },
+            {
+              "attention": {
+                "pre_min": 0.0,
+                "pre_max": 14.33577823638916,
+                "pre_rms": 1.5608060359954834,
+                "pre_negative_or_zero": 0.23016202449798584,
+                "pre_below_first_spike": 0.6761362552642822,
+                "pre_at_or_above_last_spike": 0.053151968866586685,
+                "pre_outside_atan_support": 0.27249643206596375,
+                "post_zero": 0.6761362552642822,
+                "post_one": 0.053151968866586685,
+                "post_rms": 0.32112783193588257,
+                "post_grad_rms": 2.009791842283448e-06,
+                "pre_grad_rms": 7.398513162115705e-07
+              },
+              "mlp": {
+                "pre_min": -1.6643486022949219,
+                "pre_max": 2.9693121910095215,
+                "pre_rms": 0.7819392681121826,
+                "pre_negative_or_zero": 0.40760552883148193,
+                "pre_below_first_spike": 0.6418843269348145,
+                "pre_at_or_above_last_spike": 0.0,
+                "pre_outside_atan_support": 0.40760552883148193,
+                "post_zero": 0.6418843269348145,
+                "post_one": 0.0,
+                "post_rms": 0.19182391464710236,
+                "post_grad_rms": 1.3107649010635214e-06,
+                "pre_grad_rms": 4.6165311573531653e-07
+              },
+              "qkv_grad_l2": 0.03024662286043167,
+              "fc2_grad_l2": 0.0062757860869169235,
+              "attention_projection_rms": 0.28173205256462097,
+              "residual_stream_rms": 0.9999968409538269
+            }
+          ]
+        }
+      }
+    }
+  },
+  "trace_sha256": "f2ebbb9f7dede47fa2254f60cd3a1e45ca35dfb8f9da8a9b22d12b999f961862"
+}

@@ -1,0 +1,230 @@
+{
+  "record_date": "2026-12-10",
+  "branch": "r016/snn-temporal-diagnostics",
+  "local_source_commit_before_record": "3b070afb697af12c691159ae3fbf52fc56a272a5",
+  "cloud_run_root": "/root/autodl-tmp/cvpr27/runs/r016_temporal_20261210",
+  "run_directory": "independent_long_seeds29_43_v1",
+  "dataset": "N3",
+  "manifest_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+  "feature_cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+  "splits": {
+    "train_samples": 19560,
+    "calibration_real_ancestors": 1000,
+    "development_test_ancestors": 17484,
+    "development_test_real": 9000,
+    "development_test_fake": 8484,
+    "fake_generators": 10,
+    "calibration_disjoint_from_train_and_development_test": true,
+    "real_source_family": "MSR-VTT"
+  },
+  "training": {
+    "seeds": [17, 29, 43],
+    "arms": ["continuous", "atan", "scaled"],
+    "updates_per_arm": 3060,
+    "epochs_configured": 10,
+    "batch_size": 8,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "readout": "ema",
+    "scale_parameter": 2.0,
+    "hidden_block_output_scale": 1.0,
+    "hidden_block_qkv_scale": 1.0,
+    "hidden_block_offset": 0.0,
+    "training_seconds": {
+      "17": {"continuous": 1427.3896406255662, "atan": 3031.547536626458, "scaled": 3027.02572491765},
+      "29": {"continuous": 1429.3848375789821, "atan": 3031.496007088572, "scaled": 3036.5240772143006},
+      "43": {"continuous": 1428.0928096547723, "atan": 3035.056924995035, "scaled": 3039.384651735425}
+    },
+    "statistics_reference": "A single deterministic 3060-update statistics-head prediction artifact from the seed17 N3 reference was reused as the same-input comparator for each temporal seed; it is not three independent statistics-head fits.",
+    "launcher_sha256": "b42042f66bd4ba6f4218a3caca83a5f4f933fa82470f4f2ae53ccfafb293d904",
+    "source_hash_receipt": "independent_long_seed17_v1/source.sha256"
+  },
+  "macro_auc": {
+    "by_seed": {
+      "17": {"continuous": 0.7583860888560496, "atan": 0.8016890829640417, "scaled": 0.8177291298814693, "statistics": 0.7635243550479867},
+      "29": {"continuous": 0.7978529389964877, "atan": 0.8317846411390322, "scaled": 0.8475312911950736, "statistics": 0.7635243550479867},
+      "43": {"continuous": 0.765527875285846, "atan": 0.7878730796978827, "scaled": 0.8269595695189846, "statistics": 0.7635243550479867}
+    },
+    "mean_by_arm": {
+      "continuous": 0.7739223010461278,
+      "atan": 0.8071156012669856,
+      "scaled": 0.830739996865176,
+      "statistics": 0.7635243550479867
+    },
+    "scaled_minus_atan": {
+      "by_seed": [0.016040046917427553, 0.015746650056041478, 0.039086489821101966],
+      "mean": 0.023624395598190333,
+      "ancestor_paired_95_interval": [0.019836893146087567, 0.027100573204671023]
+    },
+    "scaled_minus_statistics": {
+      "mean": 0.0672156418171892,
+      "ancestor_paired_95_interval": [0.05863668581674368, 0.07457384267990864]
+    },
+    "evaluation_ancestor_bootstrap": {"draws": 1000, "seed": 40617, "scope": "evaluation ancestor uncertainty conditional on the listed training seeds"},
+    "held_out_macro_gate": 0.85,
+    "gate_passed": false
+  },
+  "worst_generator_auc": {
+    "by_seed": {
+      "17": {"continuous": 0.6081805555555555, "atan": 0.6908492063492063, "scaled": 0.712688492063492, "statistics": 0.7213947619047619},
+      "29": {"continuous": 0.7144980158730159, "atan": 0.7592678571428572, "scaled": 0.7877711904761905, "statistics": 0.7213947619047619},
+      "43": {"continuous": 0.6434940476190476, "atan": 0.6883690476190476, "scaled": 0.7488788888888889, "statistics": 0.7213947619047619}
+    },
+    "scaled_minus_atan": {"mean": 0.036950820105820105, "ancestor_paired_95_interval": [0.015360982777654558, 0.05870372140710174]},
+    "scaled_minus_statistics": {"mean": 0.028384761904761874, "ancestor_paired_95_interval": [-0.024733947166175028, 0.04524015790191575]}
+  },
+  "fixed_calibration_operating_points": {
+    "arm_order": ["continuous", "atan", "scaled", "statistics"],
+    "frozen_thresholds_by_seed": {
+      "target_1pct": {
+        "17": [1.450118899345398, 1.1755337715148926, 0.9059439301490784, 3.5239930152893066],
+        "29": [1.549862265586853, 1.1882134675979614, 0.9081746935844421, 3.5239930152893066],
+        "43": [1.3445420265197754, 1.06851065158844, 1.1734707355499268, 3.5239930152893066]
+      },
+      "target_5pct": {
+        "17": [0.18724632263183594, -0.13500186800956726, -0.4355732798576355, 1.7405122518539429],
+        "29": [0.00004686042666435242, -0.08714883029460907, -0.2893441617488861, 1.7405122518539429],
+        "43": [0.03323257714509964, 0.038254573941230774, -0.21618235111236572, 1.7405122518539429]
+      }
+    },
+    "target_1pct": {
+      "scaled_fpr_by_seed": [0.008777777777777778, 0.01411111111111111, 0.009777777777777778],
+      "scaled_recall_by_seed": [0.29431871758604433, 0.3643328618576143, 0.295025931164545],
+      "atan_fpr_by_seed": [0.009666666666666667, 0.009222222222222222, 0.010444444444444444],
+      "atan_recall_by_seed": [0.2446958981612447, 0.28453559641678455, 0.2995049504950495],
+      "scaled_minus_atan_fpr_mean": 0.0011111111111111113,
+      "scaled_minus_atan_fpr_ancestor_paired_95_interval": [-0.00014817245315540165, 0.0023411491724212095],
+      "scaled_minus_atan_recall_mean": 0.04164702184504163,
+      "scaled_minus_atan_recall_ancestor_paired_95_interval": [0.036566135312230415, 0.046957497291630144],
+      "scaled_minus_statistics_recall_mean": 0.3115275813295615,
+      "scaled_minus_statistics_recall_ancestor_paired_95_interval": [0.3031754855094899, 0.31933610061149176]
+    },
+    "target_5pct": {
+      "scaled_fpr_by_seed": [0.052222222222222225, 0.059555555555555556, 0.05566666666666667],
+      "scaled_recall_by_seed": [0.5024752475247525, 0.5392503536067893, 0.48526638378123527],
+      "atan_fpr_by_seed": [0.05011111111111111, 0.04811111111111111, 0.05555555555555555],
+      "atan_recall_by_seed": [0.46404997642621404, 0.5031824611032532, 0.4657001414427157],
+      "scaled_minus_atan_recall_mean": 0.03135313531353138,
+      "scaled_minus_atan_recall_ancestor_paired_95_interval": [0.02626029147040139, 0.03657362779267809],
+      "scaled_minus_atan_fpr_mean": 0.0045185185185185215,
+      "scaled_minus_atan_fpr_ancestor_paired_95_interval": [0.001559909760894221, 0.007013325473412023]
+    },
+    "calibration_bootstrap": {"draws": 1000, "seed": 68917, "threshold_source": "N3 1000-ancestor MSR-VTT calibration split"}
+  },
+  "temporal_semantic_fusion": {
+    "semantic_head": "frozen X-CLIP features with independent lightweight head, 3060-update reference per seed",
+    "equal_weight_logits_standardized_on_each_seed_calibration_split": true,
+    "by_seed": {
+      "17": {"temporal_macro_auc": 0.8177291298814693, "semantic_macro_auc": 0.8044584287394061, "fusion_macro_auc": 0.8770748879279623, "fusion_1pct_fpr": 0.009444444444444445, "fusion_1pct_recall": 0.39792550683639794, "fusion_5pct_fpr": 0.052333333333333336, "fusion_5pct_recall": 0.5931164545025931},
+      "29": {"temporal_macro_auc": 0.8475312911950736, "semantic_macro_auc": 0.8047399791450897, "fusion_macro_auc": 0.8976736529316541, "fusion_1pct_fpr": 0.00788888888888889, "fusion_1pct_recall": 0.3925035360678925, "fusion_5pct_fpr": 0.07044444444444445, "fusion_5pct_recall": 0.6657237152286657},
+      "43": {"temporal_macro_auc": 0.8269595695189846, "semantic_macro_auc": 0.8062956780327685, "fusion_macro_auc": 0.8836648439945645, "fusion_1pct_fpr": 0.007222222222222222, "fusion_1pct_recall": 0.36056105610561057, "fusion_5pct_fpr": 0.07022222222222223, "fusion_5pct_recall": 0.6321310702498821}
+    },
+    "fusion_minus_semantic_1pct_recall_by_seed": [0.2534181989627534, 0.2517680339462518, 0.22006129184347006],
+    "fusion_minus_semantic_1pct_recall_ancestor_paired_95_intervals": {
+      "17": [0.2432681181342575, 0.2637867459560627],
+      "29": [0.24145473377170013, 0.2621438016708621],
+      "43": [0.21016447675100117, 0.2299511686343858]
+    },
+    "caveat": "development evaluation only; two of three 5% fusion operating points exceed the 5% target false-positive rate"
+  },
+  "native_density_factorial": {
+    "cache_verified": true,
+    "n2_manifest_sha256": "68b61b6f564656756ce1fb189b3635249938255367ff58711a36d55a34a572cc",
+    "receipt_sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+    "qualified_paired_clips": 455,
+    "split_ancestors": {"train": 105, "calibration": 35, "development_test": 35},
+    "dense_minus_sparse_matched_retraining": {
+      "integration": {"estimate": 0.013265306122449028, "ancestor_paired_95_interval": [-0.013814625850340153, 0.039595238095238176]},
+      "discretization": {"estimate": 0.006462585034013535, "ancestor_paired_95_interval": [-0.0008877551020409739, 0.014831632653061363]},
+      "interaction": {"estimate": 0.014829931972788701, "ancestor_paired_95_interval": [0.0017687074829933979, 0.028166666666666885]}
+    },
+    "minimum_meaningful_effect": 0.01,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 6817,
+    "inference_scope": "35 evaluation ancestors conditional on training seeds 17,29,43",
+    "qualification": "mechanism development diagnostic; source timing and prior development exposure constrain generalization"
+  },
+  "residual_transform_bypass_diagnostic": {
+    "training_seeds": [17, 29, 43],
+    "updates": 306,
+    "continuous_bypass_minus_original_macro_auc": {"mean": -0.05663181781341017, "ancestor_paired_95_interval": [-0.06150702137039705, -0.05174623983175492]},
+    "discrete_bypass_minus_original_macro_auc": {"mean": 0.0227601790237274, "ancestor_paired_95_interval": [0.016706244127896962, 0.0284901551546746]},
+    "discrete_by_seed_effects": [-0.05535658281719069, 0.026652859494389003, 0.09698426039398389],
+    "scope": "N3 development ancestors conditional on the three training seeds",
+    "receipt": "n3_transform_replication_20261210.json"
+  },
+  "seed17_long_checkpoint_activity_probe": {
+    "training_diagnostic_clips": 8,
+    "probe_scope": "evaluation-mode forward/backward on original N3 training clips, not training-time gradient trajectories",
+    "attention_nonzero_fraction": {"atan": 0.097908, "scaled": 0.233374},
+    "attention_saturated_fraction": {"atan": 0.003567, "scaled": 0.010696},
+    "mlp_output_nonzero_fraction": {"atan": 0.241454, "scaled": 0.193182},
+    "mlp_output_saturated_fraction": {"atan": 0.0, "scaled": 0.01146},
+    "probe_sha256": "7e319ae17b49dca0efd4b6be117350fa2643de71df0763811b6472b840e786b8"
+  },
+  "archived_n3_four_arm_factorial": {
+    "training_seeds": [17, 29, 43, 59, 71],
+    "evaluation_ancestors": 17484,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 40617,
+    "minimum_meaningful_effect": 0.01,
+    "integration": {"estimate": 0.005324996977400543, "ancestor_paired_95_interval": [0.004902806053657271, 0.005764235043717941]},
+    "discretization": {"estimate": 0.003193791685842906, "ancestor_paired_95_interval": [0.0025665853996796077, 0.0037871633223735485]},
+    "interaction": {"estimate": 0.004407980554620883, "ancestor_paired_95_interval": [0.003917955024730838, 0.004958609784428486]},
+    "interpretation": "all three effects fall below the predeclared 0.01 point minimum meaningful effect under the archived N3 input protocol; uncertainty is conditional on the listed training seeds",
+    "source_receipt": "archived_n3_factorial_20261210.json"
+  },
+  "source_identity": {
+    "n3_manifest_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "openvid_candidate_count": 1008,
+    "cross_pool_fingerprint_hits": 0,
+    "unresolved_n3_decode_failures": 6,
+    "within_candidate_similar_pair_count": 2,
+    "held_candidate_clips": 4,
+    "upstream_ancestor_independence_verified": false,
+    "separate_kinetics_validation_manifest_found": false
+  },
+  "gate_decision": {
+    "snn_temporal_backbone_passed": false,
+    "reason": "scaled three-seed mean macro AUROC approximately 0.8307 below 0.85; scaled-vs-statistics worst-source ancestor-paired interval crosses zero",
+    "controlled_propagation_started": false,
+    "compressed_probe_gate_started": false
+  },
+  "artifact_sha256": {
+    "paired_metrics": "ac02211f54c2889906b80a4d4c134c5b5462f6be4f10310bafa5557adb667a02",
+    "working_points": "70bc8572df79880486a1c906a8ae9178accdb2145d22f342ec146e4c6b1d235f",
+    "seed17_checkpoint_probe": "7e319ae17b49dca0efd4b6be117350fa2643de71df0763811b6472b840e786b8",
+    "seed17_budget_recheck": "ae58cdf40dff70f9027ba33903ae90a0245b62da43ee721ea4c996eba61422c4",
+    "fusion_reports": {
+      "17": "e947bd0bfc847436e41efcd622160d6feab88cfc86bd609f6c8f1aededd60f14",
+      "29": "3c6a14eeba948405d633e418c9634d86e5c9dffbf958b731a4045abffe42ba8d",
+      "43": "47daece533981685d1c9eb5558c65e7c246c2ab20df8508ae00ad6fbb24fa96c"
+    },
+    "prediction_jsonl": {
+      "17/continuous": "8f06be45ad5d558be1caad2cc46e9132a096ff75c77a36154ea5ee5a5b9dac0b",
+      "17/atan": "90159ffe3a5a9df3d0c0610bd285f71e2bad6a91f4ba7f9b602c1540d4ee9e1c",
+      "17/scaled": "b4fb687f02118ad722007186e3b73acb22bdeb8da1cabaef085a4d35c2be595a",
+      "17/statistics_reference": "ec233f3404d3d0d3fb6c01d68745cf8e2a883dd55ac686c6eb7b831d7c0a1688",
+      "29/continuous": "04ed13e8c6fba64349de96eeb445c4bda378edb933837557e76271fcd1e6fa1d",
+      "29/atan": "72c16a804a90636496d67a960b406bb0f95b282237bf209f932805a9e6df443c",
+      "29/scaled": "8c1fe229b2def25d2c17153dd6785a2c331d72c4642f0a3d404ed6013f24e58e",
+      "29/statistics_reference": "ec233f3404d3d0d3fb6c01d68745cf8e2a883dd55ac686c6eb7b831d7c0a1688",
+      "43/continuous": "c39efa4b48aea983726e0fe18ca3d1742a823acf9a05deb567b69f86c240d9a5",
+      "43/atan": "525e94bf7234f4b29d2b3cfc480a63fc06dcd1321bd0c73b1a44d8066687b742",
+      "43/scaled": "7be68ed3acd6ff880106dd426a69c0a895c016a567a25912972abf78c2b46812",
+      "43/statistics_reference": "ec233f3404d3d0d3fb6c01d68745cf8e2a883dd55ac686c6eb7b831d7c0a1688"
+    },
+    "semantic_prediction_jsonl": {
+      "17": "07057388ccd05cbea280e4eb788617d52f385db5a7898bc87ac02c8ae0eda5f0",
+      "29": "7a3b9bec133c73e81d1342897078fd5e8c8dc4d686b64f21f2b376a3228e6281",
+      "43": "f9aa9bafb947cb3383ea91206431d902087ebd0668e6ebe1a2f4ebada3104fff"
+    }
+  },
+  "remote_artifacts": {
+    "training_and_predictions": "runs/r016_temporal_20261210/independent_long_seed17_v1/ and runs/r016_temporal_20261210/independent_long_seeds29_43_v1/",
+    "working_points": "runs/r016_temporal_20261210/independent_long_seeds29_43_v1/working_points.json",
+    "paired_metrics": "runs/r016_temporal_20261210/independent_long_seeds29_43_v1/paired.json",
+    "checkpoint_probe": "runs/r016_temporal_20261210/independent_long_seed17_v1/checkpoint_probe_recheck.json",
+    "equal_fusion": "runs/r016_temporal_20261210/fusion_long_seed17_29_43_v1/"
+  }
+}

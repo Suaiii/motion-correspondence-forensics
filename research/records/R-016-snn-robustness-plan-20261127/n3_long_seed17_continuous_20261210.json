@@ -1,0 +1,95 @@
+{
+  "3060": {
+    "training_receipt": {
+      "arm": "continuous",
+      "seed": 17,
+      "updates": 3060,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 1.450118899345398,
+        "0.05": 0.18724632263183594
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 1427.3896406255662
+    },
+    "predictions_sha256": "8f06be45ad5d558be1caad2cc46e9132a096ff75c77a36154ea5ee5a5b9dac0b",
+    "generator_macro_auc": 0.7583860888560496,
+    "worst_generator_auc": 0.6081805555555555,
+    "operating_points": {
+      "1%": {
+        "fp": 82,
+        "tp": 2244,
+        "fpr": 0.009111111111111111,
+        "recall": 0.26449787835926447,
+        "fpr_by_real_source": {
+          "msrvtt": 0.009111111111111111
+        }
+      },
+      "5%": {
+        "fp": 390,
+        "tp": 3574,
+        "fpr": 0.043333333333333335,
+        "recall": 0.42126355492692125,
+        "fpr_by_real_source": {
+          "msrvtt": 0.043333333333333335
+        }
+      }
+    }
+  },
+  "306": {
+    "training_receipt": {
+      "arm": "continuous",
+      "seed": 17,
+      "updates": 306,
+      "epochs_configured": 10,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scaled_arm_scale": 2.0,
+      "cache_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+      "thresholds": {
+        "0.01": 0.9026613831520081,
+        "0.05": 0.4486974775791168
+      },
+      "train_n": 19560,
+      "cal_n": 1000,
+      "scored_n": 18484,
+      "training_seconds": 144.79914374649525
+    },
+    "predictions_sha256": "98f059cfc0ae0814a8ee5dff490a1db1009678e23ee169516a4ff9574750a78a",
+    "generator_macro_auc": 0.6394750154006201,
+    "worst_generator_auc": 0.47850892857142857,
+    "operating_points": {
+      "1%": {
+        "fp": 118,
+        "tp": 1499,
+        "fpr": 0.013111111111111112,
+        "recall": 0.1766855256954267,
+        "fpr_by_real_source": {
+          "msrvtt": 0.013111111111111112
+        }
+      },
+      "5%": {
+        "fp": 458,
+        "tp": 2739,
+        "fpr": 0.050888888888888886,
+        "recall": 0.32284299858557286,
+        "fpr_by_real_source": {
+          "msrvtt": 0.050888888888888886
+        }
+      }
+    }
+  }
+}

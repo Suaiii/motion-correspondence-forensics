@@ -1,0 +1,35 @@
+{
+  "examined": 455,
+  "by_split_source": {
+    "train/AIGVDBench_real": {
+      "eligible": 105
+    },
+    "train/HunyuanVideo": {
+      "eligible": 105
+    },
+    "train/Wan2.1_same_vae": {
+      "eligible": 105
+    },
+    "calibration/AIGVDBench_real": {
+      "eligible": 35
+    },
+    "development_test/AIGVDBench_real": {
+      "eligible": 35
+    },
+    "development_test/HunyuanVideo": {
+      "eligible": 35
+    },
+    "development_test/Wan2.1_same_vae": {
+      "eligible": 35
+    }
+  },
+  "complete_ancestors": {
+    "train": 105,
+    "calibration": 35,
+    "development_test": 35
+  },
+  "incomplete_ancestors": {},
+  "n2_manifest_sha256": "68b61b6f564656756ce1fb189b3635249938255367ff58711a36d55a34a572cc",
+  "receipt_sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+  "per_clip_evidence_sha256": "c3d191f715c1f66139b37757becaa078d6b0d7b6f9822ae63c810fbfbd133f5c"
+}

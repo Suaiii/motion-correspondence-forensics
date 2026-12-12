@@ -1,0 +1,51 @@
+{
+  "record_date": "2026-12-10",
+  "candidate_pool": "OpenVidHD real clips delivered through AIGVDBench Real.zip",
+  "official_openvidhd_manifest": {
+    "dataset": "nkp37/OpenVid-1M/OpenVidHD",
+    "revision": "8706292684c4fc7b8350a38ca94d23986131645d",
+    "url": "https://huggingface.co/datasets/nkp37/OpenVid-1M/resolve/8706292684c4fc7b8350a38ca94d23986131645d/OpenVidHD/OpenVidHD.json",
+    "size_bytes": 15284572,
+    "sha256": "2292ffafc71ae6937998cd03e8d8bfab5dba1132afdf52515972bb466cd49db6",
+    "member_count": 433523
+  },
+  "candidate_identity": {
+    "clip_links_checked": 1008,
+    "exact_official_openvidhd_member_matches": 1008,
+    "source_id_matches_11_character_filename_prefix": 1008,
+    "distinct_source_ids": 1008,
+    "duplicate_candidate_source_groups": 0,
+    "official_aigvdbench_split_source_id_membership": {
+      "train": 0,
+      "val": 0,
+      "test": 1008
+    },
+    "overlap_with_n3_ancestor_ids": 0,
+    "overlap_with_n3_exact_file_sha256": 0,
+    "overlap_with_aigvdbench_development_receipt_real_ids": 0,
+    "overlap_with_aigvdbench_development_receipt_real_sha256": 0,
+    "aigvdbench_development_receipt_real_ancestor_count": 596
+  },
+  "near_duplicate_holdback": {
+    "flagged_pairs": 2,
+    "clips_held": 4,
+    "remaining_unique_candidate_ancestors": 1004,
+    "review": "Both flagged pairs were highly similar on 19-frame review and remain excluded."
+  },
+  "input_sha256": {
+    "candidate_release_clip_links": "24d574855766c9293b3e6a1d98186e56f99867f9bc0ef4873faf4a69aaeaf77d",
+    "n3_development_manifest": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767",
+    "aigvdbench_development_receipt": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+    "aigvdbench_split_train": "46fcf59f24b742af7c6c3e9d4907b9c9dba451c6c8ca1dcd7016949202d07012",
+    "aigvdbench_split_val": "2f9cba82d02f97c1c26a2f59694c24151683c29eae12f2e6c739574005e5f84f",
+    "aigvdbench_split_test": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7"
+  },
+  "identity_basis": "The pinned OpenVidHD metadata lists every candidate by exact filename. The 11-character ID prefix agrees with the filename ID and AIGVDBench official split/receipt source_video_id fields.",
+  "identity_limit": "The OpenVidHD member index does not provide original source URLs or source-media hashes, so this audit confirms dataset member identity and source-ID grouping, but not the full capture-to-archive chain.",
+  "qualification": "1004 distinct source-ID candidates remain after known near-duplicate holdback. They are disjoint by source ID and exact file hash from N3 and the AIGVDBench development receipt. The candidates are eligible for separate calibration scoring with their same-codec/model preprocessing. No model scores have been computed on this pool yet.",
+  "cloud_artifacts": {
+    "official_manifest": "runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/OpenVidHD.json",
+    "audit_script": "runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/audit_openvidhd_calibration_ancestors.py",
+    "audit_result": "runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/identity_audit.json"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "code_commit": "20059d5",
+  "cloud_path": "runs/r016_cache_fix_20261212_v1/trainer_smoke",
+  "data": "synthetic only",
+  "receipts": {
+    "heads/statistics.json": {
+      "arm": "statistics",
+      "seed": 17,
+      "updates": 1,
+      "epochs_configured": 10,
+      "train_repeats_per_epoch": 1,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "347a50afebbb1c79eacbabf78035d115d9f6f4286b7b96296deec7c7bd2990d9",
+      "thresholds": {
+        "0.01": 0.014496464282274246,
+        "0.05": 0.014496464282274246
+      },
+      "train_n": 12,
+      "cal_n": 4,
+      "scored_n": 12,
+      "training_seconds": 0.14404673501849174,
+      "train_auroc": 0.4166666666666667,
+      "loss_history": [
+        {
+          "update": 1,
+          "loss": 0.6934794187545776,
+          "seconds": 0.14
+        }
+      ],
+      "depth": 8,
+      "train_generator": "HunyuanVideo",
+      "order_seed": 20017,
+      "block_nonzero": null
+    },
+    "heads/semantic.json": {
+      "arm": "semantic",
+      "seed": 17,
+      "updates": 1,
+      "epochs_configured": 10,
+      "train_repeats_per_epoch": 1,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "347a50afebbb1c79eacbabf78035d115d9f6f4286b7b96296deec7c7bd2990d9",
+      "thresholds": {
+        "0.01": 0.09467508643865585,
+        "0.05": 0.09467508643865585
+      },
+      "train_n": 12,
+      "cal_n": 4,
+      "scored_n": 12,
+      "training_seconds": 0.003419220447540283,
+      "train_auroc": 0.5833333333333334,
+      "loss_history": [
+        {
+          "update": 1,
+          "loss": 0.6898310780525208,
+          "seconds": 0.0
+        }
+      ],
+      "depth": 8,
+      "train_generator": "HunyuanVideo",
+      "order_seed": 20017,
+      "block_nonzero": null
+    },
+    "lif/i1d1.json": {
+      "arm": "i1d1",
+      "seed": 17,
+      "updates": 1,
+      "epochs_configured": 10,
+      "train_repeats_per_epoch": 1,
+      "batch_size": 8,
+      "accumulation_steps": 8,
+      "lr": 0.0001,
+      "scale": 2.0,
+      "readout": "ema",
+      "bypass_transform": false,
+      "block_output_scale": 1.0,
+      "block_qkv_scale": 1.0,
+      "block_offset": 0.0,
+      "cache_sha256": "347a50afebbb1c79eacbabf78035d115d9f6f4286b7b96296deec7c7bd2990d9",
+      "thresholds": {
+        "0.01": 0.07438986003398895,
+        "0.05": 0.07438986003398895
+      },
+      "train_n": 12,
+      "cal_n": 4,
+      "scored_n": 12,
+      "training_seconds": 0.4261431284248829,
+      "train_auroc": 0.5,
+      "loss_history": [
+        {
+          "update": 1,
+          "loss": 0.6989036202430725,
+          "seconds": 0.43
+        }
+      ],
+      "depth": 0,
+      "train_generator": null,
+      "order_seed": 20017,
+      "block_nonzero": null
+    }
+  }
+}

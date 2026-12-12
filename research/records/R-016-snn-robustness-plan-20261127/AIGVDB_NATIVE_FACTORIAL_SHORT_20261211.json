@@ -1,0 +1,5951 @@
+{
+  "withdrawal_20261212": {"status": "withdrawn", "reason": "original-media audit demonstrated misaligned cache rows", "evidence": "CACHE_FIX_OLD_ALIGNMENT_20261212.json"},
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "heads": [
+    "i0d0",
+    "i0d1",
+    "i1d0",
+    "i1d1",
+    "statistics",
+    "semantic",
+    "equal_weight_fusion"
+  ],
+  "comparison": "factorial mechanism effects include MAST terminal EMA readout and output-dependent LIF reset",
+  "estimand": "conditional on the three matched training seeds and the 1000 source-ancestor evaluation split",
+  "minimum_meaningful_macro_auc_effect": 0.01,
+  "bootstrap_draws": 2000,
+  "train_test_cells": {
+    "train_dense_test_dense": [
+      {
+        "seed": 17,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.504486,
+          "i0d1": 0.5095624999999999,
+          "i1d0": 0.50735975,
+          "i1d1": 0.5024515,
+          "statistics": 0.49714800000000003,
+          "semantic": 0.493329,
+          "equal_weight_fusion": 0.49597474999999996
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.501746,
+            "Wan2.1": 0.507226
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.507409,
+            "Wan2.1": 0.511716
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.5013225,
+            "Wan2.1": 0.513397
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.492709,
+            "Wan2.1": 0.512194
+          },
+          "statistics": {
+            "HunyuanVideo": 0.4906375,
+            "Wan2.1": 0.5036585
+          },
+          "semantic": {
+            "HunyuanVideo": 0.487275,
+            "Wan2.1": 0.499383
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.486679,
+            "Wan2.1": 0.5052705
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.48307690625,
+            0.5256320062500001
+          ],
+          "i0d1": [
+            0.48674463124999995,
+            0.5306280375
+          ],
+          "i1d0": [
+            0.48555753749999997,
+            0.52802604375
+          ],
+          "i1d1": [
+            0.47961633125,
+            0.52335703125
+          ],
+          "statistics": [
+            0.47682450000000004,
+            0.5185152437499999
+          ],
+          "semantic": [
+            0.47229232499999996,
+            0.5134727125
+          ],
+          "equal_weight_fusion": [
+            0.47417829375,
+            0.5160831875
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.0021186249999999296,
+            "paired_95_interval": [
+              -0.015636409374999976,
+              0.01083662187500003
+            ]
+          },
+          "discretization": {
+            "estimate": 8.412499999999046e-05,
+            "paired_95_interval": [
+              -0.009193171875000005,
+              0.009425799999999993
+            ]
+          },
+          "interaction": {
+            "estimate": -0.009984749999999876,
+            "paired_95_interval": [
+              -0.026745862499999988,
+              0.006901512500000077
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.026315668749999938,
+            0.011299606249999993
+          ],
+          "scaled_minus_statistics": [
+            -0.02175318749999999,
+            0.03112346874999999
+          ],
+          "fusion_minus_semantic": [
+            -0.011081962499999922,
+            0.016641762499999904
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.69107925131917,
+            "semantic": 0.6821269526332617
+          },
+          "population_std": {
+            "i1d1": 0.012476931855531205,
+            "semantic": 0.1115314604213639
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6979430913925171,
+              "i0d1": 0.7099959254264832,
+              "i1d0": 0.698035478591919,
+              "i1d1": 0.7022320628166199,
+              "statistics": 0.8032801747322083,
+              "semantic": 0.9579808115959167,
+              "equal_weight_fusion": 1.5432263848317624
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.009,
+              "i0d1": 0.019,
+              "i1d0": 0.007,
+              "i1d1": 0.009,
+              "statistics": 0.006,
+              "semantic": 0.029,
+              "equal_weight_fusion": 0.024
+            },
+            "evaluation_recall": {
+              "i0d0": 0.007,
+              "i0d1": 0.0115,
+              "i1d0": 0.008,
+              "i1d1": 0.0095,
+              "statistics": 0.013,
+              "semantic": 0.0205,
+              "equal_weight_fusion": 0.016
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.008,
+                "i0d1": 0.014,
+                "i1d0": 0.009,
+                "i1d1": 0.01,
+                "statistics": 0.014,
+                "semantic": 0.019,
+                "equal_weight_fusion": 0.012
+              },
+              "Wan2.1": {
+                "i0d0": 0.006,
+                "i0d1": 0.009,
+                "i1d0": 0.007,
+                "i1d1": 0.009,
+                "statistics": 0.012,
+                "semantic": 0.022,
+                "equal_weight_fusion": 0.02
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.004,
+                  0.016
+                ],
+                "i0d1": [
+                  0.011,
+                  0.028
+                ],
+                "i1d0": [
+                  0.002,
+                  0.013
+                ],
+                "i1d1": [
+                  0.004,
+                  0.015
+                ],
+                "statistics": [
+                  0.002,
+                  0.011
+                ],
+                "semantic": [
+                  0.019,
+                  0.04
+                ],
+                "equal_weight_fusion": [
+                  0.015,
+                  0.034
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0035,
+                  0.0105
+                ],
+                "i0d1": [
+                  0.007,
+                  0.0165
+                ],
+                "i1d0": [
+                  0.0045,
+                  0.012
+                ],
+                "i1d1": [
+                  0.0055,
+                  0.014
+                ],
+                "statistics": [
+                  0.0085,
+                  0.018
+                ],
+                "semantic": [
+                  0.015,
+                  0.027
+                ],
+                "equal_weight_fusion": [
+                  0.0105,
+                  0.02151249999999993
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.005999999999999999,
+                  "fpr_95": [
+                    -0.012499999999999999,
+                    0.0
+                  ],
+                  "recall_effect": -0.0004999999999999996,
+                  "recall_95": [
+                    -0.00425,
+                    0.0032500000000000003
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.006,
+                  "fpr_95": [
+                    -0.001,
+                    0.013000000000000001
+                  ],
+                  "recall_effect": 0.0029999999999999996,
+                  "recall_95": [
+                    -0.0012500000000000002,
+                    0.007250000000000001
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.008000000000000002,
+                  "fpr_95": [
+                    -0.019000000000000003,
+                    0.002999999999999999
+                  ],
+                  "recall_effect": -0.003000000000000001,
+                  "recall_95": [
+                    -0.010500000000000002,
+                    0.004499999999999999
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.01,
+                  "fpr_95": [
+                    -0.020025,
+                    0.0
+                  ],
+                  "recall_effect": -0.002,
+                  "recall_95": [
+                    -0.007999999999999998,
+                    0.003999999999999999
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.018000000000000002,
+                  "fpr_95": [
+                    0.008,
+                    0.029
+                  ],
+                  "recall_effect": 0.003000000000000001,
+                  "recall_95": [
+                    -0.004499999999999999,
+                    0.0105
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6970469951629639,
+              "i0d1": 0.7080739140510559,
+              "i1d0": 0.6974900364875793,
+              "i1d1": 0.7013462781906128,
+              "statistics": 0.7760363221168518,
+              "semantic": 0.8649797439575195,
+              "equal_weight_fusion": 1.04273339234209
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.048,
+              "i0d1": 0.055,
+              "i1d0": 0.034,
+              "i1d1": 0.043,
+              "statistics": 0.042,
+              "semantic": 0.09,
+              "equal_weight_fusion": 0.083
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0405,
+              "i0d1": 0.0445,
+              "i1d0": 0.0375,
+              "i1d1": 0.039,
+              "statistics": 0.0365,
+              "semantic": 0.0725,
+              "equal_weight_fusion": 0.0705
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.047,
+                "i0d1": 0.046,
+                "i1d0": 0.038,
+                "i1d1": 0.037,
+                "statistics": 0.036,
+                "semantic": 0.07,
+                "equal_weight_fusion": 0.068
+              },
+              "Wan2.1": {
+                "i0d0": 0.034,
+                "i0d1": 0.043,
+                "i1d0": 0.037,
+                "i1d1": 0.041,
+                "statistics": 0.037,
+                "semantic": 0.075,
+                "equal_weight_fusion": 0.073
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.036,
+                  0.063
+                ],
+                "i0d1": [
+                  0.042,
+                  0.07
+                ],
+                "i1d0": [
+                  0.023,
+                  0.046
+                ],
+                "i1d1": [
+                  0.031,
+                  0.057
+                ],
+                "statistics": [
+                  0.029,
+                  0.055
+                ],
+                "semantic": [
+                  0.073,
+                  0.108
+                ],
+                "equal_weight_fusion": [
+                  0.066,
+                  0.1
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0325,
+                  0.049
+                ],
+                "i0d1": [
+                  0.0355,
+                  0.054
+                ],
+                "i1d0": [
+                  0.0295,
+                  0.047
+                ],
+                "i1d1": [
+                  0.0305,
+                  0.0475
+                ],
+                "statistics": [
+                  0.0275,
+                  0.04501249999999993
+                ],
+                "semantic": [
+                  0.0605,
+                  0.085
+                ],
+                "equal_weight_fusion": [
+                  0.059,
+                  0.0835
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.013000000000000005,
+                  "fpr_95": [
+                    -0.0235,
+                    -0.0025000000000000022
+                  ],
+                  "recall_effect": -0.004249999999999997,
+                  "recall_95": [
+                    -0.01125,
+                    0.0032499999999999994
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.007999999999999997,
+                  "fpr_95": [
+                    -0.004499999999999997,
+                    0.020000000000000004
+                  ],
+                  "recall_effect": 0.002749999999999999,
+                  "recall_95": [
+                    -0.005749999999999996,
+                    0.011
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.001999999999999995,
+                  "fpr_95": [
+                    -0.018000000000000002,
+                    0.022
+                  ],
+                  "recall_effect": -0.0024999999999999953,
+                  "recall_95": [
+                    -0.016499999999999994,
+                    0.011499999999999993
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.012000000000000004,
+                  "fpr_95": [
+                    -0.027999999999999997,
+                    0.003999999999999997
+                  ],
+                  "recall_effect": -0.005499999999999998,
+                  "recall_95": [
+                    -0.0155,
+                    0.005012499999999936
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.041,
+                  "fpr_95": [
+                    0.020000000000000004,
+                    0.062
+                  ],
+                  "recall_effect": 0.033999999999999996,
+                  "recall_95": [
+                    0.019500000000000003,
+                    0.0495
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.50767375,
+          "i0d1": 0.5061315,
+          "i1d0": 0.48823649999999996,
+          "i1d1": 0.501492,
+          "statistics": 0.5040789999999999,
+          "semantic": 0.49566075,
+          "equal_weight_fusion": 0.49528425
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.506252,
+            "Wan2.1": 0.5090955
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.50645,
+            "Wan2.1": 0.505813
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.4896835,
+            "Wan2.1": 0.4867895
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.4983055,
+            "Wan2.1": 0.5046785
+          },
+          "statistics": {
+            "HunyuanVideo": 0.497302,
+            "Wan2.1": 0.510856
+          },
+          "semantic": {
+            "HunyuanVideo": 0.489846,
+            "Wan2.1": 0.5014755
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.48844,
+            "Wan2.1": 0.5021285
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.48704001249999995,
+            0.52734026875
+          ],
+          "i0d1": [
+            0.48622098124999996,
+            0.52707140625
+          ],
+          "i1d0": [
+            0.467172475,
+            0.50909003125
+          ],
+          "i1d1": [
+            0.48044913125,
+            0.5233226687500001
+          ],
+          "statistics": [
+            0.48568114375000004,
+            0.52398821875
+          ],
+          "semantic": [
+            0.47540356875,
+            0.5162395625
+          ],
+          "equal_weight_fusion": [
+            0.47465769999999996,
+            0.5152857
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.012038374999999935,
+            "paired_95_interval": [
+              -0.03242464374999995,
+              0.0073868000000000015
+            ]
+          },
+          "discretization": {
+            "estimate": 0.005856625000000004,
+            "paired_95_interval": [
+              -0.010697418750000003,
+              0.022934203124999945
+            ]
+          },
+          "interaction": {
+            "estimate": 0.014797750000000165,
+            "paired_95_interval": [
+              -0.015184943750000008,
+              0.04428140624999985
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.029075000000000066,
+            0.019274106250000037
+          ],
+          "scaled_minus_statistics": [
+            -0.028460387500000038,
+            0.023529325000000025
+          ],
+          "fusion_minus_semantic": [
+            -0.015237599999999997,
+            0.015276874999999914
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6752009318768978,
+            "semantic": 0.6908900275826454
+          },
+          "population_std": {
+            "i1d1": 0.017662521692335283,
+            "semantic": 0.12620556851939813
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.698448657989502,
+              "i0d1": 0.7002766728401184,
+              "i1d0": 0.6906129121780396,
+              "i1d1": 0.7061263918876648,
+              "statistics": 0.7437027096748352,
+              "semantic": 0.9761388301849365,
+              "equal_weight_fusion": 1.3417628420191083
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.006,
+              "i0d1": 0.016,
+              "i1d0": 0.006,
+              "i1d1": 0.014,
+              "statistics": 0.019,
+              "semantic": 0.033,
+              "equal_weight_fusion": 0.035
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0085,
+              "i0d1": 0.015,
+              "i1d0": 0.008,
+              "i1d1": 0.021,
+              "statistics": 0.016,
+              "semantic": 0.035,
+              "equal_weight_fusion": 0.0445
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.005,
+                "i0d1": 0.015,
+                "i1d0": 0.009,
+                "i1d1": 0.025,
+                "statistics": 0.018,
+                "semantic": 0.034,
+                "equal_weight_fusion": 0.05
+              },
+              "Wan2.1": {
+                "i0d0": 0.012,
+                "i0d1": 0.015,
+                "i1d0": 0.007,
+                "i1d1": 0.017,
+                "statistics": 0.014,
+                "semantic": 0.036,
+                "equal_weight_fusion": 0.039
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.002,
+                  0.011
+                ],
+                "i0d1": [
+                  0.009,
+                  0.024
+                ],
+                "i1d0": [
+                  0.002,
+                  0.011
+                ],
+                "i1d1": [
+                  0.007975000000000001,
+                  0.022
+                ],
+                "statistics": [
+                  0.011,
+                  0.028
+                ],
+                "semantic": [
+                  0.022,
+                  0.044
+                ],
+                "equal_weight_fusion": [
+                  0.024,
+                  0.048
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.005,
+                  0.0125
+                ],
+                "i0d1": [
+                  0.01,
+                  0.021
+                ],
+                "i1d0": [
+                  0.004,
+                  0.012
+                ],
+                "i1d1": [
+                  0.015,
+                  0.0275
+                ],
+                "statistics": [
+                  0.0109875,
+                  0.022
+                ],
+                "semantic": [
+                  0.0265,
+                  0.0435
+                ],
+                "equal_weight_fusion": [
+                  0.0355,
+                  0.0535
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.001,
+                  "fpr_95": [
+                    -0.006999999999999999,
+                    0.0045
+                  ],
+                  "recall_effect": 0.0027500000000000007,
+                  "recall_95": [
+                    -0.002,
+                    0.0075
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.009000000000000001,
+                  "fpr_95": [
+                    0.0035,
+                    0.0145
+                  ],
+                  "recall_effect": 0.00975,
+                  "recall_95": [
+                    0.00525,
+                    0.014249999999999999
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.002,
+                  "fpr_95": [
+                    -0.013000000000000001,
+                    0.009
+                  ],
+                  "recall_effect": 0.006500000000000002,
+                  "recall_95": [
+                    -0.0020000000000000018,
+                    0.015
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.002,
+                  "fpr_95": [
+                    -0.012,
+                    0.007999999999999998
+                  ],
+                  "recall_effect": 0.006000000000000002,
+                  "recall_95": [
+                    -0.0015000000000000013,
+                    0.0135
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.016000000000000004,
+                  "fpr_95": [
+                    0.002999999999999999,
+                    0.031
+                  ],
+                  "recall_effect": 0.028499999999999998,
+                  "recall_95": [
+                    0.018000000000000002,
+                    0.038500000000000006
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6734250783920288,
+              "i0d1": 0.6944506168365479,
+              "i1d0": 0.6739663481712341,
+              "i1d1": 0.7016767859458923,
+              "statistics": 0.719668447971344,
+              "semantic": 0.906408429145813,
+              "equal_weight_fusion": 1.1335458262341733
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.064,
+              "i0d1": 0.051,
+              "i1d0": 0.039,
+              "i1d1": 0.045,
+              "statistics": 0.08,
+              "semantic": 0.073,
+              "equal_weight_fusion": 0.07
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0655,
+              "i0d1": 0.058,
+              "i1d0": 0.036,
+              "i1d1": 0.048,
+              "statistics": 0.058,
+              "semantic": 0.0805,
+              "equal_weight_fusion": 0.0725
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.064,
+                "i0d1": 0.052,
+                "i1d0": 0.041,
+                "i1d1": 0.05,
+                "statistics": 0.061,
+                "semantic": 0.078,
+                "equal_weight_fusion": 0.081
+              },
+              "Wan2.1": {
+                "i0d0": 0.067,
+                "i0d1": 0.064,
+                "i1d0": 0.031,
+                "i1d1": 0.046,
+                "statistics": 0.055,
+                "semantic": 0.083,
+                "equal_weight_fusion": 0.064
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.049,
+                  0.08
+                ],
+                "i0d1": [
+                  0.038,
+                  0.065
+                ],
+                "i1d0": [
+                  0.027,
+                  0.052
+                ],
+                "i1d1": [
+                  0.033,
+                  0.059
+                ],
+                "statistics": [
+                  0.064,
+                  0.096
+                ],
+                "semantic": [
+                  0.058,
+                  0.089
+                ],
+                "equal_weight_fusion": [
+                  0.055,
+                  0.087
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0545,
+                  0.077
+                ],
+                "i0d1": [
+                  0.0475,
+                  0.06851249999999993
+                ],
+                "i1d0": [
+                  0.0275,
+                  0.045
+                ],
+                "i1d1": [
+                  0.0385,
+                  0.0575
+                ],
+                "statistics": [
+                  0.048,
+                  0.0685
+                ],
+                "semantic": [
+                  0.068,
+                  0.0945
+                ],
+                "equal_weight_fusion": [
+                  0.061,
+                  0.0845
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.015499999999999993,
+                  "fpr_95": [
+                    -0.0285,
+                    -0.0020000000000000052
+                  ],
+                  "recall_effect": -0.019749999999999997,
+                  "recall_95": [
+                    -0.029,
+                    -0.01075
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.003500000000000003,
+                  "fpr_95": [
+                    -0.0165,
+                    0.009500000000000001
+                  ],
+                  "recall_effect": 0.002250000000000002,
+                  "recall_95": [
+                    -0.006749999999999999,
+                    0.011500000000000002
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.019000000000000003,
+                  "fpr_95": [
+                    -0.003999999999999997,
+                    0.04299999999999999
+                  ],
+                  "recall_effect": 0.019500000000000003,
+                  "recall_95": [
+                    0.0029999999999999957,
+                    0.035500000000000004
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.005999999999999998,
+                  "fpr_95": [
+                    -0.023,
+                    0.012000000000000004
+                  ],
+                  "recall_effect": -0.010000000000000002,
+                  "recall_95": [
+                    -0.023000000000000007,
+                    0.0029999999999999957
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": -0.009999999999999995,
+                  "fpr_95": [
+                    -0.030999999999999993,
+                    0.01100000000000001
+                  ],
+                  "recall_effect": 0.014499999999999992,
+                  "recall_95": [
+                    -0.0010000000000000009,
+                    0.03001249999999994
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.49925074999999997,
+          "i0d1": 0.49959875,
+          "i1d0": 0.4829265,
+          "i1d1": 0.4955635,
+          "statistics": 0.5053805,
+          "semantic": 0.5043075,
+          "equal_weight_fusion": 0.49855775
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.485992,
+            "Wan2.1": 0.5125095
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.497314,
+            "Wan2.1": 0.5018835
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.4796195,
+            "Wan2.1": 0.4862335
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.4986855,
+            "Wan2.1": 0.4924415
+          },
+          "statistics": {
+            "HunyuanVideo": 0.5089635,
+            "Wan2.1": 0.5017975
+          },
+          "semantic": {
+            "HunyuanVideo": 0.502325,
+            "Wan2.1": 0.50629
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.499205,
+            "Wan2.1": 0.4979105
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.4785499375,
+            0.5214479375
+          ],
+          "i0d1": [
+            0.4777346,
+            0.5205231
+          ],
+          "i1d0": [
+            0.46209191875,
+            0.5033180875
+          ],
+          "i1d1": [
+            0.47482763125,
+            0.5169965437499999
+          ],
+          "statistics": [
+            0.48519394375,
+            0.5257425312499999
+          ],
+          "semantic": [
+            0.48303861875000004,
+            0.5255387562500001
+          ],
+          "equal_weight_fusion": [
+            0.478060425,
+            0.51947993125
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.01017974999999996,
+            "paired_95_interval": [
+              -0.02946586562500005,
+              0.007627593750000025
+            ]
+          },
+          "discretization": {
+            "estimate": 0.006492500000000012,
+            "paired_95_interval": [
+              -0.011020065625000004,
+              0.023476637500000036
+            ]
+          },
+          "interaction": {
+            "estimate": 0.012288999999999994,
+            "paired_95_interval": [
+              -0.02123947499999998,
+              0.0470882249999999
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.024382918749999954,
+            0.017820531250000035
+          ],
+          "scaled_minus_statistics": [
+            -0.03554318750000005,
+            0.016399281250000057
+          ],
+          "fusion_minus_semantic": [
+            -0.02003994375000007,
+            0.008788650000000014
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6955022178590298,
+            "semantic": 0.6916055595874786
+          },
+          "population_std": {
+            "i1d1": 0.024594662058474315,
+            "semantic": 0.12762431698579263
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6960376501083374,
+              "i0d1": 0.6830708980560303,
+              "i1d0": 0.702017068862915,
+              "i1d1": 0.7368528842926025,
+              "statistics": 0.7865484356880188,
+              "semantic": 0.9895139932632446,
+              "equal_weight_fusion": 1.686896645429776
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.038,
+              "i0d1": 0.015,
+              "i1d0": 0.017,
+              "i1d1": 0.003,
+              "statistics": 0.018,
+              "semantic": 0.031,
+              "equal_weight_fusion": 0.019
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0335,
+              "i0d1": 0.014,
+              "i1d0": 0.0185,
+              "i1d1": 0.005,
+              "statistics": 0.0205,
+              "semantic": 0.0255,
+              "equal_weight_fusion": 0.009
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.029,
+                "i0d1": 0.016,
+                "i1d0": 0.02,
+                "i1d1": 0.008,
+                "statistics": 0.021,
+                "semantic": 0.029,
+                "equal_weight_fusion": 0.011
+              },
+              "Wan2.1": {
+                "i0d0": 0.038,
+                "i0d1": 0.012,
+                "i1d0": 0.017,
+                "i1d1": 0.002,
+                "statistics": 0.02,
+                "semantic": 0.022,
+                "equal_weight_fusion": 0.007
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.027,
+                  0.05
+                ],
+                "i0d1": [
+                  0.008,
+                  0.023
+                ],
+                "i1d0": [
+                  0.009,
+                  0.025
+                ],
+                "i1d1": [
+                  0.0,
+                  0.007
+                ],
+                "statistics": [
+                  0.01,
+                  0.026
+                ],
+                "semantic": [
+                  0.021,
+                  0.042
+                ],
+                "equal_weight_fusion": [
+                  0.011,
+                  0.028
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.026,
+                  0.042
+                ],
+                "i0d1": [
+                  0.009,
+                  0.0195
+                ],
+                "i1d0": [
+                  0.013,
+                  0.0245
+                ],
+                "i1d1": [
+                  0.002,
+                  0.008
+                ],
+                "statistics": [
+                  0.014,
+                  0.0275
+                ],
+                "semantic": [
+                  0.019,
+                  0.033
+                ],
+                "equal_weight_fusion": [
+                  0.005,
+                  0.0135
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.016499999999999997,
+                  "fpr_95": [
+                    -0.025,
+                    -0.008487500000000066
+                  ],
+                  "recall_effect": -0.012,
+                  "recall_95": [
+                    -0.018,
+                    -0.006249999999999999
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.0185,
+                  "fpr_95": [
+                    -0.026999999999999996,
+                    -0.010987500000000067
+                  ],
+                  "recall_effect": -0.016500000000000004,
+                  "recall_95": [
+                    -0.02225,
+                    -0.011243750000000033
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.008999999999999998,
+                  "fpr_95": [
+                    -0.006000000000000001,
+                    0.025000000000000005
+                  ],
+                  "recall_effect": 0.0060000000000000045,
+                  "recall_95": [
+                    -0.004999999999999998,
+                    0.017
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.012,
+                  "fpr_95": [
+                    -0.02,
+                    -0.003999999999999999
+                  ],
+                  "recall_effect": -0.009000000000000001,
+                  "recall_95": [
+                    -0.015499999999999998,
+                    -0.003000000000000001
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.0010000000000000009,
+                  "fpr_95": [
+                    -0.01,
+                    0.013000000000000001
+                  ],
+                  "recall_effect": -0.011500000000000002,
+                  "recall_95": [
+                    -0.019999999999999997,
+                    -0.004
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6918914914131165,
+              "i0d1": 0.6825120449066162,
+              "i1d0": 0.6986018419265747,
+              "i1d1": 0.7309946417808533,
+              "statistics": 0.7589765787124634,
+              "semantic": 0.916817307472229,
+              "equal_weight_fusion": 1.2903514024263205
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.072,
+              "i0d1": 0.051,
+              "i1d0": 0.062,
+              "i1d1": 0.029,
+              "statistics": 0.068,
+              "semantic": 0.072,
+              "equal_weight_fusion": 0.046
+            },
+            "evaluation_recall": {
+              "i0d0": 0.07,
+              "i0d1": 0.0405,
+              "i1d0": 0.052,
+              "i1d1": 0.035,
+              "statistics": 0.0685,
+              "semantic": 0.067,
+              "equal_weight_fusion": 0.035
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.062,
+                "i0d1": 0.039,
+                "i1d0": 0.051,
+                "i1d1": 0.036,
+                "statistics": 0.069,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.036
+              },
+              "Wan2.1": {
+                "i0d0": 0.078,
+                "i0d1": 0.042,
+                "i1d0": 0.053,
+                "i1d1": 0.034,
+                "statistics": 0.068,
+                "semantic": 0.066,
+                "equal_weight_fusion": 0.034
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.056,
+                  0.088
+                ],
+                "i0d1": [
+                  0.038,
+                  0.06402499999999986
+                ],
+                "i1d0": [
+                  0.047,
+                  0.077
+                ],
+                "i1d1": [
+                  0.019,
+                  0.039
+                ],
+                "statistics": [
+                  0.053,
+                  0.084
+                ],
+                "semantic": [
+                  0.056,
+                  0.087
+                ],
+                "equal_weight_fusion": [
+                  0.034,
+                  0.059
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.059,
+                  0.0815
+                ],
+                "i0d1": [
+                  0.032,
+                  0.049
+                ],
+                "i1d0": [
+                  0.0425,
+                  0.062
+                ],
+                "i1d1": [
+                  0.027,
+                  0.043512499999999926
+                ],
+                "statistics": [
+                  0.057,
+                  0.081
+                ],
+                "semantic": [
+                  0.0555,
+                  0.08
+                ],
+                "equal_weight_fusion": [
+                  0.0275,
+                  0.0435
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.016,
+                  "fpr_95": [
+                    -0.02951250000000001,
+                    -0.0025000000000000022
+                  ],
+                  "recall_effect": -0.011750000000000007,
+                  "recall_95": [
+                    -0.021250000000000005,
+                    -0.002250000000000002
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.026999999999999996,
+                  "fpr_95": [
+                    -0.04051250000000001,
+                    -0.0135
+                  ],
+                  "recall_effect": -0.02325,
+                  "recall_95": [
+                    -0.03275,
+                    -0.014243750000000032
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.012,
+                  "fpr_95": [
+                    -0.038025,
+                    0.015000000000000006
+                  ],
+                  "recall_effect": 0.012500000000000011,
+                  "recall_95": [
+                    -0.006499999999999995,
+                    0.031
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.021999999999999995,
+                  "fpr_95": [
+                    -0.038000000000000006,
+                    -0.005999999999999998
+                  ],
+                  "recall_effect": -0.005499999999999998,
+                  "recall_95": [
+                    -0.017,
+                    0.006000000000000005
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": -0.022000000000000006,
+                  "fpr_95": [
+                    -0.042,
+                    -0.001999999999999995
+                  ],
+                  "recall_effect": -0.0335,
+                  "recall_95": [
+                    -0.047512500000000006,
+                    -0.018999999999999996
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      }
+    ],
+    "train_dense_test_sparse": [
+      {
+        "seed": 17,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.47934475,
+          "i0d1": 0.48994099999999996,
+          "i1d0": 0.50228975,
+          "i1d1": 0.49149825,
+          "statistics": 0.49964675000000003,
+          "semantic": 0.49031725,
+          "equal_weight_fusion": 0.48668374999999997
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.4750315,
+            "Wan2.1": 0.483658
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.48395,
+            "Wan2.1": 0.495932
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.4992465,
+            "Wan2.1": 0.505333
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.493179,
+            "Wan2.1": 0.4898175
+          },
+          "statistics": {
+            "HunyuanVideo": 0.499098,
+            "Wan2.1": 0.5001955
+          },
+          "semantic": {
+            "HunyuanVideo": 0.486114,
+            "Wan2.1": 0.4945205
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.482765,
+            "Wan2.1": 0.4906025
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.45796845,
+            0.5007092
+          ],
+          "i0d1": [
+            0.46774653125,
+            0.51037818125
+          ],
+          "i1d0": [
+            0.4795985625,
+            0.52394884375
+          ],
+          "i1d1": [
+            0.46788752499999997,
+            0.5129994250000001
+          ],
+          "statistics": [
+            0.4778816,
+            0.5210688187499999
+          ],
+          "semantic": [
+            0.46941366875,
+            0.5105395749999999
+          ],
+          "equal_weight_fusion": [
+            0.4639143625,
+            0.5070581187500001
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.01225112500000003,
+            "paired_95_interval": [
+              -0.013071343749999983,
+              0.03798016249999998
+            ]
+          },
+          "discretization": {
+            "estimate": -9.762499999999008e-05,
+            "paired_95_interval": [
+              -0.010166256250000014,
+              0.009620915624999966
+            ]
+          },
+          "interaction": {
+            "estimate": -0.021387749999999928,
+            "paired_95_interval": [
+              -0.04084969999999991,
+              -0.002736093749999994
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.025024212500000014,
+            0.028200724999999996
+          ],
+          "scaled_minus_statistics": [
+            -0.036400537499999976,
+            0.019507874999999977
+          ],
+          "fusion_minus_semantic": [
+            -0.019651662500000038,
+            0.011004074999999882
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.30952219739556314,
+            "semantic": 0.6794418231397867
+          },
+          "population_std": {
+            "i1d1": 0.014862182102886428,
+            "semantic": 0.11252022431941967
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.3817778527736664,
+              "i0d1": 0.3849908709526062,
+              "i1d0": 0.40355634689331055,
+              "i1d1": 0.348595529794693,
+              "statistics": 0.5321782827377319,
+              "semantic": 0.9599689841270447,
+              "equal_weight_fusion": 1.782812739165964
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.013,
+              "i0d1": 0.017,
+              "i1d0": 0.008,
+              "i1d1": 0.013,
+              "statistics": 0.015,
+              "semantic": 0.025,
+              "equal_weight_fusion": 0.021
+            },
+            "evaluation_recall": {
+              "i0d0": 0.01,
+              "i0d1": 0.0095,
+              "i1d0": 0.0095,
+              "i1d1": 0.017,
+              "statistics": 0.014,
+              "semantic": 0.0185,
+              "equal_weight_fusion": 0.018
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.007,
+                "i0d1": 0.007,
+                "i1d0": 0.01,
+                "i1d1": 0.016,
+                "statistics": 0.018,
+                "semantic": 0.018,
+                "equal_weight_fusion": 0.019
+              },
+              "Wan2.1": {
+                "i0d0": 0.013,
+                "i0d1": 0.012,
+                "i1d0": 0.009,
+                "i1d1": 0.018,
+                "statistics": 0.01,
+                "semantic": 0.019,
+                "equal_weight_fusion": 0.017
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.006,
+                  0.02
+                ],
+                "i0d1": [
+                  0.009,
+                  0.025
+                ],
+                "i1d0": [
+                  0.003,
+                  0.014
+                ],
+                "i1d1": [
+                  0.007,
+                  0.02
+                ],
+                "statistics": [
+                  0.008,
+                  0.023
+                ],
+                "semantic": [
+                  0.016,
+                  0.035
+                ],
+                "equal_weight_fusion": [
+                  0.013,
+                  0.03
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.006,
+                  0.0145
+                ],
+                "i0d1": [
+                  0.0055,
+                  0.014
+                ],
+                "i1d0": [
+                  0.0055,
+                  0.014
+                ],
+                "i1d1": [
+                  0.0115,
+                  0.023
+                ],
+                "statistics": [
+                  0.009,
+                  0.019
+                ],
+                "semantic": [
+                  0.0129875,
+                  0.025
+                ],
+                "equal_weight_fusion": [
+                  0.012,
+                  0.024
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.0045,
+                  "fpr_95": [
+                    -0.0130125,
+                    0.004
+                  ],
+                  "recall_effect": 0.0035000000000000005,
+                  "recall_95": [
+                    -0.002000000000000001,
+                    0.009250000000000001
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0045000000000000005,
+                  "fpr_95": [
+                    0.0,
+                    0.0095
+                  ],
+                  "recall_effect": 0.0035000000000000005,
+                  "recall_95": [
+                    0.0002500000000000002,
+                    0.006999999999999999
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.0009999999999999974,
+                  "fpr_95": [
+                    -0.007999999999999998,
+                    0.009999999999999998
+                  ],
+                  "recall_effect": 0.008000000000000002,
+                  "recall_95": [
+                    0.0010000000000000026,
+                    0.015499999999999998
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.004000000000000002,
+                  "fpr_95": [
+                    -0.014000000000000002,
+                    0.006
+                  ],
+                  "recall_effect": 0.0075000000000000015,
+                  "recall_95": [
+                    0.0004999999999999987,
+                    0.015000000000000001
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.006000000000000002,
+                  "fpr_95": [
+                    -0.005999999999999998,
+                    0.018000000000000002
+                  ],
+                  "recall_effect": 0.003999999999999998,
+                  "recall_95": [
+                    -0.0035000000000000014,
+                    0.011512499999999933
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.37921831011772156,
+              "i0d1": 0.3824773132801056,
+              "i1d0": 0.3762969374656677,
+              "i1d1": 0.3328067660331726,
+              "statistics": 0.5062119364738464,
+              "semantic": 0.870471179485321,
+              "equal_weight_fusion": 1.193678841919459
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.06,
+              "i0d1": 0.046,
+              "i1d0": 0.056,
+              "i1d1": 0.056,
+              "statistics": 0.067,
+              "semantic": 0.087,
+              "equal_weight_fusion": 0.068
+            },
+            "evaluation_recall": {
+              "i0d0": 0.041,
+              "i0d1": 0.0405,
+              "i1d0": 0.056,
+              "i1d1": 0.056,
+              "statistics": 0.051,
+              "semantic": 0.069,
+              "equal_weight_fusion": 0.0615
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.037,
+                "i0d1": 0.039,
+                "i1d0": 0.053,
+                "i1d1": 0.053,
+                "statistics": 0.053,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.06
+              },
+              "Wan2.1": {
+                "i0d0": 0.045,
+                "i0d1": 0.042,
+                "i1d0": 0.059,
+                "i1d1": 0.059,
+                "statistics": 0.049,
+                "semantic": 0.07,
+                "equal_weight_fusion": 0.063
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.046,
+                  0.075
+                ],
+                "i0d1": [
+                  0.033,
+                  0.06
+                ],
+                "i1d0": [
+                  0.042,
+                  0.07002499999999987
+                ],
+                "i1d1": [
+                  0.042,
+                  0.071
+                ],
+                "statistics": [
+                  0.052,
+                  0.083
+                ],
+                "semantic": [
+                  0.07,
+                  0.106
+                ],
+                "equal_weight_fusion": [
+                  0.052,
+                  0.084
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0325,
+                  0.0495
+                ],
+                "i0d1": [
+                  0.032,
+                  0.04901249999999993
+                ],
+                "i1d0": [
+                  0.0459875,
+                  0.0675
+                ],
+                "i1d1": [
+                  0.0455,
+                  0.06651249999999993
+                ],
+                "statistics": [
+                  0.042,
+                  0.06001249999999993
+                ],
+                "semantic": [
+                  0.0575,
+                  0.0815
+                ],
+                "equal_weight_fusion": [
+                  0.0505,
+                  0.0725
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.0030000000000000027,
+                  "fpr_95": [
+                    -0.014500000000000002,
+                    0.020512499999999937
+                  ],
+                  "recall_effect": 0.01525,
+                  "recall_95": [
+                    0.004250000000000004,
+                    0.02700624999999996
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.007000000000000003,
+                  "fpr_95": [
+                    -0.015500000000000007,
+                    0.0010000000000000044
+                  ],
+                  "recall_effect": -0.0002500000000000002,
+                  "recall_95": [
+                    -0.006999999999999999,
+                    0.006249999999999999
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.013999999999999999,
+                  "fpr_95": [
+                    -0.0030000000000000027,
+                    0.03202499999999987
+                  ],
+                  "recall_effect": 0.0005000000000000004,
+                  "recall_95": [
+                    -0.013500000000000005,
+                    0.014499999999999999
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.010000000000000002,
+                  "fpr_95": [
+                    -0.009999999999999995,
+                    0.029000000000000005
+                  ],
+                  "recall_effect": 0.0155,
+                  "recall_95": [
+                    0.0025000000000000022,
+                    0.028999999999999998
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.0010000000000000009,
+                  "fpr_95": [
+                    -0.020000000000000004,
+                    0.022000000000000006
+                  ],
+                  "recall_effect": 0.010500000000000002,
+                  "recall_95": [
+                    -0.003500000000000003,
+                    0.024500000000000008
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.50060925,
+          "i0d1": 0.5043770000000001,
+          "i1d0": 0.51544425,
+          "i1d1": 0.516346,
+          "statistics": 0.48985449999999997,
+          "semantic": 0.49131925,
+          "equal_weight_fusion": 0.5003467500000001
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.512978,
+            "Wan2.1": 0.4882405
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.5052855,
+            "Wan2.1": 0.5034685
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.5169585,
+            "Wan2.1": 0.51393
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.522499,
+            "Wan2.1": 0.510193
+          },
+          "statistics": {
+            "HunyuanVideo": 0.4967895,
+            "Wan2.1": 0.4829195
+          },
+          "semantic": {
+            "HunyuanVideo": 0.486119,
+            "Wan2.1": 0.4965195
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.498798,
+            "Wan2.1": 0.5018955
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.47981461249999996,
+            0.52166301875
+          ],
+          "i0d1": [
+            0.48465483750000005,
+            0.5247213062499999
+          ],
+          "i1d0": [
+            0.49351445,
+            0.5356089875
+          ],
+          "i1d1": [
+            0.49521473125,
+            0.53620206875
+          ],
+          "statistics": [
+            0.46947020624999997,
+            0.51204704375
+          ],
+          "semantic": [
+            0.471302175,
+            0.51193564375
+          ],
+          "equal_weight_fusion": [
+            0.48081808750000005,
+            0.519975075
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.013402000000000025,
+            "paired_95_interval": [
+              -0.0037078625000000246,
+              0.03016975312499996
+            ]
+          },
+          "discretization": {
+            "estimate": 0.0023347499999999966,
+            "paired_95_interval": [
+              -0.009191446874999953,
+              0.014623071874999997
+            ]
+          },
+          "interaction": {
+            "estimate": -0.002866000000000146,
+            "paired_95_interval": [
+              -0.02557466875000002,
+              0.02117528125
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.0048571062500000145,
+            0.02808170624999999
+          ],
+          "scaled_minus_statistics": [
+            -0.001422981249999966,
+            0.052295931249999976
+          ],
+          "fusion_minus_semantic": [
+            -0.005230799999999998,
+            0.024000999999999946
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.713379575163126,
+            "semantic": 0.6890712077915668
+          },
+          "population_std": {
+            "i1d1": 0.004102469667411977,
+            "semantic": 0.12613830341289797
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.7438652515411377,
+              "i0d1": 0.7542967200279236,
+              "i1d0": 0.6930801272392273,
+              "i1d1": 0.7269034385681152,
+              "statistics": 0.5303228497505188,
+              "semantic": 0.9813641905784607,
+              "equal_weight_fusion": 1.8141589130411087
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.009,
+              "i0d1": 0.018,
+              "i1d0": 0.001,
+              "i1d1": 0.004,
+              "statistics": 0.012,
+              "semantic": 0.029,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_recall": {
+              "i0d0": 0.006,
+              "i0d1": 0.0155,
+              "i1d0": 0.0,
+              "i1d1": 0.0045,
+              "statistics": 0.009,
+              "semantic": 0.031,
+              "equal_weight_fusion": 0.009
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.005,
+                "i0d1": 0.016,
+                "i1d0": 0.0,
+                "i1d1": 0.006,
+                "statistics": 0.007,
+                "semantic": 0.035,
+                "equal_weight_fusion": 0.011
+              },
+              "Wan2.1": {
+                "i0d0": 0.007,
+                "i0d1": 0.015,
+                "i1d0": 0.0,
+                "i1d1": 0.003,
+                "statistics": 0.011,
+                "semantic": 0.027,
+                "equal_weight_fusion": 0.007
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.004,
+                  0.015
+                ],
+                "i0d1": [
+                  0.01,
+                  0.027
+                ],
+                "i1d0": [
+                  0.0,
+                  0.003
+                ],
+                "i1d1": [
+                  0.001,
+                  0.009
+                ],
+                "statistics": [
+                  0.006,
+                  0.019
+                ],
+                "semantic": [
+                  0.019,
+                  0.039024999999999865
+                ],
+                "equal_weight_fusion": [
+                  0.004,
+                  0.017
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.003,
+                  0.0095
+                ],
+                "i0d1": [
+                  0.01,
+                  0.0215
+                ],
+                "i1d0": [
+                  0.0,
+                  0.0
+                ],
+                "i1d1": [
+                  0.002,
+                  0.0075
+                ],
+                "statistics": [
+                  0.005,
+                  0.013
+                ],
+                "semantic": [
+                  0.0235,
+                  0.039
+                ],
+                "equal_weight_fusion": [
+                  0.0054875,
+                  0.0135
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.010999999999999998,
+                  "fpr_95": [
+                    -0.016999999999999998,
+                    -0.005000000000000001
+                  ],
+                  "recall_effect": -0.008499999999999999,
+                  "recall_95": [
+                    -0.012,
+                    -0.005243750000000034
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.006,
+                  "fpr_95": [
+                    0.001,
+                    0.0115
+                  ],
+                  "recall_effect": 0.006999999999999999,
+                  "recall_95": [
+                    0.0032499999999999994,
+                    0.011
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.005999999999999998,
+                  "fpr_95": [
+                    -0.016025,
+                    0.004
+                  ],
+                  "recall_effect": -0.005,
+                  "recall_95": [
+                    -0.0125,
+                    0.0015000000000000005
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.013999999999999999,
+                  "fpr_95": [
+                    -0.023,
+                    -0.004999999999999999
+                  ],
+                  "recall_effect": -0.011,
+                  "recall_95": [
+                    -0.0175,
+                    -0.005000000000000001
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": -0.002,
+                  "fpr_95": [
+                    -0.011999999999999999,
+                    0.007
+                  ],
+                  "recall_effect": 0.0,
+                  "recall_95": [
+                    -0.0055000000000000005,
+                    0.005999999999999999
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.7415482997894287,
+              "i0d1": 0.7526261806488037,
+              "i1d0": 0.6890353560447693,
+              "i1d1": 0.7210982441902161,
+              "statistics": 0.5092999339103699,
+              "semantic": 0.9162750840187073,
+              "equal_weight_fusion": 1.0888658479449824
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.039,
+              "i0d1": 0.044,
+              "i1d0": 0.046,
+              "i1d1": 0.048,
+              "statistics": 0.05,
+              "semantic": 0.067,
+              "equal_weight_fusion": 0.073
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0385,
+              "i0d1": 0.0485,
+              "i1d0": 0.056,
+              "i1d1": 0.056,
+              "statistics": 0.0325,
+              "semantic": 0.0695,
+              "equal_weight_fusion": 0.089
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.037,
+                "i0d1": 0.053,
+                "i1d0": 0.062,
+                "i1d1": 0.06,
+                "statistics": 0.03,
+                "semantic": 0.064,
+                "equal_weight_fusion": 0.094
+              },
+              "Wan2.1": {
+                "i0d0": 0.04,
+                "i0d1": 0.044,
+                "i1d0": 0.05,
+                "i1d1": 0.052,
+                "statistics": 0.035,
+                "semantic": 0.075,
+                "equal_weight_fusion": 0.084
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.028,
+                  0.051
+                ],
+                "i0d1": [
+                  0.032,
+                  0.057
+                ],
+                "i1d0": [
+                  0.033,
+                  0.06
+                ],
+                "i1d1": [
+                  0.035,
+                  0.062
+                ],
+                "statistics": [
+                  0.037,
+                  0.064
+                ],
+                "semantic": [
+                  0.052,
+                  0.082
+                ],
+                "equal_weight_fusion": [
+                  0.058,
+                  0.089
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.03,
+                  0.0475
+                ],
+                "i0d1": [
+                  0.0385,
+                  0.0575
+                ],
+                "i1d0": [
+                  0.046,
+                  0.067
+                ],
+                "i1d1": [
+                  0.045,
+                  0.0665
+                ],
+                "statistics": [
+                  0.024987500000000003,
+                  0.0405
+                ],
+                "semantic": [
+                  0.058,
+                  0.0825
+                ],
+                "equal_weight_fusion": [
+                  0.0764875,
+                  0.102
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.005500000000000005,
+                  "fpr_95": [
+                    -0.005999999999999998,
+                    0.017
+                  ],
+                  "recall_effect": 0.012500000000000004,
+                  "recall_95": [
+                    0.002999999999999999,
+                    0.02225
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0034999999999999996,
+                  "fpr_95": [
+                    -0.006499999999999999,
+                    0.014000000000000002
+                  ],
+                  "recall_effect": 0.005000000000000001,
+                  "recall_95": [
+                    -0.002999999999999999,
+                    0.012499999999999997
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0029999999999999957,
+                  "fpr_95": [
+                    -0.023,
+                    0.016
+                  ],
+                  "recall_effect": -0.010000000000000002,
+                  "recall_95": [
+                    -0.023012500000000005,
+                    0.003500000000000003
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.0040000000000000036,
+                  "fpr_95": [
+                    -0.008,
+                    0.016
+                  ],
+                  "recall_effect": 0.0075,
+                  "recall_95": [
+                    -0.0015000000000000013,
+                    0.017
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.022999999999999993,
+                  "fpr_95": [
+                    0.0029749999999999907,
+                    0.044
+                  ],
+                  "recall_effect": 0.056499999999999995,
+                  "recall_95": [
+                    0.042,
+                    0.07100000000000001
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.48435525,
+          "i0d1": 0.4938415,
+          "i1d0": 0.49757475,
+          "i1d1": 0.499545,
+          "statistics": 0.48508175,
+          "semantic": 0.5009932500000001,
+          "equal_weight_fusion": 0.50372075
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.4790845,
+            "Wan2.1": 0.489626
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.503884,
+            "Wan2.1": 0.483799
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.4864725,
+            "Wan2.1": 0.508677
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.4870065,
+            "Wan2.1": 0.5120835
+          },
+          "statistics": {
+            "HunyuanVideo": 0.492155,
+            "Wan2.1": 0.4780085
+          },
+          "semantic": {
+            "HunyuanVideo": 0.500723,
+            "Wan2.1": 0.5012635
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.496456,
+            "Wan2.1": 0.5109855
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.4623084875,
+            0.5063501625000001
+          ],
+          "i0d1": [
+            0.47194076874999996,
+            0.51556639375
+          ],
+          "i1d0": [
+            0.476223475,
+            0.5202988375
+          ],
+          "i1d1": [
+            0.479286325,
+            0.5199854999999999
+          ],
+          "statistics": [
+            0.4645120125,
+            0.5049320875
+          ],
+          "semantic": [
+            0.47964229375,
+            0.5221318500000001
+          ],
+          "equal_weight_fusion": [
+            0.48339509374999995,
+            0.5248254124999999
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.00946150000000004,
+            "paired_95_interval": [
+              -0.01599333124999998,
+              0.034903393749999956
+            ]
+          },
+          "discretization": {
+            "estimate": 0.00572824999999999,
+            "paired_95_interval": [
+              -0.011305996875000003,
+              0.022665931249999993
+            ]
+          },
+          "interaction": {
+            "estimate": -0.007515999999999967,
+            "paired_95_interval": [
+              -0.048206543750000067,
+              0.03378426875000006
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.03174496875000006,
+            0.04097271249999999
+          ],
+          "scaled_minus_statistics": [
+            -0.016845343749999946,
+            0.04433469374999995
+          ],
+          "fusion_minus_semantic": [
+            -0.011089362500000016,
+            0.016880800000000012
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.4002973498404026,
+            "semantic": 0.6890454161912203
+          },
+          "population_std": {
+            "i1d1": 0.008956704396572448,
+            "semantic": 0.1271601758593017
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.39563533663749695,
+              "i0d1": 0.39465388655662537,
+              "i1d0": 0.5089543461799622,
+              "i1d1": 0.419450581073761,
+              "statistics": 0.4017292559146881,
+              "semantic": 0.9882082939147949,
+              "equal_weight_fusion": 1.8282919295679525
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.029,
+              "i0d1": 0.01,
+              "i1d0": 0.015,
+              "i1d1": 0.018,
+              "statistics": 0.018,
+              "semantic": 0.031,
+              "equal_weight_fusion": 0.015
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0185,
+              "i0d1": 0.013,
+              "i1d0": 0.0215,
+              "i1d1": 0.026,
+              "statistics": 0.021,
+              "semantic": 0.025,
+              "equal_weight_fusion": 0.013
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.015,
+                "i0d1": 0.011,
+                "i1d0": 0.022,
+                "i1d1": 0.024,
+                "statistics": 0.023,
+                "semantic": 0.027,
+                "equal_weight_fusion": 0.014
+              },
+              "Wan2.1": {
+                "i0d0": 0.022,
+                "i0d1": 0.015,
+                "i1d0": 0.021,
+                "i1d1": 0.028,
+                "statistics": 0.019,
+                "semantic": 0.023,
+                "equal_weight_fusion": 0.012
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.019,
+                  0.04
+                ],
+                "i0d1": [
+                  0.004,
+                  0.017
+                ],
+                "i1d0": [
+                  0.008,
+                  0.023
+                ],
+                "i1d1": [
+                  0.01,
+                  0.027
+                ],
+                "statistics": [
+                  0.010975,
+                  0.02602499999999986
+                ],
+                "semantic": [
+                  0.021,
+                  0.042
+                ],
+                "equal_weight_fusion": [
+                  0.008,
+                  0.023
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.013,
+                  0.0245
+                ],
+                "i0d1": [
+                  0.008,
+                  0.0185
+                ],
+                "i1d0": [
+                  0.0155,
+                  0.027512499999999933
+                ],
+                "i1d1": [
+                  0.019,
+                  0.033
+                ],
+                "statistics": [
+                  0.015,
+                  0.028
+                ],
+                "semantic": [
+                  0.0185,
+                  0.0325
+                ],
+                "equal_weight_fusion": [
+                  0.008,
+                  0.018
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.003000000000000001,
+                  "fpr_95": [
+                    -0.011999999999999999,
+                    0.005999999999999998
+                  ],
+                  "recall_effect": 0.007999999999999998,
+                  "recall_95": [
+                    0.0012499999999999976,
+                    0.01475
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.008000000000000002,
+                  "fpr_95": [
+                    -0.0155125,
+                    -0.0004999999999999987
+                  ],
+                  "recall_effect": -0.0004999999999999987,
+                  "recall_95": [
+                    -0.006249999999999999,
+                    0.005000000000000001
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.022000000000000002,
+                  "fpr_95": [
+                    0.007000000000000001,
+                    0.038000000000000006
+                  ],
+                  "recall_effect": 0.009999999999999998,
+                  "recall_95": [
+                    -0.0015000000000000013,
+                    0.020500000000000004
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.007999999999999998,
+                  "fpr_95": [
+                    -0.002,
+                    0.019
+                  ],
+                  "recall_effect": 0.013,
+                  "recall_95": [
+                    0.004487499999999998,
+                    0.0215
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": -0.002999999999999999,
+                  "fpr_95": [
+                    -0.015,
+                    0.009
+                  ],
+                  "recall_effect": -0.008000000000000002,
+                  "recall_95": [
+                    -0.0165125,
+                    0.0004999999999999971
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.3929339647293091,
+              "i0d1": 0.3921854794025421,
+              "i1d0": 0.4920165240764618,
+              "i1d1": 0.4147692322731018,
+              "statistics": 0.3748386800289154,
+              "semantic": 0.9075361490249634,
+              "equal_weight_fusion": 1.18861643869662
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.085,
+              "i0d1": 0.055,
+              "i1d0": 0.073,
+              "i1d1": 0.037,
+              "statistics": 0.06,
+              "semantic": 0.076,
+              "equal_weight_fusion": 0.062
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0775,
+              "i0d1": 0.0615,
+              "i1d0": 0.086,
+              "i1d1": 0.0535,
+              "statistics": 0.064,
+              "semantic": 0.073,
+              "equal_weight_fusion": 0.068
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.069,
+                "i0d1": 0.06,
+                "i1d0": 0.075,
+                "i1d1": 0.049,
+                "statistics": 0.065,
+                "semantic": 0.078,
+                "equal_weight_fusion": 0.068
+              },
+              "Wan2.1": {
+                "i0d0": 0.086,
+                "i0d1": 0.063,
+                "i1d0": 0.097,
+                "i1d1": 0.058,
+                "statistics": 0.063,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.068
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.068,
+                  0.102
+                ],
+                "i0d1": [
+                  0.042,
+                  0.069
+                ],
+                "i1d0": [
+                  0.057,
+                  0.09
+                ],
+                "i1d1": [
+                  0.026,
+                  0.05
+                ],
+                "statistics": [
+                  0.046,
+                  0.075
+                ],
+                "semantic": [
+                  0.061,
+                  0.092
+                ],
+                "equal_weight_fusion": [
+                  0.048,
+                  0.077
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.066,
+                  0.0895
+                ],
+                "i0d1": [
+                  0.051,
+                  0.0725
+                ],
+                "i1d0": [
+                  0.074,
+                  0.099
+                ],
+                "i1d1": [
+                  0.0435,
+                  0.064
+                ],
+                "statistics": [
+                  0.0535,
+                  0.0755
+                ],
+                "semantic": [
+                  0.061,
+                  0.086
+                ],
+                "equal_weight_fusion": [
+                  0.0575,
+                  0.0795
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.01500000000000001,
+                  "fpr_95": [
+                    -0.03,
+                    0.0005124999999999354
+                  ],
+                  "recall_effect": 0.0002499999999999898,
+                  "recall_95": [
+                    -0.01175000000000001,
+                    0.012749999999999997
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.033,
+                  "fpr_95": [
+                    -0.048,
+                    -0.018500000000000006
+                  ],
+                  "recall_effect": -0.024249999999999997,
+                  "recall_95": [
+                    -0.034749999999999996,
+                    -0.014500000000000002
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0059999999999999915,
+                  "fpr_95": [
+                    -0.034,
+                    0.022999999999999993
+                  ],
+                  "recall_effect": -0.016499999999999994,
+                  "recall_95": [
+                    -0.039012499999999985,
+                    0.0035124999999999484
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.018000000000000002,
+                  "fpr_95": [
+                    -0.036000000000000004,
+                    0.0010000000000000009
+                  ],
+                  "recall_effect": -0.008,
+                  "recall_95": [
+                    -0.023012500000000005,
+                    0.0075124999999999385
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.0020000000000000018,
+                  "fpr_95": [
+                    -0.018999999999999996,
+                    0.02302499999999987
+                  ],
+                  "recall_effect": 0.0040000000000000036,
+                  "recall_95": [
+                    -0.012012500000000002,
+                    0.020499999999999997
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      }
+    ],
+    "train_sparse_test_dense": [
+      {
+        "seed": 17,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.49461725,
+          "i0d1": 0.49449575,
+          "i1d0": 0.49773124999999996,
+          "i1d1": 0.5057862500000001,
+          "statistics": 0.49745649999999997,
+          "semantic": 0.49220525000000004,
+          "equal_weight_fusion": 0.49362125
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.4985835,
+            "Wan2.1": 0.490651
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.493028,
+            "Wan2.1": 0.4959635
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.498988,
+            "Wan2.1": 0.4964745
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.5092195,
+            "Wan2.1": 0.502353
+          },
+          "statistics": {
+            "HunyuanVideo": 0.494718,
+            "Wan2.1": 0.500195
+          },
+          "semantic": {
+            "HunyuanVideo": 0.4867,
+            "Wan2.1": 0.4977105
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.490771,
+            "Wan2.1": 0.4964715
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.47394750625,
+            0.51508335625
+          ],
+          "i0d1": [
+            0.47340190625,
+            0.51473110625
+          ],
+          "i1d0": [
+            0.47709035,
+            0.5186339124999999
+          ],
+          "i1d1": [
+            0.48465369375,
+            0.5277918
+          ],
+          "statistics": [
+            0.47532248125000004,
+            0.51820861875
+          ],
+          "semantic": [
+            0.47151799375,
+            0.512527675
+          ],
+          "equal_weight_fusion": [
+            0.47294440625,
+            0.5141239062499999
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.007202250000000021,
+            "paired_95_interval": [
+              -0.011054803125000024,
+              0.0258869625
+            ]
+          },
+          "discretization": {
+            "estimate": 0.003966750000000074,
+            "paired_95_interval": [
+              -0.002995962500000006,
+              0.010913487500000003
+            ]
+          },
+          "interaction": {
+            "estimate": 0.008176500000000142,
+            "paired_95_interval": [
+              -0.007539074999999976,
+              0.02308020624999994
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.010002175000000007,
+            0.03349401875000005
+          ],
+          "scaled_minus_statistics": [
+            -0.021191162499999958,
+            0.03822981874999992
+          ],
+          "fusion_minus_semantic": [
+            -0.010675824999999991,
+            0.013501337500000004
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6704754222929478,
+            "semantic": 0.6830368324369193
+          },
+          "population_std": {
+            "i1d1": 0.00017968290886011487,
+            "semantic": 0.11194727467843178
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6861721873283386,
+              "i0d1": 0.6607909798622131,
+              "i1d0": 0.6701392531394958,
+              "i1d1": 0.670756995677948,
+              "statistics": 0.8734087944030762,
+              "semantic": 0.9631977677345276,
+              "equal_weight_fusion": 1.4370419481841579
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.006,
+              "i0d1": 0.008,
+              "i1d0": 0.013,
+              "i1d1": 0.018,
+              "statistics": 0.012,
+              "semantic": 0.027,
+              "equal_weight_fusion": 0.024
+            },
+            "evaluation_recall": {
+              "i0d0": 0.003,
+              "i0d1": 0.0035,
+              "i1d0": 0.0065,
+              "i1d1": 0.0115,
+              "statistics": 0.0065,
+              "semantic": 0.02,
+              "equal_weight_fusion": 0.0205
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.004,
+                "i0d1": 0.004,
+                "i1d0": 0.007,
+                "i1d1": 0.013,
+                "statistics": 0.007,
+                "semantic": 0.021,
+                "equal_weight_fusion": 0.021
+              },
+              "Wan2.1": {
+                "i0d0": 0.002,
+                "i0d1": 0.003,
+                "i1d0": 0.006,
+                "i1d1": 0.01,
+                "statistics": 0.006,
+                "semantic": 0.019,
+                "equal_weight_fusion": 0.02
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.002,
+                  0.011
+                ],
+                "i0d1": [
+                  0.003,
+                  0.014
+                ],
+                "i1d0": [
+                  0.007,
+                  0.02
+                ],
+                "i1d1": [
+                  0.01,
+                  0.027
+                ],
+                "statistics": [
+                  0.006,
+                  0.019
+                ],
+                "semantic": [
+                  0.018,
+                  0.038
+                ],
+                "equal_weight_fusion": [
+                  0.015,
+                  0.034
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.001,
+                  0.0055
+                ],
+                "i0d1": [
+                  0.001,
+                  0.0065
+                ],
+                "i1d0": [
+                  0.003,
+                  0.01
+                ],
+                "i1d1": [
+                  0.007,
+                  0.0165
+                ],
+                "statistics": [
+                  0.003,
+                  0.0105
+                ],
+                "semantic": [
+                  0.014,
+                  0.0265
+                ],
+                "equal_weight_fusion": [
+                  0.014,
+                  0.027
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.008499999999999999,
+                  "fpr_95": [
+                    0.0034999999999999988,
+                    0.014
+                  ],
+                  "recall_effect": 0.00575,
+                  "recall_95": [
+                    0.00225,
+                    0.009250000000000001
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0034999999999999996,
+                  "fpr_95": [
+                    -8.673617379884035e-19,
+                    0.0075
+                  ],
+                  "recall_effect": 0.00275,
+                  "recall_95": [
+                    0.0007500000000000002,
+                    0.005
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.002999999999999999,
+                  "fpr_95": [
+                    -0.0040000000000000036,
+                    0.011
+                  ],
+                  "recall_effect": 0.0045000000000000005,
+                  "recall_95": [
+                    0.0005000000000000004,
+                    0.0085
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.009999999999999998,
+                  "fpr_95": [
+                    0.002999999999999999,
+                    0.018
+                  ],
+                  "recall_effect": 0.008,
+                  "recall_95": [
+                    0.0034999999999999996,
+                    0.013
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.012,
+                  "fpr_95": [
+                    0.0,
+                    0.024
+                  ],
+                  "recall_effect": 0.014000000000000002,
+                  "recall_95": [
+                    0.006500000000000002,
+                    0.021512499999999934
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6860981583595276,
+              "i0d1": 0.6606963276863098,
+              "i1d0": 0.6701119542121887,
+              "i1d1": 0.6706874966621399,
+              "statistics": 0.8072990775108337,
+              "semantic": 0.8588453531265259,
+              "equal_weight_fusion": 1.0989277473380623
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.04,
+              "i0d1": 0.031,
+              "i1d0": 0.035,
+              "i1d1": 0.045,
+              "statistics": 0.042,
+              "semantic": 0.1,
+              "equal_weight_fusion": 0.06
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0415,
+              "i0d1": 0.0275,
+              "i1d0": 0.028,
+              "i1d1": 0.047,
+              "statistics": 0.0325,
+              "semantic": 0.0825,
+              "equal_weight_fusion": 0.0555
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.045,
+                "i0d1": 0.028,
+                "i1d0": 0.031,
+                "i1d1": 0.051,
+                "statistics": 0.033,
+                "semantic": 0.082,
+                "equal_weight_fusion": 0.056
+              },
+              "Wan2.1": {
+                "i0d0": 0.038,
+                "i0d1": 0.027,
+                "i1d0": 0.025,
+                "i1d1": 0.043,
+                "statistics": 0.032,
+                "semantic": 0.083,
+                "equal_weight_fusion": 0.055
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.028,
+                  0.052
+                ],
+                "i0d1": [
+                  0.021,
+                  0.043
+                ],
+                "i1d0": [
+                  0.024,
+                  0.047
+                ],
+                "i1d1": [
+                  0.032,
+                  0.058
+                ],
+                "statistics": [
+                  0.03,
+                  0.055
+                ],
+                "semantic": [
+                  0.083,
+                  0.119
+                ],
+                "equal_weight_fusion": [
+                  0.046,
+                  0.075
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.033,
+                  0.0505
+                ],
+                "i0d1": [
+                  0.0205,
+                  0.0355
+                ],
+                "i1d0": [
+                  0.0205,
+                  0.036
+                ],
+                "i1d1": [
+                  0.0375,
+                  0.057
+                ],
+                "statistics": [
+                  0.025,
+                  0.04
+                ],
+                "semantic": [
+                  0.07,
+                  0.09551249999999993
+                ],
+                "equal_weight_fusion": [
+                  0.0455,
+                  0.066
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.004499999999999997,
+                  "fpr_95": [
+                    -0.0050000000000000044,
+                    0.013499999999999998
+                  ],
+                  "recall_effect": 0.0029999999999999957,
+                  "recall_95": [
+                    -0.004,
+                    0.009999999999999998
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.000499999999999997,
+                  "fpr_95": [
+                    -0.006000000000000002,
+                    0.006999999999999999
+                  ],
+                  "recall_effect": 0.0024999999999999988,
+                  "recall_95": [
+                    -0.0024999999999999988,
+                    0.0075
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.018999999999999996,
+                  "fpr_95": [
+                    0.005999999999999998,
+                    0.032
+                  ],
+                  "recall_effect": 0.033,
+                  "recall_95": [
+                    0.023,
+                    0.0435
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.013999999999999999,
+                  "fpr_95": [
+                    0.0010000000000000009,
+                    0.026000000000000002
+                  ],
+                  "recall_effect": 0.0195,
+                  "recall_95": [
+                    0.009500000000000001,
+                    0.029500000000000002
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.017999999999999995,
+                  "fpr_95": [
+                    -0.0010000000000000009,
+                    0.03799999999999999
+                  ],
+                  "recall_effect": 0.023,
+                  "recall_95": [
+                    0.010499999999999995,
+                    0.03601249999999993
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.50551,
+          "i0d1": 0.4976595,
+          "i1d0": 0.498899,
+          "i1d1": 0.4946195,
+          "statistics": 0.49606525,
+          "semantic": 0.4947905,
+          "equal_weight_fusion": 0.49356975000000003
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.515789,
+            "Wan2.1": 0.495231
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.502076,
+            "Wan2.1": 0.493243
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.511315,
+            "Wan2.1": 0.486483
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.502209,
+            "Wan2.1": 0.48703
+          },
+          "statistics": {
+            "HunyuanVideo": 0.494086,
+            "Wan2.1": 0.4980445
+          },
+          "semantic": {
+            "HunyuanVideo": 0.4892365,
+            "Wan2.1": 0.5003445
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.493872,
+            "Wan2.1": 0.4932675
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.48384764375,
+            0.52557834375
+          ],
+          "i0d1": [
+            0.47596380625,
+            0.5181241625
+          ],
+          "i1d0": [
+            0.4793229875,
+            0.5186751937499999
+          ],
+          "i1d1": [
+            0.47254610625,
+            0.5163313875
+          ],
+          "statistics": [
+            0.4769372125,
+            0.51677899375
+          ],
+          "semantic": [
+            0.4748973125,
+            0.5150357437499999
+          ],
+          "equal_weight_fusion": [
+            0.47198731250000003,
+            0.51405425
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.004825500000000038,
+            "paired_95_interval": [
+              -0.02333425624999999,
+              0.01388756874999997
+            ]
+          },
+          "discretization": {
+            "estimate": -0.006064999999999987,
+            "paired_95_interval": [
+              -0.019666240625000022,
+              0.0071518843749999944
+            ]
+          },
+          "interaction": {
+            "estimate": 0.0035710000000000464,
+            "paired_95_interval": [
+              -0.01988716874999985,
+              0.02632504999999999
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.028662381249999983,
+            0.022795849999999986
+          ],
+          "scaled_minus_statistics": [
+            -0.030320718749999923,
+            0.02696873749999995
+          ],
+          "fusion_minus_semantic": [
+            -0.015471774999999984,
+            0.01345313124999998
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.5775115150213241,
+            "semantic": 0.6904035083949566
+          },
+          "population_std": {
+            "i1d1": 0.005654337489694229,
+            "semantic": 0.12592023299473415
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.5562889575958252,
+              "i0d1": 0.562065601348877,
+              "i1d0": 0.5787845849990845,
+              "i1d1": 0.590923011302948,
+              "statistics": 0.7064997553825378,
+              "semantic": 0.9688519239425659,
+              "equal_weight_fusion": 1.49502285240307
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.016,
+              "i0d1": 0.024,
+              "i1d0": 0.002,
+              "i1d1": 0.009,
+              "statistics": 0.019,
+              "semantic": 0.033,
+              "equal_weight_fusion": 0.025
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0105,
+              "i0d1": 0.0225,
+              "i1d0": 0.007,
+              "i1d1": 0.01,
+              "statistics": 0.017,
+              "semantic": 0.0345,
+              "equal_weight_fusion": 0.0205
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.01,
+                "i0d1": 0.026,
+                "i1d0": 0.007,
+                "i1d1": 0.014,
+                "statistics": 0.019,
+                "semantic": 0.033,
+                "equal_weight_fusion": 0.025
+              },
+              "Wan2.1": {
+                "i0d0": 0.011,
+                "i0d1": 0.019,
+                "i1d0": 0.007,
+                "i1d1": 0.006,
+                "statistics": 0.015,
+                "semantic": 0.036,
+                "equal_weight_fusion": 0.016
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.008,
+                  0.024
+                ],
+                "i0d1": [
+                  0.014975,
+                  0.034
+                ],
+                "i1d0": [
+                  0.0,
+                  0.005
+                ],
+                "i1d1": [
+                  0.004,
+                  0.015
+                ],
+                "statistics": [
+                  0.011,
+                  0.028
+                ],
+                "semantic": [
+                  0.022,
+                  0.044
+                ],
+                "equal_weight_fusion": [
+                  0.016,
+                  0.035
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0065,
+                  0.0155
+                ],
+                "i0d1": [
+                  0.016,
+                  0.029
+                ],
+                "i1d0": [
+                  0.0035,
+                  0.011
+                ],
+                "i1d1": [
+                  0.0055,
+                  0.015
+                ],
+                "statistics": [
+                  0.0115,
+                  0.023
+                ],
+                "semantic": [
+                  0.0265,
+                  0.043
+                ],
+                "equal_weight_fusion": [
+                  0.0145,
+                  0.027
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.014499999999999999,
+                  "fpr_95": [
+                    -0.022500000000000003,
+                    -0.0065
+                  ],
+                  "recall_effect": -0.008,
+                  "recall_95": [
+                    -0.012750000000000001,
+                    -0.003749999999999999
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0075,
+                  "fpr_95": [
+                    0.0015000000000000005,
+                    0.014
+                  ],
+                  "recall_effect": 0.0075,
+                  "recall_95": [
+                    0.00275,
+                    0.012256249999999967
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0010000000000000009,
+                  "fpr_95": [
+                    -0.012000000000000002,
+                    0.011
+                  ],
+                  "recall_effect": -0.009,
+                  "recall_95": [
+                    -0.017,
+                    -0.0010000000000000009
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.015000000000000001,
+                  "fpr_95": [
+                    -0.026000000000000002,
+                    -0.004
+                  ],
+                  "recall_effect": -0.012499999999999999,
+                  "recall_95": [
+                    -0.020499999999999997,
+                    -0.0055
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.006000000000000002,
+                  "fpr_95": [
+                    -0.006999999999999999,
+                    0.019000000000000003
+                  ],
+                  "recall_effect": 0.0034999999999999996,
+                  "recall_95": [
+                    -0.0045000000000000005,
+                    0.012
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.5517041683197021,
+              "i0d1": 0.5598132610321045,
+              "i1d0": 0.5742210149765015,
+              "i1d1": 0.5870885848999023,
+              "statistics": 0.6587856411933899,
+              "semantic": 0.9188756942749023,
+              "equal_weight_fusion": 1.1388554944929776
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.069,
+              "i0d1": 0.057,
+              "i1d0": 0.058,
+              "i1d1": 0.046,
+              "statistics": 0.055,
+              "semantic": 0.06,
+              "equal_weight_fusion": 0.07
+            },
+            "evaluation_recall": {
+              "i0d0": 0.067,
+              "i0d1": 0.0555,
+              "i1d0": 0.075,
+              "i1d1": 0.0425,
+              "statistics": 0.052,
+              "semantic": 0.0705,
+              "equal_weight_fusion": 0.0655
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.067,
+                "i0d1": 0.063,
+                "i1d0": 0.08,
+                "i1d1": 0.047,
+                "statistics": 0.057,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.079
+              },
+              "Wan2.1": {
+                "i0d0": 0.067,
+                "i0d1": 0.048,
+                "i1d0": 0.07,
+                "i1d1": 0.038,
+                "statistics": 0.047,
+                "semantic": 0.073,
+                "equal_weight_fusion": 0.052
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.053,
+                  0.085
+                ],
+                "i0d1": [
+                  0.043,
+                  0.071
+                ],
+                "i1d0": [
+                  0.044,
+                  0.073
+                ],
+                "i1d1": [
+                  0.033,
+                  0.06
+                ],
+                "statistics": [
+                  0.041,
+                  0.069
+                ],
+                "semantic": [
+                  0.046,
+                  0.075
+                ],
+                "equal_weight_fusion": [
+                  0.055,
+                  0.086
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0559875,
+                  0.07851249999999993
+                ],
+                "i0d1": [
+                  0.0455,
+                  0.0655
+                ],
+                "i1d0": [
+                  0.0629875,
+                  0.0875
+                ],
+                "i1d1": [
+                  0.034,
+                  0.0515
+                ],
+                "statistics": [
+                  0.042,
+                  0.062
+                ],
+                "semantic": [
+                  0.059,
+                  0.0835
+                ],
+                "equal_weight_fusion": [
+                  0.0549875,
+                  0.0765
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.011000000000000003,
+                  "fpr_95": [
+                    -0.024500000000000008,
+                    0.0024999999999999988
+                  ],
+                  "recall_effect": -0.0024999999999999988,
+                  "recall_95": [
+                    -0.012250000000000007,
+                    0.006500000000000006
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.012000000000000004,
+                  "fpr_95": [
+                    -0.0245,
+                    0.0015000000000000013
+                  ],
+                  "recall_effect": -0.021999999999999995,
+                  "recall_95": [
+                    -0.030750000000000003,
+                    -0.013000000000000001
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.0,
+                  "fpr_95": [
+                    -0.023,
+                    0.023999999999999994
+                  ],
+                  "recall_effect": -0.020999999999999998,
+                  "recall_95": [
+                    -0.0375,
+                    -0.0030000000000000096
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.011000000000000003,
+                  "fpr_95": [
+                    -0.029000000000000005,
+                    0.008
+                  ],
+                  "recall_effect": -0.012999999999999998,
+                  "recall_95": [
+                    -0.025499999999999995,
+                    -0.0005000000000000004
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.015000000000000006,
+                  "fpr_95": [
+                    -0.0050250000000000026,
+                    0.037
+                  ],
+                  "recall_effect": 0.013500000000000005,
+                  "recall_95": [
+                    -0.0010000000000000009,
+                    0.027500000000000004
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.49734025000000004,
+          "i0d1": 0.49682424999999997,
+          "i1d0": 0.49874050000000003,
+          "i1d1": 0.49401475,
+          "statistics": 0.5019145,
+          "semantic": 0.50264625,
+          "equal_weight_fusion": 0.49785425
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.50387,
+            "Wan2.1": 0.4908105
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.499821,
+            "Wan2.1": 0.4938275
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.4993275,
+            "Wan2.1": 0.4981535
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.4962795,
+            "Wan2.1": 0.49175
+          },
+          "statistics": {
+            "HunyuanVideo": 0.505417,
+            "Wan2.1": 0.498412
+          },
+          "semantic": {
+            "HunyuanVideo": 0.501298,
+            "Wan2.1": 0.5039945
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.50019,
+            "Wan2.1": 0.4955185
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.4752740625,
+            0.51864815625
+          ],
+          "i0d1": [
+            0.47658317499999997,
+            0.5186017125
+          ],
+          "i1d0": [
+            0.47835155,
+            0.51945323125
+          ],
+          "i1d1": [
+            0.47329814375,
+            0.51510864375
+          ],
+          "statistics": [
+            0.48143593125000006,
+            0.5224061875
+          ],
+          "semantic": [
+            0.48161258749999997,
+            0.5236252187499999
+          ],
+          "equal_weight_fusion": [
+            0.47670450000000003,
+            0.51830683125
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.0007046249999999865,
+            "paired_95_interval": [
+              -0.019575078125000065,
+              0.01888616875000001
+            ]
+          },
+          "discretization": {
+            "estimate": -0.0026208750000000502,
+            "paired_95_interval": [
+              -0.021134825000000003,
+              0.016170806249999944
+            ]
+          },
+          "interaction": {
+            "estimate": -0.004209749999999957,
+            "paired_95_interval": [
+              -0.03638583750000003,
+              0.030686224999999952
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.029534281249999978,
+            0.023862993750000044
+          ],
+          "scaled_minus_statistics": [
+            -0.037568543749999954,
+            0.021791843750000005
+          ],
+          "fusion_minus_semantic": [
+            -0.019531912500000047,
+            0.01005268750000006
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.5794090211391449,
+            "semantic": 0.6919129364192486
+          },
+          "population_std": {
+            "i1d1": 0.0032718427441044535,
+            "semantic": 0.12838846098216325
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6195201277732849,
+              "i0d1": 0.6025425791740417,
+              "i1d0": 0.6212135553359985,
+              "i1d1": 0.5876750349998474,
+              "statistics": 0.5454670190811157,
+              "semantic": 0.9995561242103577,
+              "equal_weight_fusion": 1.648279204164265
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.011,
+              "i0d1": 0.008,
+              "i1d0": 0.005,
+              "i1d1": 0.029,
+              "statistics": 0.016,
+              "semantic": 0.028,
+              "equal_weight_fusion": 0.026
+            },
+            "evaluation_recall": {
+              "i0d0": 0.008,
+              "i0d1": 0.0105,
+              "i1d0": 0.0065,
+              "i1d1": 0.025,
+              "statistics": 0.0285,
+              "semantic": 0.0235,
+              "equal_weight_fusion": 0.021
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.008,
+                "i0d1": 0.009,
+                "i1d0": 0.006,
+                "i1d1": 0.026,
+                "statistics": 0.032,
+                "semantic": 0.027,
+                "equal_weight_fusion": 0.021
+              },
+              "Wan2.1": {
+                "i0d0": 0.008,
+                "i0d1": 0.012,
+                "i1d0": 0.007,
+                "i1d1": 0.024,
+                "statistics": 0.025,
+                "semantic": 0.02,
+                "equal_weight_fusion": 0.021
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.005,
+                  0.018
+                ],
+                "i0d1": [
+                  0.003,
+                  0.014
+                ],
+                "i1d0": [
+                  0.001,
+                  0.01
+                ],
+                "i1d1": [
+                  0.019,
+                  0.04
+                ],
+                "statistics": [
+                  0.009,
+                  0.024
+                ],
+                "semantic": [
+                  0.018,
+                  0.039
+                ],
+                "equal_weight_fusion": [
+                  0.017,
+                  0.036
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0045,
+                  0.012
+                ],
+                "i0d1": [
+                  0.006,
+                  0.0155
+                ],
+                "i1d0": [
+                  0.0035,
+                  0.0105
+                ],
+                "i1d1": [
+                  0.018,
+                  0.032
+                ],
+                "statistics": [
+                  0.0219875,
+                  0.035512499999999926
+                ],
+                "semantic": [
+                  0.017,
+                  0.0305
+                ],
+                "equal_weight_fusion": [
+                  0.015,
+                  0.0275
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.0075000000000000015,
+                  "fpr_95": [
+                    0.0005000000000000004,
+                    0.014499999999999999
+                  ],
+                  "recall_effect": 0.006499999999999999,
+                  "recall_95": [
+                    0.002250000000000001,
+                    0.010499999999999999
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0105,
+                  "fpr_95": [
+                    0.004,
+                    0.017499999999999998
+                  ],
+                  "recall_effect": 0.0105,
+                  "recall_95": [
+                    0.0062499999999999995,
+                    0.014750000000000001
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.027,
+                  "fpr_95": [
+                    0.016,
+                    0.039
+                  ],
+                  "recall_effect": 0.016,
+                  "recall_95": [
+                    0.0069999999999999975,
+                    0.0255
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.021,
+                  "fpr_95": [
+                    0.011,
+                    0.032
+                  ],
+                  "recall_effect": 0.0145,
+                  "recall_95": [
+                    0.006999999999999999,
+                    0.022
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.009999999999999998,
+                  "fpr_95": [
+                    -0.0020000000000000018,
+                    0.022000000000000002
+                  ],
+                  "recall_effect": -0.0075,
+                  "recall_95": [
+                    -0.017,
+                    0.0020124999999999336
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6192455887794495,
+              "i0d1": 0.6019872426986694,
+              "i1d0": 0.618726909160614,
+              "i1d1": 0.5856153964996338,
+              "statistics": 0.5251156687736511,
+              "semantic": 0.9199715852737427,
+              "equal_weight_fusion": 1.1080127871156709
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.043,
+              "i0d1": 0.065,
+              "i1d0": 0.039,
+              "i1d1": 0.057,
+              "statistics": 0.072,
+              "semantic": 0.07,
+              "equal_weight_fusion": 0.092
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0415,
+              "i0d1": 0.0535,
+              "i1d0": 0.037,
+              "i1d1": 0.053,
+              "statistics": 0.0645,
+              "semantic": 0.0665,
+              "equal_weight_fusion": 0.08
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.04,
+                "i0d1": 0.05,
+                "i1d0": 0.038,
+                "i1d1": 0.055,
+                "statistics": 0.069,
+                "semantic": 0.066,
+                "equal_weight_fusion": 0.093
+              },
+              "Wan2.1": {
+                "i0d0": 0.043,
+                "i0d1": 0.057,
+                "i1d0": 0.036,
+                "i1d1": 0.051,
+                "statistics": 0.06,
+                "semantic": 0.067,
+                "equal_weight_fusion": 0.067
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.031,
+                  0.056
+                ],
+                "i0d1": [
+                  0.051,
+                  0.081
+                ],
+                "i1d0": [
+                  0.028,
+                  0.051
+                ],
+                "i1d1": [
+                  0.043,
+                  0.072
+                ],
+                "statistics": [
+                  0.056,
+                  0.088
+                ],
+                "semantic": [
+                  0.055,
+                  0.085
+                ],
+                "equal_weight_fusion": [
+                  0.075,
+                  0.11
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.033,
+                  0.051
+                ],
+                "i0d1": [
+                  0.0435,
+                  0.0645
+                ],
+                "i1d0": [
+                  0.029,
+                  0.046
+                ],
+                "i1d1": [
+                  0.0435,
+                  0.0635
+                ],
+                "statistics": [
+                  0.054,
+                  0.076
+                ],
+                "semantic": [
+                  0.0555,
+                  0.07901249999999993
+                ],
+                "equal_weight_fusion": [
+                  0.068,
+                  0.093
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.006000000000000002,
+                  "fpr_95": [
+                    -0.018,
+                    0.005499999999999998
+                  ],
+                  "recall_effect": -0.0025000000000000022,
+                  "recall_95": [
+                    -0.01075,
+                    0.005250000000000001
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.020000000000000004,
+                  "fpr_95": [
+                    0.009000000000000001,
+                    0.031512499999999936
+                  ],
+                  "recall_effect": 0.013999999999999999,
+                  "recall_95": [
+                    0.005500000000000001,
+                    0.021756249999999967
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0040000000000000036,
+                  "fpr_95": [
+                    -0.028025000000000008,
+                    0.020000000000000004
+                  ],
+                  "recall_effect": 0.0040000000000000036,
+                  "recall_95": [
+                    -0.012000000000000004,
+                    0.019500000000000003
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.008,
+                  "fpr_95": [
+                    -0.026999999999999996,
+                    0.010000000000000002
+                  ],
+                  "recall_effect": -0.0005000000000000004,
+                  "recall_95": [
+                    -0.012512500000000003,
+                    0.011499999999999996
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.020000000000000004,
+                  "fpr_95": [
+                    -0.0020000000000000018,
+                    0.044000000000000004
+                  ],
+                  "recall_effect": 0.0155,
+                  "recall_95": [
+                    -0.0015000000000000013,
+                    0.032999999999999995
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      }
+    ],
+    "train_sparse_test_sparse": [
+      {
+        "seed": 17,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.5082070000000001,
+          "i0d1": 0.49005225,
+          "i1d0": 0.50906425,
+          "i1d1": 0.48580100000000004,
+          "statistics": 0.4978,
+          "semantic": 0.48915224999999996,
+          "equal_weight_fusion": 0.48297775
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.5139825,
+            "Wan2.1": 0.5024315
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.486758,
+            "Wan2.1": 0.4933465
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.5114125,
+            "Wan2.1": 0.506716
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.486584,
+            "Wan2.1": 0.485018
+          },
+          "statistics": {
+            "HunyuanVideo": 0.498924,
+            "Wan2.1": 0.496676
+          },
+          "semantic": {
+            "HunyuanVideo": 0.485438,
+            "Wan2.1": 0.4928665
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.479507,
+            "Wan2.1": 0.4864485
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.4857246625,
+            0.5299938625
+          ],
+          "i0d1": [
+            0.4692956125,
+            0.51225453125
+          ],
+          "i1d0": [
+            0.48658815625000007,
+            0.5310530124999999
+          ],
+          "i1d1": [
+            0.46508425000000003,
+            0.50756001875
+          ],
+          "statistics": [
+            0.47612314375000003,
+            0.51819503125
+          ],
+          "semantic": [
+            0.46887882500000005,
+            0.5090369125
+          ],
+          "equal_weight_fusion": [
+            0.462154875,
+            0.5034211875000001
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": -0.001697000000000004,
+            "paired_95_interval": [
+              -0.018167562500000078,
+              0.01451436562499997
+            ]
+          },
+          "discretization": {
+            "estimate": -0.020709000000000033,
+            "paired_95_interval": [
+              -0.046599250000000016,
+              0.003970309375000002
+            ]
+          },
+          "interaction": {
+            "estimate": -0.005108499999999905,
+            "paired_95_interval": [
+              -0.032851075000000084,
+              0.020882074999999927
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.025140581249999967,
+            0.01803153749999996
+          ],
+          "scaled_minus_statistics": [
+            -0.046177225000000044,
+            0.0224223125
+          ],
+          "fusion_minus_semantic": [
+            -0.01995270000000008,
+            0.008547737500000043
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6939070934057235,
+            "semantic": 0.680417538434267
+          },
+          "population_std": {
+            "i1d1": 0.0018447582055517364,
+            "semantic": 0.11302151289715731
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6980168223381042,
+              "i0d1": 0.6968142986297607,
+              "i1d0": 0.69730144739151,
+              "i1d1": 0.6969317197799683,
+              "statistics": 0.7849012613296509,
+              "semantic": 0.952129602432251,
+              "equal_weight_fusion": 1.5781769138273645
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.001,
+              "i0d1": 0.003,
+              "i1d0": 0.014,
+              "i1d1": 0.01,
+              "statistics": 0.014,
+              "semantic": 0.03,
+              "equal_weight_fusion": 0.021
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0055,
+              "i0d1": 0.0045,
+              "i1d0": 0.012,
+              "i1d1": 0.013,
+              "statistics": 0.0085,
+              "semantic": 0.024,
+              "equal_weight_fusion": 0.021
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.004,
+                "i0d1": 0.003,
+                "i1d0": 0.014,
+                "i1d1": 0.01,
+                "statistics": 0.009,
+                "semantic": 0.027,
+                "equal_weight_fusion": 0.019
+              },
+              "Wan2.1": {
+                "i0d0": 0.007,
+                "i0d1": 0.006,
+                "i1d0": 0.01,
+                "i1d1": 0.016,
+                "statistics": 0.008,
+                "semantic": 0.021,
+                "equal_weight_fusion": 0.023
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.0,
+                  0.003
+                ],
+                "i0d1": [
+                  0.0,
+                  0.007
+                ],
+                "i1d0": [
+                  0.007,
+                  0.022
+                ],
+                "i1d1": [
+                  0.004,
+                  0.016
+                ],
+                "statistics": [
+                  0.007,
+                  0.022
+                ],
+                "semantic": [
+                  0.02,
+                  0.041
+                ],
+                "equal_weight_fusion": [
+                  0.013,
+                  0.031
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0025,
+                  0.009
+                ],
+                "i0d1": [
+                  0.002,
+                  0.0075
+                ],
+                "i1d0": [
+                  0.0075,
+                  0.0165
+                ],
+                "i1d1": [
+                  0.0085,
+                  0.018
+                ],
+                "statistics": [
+                  0.005,
+                  0.0125
+                ],
+                "semantic": [
+                  0.017,
+                  0.0315
+                ],
+                "equal_weight_fusion": [
+                  0.0145,
+                  0.028
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.01,
+                  "fpr_95": [
+                    0.0055,
+                    0.015
+                  ],
+                  "recall_effect": 0.007500000000000001,
+                  "recall_95": [
+                    0.00375,
+                    0.01125
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.001,
+                  "fpr_95": [
+                    -0.006500000000000001,
+                    0.004
+                  ],
+                  "recall_effect": -8.673617379884035e-19,
+                  "recall_95": [
+                    -0.004,
+                    0.0042499999999999994
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.006,
+                  "fpr_95": [
+                    -0.016,
+                    0.004
+                  ],
+                  "recall_effect": 0.002,
+                  "recall_95": [
+                    -0.005500000000000001,
+                    0.0095
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.007,
+                  "fpr_95": [
+                    0.0,
+                    0.014
+                  ],
+                  "recall_effect": 0.0085,
+                  "recall_95": [
+                    0.0029875,
+                    0.014499999999999999
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.007000000000000001,
+                  "fpr_95": [
+                    -0.004024999999999998,
+                    0.019000000000000003
+                  ],
+                  "recall_effect": 0.0125,
+                  "recall_95": [
+                    0.0054874999999999985,
+                    0.020999999999999998
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.69632887840271,
+              "i0d1": 0.6955329179763794,
+              "i1d0": 0.6952512264251709,
+              "i1d1": 0.6962972283363342,
+              "statistics": 0.7461338043212891,
+              "semantic": 0.8713050484657288,
+              "equal_weight_fusion": 1.178784365040029
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.034,
+              "i0d1": 0.025,
+              "i1d0": 0.058,
+              "i1d1": 0.047,
+              "statistics": 0.063,
+              "semantic": 0.076,
+              "equal_weight_fusion": 0.066
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0385,
+              "i0d1": 0.031,
+              "i1d0": 0.0505,
+              "i1d1": 0.049,
+              "statistics": 0.052,
+              "semantic": 0.069,
+              "equal_weight_fusion": 0.059
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.037,
+                "i0d1": 0.026,
+                "i1d0": 0.052,
+                "i1d1": 0.044,
+                "statistics": 0.054,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.052
+              },
+              "Wan2.1": {
+                "i0d0": 0.04,
+                "i0d1": 0.036,
+                "i1d0": 0.049,
+                "i1d1": 0.054,
+                "statistics": 0.05,
+                "semantic": 0.07,
+                "equal_weight_fusion": 0.066
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.023,
+                  0.046
+                ],
+                "i0d1": [
+                  0.016,
+                  0.034
+                ],
+                "i1d0": [
+                  0.045,
+                  0.073
+                ],
+                "i1d1": [
+                  0.035,
+                  0.06
+                ],
+                "statistics": [
+                  0.048,
+                  0.079
+                ],
+                "semantic": [
+                  0.06,
+                  0.093
+                ],
+                "equal_weight_fusion": [
+                  0.051,
+                  0.082
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0295,
+                  0.0475
+                ],
+                "i0d1": [
+                  0.024,
+                  0.039
+                ],
+                "i1d0": [
+                  0.0409875,
+                  0.0605
+                ],
+                "i1d1": [
+                  0.0395,
+                  0.059
+                ],
+                "statistics": [
+                  0.042,
+                  0.062
+                ],
+                "semantic": [
+                  0.058,
+                  0.0815
+                ],
+                "equal_weight_fusion": [
+                  0.0484875,
+                  0.07
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.023,
+                  "fpr_95": [
+                    0.0115,
+                    0.034499999999999996
+                  ],
+                  "recall_effect": 0.015,
+                  "recall_95": [
+                    0.006999999999999999,
+                    0.023250000000000003
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.010000000000000002,
+                  "fpr_95": [
+                    -0.022499999999999996,
+                    0.0024999999999999988
+                  ],
+                  "recall_effect": -0.0045000000000000005,
+                  "recall_95": [
+                    -0.014249999999999995,
+                    0.004750000000000001
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0020000000000000018,
+                  "fpr_95": [
+                    -0.024,
+                    0.019999999999999997
+                  ],
+                  "recall_effect": 0.005999999999999998,
+                  "recall_95": [
+                    -0.010000000000000002,
+                    0.021012499999999937
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.022,
+                  "fpr_95": [
+                    0.006999999999999999,
+                    0.038
+                  ],
+                  "recall_effect": 0.018000000000000002,
+                  "recall_95": [
+                    0.005999999999999998,
+                    0.0295
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.0030000000000000027,
+                  "fpr_95": [
+                    -0.018025000000000006,
+                    0.024999999999999994
+                  ],
+                  "recall_effect": 0.006999999999999999,
+                  "recall_95": [
+                    -0.007512499999999999,
+                    0.02251249999999994
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.497773,
+          "i0d1": 0.483385,
+          "i1d0": 0.49730149999999995,
+          "i1d1": 0.50133175,
+          "statistics": 0.49023300000000003,
+          "semantic": 0.4902855,
+          "equal_weight_fusion": 0.49115325
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.513209,
+            "Wan2.1": 0.482337
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.495612,
+            "Wan2.1": 0.471158
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.5120275,
+            "Wan2.1": 0.4825755
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.513945,
+            "Wan2.1": 0.4887185
+          },
+          "statistics": {
+            "HunyuanVideo": 0.4968295,
+            "Wan2.1": 0.4836365
+          },
+          "semantic": {
+            "HunyuanVideo": 0.485156,
+            "Wan2.1": 0.495415
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.494844,
+            "Wan2.1": 0.4874625
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.47726433749999997,
+            0.5194703625
+          ],
+          "i0d1": [
+            0.4615357,
+            0.5055520624999998
+          ],
+          "i1d0": [
+            0.47628395625000003,
+            0.5183906937499999
+          ],
+          "i1d1": [
+            0.4802073875,
+            0.5218698625
+          ],
+          "statistics": [
+            0.47037066874999994,
+            0.51154195
+          ],
+          "semantic": [
+            0.470386975,
+            0.51102946875
+          ],
+          "equal_weight_fusion": [
+            0.47072186250000003,
+            0.5096170125
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.008737624999999971,
+            "paired_95_interval": [
+              -0.0019122718750000066,
+              0.018802193749999974
+            ]
+          },
+          "discretization": {
+            "estimate": -0.005178874999999972,
+            "paired_95_interval": [
+              -0.01317798749999995,
+              0.002744578124999984
+            ]
+          },
+          "interaction": {
+            "estimate": 0.018418250000000025,
+            "paired_95_interval": [
+              0.0036221499999999685,
+              0.0328332875
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            0.0014486374999999525,
+            0.03327155000000001
+          ],
+          "scaled_minus_statistics": [
+            -0.014795493750000045,
+            0.034942556250000006
+          ],
+          "fusion_minus_semantic": [
+            -0.015080399999999914,
+            0.01658585000000003
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6855654633045196,
+            "semantic": 0.6886972809582949
+          },
+          "population_std": {
+            "i1d1": 0.0050471252863328675,
+            "semantic": 0.1257250836056607
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6995874643325806,
+              "i0d1": 0.6943210959434509,
+              "i1d0": 0.7000893354415894,
+              "i1d1": 0.6977524161338806,
+              "statistics": 0.7523602843284607,
+              "semantic": 0.9809107780456543,
+              "equal_weight_fusion": 1.772344311305292
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.007,
+              "i0d1": 0.022,
+              "i1d0": 0.006,
+              "i1d1": 0.014,
+              "statistics": 0.027,
+              "semantic": 0.031,
+              "equal_weight_fusion": 0.006
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0085,
+              "i0d1": 0.019,
+              "i1d0": 0.007,
+              "i1d1": 0.01,
+              "statistics": 0.019,
+              "semantic": 0.03,
+              "equal_weight_fusion": 0.009
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.011,
+                "i0d1": 0.016,
+                "i1d0": 0.009,
+                "i1d1": 0.012,
+                "statistics": 0.018,
+                "semantic": 0.032,
+                "equal_weight_fusion": 0.012
+              },
+              "Wan2.1": {
+                "i0d0": 0.006,
+                "i0d1": 0.022,
+                "i1d0": 0.005,
+                "i1d1": 0.008,
+                "statistics": 0.02,
+                "semantic": 0.028,
+                "equal_weight_fusion": 0.006
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.002,
+                  0.013
+                ],
+                "i0d1": [
+                  0.014,
+                  0.031
+                ],
+                "i1d0": [
+                  0.002,
+                  0.011
+                ],
+                "i1d1": [
+                  0.007,
+                  0.022
+                ],
+                "statistics": [
+                  0.017,
+                  0.037
+                ],
+                "semantic": [
+                  0.021,
+                  0.041
+                ],
+                "equal_weight_fusion": [
+                  0.002,
+                  0.011
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0045,
+                  0.012512499999999932
+                ],
+                "i0d1": [
+                  0.013,
+                  0.025
+                ],
+                "i1d0": [
+                  0.0035,
+                  0.011
+                ],
+                "i1d1": [
+                  0.006,
+                  0.015
+                ],
+                "statistics": [
+                  0.0135,
+                  0.025
+                ],
+                "semantic": [
+                  0.0225,
+                  0.038
+                ],
+                "equal_weight_fusion": [
+                  0.005,
+                  0.0135
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.0045,
+                  "fpr_95": [
+                    -0.009500000000000001,
+                    0.0005000000000000022
+                  ],
+                  "recall_effect": -0.00525,
+                  "recall_95": [
+                    -0.009000000000000001,
+                    -0.0012499999999999994
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": 0.0115,
+                  "fpr_95": [
+                    0.006,
+                    0.017499999999999998
+                  ],
+                  "recall_effect": 0.006749999999999999,
+                  "recall_95": [
+                    0.003,
+                    0.0105
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.0069999999999999975,
+                  "fpr_95": [
+                    -0.018000000000000002,
+                    0.004999999999999999
+                  ],
+                  "recall_effect": -0.007499999999999998,
+                  "recall_95": [
+                    -0.015000000000000001,
+                    0.0
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.007999999999999998,
+                  "fpr_95": [
+                    -0.018000000000000002,
+                    0.0019999999999999983
+                  ],
+                  "recall_effect": -0.009,
+                  "recall_95": [
+                    -0.0155,
+                    -0.002487500000000067
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": -0.020999999999999998,
+                  "fpr_95": [
+                    -0.032,
+                    -0.009999999999999998
+                  ],
+                  "recall_effect": -0.01,
+                  "recall_95": [
+                    -0.018,
+                    -0.003000000000000001
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6960766911506653,
+              "i0d1": 0.6930434703826904,
+              "i1d0": 0.6955728530883789,
+              "i1d1": 0.6946708559989929,
+              "statistics": 0.7353761792182922,
+              "semantic": 0.9141016006469727,
+              "equal_weight_fusion": 1.0928455753575534
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.061,
+              "i0d1": 0.057,
+              "i1d0": 0.058,
+              "i1d1": 0.048,
+              "statistics": 0.052,
+              "semantic": 0.061,
+              "equal_weight_fusion": 0.08
+            },
+            "evaluation_recall": {
+              "i0d0": 0.0655,
+              "i0d1": 0.053,
+              "i1d0": 0.0605,
+              "i1d1": 0.0645,
+              "statistics": 0.05,
+              "semantic": 0.071,
+              "equal_weight_fusion": 0.0805
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.072,
+                "i0d1": 0.056,
+                "i1d0": 0.07,
+                "i1d1": 0.072,
+                "statistics": 0.048,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.093
+              },
+              "Wan2.1": {
+                "i0d0": 0.059,
+                "i0d1": 0.05,
+                "i1d0": 0.051,
+                "i1d1": 0.057,
+                "statistics": 0.052,
+                "semantic": 0.074,
+                "equal_weight_fusion": 0.068
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.047,
+                  0.076
+                ],
+                "i0d1": [
+                  0.042,
+                  0.072
+                ],
+                "i1d0": [
+                  0.044,
+                  0.073
+                ],
+                "i1d1": [
+                  0.035,
+                  0.062
+                ],
+                "statistics": [
+                  0.039,
+                  0.065
+                ],
+                "semantic": [
+                  0.046975,
+                  0.076
+                ],
+                "equal_weight_fusion": [
+                  0.064,
+                  0.098
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0544875,
+                  0.0765
+                ],
+                "i0d1": [
+                  0.043,
+                  0.063
+                ],
+                "i1d0": [
+                  0.05,
+                  0.0705
+                ],
+                "i1d1": [
+                  0.0535,
+                  0.075
+                ],
+                "statistics": [
+                  0.0405,
+                  0.06
+                ],
+                "semantic": [
+                  0.0595,
+                  0.08401249999999993
+                ],
+                "equal_weight_fusion": [
+                  0.0685,
+                  0.093
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.005999999999999995,
+                  "fpr_95": [
+                    -0.015499999999999993,
+                    0.0029999999999999957
+                  ],
+                  "recall_effect": 0.003250000000000003,
+                  "recall_95": [
+                    -0.003250000000000003,
+                    0.009500000000000001
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.006999999999999999,
+                  "fpr_95": [
+                    -0.016499999999999997,
+                    0.0015000000000000013
+                  ],
+                  "recall_effect": -0.004250000000000004,
+                  "recall_95": [
+                    -0.010506250000000002,
+                    0.002256249999999968
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.006000000000000005,
+                  "fpr_95": [
+                    -0.020000000000000004,
+                    0.008
+                  ],
+                  "recall_effect": 0.016500000000000008,
+                  "recall_95": [
+                    0.0050000000000000044,
+                    0.027999999999999997
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.009000000000000001,
+                  "fpr_95": [
+                    -0.022999999999999993,
+                    0.0040000000000000036
+                  ],
+                  "recall_effect": 0.011500000000000003,
+                  "recall_95": [
+                    0.0010000000000000009,
+                    0.0215
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.028000000000000004,
+                  "fpr_95": [
+                    0.007999999999999993,
+                    0.05
+                  ],
+                  "recall_effect": 0.0305,
+                  "recall_95": [
+                    0.015000000000000006,
+                    0.045512499999999935
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "ancestor_count": 1000,
+        "calibration_ancestors": 400,
+        "macro_auc": {
+          "i0d0": 0.49475075,
+          "i0d1": 0.4890015,
+          "i1d0": 0.50096975,
+          "i1d1": 0.48316974999999995,
+          "statistics": 0.4842545,
+          "semantic": 0.49935225,
+          "equal_weight_fusion": 0.48718825
+        },
+        "auc_by_generator": {
+          "i0d0": {
+            "HunyuanVideo": 0.4932025,
+            "Wan2.1": 0.496299
+          },
+          "i0d1": {
+            "HunyuanVideo": 0.489602,
+            "Wan2.1": 0.488401
+          },
+          "i1d0": {
+            "HunyuanVideo": 0.493358,
+            "Wan2.1": 0.5085815
+          },
+          "i1d1": {
+            "HunyuanVideo": 0.485058,
+            "Wan2.1": 0.4812815
+          },
+          "statistics": {
+            "HunyuanVideo": 0.4886135,
+            "Wan2.1": 0.4798955
+          },
+          "semantic": {
+            "HunyuanVideo": 0.499575,
+            "Wan2.1": 0.4991295
+          },
+          "equal_weight_fusion": {
+            "HunyuanVideo": 0.485491,
+            "Wan2.1": 0.4888855
+          }
+        },
+        "macro_auc_ancestor_paired_95": {
+          "i0d0": [
+            0.47353096875,
+            0.51534326875
+          ],
+          "i0d1": [
+            0.46810030625,
+            0.50982513125
+          ],
+          "i1d0": [
+            0.47954904375,
+            0.52191934375
+          ],
+          "i1d1": [
+            0.462411525,
+            0.5062344124999999
+          ],
+          "statistics": [
+            0.4638814125,
+            0.5046046437499999
+          ],
+          "semantic": [
+            0.4782589875,
+            0.5203813125
+          ],
+          "equal_weight_fusion": [
+            0.4662779875,
+            0.50897015
+          ]
+        },
+        "factorial_macro_auc_effects": {
+          "integration": {
+            "estimate": 0.00019362499999997507,
+            "paired_95_interval": [
+              -0.021808621874999996,
+              0.022015731250000004
+            ]
+          },
+          "discretization": {
+            "estimate": -0.011774625000000039,
+            "paired_95_interval": [
+              -0.03035151250000001,
+              0.007691356250000023
+            ]
+          },
+          "interaction": {
+            "estimate": -0.012050749999999999,
+            "paired_95_interval": [
+              -0.04750863124999989,
+              0.021800631249999907
+            ]
+          }
+        },
+        "paired_macro_auc_deltas_95": {
+          "scaled_minus_atan": [
+            -0.031404387500000075,
+            0.021548743750000012
+          ],
+          "scaled_minus_statistics": [
+            -0.03214172499999999,
+            0.031205368749999955
+          ],
+          "fusion_minus_semantic": [
+            -0.02556926250000001,
+            0.001770699999999977
+          ]
+        },
+        "fusion_calibration_normalization": {
+          "mean": {
+            "i1d1": 0.6940320347249508,
+            "semantic": 0.6894549607485533
+          },
+          "population_std": {
+            "i1d1": 0.014524409957991948,
+            "semantic": 0.12789622741687753
+          }
+        },
+        "working_points": {
+          "0.01": {
+            "thresholds": {
+              "i0d0": 0.6960856914520264,
+              "i0d1": 0.6888166069984436,
+              "i1d0": 0.703906238079071,
+              "i1d1": 0.7147449851036072,
+              "statistics": 0.8173791170120239,
+              "semantic": 1.0108500719070435,
+              "equal_weight_fusion": 1.4914443570921643
+            },
+            "calibration_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.01,
+              "i1d0": 0.01,
+              "i1d1": 0.01,
+              "statistics": 0.01,
+              "semantic": 0.01,
+              "equal_weight_fusion": 0.01
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.01,
+              "i0d1": 0.016,
+              "i1d0": 0.019,
+              "i1d1": 0.003,
+              "statistics": 0.012,
+              "semantic": 0.023,
+              "equal_weight_fusion": 0.025
+            },
+            "evaluation_recall": {
+              "i0d0": 0.01,
+              "i0d1": 0.019,
+              "i1d0": 0.0255,
+              "i1d1": 0.003,
+              "statistics": 0.0135,
+              "semantic": 0.021,
+              "equal_weight_fusion": 0.022
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.009,
+                "i0d1": 0.02,
+                "i1d0": 0.019,
+                "i1d1": 0.003,
+                "statistics": 0.018,
+                "semantic": 0.023,
+                "equal_weight_fusion": 0.028
+              },
+              "Wan2.1": {
+                "i0d0": 0.011,
+                "i0d1": 0.018,
+                "i1d0": 0.032,
+                "i1d1": 0.003,
+                "statistics": 0.009,
+                "semantic": 0.019,
+                "equal_weight_fusion": 0.016
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.004,
+                  0.017
+                ],
+                "i0d1": [
+                  0.009,
+                  0.024
+                ],
+                "i1d0": [
+                  0.011,
+                  0.028
+                ],
+                "i1d1": [
+                  0.0,
+                  0.007
+                ],
+                "statistics": [
+                  0.006,
+                  0.019
+                ],
+                "semantic": [
+                  0.014,
+                  0.033
+                ],
+                "equal_weight_fusion": [
+                  0.016,
+                  0.035
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.006,
+                  0.0145
+                ],
+                "i0d1": [
+                  0.0135,
+                  0.025
+                ],
+                "i1d0": [
+                  0.019,
+                  0.0325
+                ],
+                "i1d1": [
+                  0.001,
+                  0.0055
+                ],
+                "statistics": [
+                  0.009,
+                  0.019
+                ],
+                "semantic": [
+                  0.015,
+                  0.0275
+                ],
+                "equal_weight_fusion": [
+                  0.0155,
+                  0.029
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": -0.0020000000000000013,
+                  "fpr_95": [
+                    -0.009,
+                    0.0045000000000000005
+                  ],
+                  "recall_effect": -0.0002499999999999998,
+                  "recall_95": [
+                    -0.005256250000000001,
+                    0.004750000000000001
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.004999999999999999,
+                  "fpr_95": [
+                    -0.0115,
+                    0.0015
+                  ],
+                  "recall_effect": -0.006750000000000001,
+                  "recall_95": [
+                    -0.012249999999999999,
+                    -0.0017500000000000003
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": -0.022000000000000002,
+                  "fpr_95": [
+                    -0.036,
+                    -0.009000000000000001
+                  ],
+                  "recall_effect": -0.03149999999999999,
+                  "recall_95": [
+                    -0.041999999999999996,
+                    -0.021500000000000002
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": -0.013000000000000001,
+                  "fpr_95": [
+                    -0.022000000000000002,
+                    -0.005
+                  ],
+                  "recall_effect": -0.016,
+                  "recall_95": [
+                    -0.0225,
+                    -0.009999999999999998
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.013000000000000001,
+                  "fpr_95": [
+                    0.0010000000000000009,
+                    0.025
+                  ],
+                  "recall_effect": 0.008499999999999999,
+                  "recall_95": [
+                    0.0,
+                    0.017012499999999934
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          },
+          "0.05": {
+            "thresholds": {
+              "i0d0": 0.6941800713539124,
+              "i0d1": 0.6878732442855835,
+              "i1d0": 0.6993788480758667,
+              "i1d1": 0.7111096978187561,
+              "statistics": 0.7601298093795776,
+              "semantic": 0.9108394980430603,
+              "equal_weight_fusion": 1.0584926498564284
+            },
+            "calibration_fpr": {
+              "i0d0": 0.05,
+              "i0d1": 0.05,
+              "i1d0": 0.05,
+              "i1d1": 0.05,
+              "statistics": 0.05,
+              "semantic": 0.05,
+              "equal_weight_fusion": 0.05
+            },
+            "evaluation_fpr": {
+              "i0d0": 0.049,
+              "i0d1": 0.044,
+              "i1d0": 0.05,
+              "i1d1": 0.053,
+              "statistics": 0.057,
+              "semantic": 0.076,
+              "equal_weight_fusion": 0.078
+            },
+            "evaluation_recall": {
+              "i0d0": 0.05,
+              "i0d1": 0.0475,
+              "i1d0": 0.0535,
+              "i1d1": 0.049,
+              "statistics": 0.067,
+              "semantic": 0.072,
+              "equal_weight_fusion": 0.08
+            },
+            "recall_by_generator": {
+              "HunyuanVideo": {
+                "i0d0": 0.06,
+                "i0d1": 0.054,
+                "i1d0": 0.05,
+                "i1d1": 0.046,
+                "statistics": 0.072,
+                "semantic": 0.076,
+                "equal_weight_fusion": 0.087
+              },
+              "Wan2.1": {
+                "i0d0": 0.04,
+                "i0d1": 0.041,
+                "i1d0": 0.057,
+                "i1d1": 0.052,
+                "statistics": 0.062,
+                "semantic": 0.068,
+                "equal_weight_fusion": 0.073
+              }
+            },
+            "ancestor_paired_intervals": {
+              "fpr_95": {
+                "i0d0": [
+                  0.037,
+                  0.063
+                ],
+                "i0d1": [
+                  0.031975,
+                  0.057
+                ],
+                "i1d0": [
+                  0.037,
+                  0.064
+                ],
+                "i1d1": [
+                  0.04,
+                  0.067
+                ],
+                "statistics": [
+                  0.043,
+                  0.072
+                ],
+                "semantic": [
+                  0.06,
+                  0.092
+                ],
+                "equal_weight_fusion": [
+                  0.063,
+                  0.095
+                ]
+              },
+              "recall_95": {
+                "i0d0": [
+                  0.0409875,
+                  0.059
+                ],
+                "i0d1": [
+                  0.0385,
+                  0.057
+                ],
+                "i1d0": [
+                  0.0435,
+                  0.0635
+                ],
+                "i1d1": [
+                  0.039,
+                  0.0585
+                ],
+                "statistics": [
+                  0.056,
+                  0.0785
+                ],
+                "semantic": [
+                  0.06,
+                  0.0855
+                ],
+                "equal_weight_fusion": [
+                  0.068,
+                  0.09201249999999993
+                ]
+              },
+              "paired_deltas_95": {
+                "integration": {
+                  "fpr_effect": 0.005000000000000001,
+                  "fpr_95": [
+                    -0.008500000000000004,
+                    0.019500000000000003
+                  ],
+                  "recall_effect": 0.0024999999999999988,
+                  "recall_95": [
+                    -0.00775,
+                    0.012499999999999997
+                  ]
+                },
+                "discretization": {
+                  "fpr_effect": -0.0010000000000000044,
+                  "fpr_95": [
+                    -0.015000000000000006,
+                    0.012
+                  ],
+                  "recall_effect": -0.0034999999999999996,
+                  "recall_95": [
+                    -0.013499999999999998,
+                    0.006000000000000002
+                  ]
+                },
+                "interaction": {
+                  "fpr_effect": 0.008,
+                  "fpr_95": [
+                    -0.017999999999999995,
+                    0.034024999999999875
+                  ],
+                  "recall_effect": -0.001999999999999995,
+                  "recall_95": [
+                    -0.020999999999999998,
+                    0.015000000000000006
+                  ]
+                },
+                "scaled_minus_atan": {
+                  "fpr_effect": 0.009000000000000001,
+                  "fpr_95": [
+                    -0.009999999999999995,
+                    0.028000000000000004
+                  ],
+                  "recall_effect": 0.0015000000000000013,
+                  "recall_95": [
+                    -0.012012500000000002,
+                    0.014000000000000005
+                  ]
+                },
+                "fusion_minus_semantic": {
+                  "fpr_effect": 0.020999999999999998,
+                  "fpr_95": [
+                    -0.0020000000000000018,
+                    0.04302499999999987
+                  ],
+                  "recall_effect": 0.012999999999999998,
+                  "recall_95": [
+                    -0.004500000000000004,
+                    0.03149999999999999
+                  ]
+                }
+              },
+              "evaluation_ancestors": 1000,
+              "draws": 2000,
+              "draws_with_both_classes": 2000
+            }
+          }
+        }
+      }
+    ]
+  },
+  "cache_sha256": {
+    "dense": "83ac446a9de63eb2364601d2724dec899bd5b8c775a55ca36945eec286854188",
+    "sparse": "229ea63f84fbc1f7293c73cd320865ce8b7405e8b6c617deacbb054dc248ee4b"
+  }
+}

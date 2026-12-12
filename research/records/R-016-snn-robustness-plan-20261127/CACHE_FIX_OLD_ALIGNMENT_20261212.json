@@ -1,0 +1,56 @@
+{
+  "old": {
+    "rows": 4597,
+    "ordered_sample_id_sha256": "52b3a9365ef57624c855d3c7d4df4a888aba0106de914d06e00ccc514ab8de61",
+    "split_role": {
+      "calibration:real": 400,
+      "development_test:HunyuanVideo": 1000,
+      "development_test:Wan2.1": 1000,
+      "development_test:real": 1000,
+      "train:HunyuanVideo": 399,
+      "train:Wan2.1": 399,
+      "train:real": 399
+    },
+    "split_ancestors": {
+      "calibration": 400,
+      "development_test": 1000,
+      "train": 399
+    },
+    "sampled_rows": 30,
+    "sampled_split_role": {
+      "development_test:real": 9,
+      "development_test:HunyuanVideo": 6,
+      "train:real": 2,
+      "train:Wan2.1": 2,
+      "development_test:Wan2.1": 6,
+      "calibration:real": 3,
+      "train:HunyuanVideo": 2
+    },
+    "same_index_mismatches": {
+      "dense": 30,
+      "sparse": 30
+    },
+    "original_append_index_matches": {
+      "dense": 27,
+      "sparse": 30
+    },
+    "aligned_max_absolute_error": {
+      "dense": {
+        "residual": 0.0010805130004882812,
+        "video": 6.67572021484375e-06,
+        "trajectory": 5.91278076171875e-05
+      },
+      "sparse": {
+        "residual": 0.001262664794921875,
+        "video": 1.1444091796875e-05,
+        "trajectory": 5.8650970458984375e-05
+      }
+    },
+    "cache_sha256": {
+      "dense": "83ac446a9de63eb2364601d2724dec899bd5b8c775a55ca36945eec286854188",
+      "sparse": "229ea63f84fbc1f7293c73cd320865ce8b7405e8b6c617deacbb054dc248ee4b"
+    }
+  },
+  "elapsed_seconds": 37.80280204117298,
+  "config_sha256": "7715173442d42fbb5d74effb36589c3bf0d313f41e44174c41031cb95efbd8a8"
+}

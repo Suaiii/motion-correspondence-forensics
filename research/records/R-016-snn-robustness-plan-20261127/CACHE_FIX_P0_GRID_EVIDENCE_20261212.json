@@ -1,0 +1,188 @@
+{
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/r016_cache_fix_20261212_exact_grid_v2",
+  "producer_commit": "8bba2844774e4289ae16393e84fad23a840031c2",
+  "launcher_cloud_path": "p0_grid_job/launch.sh",
+  "log_cloud_path": "p0_grid_job/run.log",
+  "launch_script": "set -eux\nr=$1\nold=$2\ncode=$3\nconfig=$4\npython=/root/miniconda3/bin/python\nexec 9<>runs/r016_training_20261201/gpu.lock\nflock 9\n\"$python\" -u \"$code/cache_aigvdb_native_holdout.py\" \"$old/plan/manifest.jsonl\" \"$old/plan/transfer_receipt_v5.json\" \"$old\" \"$r/cache\" cache/xclip-base-patch16-d6184e3 --expected-rows 4597 --exact-grid\n\"$python\" -u \"$code/audit_r016_cache_alignment.py\" \"$config\" fixed \"$r/fixed_audit\"\n\"$python\" - \"$r/fixed_audit/summary.json\" <<'PY'\nimport json,sys\nresult=json.load(open(sys.argv[1]))['fixed']\nassert result['exact_grid'] and result['sampled_rows']==70 and not any(result['same_index_mismatches'].values()), result\nPY\nOPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 environment/venv/bin/python -u \"$code/probe_r016_cache_admission.py\" \"$r/cache/dense.pt\" \"$config\" \"$r/p0_admission.json\"\n",
+  "stage_artifacts_present": {
+    "runs/r016_cache_fix_20261212_v1": {
+      "p1": false,
+      "p2": false
+    },
+    "runs/r016_cache_fix_20261212_exact_grid_v2": {
+      "p1": false,
+      "p2": false
+    }
+  },
+  "rebuild": {
+    "cloud_path": "cache/summary.json",
+    "sha256": "2dff238a1a969742237153853960672aadc7c29d5046498027a63a3fb24cae45",
+    "receipt": {
+      "plan_manifest_sha256": "bdc3154fb74a05d82ff821c107f61c4d425fbfdf6a58171e78a3f1092d833efd",
+      "transfer_receipt_sha256": "86a0c60dd09d37d71cd46971b685bcf9005298178b39ca3ab1fa31eb10cabfa9",
+      "transfer_verified_rows": 4600,
+      "qualified_clip_rows": 4597,
+      "complete_ancestors": {
+        "train": 399,
+        "development_test": 1000,
+        "calibration": 400
+      },
+      "complete_source_group_qualification": {
+        "train": {
+          "native_pts_complete": 400,
+          "normalized_complete_ancestor": 399,
+          "normalization_incomplete": 1
+        },
+        "calibration": {
+          "native_pts_complete": 400,
+          "normalized_complete_ancestor": 400
+        },
+        "development_test": {
+          "native_pts_complete": 1000,
+          "normalized_complete_ancestor": 1000
+        }
+      },
+      "minimum_split_ancestors": {
+        "train": 300,
+        "calibration": 300,
+        "development_test": 800
+      },
+      "paired_cache_rows": 4597,
+      "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+      "dense_cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "sparse_cache_sha256": "389f54ef46d83874d6645c59c739cefd17dec88f4d35ec0304f87dc2c4ba4075",
+      "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+      "xclip_revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+      "xclip_weight_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+      "exact_grid": true,
+      "elapsed_seconds": 2837.8922673240304,
+      "raw_media_remains_cloud_only": true
+    }
+  },
+  "alignment": {
+    "cloud_path": "fixed_audit/summary.json",
+    "sha256": "76da9821d5754f76b38462891c30289b6369a6fb5bdf51b52361ffda11bdfcd5",
+    "receipt": {
+      "fixed": {
+        "rows": 4597,
+        "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+        "split_role": {
+          "train:HunyuanVideo": 399,
+          "train:Wan2.1": 399,
+          "train:real": 399,
+          "development_test:HunyuanVideo": 1000,
+          "development_test:Wan2.1": 1000,
+          "development_test:real": 1000,
+          "calibration:real": 400
+        },
+        "split_ancestors": {
+          "train": 399,
+          "development_test": 1000,
+          "calibration": 400
+        },
+        "exact_grid": true,
+        "sampled_rows": 70,
+        "sampled_split_role": {
+          "development_test:real": 10,
+          "development_test:HunyuanVideo": 10,
+          "train:real": 10,
+          "train:Wan2.1": 10,
+          "development_test:Wan2.1": 10,
+          "calibration:real": 10,
+          "train:HunyuanVideo": 10
+        },
+        "same_index_mismatches": {
+          "dense": 0,
+          "sparse": 0
+        },
+        "original_append_index_matches": null,
+        "aligned_max_absolute_error": {
+          "dense": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          },
+          "sparse": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "dense": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+          "sparse": "389f54ef46d83874d6645c59c739cefd17dec88f4d35ec0304f87dc2c4ba4075"
+        }
+      },
+      "batch_policy": "replicate producer batch shape and row slot",
+      "elapsed_seconds": 219.92064536735415,
+      "config_sha256": "d688360c12c20090863119efbd9110c8799f1f997a0c397e658d9a69054c4fae"
+    }
+  },
+  "admission": {
+    "cloud_path": "p0_admission.json",
+    "sha256": "a6fda8a3aeff3fc24908108e765824f67f16748502999cb58267d50197615dd4",
+    "receipt": {
+      "cohort": {
+        "rows": 4597,
+        "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+        "split_role": {
+          "train:HunyuanVideo": 399,
+          "train:Wan2.1": 399,
+          "train:real": 399,
+          "development_test:HunyuanVideo": 1000,
+          "development_test:Wan2.1": 1000,
+          "development_test:real": 1000,
+          "calibration:real": 400
+        },
+        "split_ancestors": {
+          "train": 399,
+          "development_test": 1000,
+          "calibration": 400
+        }
+      },
+      "train_rows": 1197,
+      "evaluation_rows": 3000,
+      "seed": 17,
+      "sklearn_version": "1.7.2",
+      "semantic": {
+        "name": "frozen_xclip_logistic",
+        "pooled_auroc": 0.7691889999999999,
+        "macro_auroc": 0.7691889999999999,
+        "per_generator": {
+          "HunyuanVideo": 0.7811349999999999,
+          "Wan2.1": 0.7572429999999999
+        }
+      },
+      "shortcuts": [
+        {
+          "name": "visible_cadence_logistic",
+          "pooled_auroc": 0.822127,
+          "macro_auroc": 0.822127,
+          "per_generator": {
+            "HunyuanVideo": 0.817551,
+            "Wan2.1": 0.826703
+          }
+        },
+        {
+          "name": "visible_cadence_hist_gradient_boosting",
+          "pooled_auroc": 0.816693,
+          "macro_auroc": 0.8166929999999999,
+          "per_generator": {
+            "HunyuanVideo": 0.8052839999999999,
+            "Wan2.1": 0.828102
+          }
+        }
+      ],
+      "semantic_pass": true,
+      "shortcut_pass": false,
+      "compared_shortcut_auroc": 0.822127,
+      "decision_metric": "pooled evaluation AUROC",
+      "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "config_sha256": "d688360c12c20090863119efbd9110c8799f1f997a0c397e658d9a69054c4fae",
+      "elapsed_seconds": 1.6893118433654308,
+      "visible_fields": "constant 8x3x224x224 / target 8Hz; relative first-order pixel-residual energy, active fraction, exact-zero repeat indicator, cadence changes and parity; no original PTS, path, source dimensions, or codec metadata"
+    }
+  },
+  "source_config_sha256": "d688360c12c20090863119efbd9110c8799f1f997a0c397e658d9a69054c4fae",
+  "job_running": false
+}

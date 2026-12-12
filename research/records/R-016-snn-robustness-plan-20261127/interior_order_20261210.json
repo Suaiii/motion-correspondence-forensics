@@ -1,0 +1,175 @@
+{
+  "seed": 17,
+  "steps": 256,
+  "lr": 0.001,
+  "device": "cpu",
+  "arms": {
+    "continuous": {
+      "before": {
+        "train": {
+          "bce": 0.6940167546272278,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.6938806176185608,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": -0.0006256559863686562,
+        "paired_correct_fraction": 0.375
+      },
+      "after": {
+        "train": {
+          "bce": 0.010759875178337097,
+          "accuracy": 1.0
+        },
+        "evaluation": {
+          "bce": 0.01312896329909563,
+          "accuracy": 1.0
+        },
+        "paired_margin_mean": 9.634757041931152,
+        "paired_correct_fraction": 1.0
+      }
+    },
+    "atan": {
+      "before": {
+        "train": {
+          "bce": 0.6939871311187744,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.6938681602478027,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": -0.0005467847804538906,
+        "paired_correct_fraction": 0.3958333432674408
+      },
+      "after": {
+        "train": {
+          "bce": 0.009449840523302555,
+          "accuracy": 1.0
+        },
+        "evaluation": {
+          "bce": 0.009647131897509098,
+          "accuracy": 1.0
+        },
+        "paired_margin_mean": 9.705498695373535,
+        "paired_correct_fraction": 1.0
+      }
+    },
+    "rectangular": {
+      "before": {
+        "train": {
+          "bce": 0.6939871311187744,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.6938681602478027,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": -0.0005467847804538906,
+        "paired_correct_fraction": 0.3958333432674408
+      },
+      "after": {
+        "train": {
+          "bce": 0.010782475583255291,
+          "accuracy": 1.0
+        },
+        "evaluation": {
+          "bce": 0.01510988175868988,
+          "accuracy": 1.0
+        },
+        "paired_margin_mean": 9.302306175231934,
+        "paired_correct_fraction": 1.0
+      }
+    },
+    "scaled": {
+      "before": {
+        "train": {
+          "bce": 0.693962812423706,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.693830668926239,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": -0.0003962187620345503,
+        "paired_correct_fraction": 0.3333333432674408
+      },
+      "after": {
+        "train": {
+          "bce": 0.008620692417025566,
+          "accuracy": 1.0
+        },
+        "evaluation": {
+          "bce": 0.0096979271620512,
+          "accuracy": 1.0
+        },
+        "paired_margin_mean": 9.977709770202637,
+        "paired_correct_fraction": 1.0
+      }
+    },
+    "statistics": {
+      "before": {
+        "train": {
+          "bce": 0.6940285563468933,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.6940577626228333,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": -0.003396345302462578,
+        "paired_correct_fraction": 0.0416666679084301
+      },
+      "after": {
+        "train": {
+          "bce": 0.0012027549091726542,
+          "accuracy": 1.0
+        },
+        "evaluation": {
+          "bce": 0.0010713093215599656,
+          "accuracy": 1.0
+        },
+        "paired_margin_mean": 13.745413780212402,
+        "paired_correct_fraction": 1.0
+      }
+    },
+    "invariant": {
+      "before": {
+        "train": {
+          "bce": 0.6945723295211792,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.694530725479126,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": 0.0,
+        "paired_correct_fraction": 0.0
+      },
+      "after": {
+        "train": {
+          "bce": 0.6933348178863525,
+          "accuracy": 0.5
+        },
+        "evaluation": {
+          "bce": 0.6933591961860657,
+          "accuracy": 0.5
+        },
+        "paired_margin_mean": 0.0,
+        "paired_correct_fraction": 0.0
+      }
+    }
+  },
+  "control": "equal_frame_multisets",
+  "fit_pairs": 32,
+  "evaluation_pairs": 48,
+  "evaluation_seed": 18,
+  "fixed_endpoints": true,
+  "readout": "unordered",
+  "architecture": {
+    "width": 24,
+    "depth": 2,
+    "heads": 4
+  }
+}
