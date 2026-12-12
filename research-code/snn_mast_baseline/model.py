@@ -44,7 +44,8 @@ class Block(nn.Module):
         self.attention_norm = nn.LayerNorm(width)
         self.mlp_norm = nn.LayerNorm(width)
 
-    def forward(self, tokens, activate, *, bypass_transform=False, output_scale=1.0, qkv_scale=1.0):
+    def forward(self, tokens, activate, *, bypass_transform=False, output_scale=1.0,
+                qkv_scale=1.0, count_nonzero=False):
         batch, frames, patches, width = tokens.shape
         stream = tokens.flatten(1, 2) if self.dense_reference else tokens
         if bypass_transform:
@@ -66,7 +67,8 @@ class Block(nn.Module):
         mlp = self.fc2(mlp)
         if not self.dense_reference:
             mlp = activate(mlp if output_scale == 1.0 else mlp * output_scale)
-        activity = mlp.detach().abs().reshape(batch, frames, patches, width).mean(dim=(1, 2, 3))
+        values = mlp.detach().reshape(batch, frames, patches, width)
+        activity = ((values != 0).float() if count_nonzero else values.abs()).mean(dim=(1, 2, 3))
         return self.mlp_norm(stream + mlp).reshape(batch, frames, patches, width), activity
 
 
@@ -140,7 +142,7 @@ class Detector(nn.Module):
             outputs.append(output)
         return torch.stack(outputs, dim=1)
 
-    def temporal_features(self, residual, diagnostics=False):
+    def temporal_features(self, residual, diagnostics=False, *, block_rates=False):
         batch, frames, _, height, width = residual.shape
         scales = F.softplus(self.event_scale)[[0, 0, 0, 1, 2]]
         pixels = torch.sigmoid((residual[:, :, :5] * scales[None, None, :, None, None] - 0.1) / 0.025)
@@ -158,11 +160,14 @@ class Detector(nn.Module):
                 tokens, firing = block(tokens, self.activate_block, bypass_transform=True)
             elif self.block_output_scale != 1.0 or self.block_qkv_scale != 1.0:
                 tokens, firing = block(tokens, self.activate_block, output_scale=self.block_output_scale,
-                                       qkv_scale=self.block_qkv_scale)
+                                       qkv_scale=self.block_qkv_scale, count_nonzero=block_rates)
             else:
-                tokens, firing = block(tokens, self.activate_block)
-            if diagnostics:
+                tokens, firing = block(tokens, self.activate_block, count_nonzero=block_rates)
+            if block_rates:
                 layer_activity.append(firing)
+            if diagnostics:
+                if not block_rates:
+                    layer_activity.append(firing)
                 layer_rms.append(tokens.detach().square().mean(dim=(1, 2, 3)).sqrt())
         if self.readout == "token_mean":
             temporal = self.mean_projection(tokens.mean(dim=(1, 2)))
@@ -172,6 +177,9 @@ class Detector(nn.Module):
             statistics = torch.stack((gate.mean(-1), gate.amax(-1), gate.std(-1, unbiased=False)), -1)
             temporal = self.read_gate_statistics(statistics)
         observed = {}
+        if block_rates:
+            observed['block_nonzero'] = (torch.stack(layer_activity, dim=-1) if layer_activity
+                                         and not self.bypass_transform else None)
         if diagnostics:
             observed.update(gate=gate, input_rate=activity.detach().mean(dim=(1, 3, 4, 5)),
                             layer_rms=torch.stack(layer_rms, dim=-1),

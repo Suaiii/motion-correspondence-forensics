@@ -1,0 +1,137 @@
+{
+  "p0_config": "CACHE_FIX_P0_CONFIG_20261212.json",
+  "density": "dense",
+  "p1_seeds": [
+    17,
+    29,
+    43
+  ],
+  "p1_domains": {
+    "same": [
+      null,
+      [
+        "HunyuanVideo",
+        "Wan2.1"
+      ]
+    ],
+    "hunyuan_to_wan": [
+      "HunyuanVideo",
+      [
+        "Wan2.1"
+      ]
+    ],
+    "wan_to_hunyuan": [
+      "Wan2.1",
+      [
+        "HunyuanVideo"
+      ]
+    ]
+  },
+  "p2_seed": 17,
+  "updates": 3060,
+  "epochs": 10,
+  "effective_batch": 64,
+  "microbatch": 8,
+  "lr": 0.0001,
+  "scale": 2.0,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 40617,
+  "order_seed": 20017,
+  "r016_order_control": "Identical deterministic per-clip permutation of residual timesteps 1 to 7 across heads. Step 0 is a structural sentinel and stays fixed. A drop can also reflect sensitivity to positional input artifacts or displacement/curvature channel coherence. This tests the order of precomputed event tensors.",
+  "minimum_shuffle_drop": 0.03,
+  "selection": "Among discrete heads with an intact 8-block backbone or no blocks, require all applicable gates on the same head. Sort passing heads by intact same-seed P1-comparison macro AUROC descending, then arm name. Bypass and continuous arms are mechanism controls. For eight-block discrete heads require every MLP residual-branch endpoint nonzero rate >0 during training. For blockless heads the activity gate is inapplicable.",
+  "p2_arms": {
+    "i0d0": {
+      "arm": "i0d0",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": false
+    },
+    "i0d1": {
+      "arm": "i0d1",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": false
+    },
+    "i1d0": {
+      "arm": "i1d0",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": false
+    },
+    "i1d1": {
+      "arm": "i1d1",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": false
+    },
+    "i1d0_bypass": {
+      "arm": "i1d0",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": true
+    },
+    "i1d1_bypass": {
+      "arm": "i1d1",
+      "depth": 8,
+      "readout": "ema",
+      "bypass_transform": true
+    },
+    "input_lif_unordered": {
+      "arm": "i1d1",
+      "depth": 0,
+      "readout": "unordered",
+      "bypass_transform": false
+    },
+    "input_lif_ema": {
+      "arm": "i1d1",
+      "depth": 0,
+      "readout": "ema",
+      "bypass_transform": false
+    }
+  },
+  "p2_contrasts": {
+    "integration_main": {
+      "i1d0": 0.5,
+      "i1d1": 0.5,
+      "i0d0": -0.5,
+      "i0d1": -0.5
+    },
+    "discretization_main": {
+      "i0d1": 0.5,
+      "i1d1": 0.5,
+      "i0d0": -0.5,
+      "i1d0": -0.5
+    },
+    "interaction": {
+      "i1d1": 1,
+      "i1d0": -1,
+      "i0d1": -1,
+      "i0d0": 1
+    },
+    "continuous_block_transform": {
+      "i1d0": 1,
+      "i1d0_bypass": -1
+    },
+    "discrete_block_transform": {
+      "i1d1": 1,
+      "i1d1_bypass": -1
+    },
+    "discrete_normalization_stack": {
+      "i1d1_bypass": 1,
+      "input_lif_ema": -1
+    },
+    "discrete_full_stack": {
+      "i1d1": 1,
+      "input_lif_ema": -1
+    },
+    "ema_positions_vs_unordered": {
+      "input_lif_ema": 1,
+      "input_lif_unordered": -1
+    }
+  },
+  "repeats_per_epoch": {
+    "same": 17,
+    "cross": 24
+  }
+}
