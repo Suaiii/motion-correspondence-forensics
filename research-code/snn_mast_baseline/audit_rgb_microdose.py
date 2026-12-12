@@ -39,8 +39,16 @@ def selected(rows, cfg, stage):
         if digest(p)!=entry['sha256']: raise ValueError('Exclusion receipt changed')
         excluded.append({json.loads(l)['ancestor_id'] for l in p.read_text().splitlines()})
     if any(len(s)!=60 for s in excluded) or excluded[0]&excluded[1]: raise ValueError('Unexpected exposed cohorts')
-    pool=excluded[0] if stage=='pilot' else set(groups).difference(*excluded)
-    if len(pool)!=(60 if stage=='pilot' else 880): raise ValueError('Unexpected candidate cohort')
+    additional=set()
+    for entry in cfg.get('engineering_exclusions',[]):
+        p=Path(entry['path'])
+        if digest(p)!=entry['sha256']: raise ValueError('Engineering exclusion receipt changed')
+        drop={r['ancestor_id'] for r in json.loads(p.read_text())['rows']}
+        if len(drop)!=entry['expected_groups'] or drop&additional or any(drop&s for s in excluded):
+            raise ValueError('Unexpected engineering exclusion cohort')
+        additional.update(drop)
+    pool=excluded[0] if stage=='pilot' else set(groups).difference(*excluded,additional)
+    if len(pool)!=(60 if stage=='pilot' else 880-len(additional)): raise ValueError('Unexpected candidate cohort')
     ordered=sorted(pool,key=lambda x:hashlib.sha256(f"{cfg['selection_salts'][stage]}:{x}".encode()).digest())
     n=cfg['ancestors'][stage]; chosen=ordered[:n]
     if len(chosen)!=n or any(set(groups[k])!=set(ROLES) for k in chosen): raise ValueError('Invalid cohort')
@@ -50,6 +58,43 @@ def selected(rows, cfg, stage):
 def resize_raw(pixels):
     t=torch.from_numpy(np.stack(pixels)).permute(0,3,1,2).float().div_(255)
     return interpolate(t,(224,224),mode='bicubic',align_corners=False,antialias=True).clamp(0,1)
+
+
+def bounded_noise(clean, rng, doses, cap_multiple):
+    """Match dose without asymmetric clipping: random paired +/- moves share headroom."""
+    flat=clean.contiguous().flatten()
+    room=torch.minimum(flat,1-flat)
+    keep=torch.nonzero(room>0,as_tuple=True)[0]
+    keep=keep[torch.randperm(len(keep),generator=rng)]
+    keep=keep[:len(keep)//2*2].reshape(-1,2)
+    x,y=keep[:,0],keep[:,1]
+    room=torch.minimum(room[x],room[y])
+    g=torch.randn(len(x),generator=rng); shape=g.abs()
+    direction=g.sign()
+    views={}
+    for dose in doses:
+        target=dose/255
+        cap=room.clamp_max(target*cap_multiple)
+        needed=target*len(flat)/2
+        feasible=len(cap)>0 and cap.sum().item()>=needed
+        if feasible:
+            lo=0.; hi=1.
+            while torch.minimum(shape*hi,cap).sum().item()<needed:
+                hi*=2
+                if hi>1e8: raise RuntimeError('Could not bracket bounded noise dose')
+            for _ in range(22):
+                mid=(lo+hi)/2
+                if torch.minimum(shape*mid,cap).sum().item()<needed: lo=mid
+                else: hi=mid
+            moves=torch.minimum(shape*((lo+hi)/2),cap)*direction
+            t=flat.clone(); t[x]+=moves; t[y]-=moves
+            if t.min()<0 or t.max()>1: raise RuntimeError('Bounded noise exceeded channel range')
+            t=t.reshape_as(clean)
+        else:
+            t=clean
+        a=t-clean
+        views[dose]=(t,a.abs().mean().item()*255,a.mean().item()*255,feasible)
+    return views
 
 
 def build_views(row, cfg):
@@ -64,7 +109,9 @@ def build_views(row, cfg):
     rng=torch.Generator().manual_seed(int.from_bytes(key[:8],'big'))
     random=torch.randn(clean.shape,generator=rng); random-=random.mean()
     options={'zero':clean}; audit={}
-    for name,direction in (('phase',directional),('noise',random)):
+    bounded=cfg.get('noise_protocol')=='headroom_antithetic'
+    directions=(('phase',directional),) if bounded else (('phase',directional),('noise',random))
+    for name,direction in directions:
         available=direction.abs().mean().item()*255
         direction=direction/direction.abs().mean().clamp_min(1e-12)
         shape=direction.clamp(-cfg['direction_clip'],cfg['direction_clip'])
@@ -77,6 +124,14 @@ def build_views(row, cfg):
             options[label]=trial if okay else clean
             audit[label]=dict(dose=actual,source_direction_mae=available,eligible=okay,
                 insufficient_direction=name=='phase' and available<dose, outside_tolerance=abs(actual/dose-1)>cfg['dose_relative_tolerance'])
+    if bounded:
+        paired_rng=torch.Generator().manual_seed(int.from_bytes(key[:8],'big'))
+        for dose,(trial,actual,mean,feasible) in bounded_noise(clean,paired_rng,cfg['dose_levels'],cfg['direction_clip']).items():
+            label=f'noise_{dose:g}'; within=abs(actual/dose-1)<=cfg['dose_relative_tolerance']
+            okay=feasible and within and abs(mean)<=1e-5
+            options[label]=trial if okay else clean
+            audit[label]=dict(dose=actual,source_direction_mae=None,eligible=okay,signed_mean=mean,
+                insufficient_direction=False,outside_tolerance=not within,insufficient_symmetric_headroom=not feasible)
     return options,audit
 
 
@@ -233,7 +288,7 @@ def main():
         meta['delivery']=dict(valid_by_role=delivered,checks_pass=okay)
         if not okay:
             write_json(a.output/'delivery_detail.json',dict(rows=rows,measurements=delivery));
-            write_json(a.output/'summary.json',meta); raise RuntimeError('Pilot did not meet registered dose cover')
+            write_json(a.output/'summary.json',meta); raise RuntimeError(f'{a.stage} did not meet registered dose cover')
         scores,trace=score(heads,x,cfg['near_threshold'],True)
         if any(not np.array_equal(s['zero'],baseline[k][arm]['zero']) for k,v in scores.items() for arm,s in v.items()):
             raise RuntimeError('Trace changed zero-dose score')

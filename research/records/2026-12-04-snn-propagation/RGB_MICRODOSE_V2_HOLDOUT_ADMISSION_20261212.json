@@ -1,0 +1,167 @@
+{
+  "stage": "holdout",
+  "code_commit": "4612f9febadee680bfe86fbcf67d395fea312d4f",
+  "config_sha256": "23bac00dc45bcdd6da5b6c91cc9033e44116f110440b75b7fe346f853525beea",
+  "ancestors": 100,
+  "zero_phase": {
+    "passed": true,
+    "checks": {
+      "17": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      },
+      "29": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      },
+      "43": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      }
+    }
+  },
+  "delivery": {
+    "valid_by_role": {
+      "phase_0.0625": {
+        "real": 100,
+        "HunyuanVideo": 99,
+        "Wan2.1": 100
+      },
+      "phase_0.125": {
+        "real": 100,
+        "HunyuanVideo": 99,
+        "Wan2.1": 99
+      },
+      "noise_0.0625": {
+        "real": 97,
+        "HunyuanVideo": 84,
+        "Wan2.1": 94
+      },
+      "noise_0.125": {
+        "real": 97,
+        "HunyuanVideo": 84,
+        "Wan2.1": 94
+      }
+    },
+    "checks_pass": false
+  },
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/r016_microdose_holdout_20261212_v2/holdout",
+  "delivery_detail_sha256": "bdbed210d8875e75f1d0c18c6fad81c55972aab1bd92a9bfbe807a478512a6b9",
+  "eligibility_recomputed": {
+    "phase_0.0625": {
+      "real": {
+        "eligible": 100,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 99,
+        "insufficient_direction": 1,
+        "outside_tolerance": 0,
+        "dose_below_target": 1
+      },
+      "Wan2.1": {
+        "eligible": 100,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      }
+    },
+    "phase_0.125": {
+      "real": {
+        "eligible": 100,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 99,
+        "insufficient_direction": 1,
+        "outside_tolerance": 0,
+        "dose_below_target": 1
+      },
+      "Wan2.1": {
+        "eligible": 99,
+        "insufficient_direction": 1,
+        "outside_tolerance": 0,
+        "dose_below_target": 1
+      }
+    },
+    "noise_0.0625": {
+      "real": {
+        "eligible": 97,
+        "insufficient_direction": 0,
+        "outside_tolerance": 3,
+        "dose_below_target": 3
+      },
+      "HunyuanVideo": {
+        "eligible": 84,
+        "insufficient_direction": 0,
+        "outside_tolerance": 16,
+        "dose_below_target": 16
+      },
+      "Wan2.1": {
+        "eligible": 94,
+        "insufficient_direction": 0,
+        "outside_tolerance": 6,
+        "dose_below_target": 6
+      }
+    },
+    "noise_0.125": {
+      "real": {
+        "eligible": 97,
+        "insufficient_direction": 0,
+        "outside_tolerance": 3,
+        "dose_below_target": 3
+      },
+      "HunyuanVideo": {
+        "eligible": 84,
+        "insufficient_direction": 0,
+        "outside_tolerance": 16,
+        "dose_below_target": 16
+      },
+      "Wan2.1": {
+        "eligible": 94,
+        "insufficient_direction": 0,
+        "outside_tolerance": 6,
+        "dose_below_target": 6
+      }
+    }
+  },
+  "exposed_overlap": 0,
+  "perturbed_scoring_executed": false
+}

@@ -65,13 +65,19 @@ def verify(cfg_path, qual, pilot, holdout):
         exclusion.append({r['ancestor_id'] for r in jsonl(entry['path'])})
     if len(pilot_groups) != cfg['ancestors']['pilot'] or not pilot_groups <= exclusion[0]:
         raise ValueError('unexpected pilot cohort')
-    if any(set(selected)&x for x in exclusion) or set(selected)&pilot_groups:
+    extra=[]
+    for e in cfg.get('engineering_exclusions',[]):
+        if sha(e['path'])!=e['sha256']: raise ValueError('engineering exclusion changed')
+        t={r['ancestor_id'] for r in read(e['path'])['rows']}
+        if len(t)!=e['expected_groups'] or any(t&z for z in [*exclusion,*extra]): raise ValueError('engineering exclusion cohort mismatch')
+        extra.append(t)
+    if any(set(selected)&x for x in [*exclusion,*extra]) or set(selected)&pilot_groups:
         raise ValueError('exposed material in the replication')
     ok_rows = {r['sample_id']:r for r in jsonl(qual) if r.get('eligible') and r['split']=='development_test'}
-    eligible = {r['ancestor_id'] for r in ok_rows.values()}.difference(*exclusion)
+    eligible = {r['ancestor_id'] for r in ok_rows.values()}.difference(*exclusion,*extra)
     salted = cfg['selection_salts']['holdout']
     expect = sorted(eligible, key=lambda k: hashlib.sha256(f'{salted}:{k}'.encode()).digest())[:cfg['ancestors']['holdout']]
-    if len(eligible) != 880 or len(selected) != cfg['ancestors']['holdout'] or expect != selected:
+    if len(eligible) != 880-sum(map(len,extra)) or len(selected) != cfg['ancestors']['holdout'] or expect != selected:
         raise ValueError('independent cohort does not match frozen hash order')
     for row in data['rows']:
         q = ok_rows[row['sample_id']]
@@ -87,7 +93,8 @@ def verify(cfg_path, qual, pilot, holdout):
             d = r[name]
             in_band = abs(d['dose']/delta-1)<=radius
             has_direction = name.startswith('noise') or d['source_direction_mae']>=delta
-            if d['eligible'] != (in_band and has_direction): raise ValueError('delivery mask mismatch')
+            physical_ok=not d.get('insufficient_symmetric_headroom',False) and abs(d.get('signed_mean',0.))<=1e-5
+            if d['eligible'] != (in_band and has_direction and physical_ok): raise ValueError('delivery mask mismatch')
             if d['eligible'] and not (d['feature_mae'][2]>0): raise ValueError('nonzero dose did not reach features')
             masks.append(d['eligible'])
         masks = np.array(masks)
@@ -131,7 +138,7 @@ def verify(cfg_path, qual, pilot, holdout):
                     raise ValueError('primary matched contrast mismatch')
                 rechecked+=1
     return dict(config_sha256=sha(cfg_path),qualification_sha256=sha(qual),
-        excluded_groups=[len(x) for x in exclusion],pilot_groups=len(pilot_groups),
+        excluded_groups=[len(x) for x in exclusion],engineering_excluded_groups=[len(x) for x in extra],pilot_groups=len(pilot_groups),
         independent_pool=len(eligible),holdout_groups=len(selected),verified_requested_flip_counts=audited,independent_primary_contrast_checks=rechecked,
         holdout_detail_sha256=run['detail_sha256'],holdout_aggregate_sha256=sha(holdout/'aggregate.json'),
         holdout_selection_sha256=hashlib.sha256('\n'.join(selected).encode()).hexdigest(),
