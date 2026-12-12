@@ -71,6 +71,35 @@ def lif_rows(group, summary):
                            near_events=estimates['coverage']['near'])
 
 
+LIF_COUNTS = ('flip', 'harm', 'correction', 'net', 'saved', 'introduced', 'lost_correction')
+LIF_SCENARIOS = ('original', 'near_output', 'far_output', 'near_reset', 'far_reset', 'near_joint', 'far_joint')
+LIF_DRIFT = ('fusion', 'block1', 'readout', 'logit_iqr')
+
+
+def lif_counts_rows(group, summary, groups):
+    if groups < 1:
+        raise ValueError(f'{group}: missing ancestor denominator')
+    requests = 3 * groups
+    for workpoint, estimates in summary['results'].items():
+        dose, alpha = workpoint.split('/')
+        for seed, scenarios in estimates['per_seed'].items():
+            if set(scenarios) != set(LIF_SCENARIOS):
+                raise ValueError(f'{group}/{workpoint}/{seed}: missing intervention or control')
+            for scenario in LIF_SCENARIOS:
+                x = scenarios[scenario]
+                counts = {k: x[k] for k in LIF_COUNTS}
+                fpr, h, w = x['positive_by_role']
+                if (counts['flip'] != counts['harm'] + counts['correction']
+                        or counts['net'] != counts['harm'] - counts['correction']
+                        or not 0 <= counts['lost_correction'] <= counts['introduced']
+                        or not all(0 <= counts[k] <= requests for k in LIF_COUNTS if k != 'net')
+                        or not all(0 <= n <= groups for n in (fpr, h, w))):
+                    raise ValueError(f'{group}/{workpoint}/{seed}/{scenario}: inconsistent counts')
+                yield dict(group=group, dose=dose, target_fpr=alpha, seed=seed, scenario=scenario, requests=requests,
+                           ancestors=groups, **counts, observed_fpr=fpr / groups, recall_hunyuan=h / groups,
+                           recall_wan=w / groups, **{f'median_{k}_drift': x.get('median_drift', {}).get(k) for k in LIF_DRIFT})
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('assay', type=Path)
@@ -87,11 +116,16 @@ def main():
             raise ValueError('Clean and microdose summaries describe different finished seed pairs')
         if 'estimates' in micro:
             write(a.out / 'microdose_by_seed.csv', ('step','target_fpr','dose','metric','arm','seed','rate'), micro_rows(micro))
-    lif = [(name, read(a.assay / name / 'lif_summary.json')) for name in ('old_holdout', 'lif_confirmation')
+    lif = [(name, read(a.assay / name / 'lif_summary.json'), read(a.assay / name / 'features_receipt.json')['n'])
+           for name in ('old_pilot', 'old_holdout', 'lif_confirmation')
            if (a.assay / name / 'lif_summary.json').is_file()]
     if lif:
         write(a.out / 'lif_near_minus_far.csv', ('group','workpoint','mechanism','metric','difference_pp','ci95_low_pp',
-              'ci95_high_pp','matched_events','near_events'), (r for n,s in lif for r in lif_rows(n,s)))
+              'ci95_high_pp','matched_events','near_events'), (r for n,s,_ in lif for r in lif_rows(n,s)))
+        write(a.out / 'lif_interventions_by_seed.csv',
+              ('group','dose','target_fpr','seed','scenario','requests','ancestors', *LIF_COUNTS, 'observed_fpr',
+               'recall_hunyuan','recall_wan', *(f'median_{k}_drift' for k in LIF_DRIFT)),
+              (r for name,summary,groups in lif for r in lif_counts_rows(name,summary,groups)))
 
 
 if __name__ == '__main__':
