@@ -26,8 +26,10 @@ ARMS = ('statistics', 'semantic', 'i1d1', 'i1d0')
 ROLES = ('real', 'HunyuanVideo', 'Wan2.1')
 
 
-def rgb(frame):
+def rgb(frame, *, native_trace=None, timestamp=None):
     image = frame.to_ndarray(format='rgb24')
+    if native_trace is not None:
+        native_trace(timestamp, image)
     h, w = image.shape[:2]
     edge = min(h, w)
     top, left = (h-edge)//2, (w-edge)//2
@@ -39,7 +41,7 @@ def pairs(frames):
     return np.abs(x[1:]-x[:-1]).mean(axis=(1,2,3))
 
 
-def reextract(row, offsets, epsilon):
+def reextract(row, offsets, epsilon, *, native_trace=None, grid_trace=None):
     started = perf_counter()
     path = Path(row['path'])
     if digest(path) != row['expected_sha256']:
@@ -56,7 +58,7 @@ def reextract(row, offsets, epsilon):
             time = frame.pts * frame.time_base
             if pts and time <= pts[-1]:
                 raise ValueError('non-increasing PTS')
-            frames.append(rgb(frame)); pts.append(time)
+            frames.append(rgb(frame, native_trace=native_trace, timestamp=time)); pts.append(time)
             if time - pts[0] >= offsets[-1] + Fraction(7,8):
                 break
     if len(pts)<2 or pts[-1]-pts[0] < offsets[-1]+Fraction(7,8):
@@ -75,6 +77,8 @@ def reextract(row, offsets, epsilon):
             pixels.append(frames[hi] if hi==lo else np.rint(frames[lo]*(1-float(weight))+frames[hi]*float(weight)).astype(np.uint8))
             brackets.append([lo,hi]); weights.append(weight)
         array=np.stack(pixels)
+        if grid_trace is not None:
+            grid_trace(offset, array)
         processed=normalize_pixels(pixels)
         final=processed.permute(0,2,3,1).mul(255).round().byte().numpy()
         info.append(dict(offset=str(offset), brackets=brackets, weights=list(map(str,weights)),

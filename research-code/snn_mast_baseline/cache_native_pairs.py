@@ -42,7 +42,7 @@ def normalize(row, *, exact_grid=False):
     return normalize_pixels(pixels)
 
 
-def interpolate_grid(row):
+def interpolate_grid(row, *, native_trace=None):
     """Synthesize each 8 Hz target at its exact physical time from native brackets."""
     timestamps, frames = [], []
     step = Fraction(1, 8)
@@ -55,6 +55,8 @@ def interpolate_grid(row):
             if timestamps and timestamp <= timestamps[-1]:
                 raise ValueError('non-increasing interpolation timestamps')
             image = frame.to_ndarray(format='rgb24')
+            if native_trace is not None:
+                native_trace(timestamp, image)
             height, width = image.shape[:2]
             edge = min(height, width)
             top, left = (height - edge) // 2, (width - edge) // 2
