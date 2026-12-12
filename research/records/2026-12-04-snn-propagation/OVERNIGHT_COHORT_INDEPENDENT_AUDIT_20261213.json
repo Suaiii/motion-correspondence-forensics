@@ -1,0 +1,22 @@
+{
+  "config_sha256": "14a0367bb5e73cdee87b6c6960f75fc9f0a2468571d4521958a8c8a9b75eb4ed",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "code_commit": "eef2eddd8942ef27100777b05ec9472247c5e663",
+  "cohort_receipt_sha256": "1576dbb0fe45c45e71282f27867911ca06ed3df9a255ad51ca8ba356b4cecda8",
+  "cohorts_sha256": "30f917154fddb5cccb31ab68046cba9ceb63097fe50fd832e0fc62c9c9bfb4c0",
+  "cohort_sizes": {
+    "old_pilot": 12,
+    "old_holdout": 100,
+    "seed_replication": 200,
+    "lif_confirmation": 200
+  },
+  "exclusion_union": 320,
+  "independent_overlap": 0,
+  "unassigned": 280,
+  "split_ancestors": {
+    "train": 399,
+    "development_test": 1000,
+    "calibration": 400
+  },
+  "features": {}
+}
