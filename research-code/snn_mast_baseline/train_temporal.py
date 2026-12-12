@@ -11,7 +11,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from evaluate import auc
-from model import Detector
+from model import Detector, validate_atan_backward
 from run import audit_rows, digest
 
 
@@ -19,7 +19,7 @@ ARMS = ("continuous", "atan", "rectangular", "scaled", "statistics", "semantic")
 FACTORIAL_ARMS = ("i0d0", "i0d1", "i1d0", "i1d1")
 
 
-def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=False, depth=8, block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0):
+def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=False, depth=8, block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0, atan_backward="torch"):
     if arm == "statistics":
         return nn.Sequential(nn.Linear(112, 256), nn.GELU(), nn.Linear(256, 1))
     if arm == "semantic":
@@ -32,7 +32,7 @@ def make_scoring_model(arm, data, scale, *, readout="ema", bypass_transform=Fals
                     block_scale=scale if arm == "scaled" or factorial else 1.0,
                     readout=readout, bypass_transform=bypass_transform, depth=depth,
                     block_output_scale=block_output_scale, block_qkv_scale=block_qkv_scale,
-                    block_offset=block_offset)
+                    block_offset=block_offset, atan_backward=atan_backward)
 
 
 def score_batch(arm, model, data, indices, device):
@@ -71,7 +71,9 @@ def main():
     parser.add_argument("--block-output-scale", type=float, default=1.0)
     parser.add_argument("--block-qkv-scale", type=float, default=1.0)
     parser.add_argument("--block-offset", type=float, default=0.0)
+    parser.add_argument('--atan-backward', choices=('torch', 'triton'), default='torch')
     args = parser.parse_args()
+    validate_atan_backward(args.atan_backward, args.device)
     if (args.epochs < 1 or (args.max_updates is not None and args.max_updates < 1)
             or args.train_repeats_per_epoch < 1):
         parser.error("training budgets must be positive")
@@ -103,7 +105,8 @@ def main():
         model = make_scoring_model(arm, data, args.scale, readout=args.readout,
                                    bypass_transform=args.bypass_transform, depth=args.depth,
                                    block_output_scale=args.block_output_scale,
-                                   block_qkv_scale=args.block_qkv_scale, block_offset=args.block_offset).to(args.device)
+                                   block_qkv_scale=args.block_qkv_scale, block_offset=args.block_offset,
+                                   atan_backward=args.atan_backward).to(args.device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
         started = perf_counter()
@@ -202,6 +205,7 @@ def main():
         receipt = dict(arm=arm, seed=args.seed, updates=updates, epochs_configured=args.epochs,
                        train_repeats_per_epoch=args.train_repeats_per_epoch,
                        batch_size=8, accumulation_steps=8, lr=args.lr, scale=args.scale,
+                       atan_backward=args.atan_backward,
                        readout=args.readout, bypass_transform=args.bypass_transform,
                        block_output_scale=args.block_output_scale, block_qkv_scale=args.block_qkv_scale,
                        block_offset=args.block_offset, cache_sha256=cache_hash, thresholds=thresholds, train_n=len(train),

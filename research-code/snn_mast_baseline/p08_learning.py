@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -77,7 +78,8 @@ def trajectory(config, exact, prior, root, seed, arm, resident, provenance):
     else:
         training_feature, training_label = feature, labels
     torch.manual_seed(seed)
-    model = make_scoring_model(arm, exact, config['scale'], depth=depth).cuda()
+    model = make_scoring_model(arm, exact, config['scale'], depth=depth,
+                               atan_backward=provenance.get('atan_backward', 'torch')).cuda()
     optim = torch.optim.AdamW(model.parameters(), lr=config['lr'], weight_decay=.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optim, config['epochs'])
     order_rng = torch.Generator().manual_seed(config['order_seed'])
@@ -90,14 +92,29 @@ def trajectory(config, exact, prior, root, seed, arm, resident, provenance):
     checkpoints = config['checkpoints']
     groups_per_repeat = (len(train)+63)//64
     history, training_seconds = [], 0.
+    first = {} if provenance.get('stage') == 'backend-smoke' else None
+    def tensor_sha(tensor):
+        return hashlib.sha256(tensor.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+    original_activate = model.activate if first is not None else None
+    def capture(value):
+        output = original_activate(value)
+        first['pre_activation'].append(tensor_sha(value))
+        first['activation'].append(tensor_sha(output))
+        return output
     torch.cuda.synchronize(); start = perf_counter()
     for update, (epoch, repeat, batch_i, sample_order, rng, group) in enumerate(cursor(config, train, seed), 1):
         optim.zero_grad(set_to_none=True)
         losses = []
-        for micro in group.split(8):
+        for micro_i,micro in enumerate(group.split(8)):
             idx = mapping[micro].cuda() if resident else micro
             x, target = training_feature[idx].cuda(), training_label[idx].cuda()
-            pred, activity = predict(arm,model,x,rates)
+            if first is not None and update == 1 and micro_i == 0:
+                first.update(pre_activation=[], activation=[])
+                with patch.object(model, 'activate', capture):
+                    pred, activity = predict(arm,model,x,rates)
+                first['logits'] = tensor_sha(pred)
+            else:
+                pred, activity = predict(arm,model,x,rates)
             if activity is not None:
                 block_sum += activity.sum(0)
                 cumulative_block += activity.sum(0)
@@ -106,6 +123,12 @@ def trajectory(config, exact, prior, root, seed, arm, resident, provenance):
             loss = F.binary_cross_entropy_with_logits(pred,target,reduction='sum')/len(group)
             loss.backward()
             losses.append(loss.detach())
+        if first is not None and update == 1:
+            bn = model.fusion[1]
+            first.update(gradient={name:tensor_sha(p.grad) for name,p in model.named_parameters() if p.grad is not None},
+                         bn_mean=tensor_sha(bn.running_mean), bn_var=tensor_sha(bn.running_var),
+                         bn_batches=bn.num_batches_tracked.item())
+            torch.cuda.synchronize(); smoke_first_update_seconds = perf_counter()-start
         torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
         optim.step()
         if update == 1 or update % 100 == 0 or update in checkpoints:
@@ -156,6 +179,9 @@ def trajectory(config, exact, prior, root, seed, arm, resident, provenance):
                       cumulative_training_block_nonzero=(cumulative_block/visits).tolist() if rates else None,
                       sampled_training_rows=segment_visits if rates else None,
                       checkpoint_sha256=digest(stamp/'checkpoint.pt'),scores_sha256=digest(stamp/'scores.npz'))
+        if first is not None:
+            metadata.update(first_update=first, first_update_diagnostic_seconds=smoke_first_update_seconds,
+                            training_videos=update*64, videos_per_second=update*64/training_seconds)
         if seed==17 and update==100 and label in config['arms']:
             metadata['old_100_step_check']=old_check(config,label,rows,dev,dv,model)
         write_json(stamp/'receipt.json',metadata)
@@ -190,13 +216,14 @@ def old_check(config, arm, rows, dev, scores, model):
     return result
 
 
-def completed(root, seed, arm, checkpoints, config):
+def completed(root, seed, arm, checkpoints, config, atan_backward="torch"):
     dest=root/'curves'/f'seed{seed}'/arm
     if not dest.exists(): return False
     for step in checkpoints:
         stamp=dest/f'update{step}'
         receipt=json.loads((stamp/'receipt.json').read_text())
         if (receipt['config_sha256']!=config or receipt['update']!=step or
+            receipt.get('atan_backward', 'torch') != atan_backward or
             receipt['checkpoint_sha256']!=digest(stamp/'checkpoint.pt') or
             receipt['scores_sha256']!=digest(stamp/'scores.npz')):
             raise ValueError(f'Existing artifact provenance mismatch: {stamp}')
@@ -216,17 +243,20 @@ def execute(stage,config,exact,prior,out,provenance):
         from p08_analysis import summarize
         gate=json.loads((out/'curves_summary.json').read_text())
         if not gate['run_blockless']: raise ValueError('blockless localization not triggered')
-        if not completed(out,17,'input_lif_ema',config['checkpoints'],provenance['config_sha256']):
+        if not completed(out,17,'input_lif_ema',config['checkpoints'],provenance['config_sha256'],
+                         provenance.get('atan_backward', 'torch')):
             trajectory(config,exact,prior,out,17,'input_lif_ema',resident,provenance)
         summarize(config,exact,out,provenance,localization=True)
         return
     for seed in config['seeds']:
         for arm in config['arms']:
-            if not completed(out,seed,arm,config['checkpoints'],provenance['config_sha256']):
+            if not completed(out,seed,arm,config['checkpoints'],provenance['config_sha256'],
+                         provenance.get('atan_backward', 'torch')):
                 trajectory(config,exact,prior,out,seed,arm,resident,provenance)
     from p08_analysis import summarize
     result=summarize(config,exact,out,provenance)
     if result['run_blockless']:
-        if not completed(out,17,'input_lif_ema',config['checkpoints'],provenance['config_sha256']):
+        if not completed(out,17,'input_lif_ema',config['checkpoints'],provenance['config_sha256'],
+                         provenance.get('atan_backward', 'torch')):
             trajectory(config,exact,prior,out,17,'input_lif_ema',resident,provenance)
         summarize(config,exact,out,provenance,localization=True)

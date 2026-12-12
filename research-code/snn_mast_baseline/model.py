@@ -20,6 +20,22 @@ class Multispike(torch.autograd.Function):
         return gradient * slope * ((x > 0) & (x < 4)) / 4
 
 
+class FusedMultispike(Multispike):
+    @staticmethod
+    def backward(ctx, gradient):
+        from fast_multispike import backward
+        return backward(ctx, gradient)
+
+
+def validate_atan_backward(backend, device):
+    if backend not in ('torch', 'triton'):
+        raise ValueError(f'Unknown ATan backward backend: {backend}')
+    if backend == 'triton':
+        if torch.device(device).type != 'cuda' or not torch.cuda.is_available():
+            raise ValueError('Triton ATan backward requires a CUDA device; use torch for the original path')
+        from fast_multispike import backward  # fail before training if Triton is unavailable
+
+
 class RectangularMultispike(torch.autograd.Function):
     @staticmethod
     def forward(ctx, x):
@@ -76,8 +92,12 @@ class Detector(nn.Module):
     def __init__(self, integrate, discrete, video_dim=512, width=256, depth=8,
                  heads=4, channel_width=20, dense_reference=False,
                  block_surrogate="atan", block_scale=1.0,
-                 readout="ema", bypass_transform=False, block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0):
+                 readout="ema", bypass_transform=False, block_output_scale=1.0, block_qkv_scale=1.0, block_offset=0.0,
+                 atan_backward="torch"):
         super().__init__()
+        if atan_backward not in ('torch', 'triton'):
+            raise ValueError(f'Unknown ATan backward backend: {atan_backward}')
+        self.atan_backward = atan_backward
         self.integrate = integrate
         self.discrete = discrete
         self.dense_reference = dense_reference
@@ -120,7 +140,10 @@ class Detector(nn.Module):
                                         nn.GELU(), nn.Linear(256, 1))
 
     def activate(self, value):
-        return Multispike.apply(value) if self.discrete else value.clamp(0, 4) / 4
+        if not self.discrete:
+            return value.clamp(0, 4) / 4
+        function = FusedMultispike if self.atan_backward == 'triton' else Multispike
+        return function.apply(value)
 
     def activate_block(self, value):
         value = value * self.block_scale

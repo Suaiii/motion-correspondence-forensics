@@ -50,14 +50,19 @@ def inputs(config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('benchmark', 'curves', 'summarize', 'localize'))
+    parser.add_argument('stage', choices=('benchmark', 'curves', 'summarize', 'localize', 'backend-smoke'))
     parser.add_argument('config', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('commit')
+    parser.add_argument('--atan-backward', choices=('torch', 'triton'), default='torch')
     args = parser.parse_args()
+    from model import validate_atan_backward
+    validate_atan_backward(args.atan_backward, 'cuda')
+    if args.atan_backward != 'torch' and args.stage not in ('curves', 'localize', 'backend-smoke'):
+        parser.error('--atan-backward triton is for training stages')
     torch.set_num_threads(2)
     config = json.loads(args.config.read_text())
-    provenance = dict(code_commit=args.commit, config_sha256=digest(args.config), stage=args.stage,
+    provenance = dict(atan_backward=args.atan_backward, code_commit=args.commit, config_sha256=digest(args.config), stage=args.stage,
                       mode='P0.8 development only', formal_admission=False,
                       torch_version=str(torch.__version__))
     with Path(config['gpu_lock']).open('r+') as lock:
@@ -67,7 +72,12 @@ def main():
         write_json(args.output / f'{args.stage}_preflight.json', {
             **provenance, 'views':config['views'], 'ancestors':config['ancestors'], 'rows':config['rows'],
             'roles':dict(Counter(f"{r['split']}:{role(r)}" for r in exact['rows']))})
-        if args.stage == 'benchmark':
+        if args.stage == 'backend-smoke':
+            from p08_learning import trajectory
+            if config['seeds'] != [17] or config['arms'] != ['i1d1'] or config['checkpoints'] != [8]:
+                raise ValueError('Backend smoke requires the registered seed, arm and 8 updates')
+            trajectory(config, exact, prior, args.output, 17, 'i1d1', False, provenance)
+        elif args.stage == 'benchmark':
             from p08_throughput import benchmark
             benchmark(config, exact, args.output, provenance)
         else:
