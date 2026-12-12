@@ -34,7 +34,9 @@ def track(row, offsets, near, cache=None, write_cache=False, policy=None):
             key=stamp(f'{policy}:{array.shape}:rgb24:8Hz'.encode()+array.tobytes())
             path=cache/f'{key}.npy'
             if path.is_file():
-                value=torch.from_numpy(np.load(path,allow_pickle=False)).float().div_(255)
+                saved=torch.from_numpy(np.load(path,allow_pickle=False))
+                # Preserve the producer's THWC storage before flatten-order-dependent MAE reductions.
+                value=saved.permute(0,2,3,1).contiguous().permute(0,3,1,2).float().div_(255)
                 delays['cache_hit']=True
             elif write_cache:
                 value=normalize_pixels(array,profile=delays)
@@ -50,6 +52,8 @@ def track(row, offsets, near, cache=None, write_cache=False, policy=None):
     detail.pop('seconds')
     return dict(wall=wall,non_normalize_cpu=wall-sum(x['wall'] for x in measures),normalization=measures,
                 pixel_sha256=stamp(views.contiguous().numpy().tobytes()),
+                physical_pts_sha256=stamp(json.dumps(dict(pts=detail['pts_seconds'],
+                    phases=[{k:p[k] for k in ('offset','brackets','weights')} for p in detail['phases']]),sort_keys=True).encode()),
                 timing_trace_sha256=stamp(json.dumps(detail,sort_keys=True).encode()))
 
 
@@ -87,7 +91,8 @@ def main():
     matches=lambda c: all((r['pixel_sha256'],r['timing_trace_sha256'])==ref for r,ref in zip(c['result'],reference,strict=True))
     def compact(c):
         rows=c['result']; norms=[x for r in rows for x in r['normalization']]
-        return dict(wall=c['wall'],native_and_bookkeeping_sum=sum(r['non_normalize_cpu'] for r in rows),
+        return dict(wall=c['wall'],physical_pts_identical=all(r['physical_pts_sha256']==s['physical_pts_sha256'] for r,s in zip(rows,baseline1['result'],strict=True)),
+            native_and_bookkeeping_sum=sum(r['non_normalize_cpu'] for r in rows),
             normalize_sum=sum(x['wall'] for x in norms),encode_sum=sum(x.get('ffmpeg_encode',0) for x in norms),
             decode_sum=sum(x.get('ffmpeg_decode',0) for x in norms),cache_hits=sum(x.get('cache_hit',False) for x in norms),
             identical_to_serial=matches(c))

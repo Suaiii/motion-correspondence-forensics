@@ -1,0 +1,56 @@
+{
+  "code_commit": "bbaad51a4c5135eaf4bf3f3c72d01a637f789af9",
+  "config_sha256": "4e45c998f064b34bd0c137f0fb0b75701b263614e1fdd3e48a39419b248713bf",
+  "ancestors": 6,
+  "clips": 18,
+  "normalizer_fingerprint": "f721ca0166283707425a4b9f5092f1f09f535fc40844eed8fa5503f207b96dd3",
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "pyav": "19.0.2",
+  "paths": {
+    "serial": {
+      "wall": 29.446807220578194,
+      "native_and_bookkeeping_sum": 20.825272485613823,
+      "normalize_sum": 8.097981706261635,
+      "encode_sum": 5.303900960832834,
+      "decode_sum": 2.6569228060543537,
+      "cache_hits": 0,
+      "identical_to_serial": true,
+      "identical_float_pixel_clips": 18,
+      "identical_time_trace_clips": 18
+    },
+    "parallel": {
+      "wall": 13.671578750014305,
+      "native_and_bookkeeping_sum": 26.858417484909296,
+      "normalize_sum": 12.019580066204071,
+      "encode_sum": 8.490738727152348,
+      "decode_sum": 3.335082609206438,
+      "cache_hits": 0,
+      "identical_to_serial": true,
+      "identical_float_pixel_clips": 18,
+      "identical_time_trace_clips": 18
+    },
+    "cache_write": {
+      "wall": 30.27677597478032,
+      "native_and_bookkeeping_sum": 18.885838240385056,
+      "normalize_sum": 10.897245489060879,
+      "encode_sum": 5.226985216140747,
+      "decode_sum": 2.631897520273924,
+      "cache_hits": 0,
+      "identical_to_serial": true,
+      "identical_float_pixel_clips": 18,
+      "identical_time_trace_clips": 18
+    },
+    "cache_read_parallel": {
+      "wall": 11.141194768249989,
+      "native_and_bookkeeping_sum": 28.107791759073734,
+      "normalize_sum": 2.116069857031107,
+      "encode_sum": 0,
+      "decode_sum": 0,
+      "cache_hits": 36,
+      "identical_to_serial": false,
+      "identical_float_pixel_clips": 18,
+      "identical_time_trace_clips": 0
+    }
+  },
+  "detail_sha256": "b6a893966fab07026fa186993d2b1e53af0d5f6590a5d89e7c8e213bd9bda9c5"
+}
