@@ -1,0 +1,30 @@
+{
+  "v3_config": "RGB_MICRODOSE_V3_CONFIG_20261212.json",
+  "v3_config_sha256": "4e2a85b98e3522b1dd3297847c89b290cc75fe7438081de56f92a350ec076a69",
+  "output": "runs/r016_overnight_assay_20261213_v1",
+  "old_pilot": {
+    "path": "runs/r016_microdose_20261212_v3/pilot/detail.json",
+    "sha256": "d755b611c465feb6921ea315805baafe288386e08b945a52a9b976bfe06276eb"
+  },
+  "old_holdout": {
+    "path": "runs/r016_microdose_holdout_20261212_v3/holdout/detail.json",
+    "sha256": "43361b07d83d26248d83ebf1714066cf6f82956c2f4f9e860bd9fdcc2d35b03b"
+  },
+  "cohorts": {
+    "seed_replication": {
+      "groups": 200,
+      "salt": "r016-overnight-20261213-seeds-v1"
+    },
+    "lif_confirmation": {
+      "groups": 200,
+      "salt": "r016-overnight-20261213-lif-v1"
+    }
+  },
+  "additional_exposed": {},
+  "zero_feature_atol": 0.0,
+  "match_seed": 84322,
+  "bootstrap_seed": 239603,
+  "bootstrap_draws": 4000,
+  "lif_min_matched_event_fraction": 0.5,
+  "lif_support_pp": 0.5
+}
