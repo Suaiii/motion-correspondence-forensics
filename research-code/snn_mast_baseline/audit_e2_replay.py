@@ -138,7 +138,7 @@ def summary(detail):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('config',type=Path); p.add_argument('output',type=Path); p.add_argument('commit')
-    args = p.parse_args(); cfg = json.loads(args.config.read_text()); e2_path=Path(cfg['e2_config']); e2 = json.loads(e2_path.read_text())
+    args = p.parse_args(); cfg = json.loads(args.config.read_text()); e2_path=args.config.with_name(cfg['e2_config']); e2 = json.loads(e2_path.read_text())
     if digest(e2_path) != cfg['e2_config_sha256'] or digest(Path(cfg['pilot_scores'])) != cfg['pilot_scores_sha256']:
         raise ValueError('Unexpected E2 configuration or scores')
     torch.set_num_threads(2); torch.manual_seed(cfg['selection_seed'])
