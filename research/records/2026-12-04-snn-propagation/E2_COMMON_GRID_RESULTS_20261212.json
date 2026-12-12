@@ -1,0 +1,123 @@
+{
+  "code_commit": "e386eab969f4867191e012e1746e56e66e0d9182",
+  "config_sha256": "cb4cf1d5e108ca543ca902433b851f97f28cec0f16d62b2bb0170d8ed64812bc",
+  "elapsed_seconds": 57.76992855966091,
+  "ancestors_excluded": 60,
+  "cohort_digest": "3b66c63ea5b2020b83d4942c88e6f9ea7aa39c5563104c01589bb43c49289e44",
+  "details_sha256": "95946f05dc01d02067b1edbf7f8fdb3793e01d426dc0a3be35f4d61cfd287283",
+  "requested": 60,
+  "errors": {
+    "error": {},
+    "physical_error": {},
+    "dose_error": {}
+  },
+  "roles": {
+    "real": {
+      "decoded": 60,
+      "physical_effective": 60,
+      "equal_effective": 0,
+      "motion_p10_median_p90": [
+        4.051087640225887,
+        8.67303840816021,
+        14.344907322898507
+      ],
+      "physical_dose_p10_median_p90": [
+        2.1618975796736777,
+        3.088868383783847,
+        4.177163782529533
+      ],
+      "equal_dose_p10_median_p90": [
+        1.8851527653168887,
+        2.37546473974362,
+        2.988725612405688
+      ],
+      "dose_offset_p10_median_p90": [
+        0.006871454950364434,
+        0.01251122025414311,
+        0.028967081166319332
+      ]
+    },
+    "HunyuanVideo": {
+      "decoded": 60,
+      "physical_effective": 60,
+      "equal_effective": 0,
+      "motion_p10_median_p90": [
+        2.898827400058508,
+        5.833843820728362,
+        13.20139212347567
+      ],
+      "physical_dose_p10_median_p90": [
+        1.4547002019826323,
+        2.318624183535576,
+        3.5574539434164762
+      ],
+      "equal_dose_p10_median_p90": [
+        1.7050569523125887,
+        2.1717219287529588,
+        2.5690481546334922
+      ],
+      "dose_offset_p10_median_p90": [
+        0.008727316581926978,
+        0.019863583897606164,
+        0.0625
+      ]
+    },
+    "Wan2.1": {
+      "decoded": 60,
+      "physical_effective": 60,
+      "equal_effective": 0,
+      "motion_p10_median_p90": [
+        2.372792604379356,
+        8.869933867827058,
+        21.47057480737567
+      ],
+      "physical_dose_p10_median_p90": [
+        1.735796673456207,
+        3.0933925160206854,
+        5.784686665982008
+      ],
+      "equal_dose_p10_median_p90": [
+        1.8240267515648156,
+        2.390673067420721,
+        2.7824302171356976
+      ],
+      "dose_offset_p10_median_p90": [
+        0.0041745196463264436,
+        0.011438430805701363,
+        0.0625
+      ]
+    }
+  },
+  "comparisons": {
+    "real+HunyuanVideo": {
+      "common_dose_range": [
+        2.1618975796736777,
+        3.5574539434164762
+      ],
+      "physical_supported": 19,
+      "equal_supported": 0,
+      "physical_pass": false,
+      "equal_pass": false
+    },
+    "real+Wan2.1": {
+      "common_dose_range": [
+        2.1618975796736777,
+        4.177163782529533
+      ],
+      "physical_supported": 21,
+      "equal_supported": 0,
+      "physical_pass": false,
+      "equal_pass": false
+    },
+    "real+HunyuanVideo+Wan2.1": {
+      "common_dose_range": [
+        2.1618975796736777,
+        3.5574539434164762
+      ],
+      "physical_supported": 8,
+      "equal_supported": 0,
+      "physical_pass": false,
+      "equal_pass": false
+    }
+  }
+}
