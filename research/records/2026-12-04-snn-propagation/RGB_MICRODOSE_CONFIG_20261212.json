@@ -1,0 +1,38 @@
+{
+  "e2_config": "E2_PHASE_FIXED_CONFIG_20261212.json",
+  "e2_config_sha256": "e8aad7e462c20f987e08418946c76d42116c3b67bfa1dc46116ae2a794850a07",
+  "exposed": [
+    {
+      "path": "runs/r016_e2_phase_fixed_20261212_v1/pilot/timing.jsonl",
+      "sha256": "54269fc809996bdc01e0fe117046805029c60ea467e98136b8cfa4e1fa979a99"
+    },
+    {
+      "path": "runs/r016_e2_common_grid_20261212_v1/audit/detail.jsonl",
+      "sha256": "95946f05dc01d02067b1edbf7f8fdb3793e01d426dc0a3be35f4d61cfd287283"
+    }
+  ],
+  "pilot_receipt": "runs/r016_microdose_20261212_v1/pilot/summary.json",
+  "ancestors": {
+    "pilot": 12,
+    "holdout": 100
+  },
+  "selection_salts": {
+    "pilot": "microdose-pilot-20261212-v1",
+    "holdout": "microdose-holdout-20261212-v1"
+  },
+  "noise_seed": 83461,
+  "phase_direction_seconds": "1/48",
+  "dose_levels": [
+    0.125,
+    0.5
+  ],
+  "dose_relative_tolerance": 0.1,
+  "direction_clip": 4.0,
+  "minimum_role_valid_fraction": 0.9,
+  "zero_tolerance": 1e-05,
+  "near_threshold": 0.02,
+  "meaningful_difference_pp": 3.0,
+  "margin_iqr_gap": 0.25,
+  "paired_bootstrap_seed": 29182,
+  "paired_bootstrap_draws": 4000
+}
