@@ -1,0 +1,215 @@
+{
+  "code_commit": "925f878197ab4e0ad7b063cb61b207a855a5fd5b",
+  "config_sha256": "6c9cd155a18339afcb7786f9200080b604e3c0acf5c91146c2495f2ec69fad7d",
+  "receipt_sha256": {
+    "comgen": "66b270757c988123a4388d4615e0e8c307f2c4cf236ef17d41a22e02738a61a0",
+    "video_evidence": "0687ca7b63d95776d341a3702a13ec96594fa9f323ca41c1714fd7d57f557d47",
+    "n3": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767",
+    "paired_controls": "b6fd6e185c1d1cfa7bd39cff76fc949c720daf8eae65f4e0b6128bed82efa72a"
+  },
+  "comgen": {
+    "Sora": {
+      "technical_pairs": {
+        "nominal_reference_links": 0,
+        "both_hash_and_native_window": 0,
+        "then_same_native_fps": 0,
+        "then_same_rational_pts": 0,
+        "then_same_geometry": 0,
+        "then_verified_lineage_split_export_and_motion": 0,
+        "independent_same_geometry": 0
+      },
+      "valid_strict": 0,
+      "fps_by_role": {
+        "real": {
+          "359/12": 1,
+          "15/1": 1,
+          "20/1": 1,
+          "30/1": 2,
+          "179/6": 1,
+          "25/1": 1
+        },
+        "Sora": {
+          "30/1": 7
+        }
+      },
+      "motion_range_by_role": {
+        "real": [
+          0.18081868489583333,
+          16.496875
+        ],
+        "Sora": [
+          0.828759765625,
+          5.80185546875
+        ]
+      }
+    },
+    "VEO3": {
+      "technical_pairs": {
+        "nominal_reference_links": 0,
+        "both_hash_and_native_window": 0,
+        "then_same_native_fps": 0,
+        "then_same_rational_pts": 0,
+        "then_same_geometry": 0,
+        "then_verified_lineage_split_export_and_motion": 0,
+        "independent_same_geometry": 0
+      },
+      "valid_strict": 0,
+      "fps_by_role": {
+        "real": {
+          "359/12": 1,
+          "15/1": 1,
+          "20/1": 1,
+          "30/1": 2,
+          "179/6": 1,
+          "25/1": 1
+        },
+        "VEO3": {
+          "24/1": 7
+        }
+      },
+      "motion_range_by_role": {
+        "real": [
+          0.18081868489583333,
+          16.496875
+        ],
+        "VEO3": [
+          0.13338216145833334,
+          2.4543660481770835
+        ]
+      }
+    }
+  },
+  "genvideo_n3": {
+    "kinetics400": {
+      "train": 9780,
+      "explicit_pair_link": 0
+    },
+    "pika": {
+      "train": 9780,
+      "explicit_pair_link": 0
+    },
+    "msrvtt": {
+      "calibration": 100,
+      "explicit_pair_link": 0,
+      "development_test": 9900
+    },
+    "Lavie": {
+      "development_test": 1400,
+      "explicit_pair_link": 0
+    },
+    "Crafter": {
+      "development_test": 1398,
+      "explicit_pair_link": 0
+    },
+    "WildScrape": {
+      "development_test": 868,
+      "explicit_pair_link": 0
+    },
+    "MorphStudio": {
+      "development_test": 700,
+      "explicit_pair_link": 0
+    },
+    "ModelScope": {
+      "development_test": 700,
+      "explicit_pair_link": 0
+    },
+    "MoonValley": {
+      "development_test": 619,
+      "explicit_pair_link": 0
+    },
+    "HotShot": {
+      "development_test": 700,
+      "explicit_pair_link": 0
+    },
+    "Show_1": {
+      "development_test": 700,
+      "explicit_pair_link": 0
+    },
+    "Gen2": {
+      "development_test": 1343,
+      "explicit_pair_link": 0
+    },
+    "Sora": {
+      "development_test": 56,
+      "explicit_pair_link": 0
+    }
+  },
+  "video_evidence": {
+    "real": {
+      "listed": 4400,
+      "split:train": 3200,
+      "link:random_pair": 4400,
+      "lineage:not_verified": 4400,
+      "existing_development_status_ok": 3600,
+      "split:val": 400,
+      "split:test": 800
+    },
+    "OpenAI-Sora": {
+      "listed": 14,
+      "split:train": 12,
+      "link:random_pair": 14,
+      "lineage:not_verified": 14,
+      "existing_development_status_ok": 14,
+      "split:val": 2
+    },
+    "OpenSora": {
+      "listed": 2182,
+      "split:train": 1588,
+      "link:random_pair": 2182,
+      "lineage:not_verified": 2182,
+      "existing_development_status_ok": 1778,
+      "split:val": 190,
+      "split:test": 404
+    },
+    "T2V-Zero": {
+      "listed": 2204,
+      "split:train": 1600,
+      "link:random_pair": 2204,
+      "lineage:not_verified": 2204,
+      "existing_development_status_ok": 1808,
+      "split:val": 208,
+      "split:test": 396
+    },
+    "kling": {
+      "listed": 111,
+      "split:hard_test": 111,
+      "link:unknown": 111,
+      "lineage:not_verified": 111
+    },
+    "sora": {
+      "listed": 107,
+      "split:hard_test": 107,
+      "link:unknown": 107,
+      "lineage:not_verified": 107
+    },
+    "real_dvf": {
+      "listed": 109,
+      "split:hard_test": 109,
+      "link:unknown": 109,
+      "lineage:not_verified": 109
+    },
+    "real_youtube": {
+      "listed": 109,
+      "split:hard_test": 109,
+      "link:unknown": 109,
+      "lineage:not_verified": 109
+    }
+  },
+  "paired_workflow_only": {
+    "clips": 48,
+    "anchors": 24
+  },
+  "historical_aigvdb_strict": {
+    "triplets": 0,
+    "groups_previously_audited": 1000,
+    "repeated": false
+  },
+  "missing": [
+    "explicit reference-to-export SHA mapping",
+    "generation or capture timebase and source segment",
+    "native-output geometry/SAR/rotation and verified encoding/export history",
+    "lineage isolation and matched motion coverage across development sources"
+  ],
+  "candidate_detail_sha256": "8dad8eed1eefb0552ff4ea45b57cc202b88a8295295e3bc262aede00f1ff3345",
+  "admitted_strict_pairs": 0
+}

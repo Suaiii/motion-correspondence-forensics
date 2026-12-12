@@ -1,0 +1,84 @@
+{
+  "stage": "pilot",
+  "code_commit": "223cc7938dfe2012456caf2ca4d9f69adebcbcd8",
+  "config_sha256": "30b919de19751407b87760c7074fd02dd383b607acd06892524bbd5a7e2d2119",
+  "ancestors": 12,
+  "zero_phase": {
+    "passed": true,
+    "checks": {
+      "17": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      },
+      "29": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      },
+      "43": {
+        "i1d1": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        },
+        "i1d0": {
+          "max": 0.0,
+          "flips": {
+            "0.05": 0,
+            "0.01": 0
+          }
+        }
+      }
+    }
+  },
+  "delivery": {
+    "valid_by_role": {
+      "phase_0.125": {
+        "real": 12,
+        "HunyuanVideo": 12,
+        "Wan2.1": 12
+      },
+      "phase_0.5": {
+        "real": 11,
+        "HunyuanVideo": 11,
+        "Wan2.1": 10
+      },
+      "noise_0.125": {
+        "real": 12,
+        "HunyuanVideo": 12,
+        "Wan2.1": 11
+      },
+      "noise_0.5": {
+        "real": 12,
+        "HunyuanVideo": 12,
+        "Wan2.1": 11
+      }
+    },
+    "checks_pass": false
+  }
+}

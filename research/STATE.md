@@ -23,3 +23,5 @@
 [输入管线与传播准入结项](records/2026-12-04-snn-propagation/E2_FOLLOWUP_CLOSEOUT_20261212.md)：零相位差已定位为 X-CLIP 输入布局，180 条修复回归逐位一致。原 E2 物理剂量仍 18/60；独立共同网格两两和三方都未过（19/60、21/60、8/60），等剂量 0/60。现有数据不放行 CRF 38、传播机制归因或结构更改。保留 SNN 主线，先补匹配原生时基、几何及编码历史的开发配对，P0.7 与 187 个备用祖先不变。
 
 [结项证据和云端运行路径](records/R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md) · [记录索引](records/README.md) · [历史状态与同步快照](archive/README.md)。服务器资源以执行前实测为准，需要扩容时停下报告。
+
+[新轮微扰试验](records/2026-12-04-snn-propagation/RGB_MICRODOSE_20261212.md)：高剂量 v1 仅在输入验收失败；修订 v2 的 12 组先导通过，独立 100 组按原定盐复验。[传播材料盘点](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)没有查到可核验的原生整段配对；不放行正式 CRF 38。原 E2、P0.7 和备用祖先不变。

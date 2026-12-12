@@ -1,0 +1,77 @@
+{
+  "stage": "diagnostic",
+  "code_commit": "7192efac96a11f9ae0473b1f084d7f607e623bd5",
+  "config_sha256": "9e9836f31f56707822749b8067dc4e556e9b79fc2e3a1a32ca957228ed887d93",
+  "records": 36,
+  "by_role": {
+    "phase_0.125": {
+      "real": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "Wan2.1": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      }
+    },
+    "phase_0.5": {
+      "real": {
+        "eligible": 11,
+        "insufficient_direction": 1,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 11,
+        "insufficient_direction": 1,
+        "outside_tolerance": 0
+      },
+      "Wan2.1": {
+        "eligible": 10,
+        "insufficient_direction": 2,
+        "outside_tolerance": 0
+      }
+    },
+    "noise_0.125": {
+      "real": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "Wan2.1": {
+        "eligible": 11,
+        "insufficient_direction": 0,
+        "outside_tolerance": 1
+      }
+    },
+    "noise_0.5": {
+      "real": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "HunyuanVideo": {
+        "eligible": 12,
+        "insufficient_direction": 0,
+        "outside_tolerance": 0
+      },
+      "Wan2.1": {
+        "eligible": 11,
+        "insufficient_direction": 0,
+        "outside_tolerance": 1
+      }
+    }
+  },
+  "detail_sha256": "81784a389ae9b803e39bdd0cefc6bcbf5a686b31e55397ffaae5679c50ae047b"
+}
