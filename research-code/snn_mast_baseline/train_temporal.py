@@ -10,6 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from evaluate import auc
 from model import Detector
 from run import audit_rows, digest
 
@@ -98,21 +99,27 @@ def main():
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
         started = perf_counter()
         updates = 0
+        loss_history = []
         for epoch in range(args.epochs):
             for _ in range(args.train_repeats_per_epoch):
                 order = train[torch.randperm(len(train), generator=generator)]
                 for group in order.split(64):
                     optimizer.zero_grad(set_to_none=True)
+                    group_losses = []
                     for batch in group.split(8):
                         prediction = score_batch(arm, model, data, batch, args.device)
                         target = labels[batch].to(args.device)
-                        (F.binary_cross_entropy_with_logits(prediction, target, reduction="sum")
-                         / len(group)).backward()
+                        loss = F.binary_cross_entropy_with_logits(prediction, target, reduction="sum") / len(group)
+                        group_losses.append(loss.detach())
+                        loss.backward()
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                     optimizer.step()
                     updates += 1
                     if updates == 1 or updates % 100 == 0:
-                        print(arm, epoch + 1, updates, round(perf_counter() - started, 2), flush=True)
+                        entry = dict(update=updates, loss=torch.stack(group_losses).sum().item(),
+                                     seconds=round(perf_counter() - started, 2))
+                        loss_history.append(entry)
+                        print(json.dumps(dict(arm=arm, epoch=epoch + 1, **entry)), flush=True)
                     if updates == args.max_updates:
                         break
                 if updates == args.max_updates:
@@ -129,6 +136,12 @@ def main():
                 if not torch.isfinite(predictions).all():
                     raise ValueError(f"nonfinite scores for {arm}")
                 scores.update(zip(batch.tolist(), predictions.tolist()))
+            train_scores = torch.cat([score_batch(arm, model, data, batch, args.device).cpu()
+                                      for batch in train.split(8)])
+            if not train_scores.isfinite().all():
+                raise ValueError(f"nonfinite training scores for {arm}")
+        train_labels = labels[train].bool()
+        train_auroc = auc(train_scores[~train_labels].tolist(), train_scores[train_labels].tolist())
         ordered = sorted(scores[i] for i in cal)
         thresholds = {str(alpha): ordered[math.ceil((1 - alpha) * len(ordered)) - 1]
                       for alpha in (.01, .05)}
@@ -143,7 +156,8 @@ def main():
                        readout=args.readout, bypass_transform=args.bypass_transform,
                        block_output_scale=args.block_output_scale, block_qkv_scale=args.block_qkv_scale,
                        block_offset=args.block_offset, cache_sha256=cache_hash, thresholds=thresholds, train_n=len(train),
-                       cal_n=len(cal), scored_n=len(scored), training_seconds=training_seconds)
+                       cal_n=len(cal), scored_n=len(scored), training_seconds=training_seconds,
+                       train_auroc=train_auroc, loss_history=loss_history)
         (args.output / f"{arm}.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 

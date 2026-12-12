@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 from pathlib import Path
 from time import perf_counter
@@ -17,6 +18,14 @@ from run import audit_rows, digest
 
 ARMS = {"real", "HunyuanVideo", "Wan2.1"}
 FEATURES = ("residual", "video", "trajectory")
+
+
+def ordered_sample_digest(rows):
+    sample_ids = [row["sample_id"] for row in rows]
+    if len(set(sample_ids)) != len(sample_ids):
+        raise ValueError("duplicate sample IDs in native cache")
+    return hashlib.sha256(json.dumps(sample_ids, separators=(",", ":"),
+                                     ensure_ascii=False).encode()).hexdigest()
 
 
 def qualify(row):
@@ -58,6 +67,7 @@ def main():
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--audit-workers", type=int, default=8)
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--expected-rows", type=int)
     parser.add_argument("--minimum-train-ancestors", type=int, default=300)
     parser.add_argument("--minimum-calibration-ancestors", type=int, default=300)
     parser.add_argument("--minimum-evaluation-ancestors", type=int, default=800)
@@ -127,7 +137,9 @@ def main():
               "development_test": args.minimum_evaluation_ancestors}
     if any(accepted_ancestors[split] < minimum for split, minimum in minima.items()):
         raise ValueError(f"normalized cohort below minimum split sizes: {dict(accepted_ancestors)}")
-    complete.sort(key=lambda row: (row["split"], row["ancestor_id"], row["archive_role"]))
+    # Each group appends features and metadata together. Preserve that order on disk.
+    if args.expected_rows is not None and len(complete) != args.expected_rows:
+        raise ValueError(f"expected {args.expected_rows} rows; extracted {len(complete)}")
     audit_rows([{key: row[key] for key in (
         "sample_id", "ancestor_id", "split", "label", "condition", "real_source", "generator",
         "path", "expected_sha256") } for row in complete])
@@ -140,14 +152,18 @@ def main():
         "expected_sha256", "label", "condition", "split", "real_source", "generator",
         "archive_role", "dense_ordinals", "sparse_ordinals", "dense_pts", "sparse_pts",
         "sparse_repeat_map", "dense_decoded_sha256") if key in row} for row in complete]
+    order_sha256 = ordered_sample_digest(cohort_rows)
     caches = {}
     for name, feature_rows in (("dense", dense_features), ("sparse", sparse_features)):
         caches[name] = args.output_directory / f"{name}.pt"
         payload = {key: torch.cat(chunks) for key, chunks in feature_rows.items()}
+        if any(tensor.shape[0] != len(cohort_rows) for tensor in payload.values()):
+            raise ValueError(f"{name} feature and metadata row counts differ")
         payload["rows"] = cohort_rows
         payload["source"] = dict(
             plan_manifest_sha256=digest(args.plan_manifest),
             transfer_receipt_sha256=digest(args.transfer_receipt),
+            ordered_sample_id_sha256=order_sha256,
             xclip_revision=REVISION,
             xclip_weight_sha256=digest(model_file),
             sampling="common one-second 8Hz dense; sparse reuses even dense positions",
@@ -164,6 +180,7 @@ def main():
         complete_source_group_qualification=split_qualification,
         minimum_split_ancestors=minima,
         paired_cache_rows=len(cohort_rows),
+        ordered_sample_id_sha256=order_sha256,
         dense_cache_sha256=digest(caches["dense"]),
         sparse_cache_sha256=digest(caches["sparse"]),
         qualification_sha256=digest(args.output_directory / "qualification.jsonl"),
