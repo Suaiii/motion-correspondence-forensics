@@ -67,14 +67,14 @@ def identity_check(row, original):
             raise ValueError(f"{key} conflicts with source receipt: {row['sample_id']}")
 
 
-def normalize_pair(row):
+def normalize_pair(row, *, exact_grid=False):
     detail = audit(row)
     if not detail['eligible']:
         raise ValueError(f"{row['sample_id']}: {detail.get('reason')}")
     for key in ('dense_ordinals', 'dense_pts', 'dense_decoded_sha256', 'sparse_repeat_map'):
         if key in row and detail[key] != row[key]:
             raise ValueError(f"{row['sample_id']}: native audit changed {key}")
-    dense = normalize(detail)
+    dense = normalize(detail, exact_grid=exact_grid)
     return dense, dense[detail['sparse_repeat_map']]
 
 
@@ -108,7 +108,11 @@ def compare(features, cache, i, config):
 
 def audit_cache(backbone, paths, originals, config, mode, detail, device):
     datasets = {key: load(path) for key, path in paths.items()}
-    rows = next(iter(datasets.values()))['rows']
+    first = next(iter(datasets.values()))
+    rows = first['rows']
+    exact_grid = first.get('source', {}).get('exact_grid', False)
+    if any(d.get('source', {}).get('exact_grid', False) != exact_grid for d in datasets.values()):
+        raise ValueError('paired caches disagree on time grid')
     if any(data['rows'] != rows for data in datasets.values()):
         raise ValueError('paired caches disagree on row metadata')
     for row in rows:
@@ -151,7 +155,7 @@ def audit_cache(backbone, paths, originals, config, mode, detail, device):
             if mode == 'historical_calibration':
                 pixels.append(decode_row(dict(originals[row['sample_id']])))
             else:
-                pixels.extend(normalize_pair(row))
+                pixels.extend(normalize_pair(row, exact_grid=exact_grid))
         outputs = {k: v.cpu() for k, v in encode(backbone, torch.stack(pixels).to(device)).items()}
         for j, i in enumerate(members):
             if i not in wanted:
@@ -170,7 +174,7 @@ def audit_cache(backbone, paths, originals, config, mode, detail, device):
                 detail.write(json.dumps(dict(cache=name, index=i, sample_id=rows[i]['sample_id'],
                     matches=agree, max_absolute_error=errors, original_append_index=other,
                     matches_original_append_index=corrected)) + '\n')
-    return dict(**current, sampled_rows=len(selected), sampled_split_role=dict(Counter(
+    return dict(**current, exact_grid=exact_grid, sampled_rows=len(selected), sampled_split_role=dict(Counter(
         f"{rows[i]['split']}:{role(rows[i])}" for i in selected)), same_index_mismatches=dict(mismatches),
         original_append_index_matches=dict(restored) if wrong_order else None,
         aligned_max_absolute_error={k: dict(v) for k, v in largest.items()},

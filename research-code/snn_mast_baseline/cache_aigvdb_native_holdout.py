@@ -71,6 +71,8 @@ def main():
     parser.add_argument("--minimum-train-ancestors", type=int, default=300)
     parser.add_argument("--minimum-calibration-ancestors", type=int, default=300)
     parser.add_argument("--minimum-evaluation-ancestors", type=int, default=800)
+    parser.add_argument('--exact-grid', action='store_true')
+    parser.add_argument('--pilot-per-split', type=int)
     args = parser.parse_args()
     if args.output_directory.exists():
         raise FileExistsError(args.output_directory)
@@ -79,6 +81,17 @@ def main():
     if transfer["remaining_files"] != 0 or transfer["verified_files"] != len(plan):
         raise ValueError("full transfer receipt is required before source qualification")
     rows = manifest_rows(plan, transfer, args.cohort_root)
+    if args.pilot_per_split:
+        ranked = sorted(rows, key=lambda row: hashlib.sha256(
+            f"17:{row['ancestor_id']}".encode()).digest())
+        pilots = defaultdict(set)
+        selected = []
+        for row in ranked:
+            ancestors = pilots[row['split']]
+            if row['ancestor_id'] in ancestors or len(ancestors) < args.pilot_per_split:
+                ancestors.add(row['ancestor_id'])
+                selected.append(row)
+        rows = selected
     torch.set_num_threads(args.threads)
     args.output_directory.mkdir(parents=True, exist_ok=False)
     started = perf_counter()
@@ -107,7 +120,7 @@ def main():
     qualification = {row["sample_id"]: row for row in details}
     for done, (ancestor, members) in enumerate(sorted(candidate_groups.items()), 1):
         try:
-            dense_frames = [normalize(row) for row in members]
+            dense_frames = [normalize(row, exact_grid=args.exact_grid) for row in members]
             sparse_frames = [dense[row["sparse_repeat_map"]]
                              for dense, row in zip(dense_frames, members)]
             if any(tuple(frame.shape) != (8, 3, 224, 224) for frame in dense_frames + sparse_frames):
@@ -135,7 +148,7 @@ def main():
     minima = {"train": args.minimum_train_ancestors,
               "calibration": args.minimum_calibration_ancestors,
               "development_test": args.minimum_evaluation_ancestors}
-    if any(accepted_ancestors[split] < minimum for split, minimum in minima.items()):
+    if not args.pilot_per_split and any(accepted_ancestors[split] < minimum for split, minimum in minima.items()):
         raise ValueError(f"normalized cohort below minimum split sizes: {dict(accepted_ancestors)}")
     # Each group appends features and metadata together. Preserve that order on disk.
     if args.expected_rows is not None and len(complete) != args.expected_rows:
@@ -166,7 +179,10 @@ def main():
             ordered_sample_id_sha256=order_sha256,
             xclip_revision=REVISION,
             xclip_weight_sha256=digest(model_file),
-            sampling="common one-second 8Hz dense; sparse reuses even dense positions",
+            sampling=('linear RGB interpolation at exact 8 Hz targets' if args.exact_grid else
+                      'last native frame at or before each 8 Hz target'),
+            exact_grid=args.exact_grid,
+            pilot_per_split=args.pilot_per_split,
         )
         with caches[name].open("xb") as stream:
             torch.save(payload, stream)
@@ -186,6 +202,7 @@ def main():
         qualification_sha256=digest(args.output_directory / "qualification.jsonl"),
         xclip_revision=REVISION,
         xclip_weight_sha256=digest(model_file),
+        exact_grid=args.exact_grid,
         elapsed_seconds=perf_counter() - started,
         raw_media_remains_cloud_only=True,
     )

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from bisect import bisect_left
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -17,7 +18,10 @@ from features import encode, load_backbone
 from run import audit_rows
 
 
-def normalize(row):
+def normalize(row, *, exact_grid=False):
+    if exact_grid:
+        pixels = interpolate_grid(row)
+        return normalize_pixels(pixels)
     dense = row["dense_ordinals"]
     requested = set(dense)
     base = Fraction(row["stream"]["time_base"])
@@ -35,6 +39,49 @@ def normalize(row):
                 pixels.append(image[top:top + edge, left:left + edge])
             if i == dense[-1]:
                 break
+    return normalize_pixels(pixels)
+
+
+def interpolate_grid(row):
+    """Synthesize each 8 Hz target at its exact physical time from native brackets."""
+    timestamps, frames = [], []
+    step = Fraction(1, 8)
+    with av.open(row['path']) as container:
+        stream = container.streams.video[0]
+        for frame in container.decode(stream):
+            if frame.pts is None or frame.time_base is None:
+                raise ValueError('missing native presentation timestamp')
+            timestamp = frame.pts * frame.time_base
+            if timestamps and timestamp <= timestamps[-1]:
+                raise ValueError('non-increasing interpolation timestamps')
+            image = frame.to_ndarray(format='rgb24')
+            height, width = image.shape[:2]
+            edge = min(height, width)
+            top, left = (height - edge) // 2, (width - edge) // 2
+            frames.append(image[top:top + edge, left:left + edge])
+            timestamps.append(timestamp)
+            if timestamp - timestamps[0] >= 7 * step:
+                break
+    if not timestamps or timestamps[-1] - timestamps[0] < 7 * step:
+        raise ValueError('incomplete coverage of the exact 8 Hz grid')
+    if timestamps[0] != row['window_start_pts'] * Fraction(row['stream']['time_base']):
+        raise ValueError('exact grid and native audit disagree on start time')
+    pixels = []
+    for i in range(8):
+        target = timestamps[0] + i * step
+        hi = bisect_left(timestamps, target)
+        if timestamps[hi] == target:
+            pixels.append(frames[hi])
+        else:
+            lo = hi - 1
+            if frames[lo].shape != frames[hi].shape:
+                raise ValueError('geometry changed between target brackets')
+            fraction = float((target - timestamps[lo]) / (timestamps[hi] - timestamps[lo]))
+            pixels.append(np.rint(frames[lo] * (1 - fraction) + frames[hi] * fraction).astype(np.uint8))
+    return pixels
+
+
+def normalize_pixels(pixels):
     if len(pixels) != 8:
         raise ValueError("incomplete dense decode")
     side = pixels[0].shape[0]
