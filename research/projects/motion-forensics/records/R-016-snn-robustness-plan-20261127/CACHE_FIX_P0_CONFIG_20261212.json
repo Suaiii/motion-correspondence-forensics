@@ -23,5 +23,11 @@
     "pairs_v1/cache",
     "real_cal_openvid_manifest_v2",
     "real_cal_aigvdb_v1"
-  ]
+  ],
+  "shortcut_probes": [
+    "standardized logistic regression",
+    "histogram gradient boosting"
+  ],
+  "shortcut_features": "relative per-step energy and active/zero fractions from the first four pixel-residual channels, adjacent energy changes and parity, plus constant normalized geometry/cadence",
+  "admission_score": "pooled held-out AUROC; report generator-specific and macro AUROC"
 }

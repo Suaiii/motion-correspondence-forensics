@@ -117,8 +117,11 @@ def audit_cache(backbone, paths, originals, config, mode, detail, device):
     if mode in ('old', 'fixed') and (len(rows) != config['expected_rows'] or
             current['split_ancestors'] != config['expected_ancestors']):
         raise ValueError(f'unexpected native cohort: {current}')
-    if mode == 'fixed' and any('ordered_sample_id_sha256' not in d['source'] for d in datasets.values()):
-        raise ValueError('rebuilt cache is missing its order marker')
+    if mode == 'fixed':
+        if any('ordered_sample_id_sha256' not in d['source'] for d in datasets.values()):
+            raise ValueError('rebuilt cache is missing its order marker')
+        if rows != sorted(rows, key=lambda row: (row['ancestor_id'], role(row))):
+            raise ValueError('rebuilt rows do not follow the producer append order')
     selected = select(rows, config['audit_seed'], **(
         {'total': config['old_sample_n']} if mode == 'old' else {'per_stratum': config['per_stratum_n']}))
     wrong_order = {r['sample_id']: i for i, r in enumerate(sorted(
@@ -126,18 +129,33 @@ def audit_cache(backbone, paths, originals, config, mode, detail, device):
     mismatches = Counter({name: 0 for name in paths})
     restored = Counter({name: 0 for name in paths})
     largest = {name: Counter() for name in paths}
-    for start in range(0, len(selected), 2):
-        indices = selected[start:start + 2]
+    # Reconstruct the original batch shape and slot to avoid comparing across GPU kernels.
+    groups = defaultdict(list)
+    for i, row in enumerate(rows):
+        if mode in ('old', 'fixed'):
+            group = row['ancestor_id']
+        elif mode == 'historical_calibration':
+            group = i // 4
+        else:
+            group = i
+        groups[group].append(i)
+    wanted = set(selected)
+    for members in groups.values():
+        if wanted.isdisjoint(members):
+            continue
+        if mode in ('old', 'fixed'):
+            members.sort(key=lambda i: role(rows[i]))
         pixels = []
-        for i in indices:
+        for i in members:
             row = rows[i]
             if mode == 'historical_calibration':
                 pixels.append(decode_row(dict(originals[row['sample_id']])))
             else:
                 pixels.extend(normalize_pair(row))
-        with torch.inference_mode():
-            outputs = {k: v.cpu() for k, v in encode(backbone, torch.stack(pixels).to(device)).items()}
-        for j, i in enumerate(indices):
+        outputs = {k: v.cpu() for k, v in encode(backbone, torch.stack(pixels).to(device)).items()}
+        for j, i in enumerate(members):
+            if i not in wanted:
+                continue
             for arm, (name, data) in enumerate(datasets.items()):
                 features = {k: v[j * len(datasets) + arm] for k, v in outputs.items()}
                 agree, errors = compare(features, data, i, config)
@@ -197,6 +215,7 @@ def main():
             root = cohort / 'cache' if args.mode == 'old' else args.project / config['new_run'] / 'cache'
             result[args.mode] = audit_cache(backbone, {name: root / f'{name}.pt' for name in ('dense', 'sparse')},
                 {r['sample_id']: r for r in inputs}, config, args.mode, detail, args.device)
+    result['batch_policy'] = 'replicate producer batch shape and row slot'
     result['elapsed_seconds'] = perf_counter() - started
     result['config_sha256'] = file_hash(args.config)
     (args.output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
