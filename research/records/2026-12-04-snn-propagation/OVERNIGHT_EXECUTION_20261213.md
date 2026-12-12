@@ -6,6 +6,8 @@
 - 独立分析 `runs/r016_overnight_assay_20261213_v1/`，选择和提取协议 `eef2edd`，[名单摘要](OVERNIGHT_COHORT_RECEIPT_20261213.json)。`start.sh` 指向 `17ad289` 运行快照，按 `features`、`lif`、`clean`、`micro` 分别记录退出码到 `stage-status.log`。只在 GPU 共享锁空闲时运行需要 GPU 的阶段；任何阶段的失败不阻断下一阶段。LIF 独立复验还需通过单独科学门槛。
 - 来源 `runs/r016_hunyuan_lineage_20261213_v1/summary.json`，提交 `17ad289`，[已结项](OVERNIGHT_SOURCE_REVIEW_20261213.md)，无源视频输入和首出绑定。真实传播仍不放行。
 
+[云端快照字节核验](OVERNIGHT_CLOUD_SNAPSHOT_AUDIT_20261213.json)从本地注册提交的 Git 树重建追踪文件清单，并在云端按 Git blob 规则逐文件重算。训练快照 93/93、评测快照 98/98 与注册提交一致，覆盖已追踪的实验脚本和相关配置；无缺项或错配。
+
 [独立训练回执核验器](../../../research-code/snn_mast_baseline/verify_r016_overnight_training.py)只读重算权重与分数哈希、实际样本访问数、余弦学习率、校准阈值、成对初始化、采样顺序和终点封签。已在云端首份 918 步回执实跑；成对约束将在第二臂落盘后验收。
 
 [独立队列身份复算](OVERNIGHT_COHORT_INDEPENDENT_AUDIT_20261213.json)使用[只读核验器](../../../research-code/snn_mast_baseline/verify_r016_overnight_cohorts.py)重算原始排除并集（320 个祖先）、两组各 200 个祖先的锁定顺序和样本摘要，并核对 399 个训练、400 个校准及 1,000 个开发祖先彼此无重叠。两组独立队列互斥；剂量与零剂量特征尚待产物落盘后另行核验。

@@ -1,0 +1,28 @@
+{
+  "format": "Git blob identity compared to tracked tree",
+  "scope": {
+    "code": "Tracked .py, .sh and .json under research-code/snn_mast_baseline",
+    "config": "Overnight training and assay, v3 and fixed E2 configurations present in each registered commit",
+    "file_map_encoding": "Sorted compact JSON path-to-Git-blob-SHA1 map"
+  },
+  "snapshots": {
+    "training": {
+      "code_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+      "cloud_snapshot": "incoming/r016_overnight_20261213_v1-b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+      "expected": 93,
+      "matching_git_blobs": 93,
+      "missing": [],
+      "mismatched": [],
+      "verified_file_map_sha256": "e9b7976670ba4f4c7f4df2c27215dfa942fb9ae10e0387e87e1c909a47cb2b99"
+    },
+    "assay": {
+      "code_commit": "17ad289441ecaa6befbe7382f5695bcec2fd232f",
+      "cloud_snapshot": "incoming/r016_overnight_analysis_20261213-17ad289441ecaa6befbe7382f5695bcec2fd232f",
+      "expected": 98,
+      "matching_git_blobs": 98,
+      "missing": [],
+      "mismatched": [],
+      "verified_file_map_sha256": "890e53be1d241b911a85129bb08c054a211c719056721138983df68e7aa185b0"
+    }
+  }
+}
