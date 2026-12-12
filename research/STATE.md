@@ -24,6 +24,4 @@
 
 [结项证据和云端运行路径](records/R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md) · [记录索引](records/README.md) · [历史状态与同步快照](archive/README.md)。服务器资源以执行前实测为准，需要扩容时停下报告。
 
-[新轮微扰试验](records/2026-12-04-snn-propagation/RGB_MICRODOSE_20261212.md)：高剂量 v1 仅在输入验收失败；修订 v2 的 12 组先导通过，独立 100 组按原定盐复验。[传播材料盘点](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)没有查到可核验的原生整段配对；不放行正式 CRF 38。原 E2、P0.7 和备用祖先不变。
-
-微扰 v2：独立 100 组的相位方向和零扰动通过，随机方向 Hunyuan 84/100，低于 90% 输入门槛，未计算确认性分数。v3 仅修随机方向 RGB 边界实现，继续使用相同门槛及相位剂量；新独立复验排除用于诊断的 v2 100 组。
+[独立微扰结项](records/2026-12-04-snn-propagation/RGB_MICRODOSE_V3_REVIEW_20261212.md)：v3 独立 100 组已验收。5% 主条件下 SNN 翻转率比连续高 **2.56 pp [1.44, 3.67]**，匹配干净判决边界后 **2.11 pp [0.54, 3.75]**，方向复现但总体 3 pp 未确认。首个明显内部放大在输入 LIF 到融合；优先做固定权重的阈值裕量归因，暂不改结构。[传播材料](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)仍无可放行配对，不启动 CRF 38。P0.7 与 187 个备用祖先不变。
