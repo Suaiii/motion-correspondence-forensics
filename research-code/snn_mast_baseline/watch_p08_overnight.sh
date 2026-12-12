@@ -26,6 +26,7 @@ for attempt in 1 2; do
   [[ ! -f "$run/launcher.exit" ]] || cp -p "$run/launcher.exit" "$run/launcher.exit.attempt$attempt"
   [[ ! -f "$run/queue_failures.json" ]] || cp -p "$run/queue_failures.json" "$run/queue_failures.attempt$attempt.json"
   [[ ! -f "$run/queue_result.json" ]] || cp -p "$run/queue_result.json" "$run/queue_result.attempt$attempt.json"
+  flock runs/r016_training_20261201/gpu.lock true
   log "bounded recovery attempt $attempt from launcher status $status"
   "$run/launch.sh" </dev/null >> "$run/launcher.log" 2>&1 || true
   if [[ -f "$run/launcher.exit" ]] && [[ $(awk '{ print $NF }' "$run/launcher.exit") == 0 ]]; then
