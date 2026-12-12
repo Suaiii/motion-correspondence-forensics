@@ -1,0 +1,158 @@
+{
+  "checkpoints": {
+    "i1d1": {
+      "run": "runs/r016_overnight_20261213_v1",
+      "config_sha256": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+      "code_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+      "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "torch_version": "2.8.0+cu128",
+      "atan_backward": "triton",
+      "seed": 103,
+      "arm": "i1d1",
+      "protocol": "paired",
+      "update": 918,
+      "started_at": "2026-12-12T17:18:12.287933+00:00",
+      "scored_at": "2026-12-12T17:25:43.170946+00:00",
+      "visits": 57840,
+      "train_seconds": 435.6280460692942,
+      "videos_per_second": 132.77382051475985,
+      "peak_allocated_bytes": 2235840512,
+      "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+      "train_auroc": 0.9400820346605863,
+      "auroc": {
+        "HunyuanVideo": 0.7980485,
+        "Wan2.1": 0.817811,
+        "macro": 0.80792975
+      },
+      "thresholds": {
+        "0.01": {
+          "threshold": 3.130899429321289,
+          "calibration_fpr": 0.01,
+          "fpr": 0.012,
+          "recall": {
+            "HunyuanVideo": 0.149,
+            "Wan2.1": 0.172
+          }
+        },
+        "0.05": {
+          "threshold": 2.633683204650879,
+          "calibration_fpr": 0.05,
+          "fpr": 0.078,
+          "recall": {
+            "HunyuanVideo": 0.399,
+            "Wan2.1": 0.456
+          }
+        }
+      },
+      "eval_block_nonzero": [
+        0.17038722336292267,
+        0.1519327014684677,
+        0.14785531163215637,
+        0.17173531651496887,
+        0.21202842891216278,
+        0.2673068344593048,
+        0.3444468677043915,
+        0.4608578681945801
+      ],
+      "training_block_nonzero": [
+        0.13357949256896973,
+        0.11649960279464722,
+        0.11272039264440536,
+        0.1335393339395523,
+        0.18092402815818787,
+        0.2232513129711151,
+        0.2901052236557007,
+        0.3656703233718872
+      ],
+      "next_lr": 9.045084971874737e-05,
+      "checkpoint_sha256": "43bce4e99f6a6cae934f4671f455a9d74afdbb25a7ac12d3f7682172cf4ecfa5",
+      "scores_sha256": "6f1ced65d81d476154cfe48b478c585076951e0942a36caf93661d225c3be4b0"
+    },
+    "i1d0": {
+      "run": "runs/r016_overnight_20261213_v1",
+      "config_sha256": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+      "code_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+      "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "torch_version": "2.8.0+cu128",
+      "atan_backward": "torch",
+      "seed": 103,
+      "arm": "i1d0",
+      "protocol": "paired",
+      "update": 918,
+      "started_at": "2026-12-12T16:54:22.829082+00:00",
+      "scored_at": "2026-12-12T17:01:34.339841+00:00",
+      "visits": 57840,
+      "train_seconds": 418.3257300183177,
+      "videos_per_second": 138.26546121718906,
+      "peak_allocated_bytes": 2177594880,
+      "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+      "train_auroc": 0.930449557477654,
+      "auroc": {
+        "HunyuanVideo": 0.784467,
+        "Wan2.1": 0.815555,
+        "macro": 0.800011
+      },
+      "thresholds": {
+        "0.01": {
+          "threshold": 3.4579150676727295,
+          "calibration_fpr": 0.01,
+          "fpr": 0.019,
+          "recall": {
+            "HunyuanVideo": 0.155,
+            "Wan2.1": 0.149
+          }
+        },
+        "0.05": {
+          "threshold": 2.5323867797851562,
+          "calibration_fpr": 0.05,
+          "fpr": 0.042,
+          "recall": {
+            "HunyuanVideo": 0.329,
+            "Wan2.1": 0.316
+          }
+        }
+      },
+      "eval_block_nonzero": [
+        0.5345028638839722,
+        0.5526068806648254,
+        0.5245031714439392,
+        0.5373575091362,
+        0.5306880474090576,
+        0.5182294249534607,
+        0.4926777482032776,
+        0.5282225608825684
+      ],
+      "training_block_nonzero": [
+        0.5326561331748962,
+        0.5471348762512207,
+        0.5216614007949829,
+        0.530859112739563,
+        0.5251553654670715,
+        0.5086084008216858,
+        0.5117872357368469,
+        0.5230674147605896
+      ],
+      "next_lr": 9.045084971874737e-05,
+      "checkpoint_sha256": "205946da9ac9a26de93032770691b21fc43621b308d547507355b2cd84ef03bf",
+      "scores_sha256": "f4e60d81e9c7dd81f135cbd36be2068f4ac49457933396c9427a59df5206f610"
+    }
+  },
+  "plan": {
+    "full_updates": 3230,
+    "endpoint": 3060,
+    "tails": 170,
+    "endpoint_tails": 161,
+    "visits": 192781,
+    "per_epoch": 323,
+    "epoch_at_next_update": 9,
+    "next_batch_sha256": "a2237ea0218cb7d83ff93abbbdd7aa80ff25510d6b86780afe67c5f30a81e1d7",
+    "train_order_sha256": "dce940d2c863ff03169c138f6cf3dc8823d09f248537ac9a6750ac401e2174e8"
+  },
+  "independent_audit": {
+    "verification_commit": "8027eb1cc697a300a6d83b549a1df4dc95a8d47f",
+    "verified_checkpoints": {
+      "i1d1": "cfd8ac929362a433717f6c49c1e1479b2574b0792d45eb5bbf221b25590767d4",
+      "i1d0": "7afa1cf2fb30858b78799f4753b8a4400c816301bb1f31978b3c51cd3da6ad61"
+    }
+  }
+}
