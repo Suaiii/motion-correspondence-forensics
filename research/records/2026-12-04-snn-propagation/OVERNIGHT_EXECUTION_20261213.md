@@ -1,6 +1,6 @@
 # 夜间执行入口 · 2026-12-13
 
-分支 `r016/propagation-e2`，确认包含 `1c7eb0c`。主机项目 `/root/autodl-tmp/cvpr27`，启动时单张 RTX 3080 Ti 空闲，可用数据盘 96 GiB。没有扩容。相对路径都以云端项目为根。
+分支 `r016/propagation-e2`，确认包含 `1c7eb0c`。主机项目 `/root/autodl-tmp/cvpr27`，启动时单张 RTX 3080 Ti 空闲，可用数据盘 96 GiB。没有扩容。相对路径都以云端项目为根。 [实际训练和评测启动命令](overnight-launch-receipts/README.md)已按云端原件及哈希归档。
 
 - 训练 `runs/r016_overnight_20261213_v1/`，提交 `b93bc9c9f586c5c77b8130c71cd42936be39ec18`。`launch.sh` 是实际命令入口，先预检再串行训练；`launcher.log`、`launcher.exit` 及 `curves/seed<种子>/<臂>/progress.json` 分别用于诊断、结束状态和进度。`complete.json` 只有在两次落盘评估的摘要一致后出现；比较点和最新可恢复点保留。短程 CPU/CUDA 随机状态及重启结果见[预检](OVERNIGHT_TRAIN_PREFLIGHT_20261213.json)。[种子 101 离散 918 步回执](OVERNIGHT_FIRST_CHECKPOINT_20261213.json)是首个训练检查点，单臂不能用于判定。采用[有限恢复脚本](../../../research-code/snn_mast_baseline/watch_p08_overnight.sh)，提交 `597329e`，云端 `watchdog-v2.log`。
 - 独立分析 `runs/r016_overnight_assay_20261213_v1/`，选择和提取协议 `eef2edd`，[名单摘要](OVERNIGHT_COHORT_RECEIPT_20261213.json)。`start.sh` 指向 `17ad289` 运行快照，按 `features`、`lif`、`clean`、`micro` 分别记录退出码到 `stage-status.log`。只在 GPU 共享锁空闲时运行需要 GPU 的阶段；任何阶段的失败不阻断下一阶段。LIF 独立复验还需通过单独科学门槛。
