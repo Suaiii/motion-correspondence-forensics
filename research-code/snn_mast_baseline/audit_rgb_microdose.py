@@ -75,7 +75,8 @@ def build_views(row, cfg):
             okay=(name!='phase' or available>=dose) and abs(actual/dose-1)<=cfg['dose_relative_tolerance']
             # Clip remains in request denominator; never rescale a failed dose.
             options[label]=trial if okay else clean
-            audit[label]=dict(dose=actual,source_direction_mae=available,eligible=okay)
+            audit[label]=dict(dose=actual,source_direction_mae=available,eligible=okay,
+                insufficient_direction=name=='phase' and available<dose, outside_tolerance=abs(actual/dose-1)>cfg['dose_relative_tolerance'])
     return options,audit
 
 
@@ -169,9 +170,30 @@ def score(models, features, near, trace_enabled):
     return scores,traces
 
 
+def diagnose_delivery(a,cfg):
+    manifest=Path(cfg['qualification_manifest'])
+    if digest(manifest)!=cfg['qualification_sha256']: raise ValueError('Qualification source changed')
+    rows=[r for line in manifest.read_text().splitlines() if (r:=json.loads(line)).get('eligible')]
+    torch.set_num_threads(2)
+    groups=selected(rows,cfg,'pilot'); flat=[r for group in groups for _,r in group]; failed=defaultdict(lambda:defaultdict(Counter))
+    a.output.mkdir(parents=True,exist_ok=False)
+    with ThreadPoolExecutor(max_workers=3) as pool, (a.output/'delivery_detail.jsonl').open('x') as f:
+        for row,audit in zip(flat,pool.map(lambda r:build_views(r,cfg)[1],flat),strict=True):
+            name=role(row)
+            for label,d in audit.items():
+                count=failed[label][name]
+                for field in ('eligible','insufficient_direction','outside_tolerance'):
+                    count[field]+=int(d[field])
+            f.write(json.dumps(dict(asset=row['sample_id'],role=name,detail=audit),allow_nan=False)+'\n')
+    write_json(a.output/'summary.json',dict(stage='diagnostic',code_commit=a.commit,config_sha256=digest(a.config),
+        records=len(flat),by_role=failed,detail_sha256=digest(a.output/'delivery_detail.jsonl')))
+
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('config',type=Path); p.add_argument('output',type=Path); p.add_argument('commit'); p.add_argument('stage',choices=('pilot','holdout')); a=p.parse_args()
-    cfg=json.loads(a.config.read_text()); ep=a.config.with_name(cfg['e2_config']); e2=json.loads(ep.read_text()); t=perf_counter()
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('config',type=Path); p.add_argument('output',type=Path); p.add_argument('commit'); p.add_argument('stage',choices=('pilot','holdout','diagnostic')); a=p.parse_args()
+    cfg=json.loads(a.config.read_text())
+    if a.stage=='diagnostic': return diagnose_delivery(a,cfg)
+    ep=a.config.with_name(cfg['e2_config']); e2=json.loads(ep.read_text()); t=perf_counter()
     if digest(ep)!=cfg['e2_config_sha256']: raise ValueError('Unexpected archive settings')
     if a.stage=='holdout':
         pilot=json.loads(Path(cfg['pilot_receipt']).read_text())
@@ -210,6 +232,7 @@ def main():
         okay=all(n>=cfg['minimum_role_valid_fraction']*len(cohort) for m in delivered.values() for n in m.values())
         meta['delivery']=dict(valid_by_role=delivered,checks_pass=okay)
         if not okay:
+            write_json(a.output/'delivery_detail.json',dict(rows=rows,measurements=delivery));
             write_json(a.output/'summary.json',meta); raise RuntimeError('Pilot did not meet registered dose cover')
         scores,trace=score(heads,x,cfg['near_threshold'],True)
         if any(not np.array_equal(s['zero'],baseline[k][arm]['zero']) for k,v in scores.items() for arm,s in v.items()):
