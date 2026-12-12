@@ -1,6 +1,6 @@
 # 当前工作计划
 
-2026-12-12 已采用 R-016 缓存事故后的 P0→P1→P2 行动与准入顺序。S/E 由用户在 P2 后决定。参见 [执行计划](../research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/PLAN_AFTER_CACHE_FIX_20261212.md)。
+2026-12-12 已采用 R-016 缓存事故后的 P0→P1→P2 行动与准入顺序。P0 准入通过后执行 P1，并在 P2 前完成真实缓存 i1d1 短程性能和数值等价性验证。S/E 由用户在 P2 后决定。参见 [执行计划](../research/projects/motion-forensics/records/R-016-snn-robustness-plan-20261127/PLAN_AFTER_CACHE_FIX_20261212.md)。
 
 更新：2026-12-01。**用户确认可观测的压缩历史为当前研究主线，近期目标为 IEEE ICME 2027。** 原主线（O+V 对 O+P 的训练数据比较）已降为辅助工作，其阶段门 G1–G3 和退路段一并作废。当前事实与完成状态只在 STATE 维护。
 
