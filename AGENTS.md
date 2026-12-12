@@ -3,6 +3,9 @@
 恢复时只读 [BRIEF](research/projects/motion-forensics/BRIEF.md) 和 [STATE](research/projects/motion-forensics/STATE.md)，再按当前任务打开证据。`STATE.md` 是当前状态的唯一入口；[WORK_PLAN](research-plan/WORK_PLAN.md) 只记录已采用的行动，不与状态重复维护。无需默认加载旧 DAG、DEVLOG 全文、角色文件或框架模板。
 
 - 用户最新指令优先。旧会话 ID、Windows 路径、服务器端点和持续派发授权均已退出当前入口；历史文件不能自行恢复任务或提醒。
+- 隔离实验或并行开发可按需使用 worktree。在本机用 `git worktree add` 创建到 `~/.codex/worktrees/<任务名>/<仓库名>/` 并关联会话，同时在 `~/Research/worktrees/<任务名>/` 建立指向该工作树的目录链接，日常从 Research 访问。复用已有工作树，不另复制仓库。
+- 跨会话交接给出分支、提交和仓库相对路径。本机入口 `~/Research/worktrees/r016-snn-temporal/` 仅供本机使用。若链接不可读，先用 `git worktree list` 核对；异机或受限工作区从远端分支读取已提交内容，无需切换工作树。未提交文件不随分支共享。
+- R-016 进展：`git fetch origin r016/snn-temporal-diagnostics` 后运行 `git show FETCH_HEAD:research/projects/motion-forensics/STATE.md`。主线状态用 `git show origin/master:research/STATE.md`。
 - 普通实现自行推进。研究方向、关键证据冲突或新增资源投入给出明确推荐、竞争解释及能区分它们的下一步；不自动扩张队列。
 - 关键判断先给明确倾向与行动结论，再给最强依据、置信程度及会改变判断的具体证据。不得反复用双向保留或追加免责声明代替取舍；不迎合用户猜测，不把主观把握写成统计概率。修正旧判断时明确撤回哪一句、依据是什么、行动如何改变。
 - 异常高分或重大发现，先核查本方数据组装、标签/样本关联、划分与实际模型预处理，再归因公共基准或提出研究转向。原始文件探针、模型输入探针、实际检测器依赖是三个不同命题，禁止混推。
