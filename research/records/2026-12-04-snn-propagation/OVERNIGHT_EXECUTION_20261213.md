@@ -6,4 +6,6 @@
 - 独立分析 `runs/r016_overnight_assay_20261213_v1/`，选择和提取协议 `eef2edd`，[名单摘要](OVERNIGHT_COHORT_RECEIPT_20261213.json)。`start.sh` 指向 `17ad289` 运行快照，按 `features`、`lif`、`clean`、`micro` 分别记录退出码到 `stage-status.log`。只在 GPU 共享锁空闲时运行需要 GPU 的阶段；任何阶段的失败不阻断下一阶段。LIF 独立复验还需通过单独科学门槛。
 - 来源 `runs/r016_hunyuan_lineage_20261213_v1/summary.json`，提交 `17ad289`，[已结项](OVERNIGHT_SOURCE_REVIEW_20261213.md)，无源视频输入和首出绑定。真实传播仍不放行。
 
+[独立训练回执核验器](../../../research-code/snn_mast_baseline/verify_r016_overnight_training.py)只读重算权重与分数哈希、实际样本访问数、余弦学习率、校准阈值、成对初始化、采样顺序和终点封签。已在云端首份 918 步回执实跑；成对约束将在第二臂落盘后验收。
+
 先查训练任务退出、两个检查点及完成矩阵，再核验各独立验收回执；若运行出错，分别记录工程原因和仍可使用的结果。仅上传回执、紧凑汇总和绘图；权重、样本级预测与特征留云端。初始短检和首个检查点不当作科学验收，最终判读等十四对完成。
