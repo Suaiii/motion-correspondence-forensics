@@ -88,7 +88,7 @@ def reextract(row, offsets, epsilon):
     delta=(normalized[1]-normalized[0]).abs().mean(dim=(1,2,3)).mul(255)
     details=dict(**media, pts_seconds=list(map(str,pts)), interval_seconds=float(pts[-1]-pts[0]),
                  native_exact_repeats=len(native_sha)-len(set(native_sha)),
-                 native_near_repeats=sum(np.abs(a.astype(np.float32)-b).mean()<=epsilon for a,b in zip(frames,frames[1:])),
+                 native_near_repeats=int(sum(np.abs(a.astype(np.float32)-b).mean()<=epsilon for a,b in zip(frames,frames[1:]))),
                  phases=info, mean_shift_mae=delta.mean().item(), frame_shift_mae=delta.tolist(),
                  seconds=perf_counter()-started)
     return details, torch.stack(normalized)

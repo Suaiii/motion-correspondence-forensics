@@ -1,6 +1,4 @@
 """Frozen scoring and paired ancestor intervals for E2 phase paths."""
-from collections import Counter
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -85,5 +83,5 @@ def evaluate(cfg, data, ids, features, models, supported, out):
                 calibration='400 original exact-grid reals, scores and thresholds frozen',checkpoint_hashes=checkpoints,
                 baseline_replay_max_delta={seed:{arm:float(abs(v[:,1]-v[:,0]).max()) for arm,v in heads.items()}
                                            for seed,heads in predictions.items()},
-                changed_features=changes, by_role=dict(Counter(roles)), all_complete=summarize(np.ones(len(indices),bool)),
+                changed_features=changes, by_role={g:int((roles==g).sum()) for g in ROLES}, all_complete=summarize(np.ones(len(indices),bool)),
                 support_subset=summarize(np.isin(ancestors,supported)))
