@@ -1,0 +1,58 @@
+{
+  "run": "runs/r016_overnight_20261213_v1",
+  "config_sha256": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+  "code_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "torch_version": "2.8.0+cu128",
+  "status": "passed",
+  "resume": {
+    "max_weight_delta": 0.0,
+    "max_score_delta": 0.0,
+    "max_loss_delta": 0.0,
+    "rng_exact": true
+  },
+  "backend": {
+    "max_weight_delta": 0.0,
+    "max_score_delta": 0.0,
+    "max_loss_delta": 0.0,
+    "rng_exact": true
+  },
+  "timing": {
+    "torch": {
+      "train_seconds": 8.733190424740314,
+      "videos_per_second": 58.62691354462531,
+      "peak_allocated_bytes": 2125789696
+    },
+    "triton": {
+      "train_seconds": 5.586692318320274,
+      "videos_per_second": 91.64635724094087,
+      "peak_allocated_bytes": 2119349248
+    },
+    "resumed": {
+      "train_seconds": 7.212804529815912,
+      "videos_per_second": 70.98487112516655,
+      "peak_allocated_bytes": 2119349248
+    }
+  },
+  "smoke_next": {
+    "epoch": 0,
+    "repeat": 0,
+    "batch": 8,
+    "rows": 64,
+    "sha256": "ae78b743bd20a4c12c5bb4106cd07a4a04499564c286d3589289a1af529be622",
+    "lr": 0.0001
+  },
+  "simulated_3060_endpoint": {
+    "full_updates": 3230,
+    "endpoint": 3060,
+    "tails": 170,
+    "endpoint_tails": 161,
+    "visits": 192781,
+    "per_epoch": 323,
+    "epoch_at_next_update": 9,
+    "next_batch_sha256": "471f9895ffd5099a75dbd47ad862e5c4a83d6eee6165fc846fad52c20ca75e91",
+    "train_order_sha256": "e29b4826edea1e9015a33b1ee4f2af92586c39ebb49a4f28e3ffa1e0cfba98fd"
+  },
+  "smoke_stop": 8,
+  "resume_from": 4
+}

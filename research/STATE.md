@@ -27,3 +27,5 @@
 [独立微扰结项](records/2026-12-04-snn-propagation/RGB_MICRODOSE_V3_REVIEW_20261212.md)：v3 独立 100 组已验收。5% 主条件下 SNN 翻转率比连续高 **2.56 pp [1.44, 3.67]**，匹配干净判决边界后 **2.11 pp [0.54, 3.75]**，方向复现但总体 3 pp 未确认。首个明显内部放大在输入 LIF 到融合；优先做固定权重的阈值裕量归因，暂不改结构。[传播材料](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)仍无可放行配对，不启动 CRF 38。P0.7 与 187 个备用祖先不变。
 
 [翻转方向复算](records/2026-12-04-snn-propagation/RGB_MICRODOSE_FLIP_REVIEW_20261212.md)：主条件 900 次判决中，SNN 新增错误 14 次、纠正 13 次；连续臂分别为 1、3 次。两臂净错误变化差 +0.33 pp [−0.89, +1.56]。优先用固定权重拆分放电输出与复位的作用，见[供手动发起的 Goal](records/2026-12-04-snn-propagation/NEXT_GOAL_LIF_20261212.md)，尚未执行。
+
+2026-12-13：已按[夜间协议](records/2026-12-04-snn-propagation/OVERNIGHT_GOAL_20261212.md)开跑两臂开发长训。经[GPU 预检](records/2026-12-04-snn-propagation/OVERNIGHT_TRAIN_PREFLIGHT_20261213.json)，Triton 与原路的 8 步权重、分数、损失逐项一致；第 4 步落盘、退出并恢复后与未中断结果一致。200 组新种子复验及条件放行的 200 组 LIF 复验已[独立锁定](records/2026-12-04-snn-propagation/OVERNIGHT_COHORT_RECEIPT_20261213.json)。[单条 Hunyuan 来源链](records/2026-12-04-snn-propagation/OVERNIGHT_SOURCE_REVIEW_20261213.md)核验完成：找到提示关联及归档成员，未找到源视频输入和首出绑定，仍不准入。长训、剂量及 LIF 结果待各自验收。

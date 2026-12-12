@@ -1,0 +1,101 @@
+{
+  "code_commit": "17ad289441ecaa6befbe7382f5695bcec2fd232f",
+  "run": "r016_hunyuan_lineage_20261213_v1",
+  "revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+  "development_candidate_pairs_with_same_selected_pts": 23,
+  "attempted_pairs": 1,
+  "source_hashes": {
+    "qualification": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+    "manifest": "bdc3154fb74a05d82ff821c107f61c4d425fbfdf6a58171e78a3f1092d833efd",
+    "split": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7",
+    "inventory": "ec6ce113cc11100fbe064cc6c0b30e48e466abeb4f476462a1252482d00a3a67"
+  },
+  "pair_key_sha256": "39b74edc81ae89198324d1a896ad3f63becae1fb1311e98bcb3edc7f7f8d8f3f",
+  "split_keys": [
+    "Video_Prompts",
+    "Video_id"
+  ],
+  "prompt_sha256": "9f5f5b4f5b47fedd46843444ed6f9e635ab4ee1743465e163177965357e12453",
+  "relevant_inventory_paths": [
+    "AIGVDBench/OpenSource/T2V/HunyuanVideo.zip",
+    "README.md"
+  ],
+  "assets": {
+    "real": {
+      "archive_url": "https://huggingface.co/datasets/AIGVDBench/AIGVDBench/resolve/bf48acaa4920990af3dd2a511ea88e63354df305/AIGVDBench/Real/Real.zip",
+      "sha256": "f5eb7a1e574158e5c18540e2dcf10fe8bbc23b37e74deb8c9207a0a3f5912404",
+      "meta": {
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "sample_aspect_ratio": "1:1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "stream_tag_names": [
+          "handler_name",
+          "language",
+          "vendor_id"
+        ],
+        "format_tag_names": [
+          "compatible_brands",
+          "encoder",
+          "major_brand",
+          "minor_version"
+        ]
+      },
+      "relative_pts": [
+        "0",
+        "1/8",
+        "1/4",
+        "3/8",
+        "1/2",
+        "5/8",
+        "3/4",
+        "7/8"
+      ],
+      "archive_crc32": "28c62c56"
+    },
+    "HunyuanVideo": {
+      "archive_url": "https://huggingface.co/datasets/AIGVDBench/AIGVDBench/resolve/bf48acaa4920990af3dd2a511ea88e63354df305/AIGVDBench/OpenSource/T2V/HunyuanVideo.zip",
+      "sha256": "d1cd87d6444a8c5ee0452b0a55457722b646a0a3188d2f4bfe8fad7974ed5020",
+      "meta": {
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 960,
+        "height": 544,
+        "sample_aspect_ratio": null,
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "stream_tag_names": [
+          "encoder",
+          "handler_name",
+          "language",
+          "vendor_id"
+        ],
+        "format_tag_names": [
+          "compatible_brands",
+          "encoder",
+          "major_brand",
+          "minor_version"
+        ]
+      },
+      "relative_pts": [
+        "0",
+        "1/8",
+        "1/4",
+        "3/8",
+        "1/2",
+        "5/8",
+        "3/4",
+        "7/8"
+      ],
+      "archive_crc32": "b54cba60"
+    }
+  },
+  "raw_hunyuan_archive_is_t2v": true,
+  "source_video_input_link": null,
+  "generation_job_receipt": null,
+  "first_export_receipt": null,
+  "admitted": false
+}

@@ -1,0 +1,34 @@
+{
+  "code_commit": "eef2eddd8942ef27100777b05ec9472247c5e663",
+  "config_sha256": "14a0367bb5e73cdee87b6c6960f75fc9f0a2468571d4521958a8c8a9b75eb4ed",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "created_at": "2026-12-12T16:05:44.436741+00:00",
+  "config_selection": {
+    "seed_replication": {
+      "groups": 200,
+      "salt": "r016-overnight-20261213-seeds-v1"
+    },
+    "lif_confirmation": {
+      "groups": 200,
+      "salt": "r016-overnight-20261213-lif-v1"
+    }
+  },
+  "pool_before_independent": 680,
+  "unassigned": 280,
+  "exclusion_union": 320,
+  "exclusions": {
+    "E2_0": 60,
+    "E2_1": 60,
+    "engineering_0": 100,
+    "old_pilot": 12,
+    "old_holdout": 100
+  },
+  "overlap_old_pilot_with_e2": 12,
+  "ordered_sample_id_sha256": {
+    "old_pilot": "83143fcafb375c19b824f2cb3ee772efebdce6bb8ef716d385c4415dcb2ce89d",
+    "old_holdout": "e95f9b384b0df4e151ff676f5b85ac3b1031156496f025ee329a34ae4a8f55d6",
+    "seed_replication": "a4656df35debda50bd6a0479f8d0898c1e458d936ca685d6d406d510bcb49042",
+    "lif_confirmation": "978c4e6be523a03f54cabe15d25a39f66bf9bd621f19fdc6d5782dd8b3fef26a"
+  },
+  "cohorts_sha256": "30f917154fddb5cccb31ab68046cba9ceb63097fe50fd832e0fc62c9c9bfb4c0"
+}
