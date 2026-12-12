@@ -1,0 +1,339 @@
+{
+  "rebuild": {
+    "cloud_path": "cache/summary.json",
+    "receipt": {
+      "plan_manifest_sha256": "bdc3154fb74a05d82ff821c107f61c4d425fbfdf6a58171e78a3f1092d833efd",
+      "transfer_receipt_sha256": "86a0c60dd09d37d71cd46971b685bcf9005298178b39ca3ab1fa31eb10cabfa9",
+      "transfer_verified_rows": 4600,
+      "qualified_clip_rows": 4597,
+      "complete_ancestors": {
+        "train": 399,
+        "development_test": 1000,
+        "calibration": 400
+      },
+      "complete_source_group_qualification": {
+        "train": {
+          "native_pts_complete": 400,
+          "normalized_complete_ancestor": 399,
+          "normalization_incomplete": 1
+        },
+        "calibration": {
+          "native_pts_complete": 400,
+          "normalized_complete_ancestor": 400
+        },
+        "development_test": {
+          "native_pts_complete": 1000,
+          "normalized_complete_ancestor": 1000
+        }
+      },
+      "minimum_split_ancestors": {
+        "train": 300,
+        "calibration": 300,
+        "development_test": 800
+      },
+      "paired_cache_rows": 4597,
+      "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+      "dense_cache_sha256": "7f13246d15d971567ed6d40683716881a5668106c1f5d8407a1ceb7dfd574183",
+      "sparse_cache_sha256": "d5c3c1f8661a5ec401d06a3e0bd40dc9775e7bb80f89b0c71318febcce6cd645",
+      "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+      "xclip_revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+      "xclip_weight_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+      "elapsed_seconds": 2405.7759888991714,
+      "raw_media_remains_cloud_only": true
+    }
+  },
+  "old_aligned_batch": {
+    "cloud_path": "old_audit_producer_batch/summary.json",
+    "receipt": {
+      "old": {
+        "rows": 4597,
+        "ordered_sample_id_sha256": "52b3a9365ef57624c855d3c7d4df4a888aba0106de914d06e00ccc514ab8de61",
+        "split_role": {
+          "calibration:real": 400,
+          "development_test:HunyuanVideo": 1000,
+          "development_test:Wan2.1": 1000,
+          "development_test:real": 1000,
+          "train:HunyuanVideo": 399,
+          "train:Wan2.1": 399,
+          "train:real": 399
+        },
+        "split_ancestors": {
+          "calibration": 400,
+          "development_test": 1000,
+          "train": 399
+        },
+        "sampled_rows": 30,
+        "sampled_split_role": {
+          "development_test:real": 9,
+          "development_test:HunyuanVideo": 6,
+          "train:real": 2,
+          "train:Wan2.1": 2,
+          "development_test:Wan2.1": 6,
+          "calibration:real": 3,
+          "train:HunyuanVideo": 2
+        },
+        "same_index_mismatches": {
+          "dense": 30,
+          "sparse": 30
+        },
+        "original_append_index_matches": {
+          "dense": 30,
+          "sparse": 30
+        },
+        "aligned_max_absolute_error": {
+          "dense": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          },
+          "sparse": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "dense": "83ac446a9de63eb2364601d2724dec899bd5b8c775a55ca36945eec286854188",
+          "sparse": "229ea63f84fbc1f7293c73cd320865ce8b7405e8b6c617deacbb054dc248ee4b"
+        }
+      },
+      "batch_policy": "replicate producer batch shape and row slot",
+      "elapsed_seconds": 94.26774072274566,
+      "config_sha256": "cb5fddda4092b70c1f66b0e72d30b37bbef89cc0b1ff4b22c5731c15962bf59b"
+    }
+  },
+  "historical": {
+    "cloud_path": "historical_audit/summary.json",
+    "receipt": {
+      "pairs_v1/cache": {
+        "rows": 455,
+        "ordered_sample_id_sha256": "7bc30e76736ae95860d9814f376c2dfa0d51b1bf5e0580ed44314a24d030cf3d",
+        "split_role": {
+          "train:real": 105,
+          "train:HunyuanVideo": 105,
+          "train:Wan2.1_same_vae": 105,
+          "calibration:real": 35,
+          "development_test:real": 35,
+          "development_test:HunyuanVideo": 35,
+          "development_test:Wan2.1_same_vae": 35
+        },
+        "split_ancestors": {
+          "train": 105,
+          "calibration": 35,
+          "development_test": 35
+        },
+        "sampled_rows": 70,
+        "sampled_split_role": {
+          "calibration:real": 10,
+          "train:Wan2.1_same_vae": 10,
+          "train:HunyuanVideo": 10,
+          "development_test:real": 10,
+          "train:real": 10,
+          "development_test:Wan2.1_same_vae": 10,
+          "development_test:HunyuanVideo": 10
+        },
+        "same_index_mismatches": {
+          "dense": 0,
+          "sparse": 0
+        },
+        "original_append_index_matches": null,
+        "aligned_max_absolute_error": {
+          "dense": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          },
+          "sparse": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "dense": "4c28103f931a2bae41ed481ab7ade0bf62ab5d44d865ab8a07fc7b7d44ae6168",
+          "sparse": "ea2fe153459ddcc1681c4e79860ebce9555a836d092e71c8368734526f0f7833"
+        }
+      },
+      "real_cal_openvid_manifest_v2": {
+        "rows": 1004,
+        "ordered_sample_id_sha256": "50bb01b817b7a6fc8229e1bc578b328987b6345f7a4f66bfbf19dcbfd87ec944",
+        "split_role": {
+          "calibration:real": 1004
+        },
+        "split_ancestors": {
+          "calibration": 1004
+        },
+        "sampled_rows": 10,
+        "sampled_split_role": {
+          "calibration:real": 10
+        },
+        "same_index_mismatches": {
+          "calibration": 0
+        },
+        "original_append_index_matches": null,
+        "aligned_max_absolute_error": {
+          "calibration": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "calibration": "21ba94a3cdc41e21d867586685bb2c3d539b5f98b9d52c1ac83c5106a32fefaf"
+        }
+      },
+      "real_cal_aigvdb_v1": {
+        "rows": 325,
+        "ordered_sample_id_sha256": "96ad73b4da87de5d462a766f4cf12465830eacce36af3327ffb5eadc3676ac5f",
+        "split_role": {
+          "calibration:real": 325
+        },
+        "split_ancestors": {
+          "calibration": 325
+        },
+        "sampled_rows": 10,
+        "sampled_split_role": {
+          "calibration:real": 10
+        },
+        "same_index_mismatches": {
+          "calibration": 0
+        },
+        "original_append_index_matches": null,
+        "aligned_max_absolute_error": {
+          "calibration": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "calibration": "a65afd8070e179f389b000ea994340bfe29ae8b80e1435ce4d01867d11e258fa"
+        }
+      },
+      "batch_policy": "replicate producer batch shape and row slot",
+      "elapsed_seconds": 125.4765100106597,
+      "config_sha256": "cb5fddda4092b70c1f66b0e72d30b37bbef89cc0b1ff4b22c5731c15962bf59b"
+    }
+  },
+  "rebuild_audit": {
+    "cloud_path": "fixed_audit/summary.json",
+    "receipt": {
+      "fixed": {
+        "rows": 4597,
+        "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+        "split_role": {
+          "train:HunyuanVideo": 399,
+          "train:Wan2.1": 399,
+          "train:real": 399,
+          "development_test:HunyuanVideo": 1000,
+          "development_test:Wan2.1": 1000,
+          "development_test:real": 1000,
+          "calibration:real": 400
+        },
+        "split_ancestors": {
+          "train": 399,
+          "development_test": 1000,
+          "calibration": 400
+        },
+        "sampled_rows": 70,
+        "sampled_split_role": {
+          "development_test:real": 10,
+          "development_test:HunyuanVideo": 10,
+          "train:real": 10,
+          "train:Wan2.1": 10,
+          "development_test:Wan2.1": 10,
+          "calibration:real": 10,
+          "train:HunyuanVideo": 10
+        },
+        "same_index_mismatches": {
+          "dense": 0,
+          "sparse": 0
+        },
+        "original_append_index_matches": null,
+        "aligned_max_absolute_error": {
+          "dense": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          },
+          "sparse": {
+            "residual": 0,
+            "video": 0,
+            "trajectory": 0
+          }
+        },
+        "cache_sha256": {
+          "dense": "7f13246d15d971567ed6d40683716881a5668106c1f5d8407a1ceb7dfd574183",
+          "sparse": "d5c3c1f8661a5ec401d06a3e0bd40dc9775e7bb80f89b0c71318febcce6cd645"
+        }
+      },
+      "batch_policy": "replicate producer batch shape and row slot",
+      "elapsed_seconds": 204.50257762148976,
+      "config_sha256": "cb5fddda4092b70c1f66b0e72d30b37bbef89cc0b1ff4b22c5731c15962bf59b"
+    }
+  },
+  "admission": {
+    "cloud_path": "p0_admission.json",
+    "receipt": {
+      "cohort": {
+        "rows": 4597,
+        "ordered_sample_id_sha256": "e6bc28eb8b516ef4dd36c1cf1313d83d2d780e477be3cfdf693bef2a645029a9",
+        "split_role": {
+          "train:HunyuanVideo": 399,
+          "train:Wan2.1": 399,
+          "train:real": 399,
+          "development_test:HunyuanVideo": 1000,
+          "development_test:Wan2.1": 1000,
+          "development_test:real": 1000,
+          "calibration:real": 400
+        },
+        "split_ancestors": {
+          "train": 399,
+          "development_test": 1000,
+          "calibration": 400
+        }
+      },
+      "train_rows": 1197,
+      "evaluation_rows": 3000,
+      "seed": 17,
+      "sklearn_version": "1.7.2",
+      "semantic": {
+        "name": "frozen_xclip_logistic",
+        "pooled_auroc": 0.7765655,
+        "macro_auroc": 0.7765655,
+        "per_generator": {
+          "HunyuanVideo": 0.7922,
+          "Wan2.1": 0.7609310000000001
+        }
+      },
+      "shortcuts": [
+        {
+          "name": "visible_cadence_logistic",
+          "pooled_auroc": 0.8008365,
+          "macro_auroc": 0.8008365,
+          "per_generator": {
+            "HunyuanVideo": 0.794527,
+            "Wan2.1": 0.807146
+          }
+        },
+        {
+          "name": "visible_cadence_hist_gradient_boosting",
+          "pooled_auroc": 0.8096825,
+          "macro_auroc": 0.8096825000000001,
+          "per_generator": {
+            "HunyuanVideo": 0.800095,
+            "Wan2.1": 0.81927
+          }
+        }
+      ],
+      "semantic_pass": true,
+      "shortcut_pass": false,
+      "compared_shortcut_auroc": 0.8096825,
+      "decision_metric": "pooled evaluation AUROC",
+      "cache_sha256": "7f13246d15d971567ed6d40683716881a5668106c1f5d8407a1ceb7dfd574183",
+      "config_sha256": "cb5fddda4092b70c1f66b0e72d30b37bbef89cc0b1ff4b22c5731c15962bf59b",
+      "elapsed_seconds": 1.7407046146690845,
+      "visible_fields": "constant 8x3x224x224 / target 8Hz; relative first-order pixel-residual energy, active fraction, exact-zero repeat indicator, cadence changes and parity; no original PTS, path, source dimensions, or codec metadata"
+    }
+  }
+}
