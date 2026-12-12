@@ -1,0 +1,48 @@
+{
+  "code_commit": "188d7b7559c4cc603e7d84f9ab82e990de13aa99",
+  "catalog_sha256": "cf324c47bb82013658a990204f8a34d9a973c04ad867d944e96766b6dae85273",
+  "origin_audit_sha256": "6fe15960d30708b03bf864e22b6c2ad65e3c4508c68cbc79d00dceb0e9dcfb19",
+  "acquisition_receipt_sha256": "ea12aca12e602a38d4240d877155cac9ef33d7cd285674119439e1ff6029b26d",
+  "real": {
+    "listed": 1500,
+    "qc_counts": {
+      "qc_pass": 1499,
+      "qc_excluded": 1
+    },
+    "candidate_ids": 1500,
+    "possible_upstream_train_id_overlap": 202,
+    "possible_upstream_validation_id_overlap": 56
+  },
+  "by_generator": {
+    "Luma": {
+      "listed": 500,
+      "qc_counts": {
+        "qc_pass": 500
+      },
+      "generated_source_id_present": 0,
+      "candidate_id_matches_real": 0,
+      "strict_pairs_admitted": 0
+    },
+    "Pika": {
+      "listed": 500,
+      "qc_counts": {
+        "qc_pass": 500
+      },
+      "generated_source_id_present": 0,
+      "candidate_id_matches_real": 0,
+      "strict_pairs_admitted": 0
+    },
+    "Vidu": {
+      "listed": 500,
+      "qc_counts": {
+        "qc_pass": 500
+      },
+      "generated_source_id_present": 0,
+      "candidate_id_matches_real": 0,
+      "strict_pairs_admitted": 0
+    }
+  },
+  "opened_media": false,
+  "strict_pairs_admitted": 0,
+  "caveat": "Archive and official split filename IDs are not independently verified source identity or encoding history."
+}

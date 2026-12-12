@@ -21,3 +21,5 @@ ComGen 的原生灰度相邻帧 MAE 代理范围真 / Sora / VEO3 为 0.18–16.
 ### 补查已有 Luma / Pika / Vidu 导出清单
 
 等待确认实验期间，另核对云端 `data/video_evidence_expansion_20261008/range_subset_v1/operational` 的 `catalog.jsonl`、`upstream_origin_audit.json` 和 `receipt.json`。在已有质检计数内，从候选真片和每个生成器中核查 source ID 有无以及可连接数量；不重新解码，不用文件名匹配当作来源证明，不挪用此前划为独立真实校准的 OpenVidHD。登记[复算脚本](../../../research-code/snn_mast_baseline/audit_propagation_export_links.py)及运行目录 `r016_propagation_export_links_20261212_v1`。若生成侧绑定为零，则仍缺生成输入和首出记录，即使视频文件已有也不放行。
+
+补查完成：[独立机器回执](PROPAGATION_EXPORT_LINKS_RESULTS_20261212.json)，代码 `188d7b7`，云端 `runs/r016_propagation_export_links_20261212_v1/summary.json`。真片候选 1,500（1,499 过已有质检）；Luma、Pika、Vidu 各 500，均过已有媒体质检，但每种的生成侧 source ID 是 **0/500**，显式绑定同一真片为 **0/500**。旧审计还记录 202 个实拍文件名前缀可能出现于上游训练、56 个可能出现于验证，不能以片级 split 代替祖先隔离。此档案可以列入补料候选库，不能释放为传播对照；优先补能把生成批次、源视频哈希和导出链连接起来的记录，而不是再下载一批同名文件。
