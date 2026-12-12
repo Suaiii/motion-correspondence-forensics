@@ -17,3 +17,7 @@
 ComGen 的原生灰度相邻帧 MAE 代理范围真 / Sora / VEO3 为 0.18–16.50 / 0.83–5.80 / 0.13–2.45（0–255，随 FPS 和缩放变化），即使分布范围交叠也不能抵消绑定缺失。现有库存没有可审计的整段生成配对。
 
 **最小补料优先做一个生成器。** Hunyuan：优先找绑定真实母片和其首出 24 Hz/原生 960×544 的生成版本；现有 23 组仅供追溯真实拍摄母版或生成导出日志，若几何只能靠事后转码得到则不纳入严格比较。Wan：需要原生 16 Hz/832×480 的已绑定真实母片，或从可控采集/生成端以同合同重新收集；现有 24–30 Hz 真片无对应。每对保留祖先 ID、两文件 SHA、原始导出版本及 codec/pixel format/SAR/rotation、原生有理 PTS、相同 ≥1 秒窗口及运动强度层。先在独立开发候选上核对这些字段和祖先隔离，再登记并冻结；当前不购买资源或追加数据。
+
+### 补查已有 Luma / Pika / Vidu 导出清单
+
+等待确认实验期间，另核对云端 `data/video_evidence_expansion_20261008/range_subset_v1/operational` 的 `catalog.jsonl`、`upstream_origin_audit.json` 和 `receipt.json`。在已有质检计数内，从候选真片和每个生成器中核查 source ID 有无以及可连接数量；不重新解码，不用文件名匹配当作来源证明，不挪用此前划为独立真实校准的 OpenVidHD。登记[复算脚本](../../../research-code/snn_mast_baseline/audit_propagation_export_links.py)及运行目录 `r016_propagation_export_links_20261212_v1`。若生成侧绑定为零，则仍缺生成输入和首出记录，即使视频文件已有也不放行。
