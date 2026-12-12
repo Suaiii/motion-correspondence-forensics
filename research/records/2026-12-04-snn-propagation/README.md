@@ -4,7 +4,9 @@
 
 [当前状态](../../STATE.md) · [下一项实验与停止条件](PLAN.md) · [既有基线结项](../R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
-[修复版双臂配对复算](E2_PAIRED_REVIEW_20261212.md) · [下一轮 Goal 草案（供手动发起）](NEXT_GOAL_20261212.md)
+[修复版双臂配对复算](E2_PAIRED_REVIEW_20261212.md) · [已执行的微扰任务](NEXT_GOAL_20261212.md)
+
+[最新翻转方向复核](RGB_MICRODOSE_FLIP_REVIEW_20261212.md) · [下一轮 LIF 归因 Goal（待手动发起）](NEXT_GOAL_LIF_20261212.md)
 
 ## 这批工作改变了哪些判断
 
