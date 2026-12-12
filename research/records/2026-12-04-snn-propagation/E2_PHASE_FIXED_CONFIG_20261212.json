@@ -1,0 +1,48 @@
+{
+  "views": {
+    "exact": {
+      "path": "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt",
+      "sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7"
+    },
+    "prior": {
+      "path": "runs/r016_cache_fix_20261212_v1/cache/dense.pt",
+      "sha256": "7f13246d15d971567ed6d40683716881a5668106c1f5d8407a1ceb7dfd574183"
+    }
+  },
+  "ancestors": {
+    "train": 399,
+    "calibration": 400,
+    "development_test": 1000
+  },
+  "rows": {
+    "train": 1197,
+    "calibration": 400,
+    "development_test": 3000
+  },
+  "gpu_lock": "runs/r016_training_20261201/gpu.lock",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "bootstrap_seed": 40617,
+  "bootstrap_draws": 2000,
+  "phase_seconds": [
+    "0",
+    "1/48"
+  ],
+  "pilot_ancestors": 60,
+  "selection_seed": 271216,
+  "near_repeat_mae": 1.0,
+  "min_shift_mae": 0.25,
+  "minimum_support_fraction": 0.4,
+  "minimum_perturbed_fraction": 0.9,
+  "decode_workers": 3,
+  "frozen_run": "runs/r016_p08_followup_20261212_v2",
+  "frozen_commit": "8ec79aeedf9ac82e454a26ee56a2acea59ba212c",
+  "frozen_summary_sha256": "2aa3886290a8fe241630e5d49177ce75b8be7ec925ddf7370856fe2c97510fdf",
+  "xclip": "cache/xclip-base-patch16-d6184e3",
+  "xclip_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+  "frozen_rgb_contract": "fp32_channels_last_archive",
+  "zero_phase_tolerance": 1e-05
+}

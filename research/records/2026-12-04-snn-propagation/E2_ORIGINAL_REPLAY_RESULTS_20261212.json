@@ -1,0 +1,148 @@
+{
+  "code_commit": "16bcc67156554a12b73a70b2c8a4e646d89329a7",
+  "config_sha256": "7dfbc86154c2ea50701fb85d1e346697232d450753cc2ba343244be80664b801",
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/r016_e2_phase_original_replay_20261212_v1/pilot",
+  "same_indices": true,
+  "score_values": 9720,
+  "score_deltas": {
+    "17_statistics": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "17_semantic": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "17_i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "17_i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "17_semantic+i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "17_semantic+i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_statistics": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_semantic": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_semantic+i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "29_semantic+i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_statistics": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_semantic": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_semantic+i1d1": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "43_semantic+i1d0": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "gate": {
+    "pass_support": false,
+    "requested_ancestors": 60,
+    "physically_supported_triplets": 18,
+    "effective_by_role": {
+      "real": 60,
+      "HunyuanVideo": 60,
+      "Wan2.1": 60
+    },
+    "dose_quantiles": {
+      "real": [
+        2.255453586578369,
+        3.1413919925689697,
+        5.212109470367433
+      ],
+      "HunyuanVideo": [
+        1.513754665851593,
+        2.5163408517837524,
+        4.917668199539185
+      ],
+      "Wan2.1": [
+        1.9495102882385253,
+        3.233507513999939,
+        5.9782990455627445
+      ]
+    },
+    "common_dose_range": [
+      2.255453586578369,
+      4.917668199539185
+    ],
+    "decoded_by_role": {
+      "real": 60,
+      "HunyuanVideo": 60,
+      "Wan2.1": 60
+    },
+    "failures": 0
+  },
+  "timing": {
+    "cache_read": 2.7848277501761913,
+    "weight_load": 6.809994615614414,
+    "decode_and_normalize": 182.6202331930399,
+    "extract_features": 9.30609430372715,
+    "score_and_analysis": 7.611521761864424,
+    "total": 209.22906076908112,
+    "training": null,
+    "peak_allocated_bytes": 1405966848
+  },
+  "history_scores_sha256": "fac3f4a638dd1f243f1b9dee735c1a4e0e15cd698f0bbdc80e6f59dda7de1672",
+  "replay_scores_sha256": "fac3f4a638dd1f243f1b9dee735c1a4e0e15cd698f0bbdc80e6f59dda7de1672"
+}

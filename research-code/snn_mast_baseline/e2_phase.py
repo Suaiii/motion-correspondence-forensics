@@ -16,7 +16,7 @@ import torch
 
 from audit_r016_cache_alignment import role, order_digest
 from cache_native_pairs import normalize_pixels
-from features import encode, load_backbone
+from features import archive_compatible_rgb, encode, load_backbone
 from p08_followup import identity, inputs, write_json
 from run import digest
 from train_temporal import make_scoring_model, statistic_features
@@ -157,8 +157,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('config',type=Path); p.add_argument('output',type=Path)
     p.add_argument('stage',choices=('pilot','full')); p.add_argument('commit'); args=p.parse_args()
     start=perf_counter(); torch.set_num_threads(2); cfg=json.loads(args.config.read_text())
+    if cfg.get('frozen_rgb_contract') != 'fp32_channels_last_archive' or cfg.get('zero_phase_tolerance') != 1e-5:
+        raise ValueError('Missing registered archive-compatible RGB and zero-phase contract')
+    torch.set_float32_matmul_precision('highest')
+    torch.backends.cudnn.allow_tf32 = True
+    torch.backends.cudnn.benchmark = False
     if args.stage=='full' and not json.loads((args.output.parent/'pilot'/'summary.json').read_text())['gate']['pass_support']:
         raise ValueError('E2 pilot did not pass')
+    if args.stage=='full' and not json.loads((args.output.parent/'pilot'/'summary.json').read_text())['zero_phase_check']['pass']:
+        raise ValueError('E2 pilot did not match archived zero-phase scores')
     out=args.output; out.mkdir(parents=True,exist_ok=False)
     timer=perf_counter(); data, _=inputs(cfg); cache_seconds=perf_counter()-timer
     timer=perf_counter(); offsets=[Fraction(x) for x in cfg['phase_seconds']]; details=[]; data_parts=[]; index=[]
@@ -182,7 +189,10 @@ def main():
                     details.append(row);log.write(json.dumps(row)+'\n')
                 if all(frames is not None for _,frames in batch):
                     timer=perf_counter()
-                    encoded=encode(backbone,torch.cat([x for _,x in batch]).cuda())
+                    rgb_batch=archive_compatible_rgb(torch.cat([x for _,x in batch])).cuda()
+                    if not rgb_batch.flatten(0,1).is_contiguous(memory_format=torch.channels_last):
+                        raise RuntimeError('X-CLIP changed registered RGB storage layout')
+                    encoded=encode(backbone,rgb_batch)
                     data_parts.append({k:x.cpu() for k,x in encoded.items()})
                     feature_seconds+=perf_counter()-timer
                     index.extend(row['sample_id'] for row in triplet)
@@ -194,12 +204,17 @@ def main():
         support, supported=gate(details,cfg)
         result=evaluate(cfg,data,index,features,models,supported,out)
         torch.cuda.synchronize(); inference_seconds=perf_counter()-timer
+        replay_max=max(gap for seed in result['baseline_replay_max_delta'].values() for gap in seed.values())
+        zero_phase=dict(tolerance=cfg['zero_phase_tolerance'], observed_max=replay_max,
+                        settings=dict(layout=cfg['frozen_rgb_contract'], matmul_tf32=torch.backends.cuda.matmul.allow_tf32,
+                                      cudnn_tf32=torch.backends.cudnn.allow_tf32, cudnn_benchmark=torch.backends.cudnn.benchmark))
+        zero_phase['pass']=replay_max<=zero_phase['tolerance']
         timing=dict(cache_read=cache_seconds,weight_load=load_seconds,decode_and_normalize=decode_wall,
                     extract_features=feature_seconds,score_and_analysis=inference_seconds,
                     total=perf_counter()-start, training=None, peak_allocated_bytes=torch.cuda.max_memory_allocated())
         write_json(out/'summary.json',dict(stage=args.stage,code_commit=args.commit,config_sha256=digest(args.config),
                    parent_code=cfg['frozen_commit'],cache_order_sha256=order_digest(data['rows']),gate=support,
-                   phases=cfg['phase_seconds'],timing=timing, **result))
+                   phases=cfg['phase_seconds'],timing=timing, zero_phase_check=zero_phase, **result))
 
 
 if __name__=='__main__': main()

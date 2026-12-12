@@ -7,6 +7,7 @@ from fractions import Fraction
 import hashlib
 from itertools import combinations
 import json
+import subprocess
 from pathlib import Path
 from time import perf_counter
 
@@ -61,17 +62,24 @@ def process(row,cfg):
         if zero.shape!=(8,3,224,224): raise ValueError('wrong common-grid length')
         # Physical arm: one-third of a 16 Hz step, the same across roles.
         offset=Fraction(cfg['phase_seconds']); alpha=float(offset*cfg['intermediate_hz'])
-        shifted=normalize_pixels(as_rgb(torch.lerp(zero,forward,alpha)))
         clean=normalize_pixels(as_rgb(zero))
+        optional={}
+        try:
+            optional['physical_dose']=effect(clean,normalize_pixels(as_rgb(torch.lerp(zero,forward,alpha))))
+        except (ValueError,subprocess.SubprocessError) as exc:
+            optional['physical_error']=str(exc)
         # Equal-dose arm: same magnitude target, intentionally different effective offset by clip.
         cap=(forward-zero).abs().mean().item(); target=cfg['dose_target']; reachable=cap>=target
         applied=target/cap if reachable else 1.0
-        dose=effect(clean,normalize_pixels(as_rgb(torch.lerp(zero,forward,applied))))
+        try:
+            optional['dose_arm_value']=effect(clean,normalize_pixels(as_rgb(torch.lerp(zero,forward,applied))))
+        except (ValueError,subprocess.SubprocessError) as exc:
+            optional['dose_error']=str(exc)
         motion=effect(clean[1:],clean[:-1])
-        return dict(**output,physical_dose=effect(clean,shifted),dose_arm_value=dose,dose_target_reachable=reachable,
+        return dict(**output,**optional,dose_target_reachable=reachable,
                     applied_offset_sec=applied/cfg['intermediate_hz'],normalized_motion=motion,
                     pts_native=pts,interpolation_weights=weights,clean_anchor_pts=[str(Fraction(k,16)) for k in range(1,16,2)])
-    except (ValueError,av.error.FFmpegError) as exc:
+    except (ValueError,av.error.FFmpegError,subprocess.SubprocessError) as exc:
         return dict(**output,error=str(exc))
 
 
@@ -82,10 +90,12 @@ def summarize(rows,n,cfg):
         if 'error' not in row: indexed[row['role']].append(row)
     if len(groups)!=n or any(len(g)!=3 for g in groups.values()): raise ValueError('unexpected selection cardinality')
     valid=lambda row:'error' not in row
-    q=lambda rr,k: np.quantile([r[k] for r in rr],[.1,.5,.9]).tolist() if rr else None
+    def q(rr,k):
+        available=[r[k] for r in rr if k in r]
+        return np.quantile(available,[.1,.5,.9]).tolist() if available else None
     doses={r:q(v,'physical_dose') for r,v in indexed.items()}
-    adequate=lambda row:valid(row) and row['physical_dose']>=cfg['minimum_mae']
-    equal=lambda row:valid(row) and row['dose_target_reachable'] and abs(row['dose_arm_value']-cfg['dose_target'])<=cfg['dose_tolerance']
+    adequate=lambda row:valid(row) and 'physical_dose' in row and row['physical_dose']>=cfg['minimum_mae']
+    equal=lambda row:valid(row) and 'dose_arm_value' in row and row['dose_target_reachable'] and abs(row['dose_arm_value']-cfg['dose_target'])<=cfg['dose_tolerance']
     each={r:dict(decoded=len(v),physical_effective=sum(adequate(x) for x in v),equal_effective=sum(equal(x) for x in v),
                 motion_p10_median_p90=q(v,'normalized_motion'),physical_dose_p10_median_p90=doses[r],
                 equal_dose_p10_median_p90=q(v,'dose_arm_value'),dose_offset_p10_median_p90=q(v,'applied_offset_sec')) for r,v in indexed.items()}
@@ -98,7 +108,8 @@ def summarize(rows,n,cfg):
         candidates['+'.join(keys)]=dict(common_dose_range=r0,physical_supported=physical,equal_supported=ed,
             physical_pass=physical>=threshold and all(each[r]['physical_effective']>=m for r in keys),
             equal_pass=ed>=threshold and all(each[r]['equal_effective']>=m for r in keys))
-    return dict(requested=n,errors=dict(Counter(r['role'] for r in rows if 'error' in r)),roles=each,comparisons=candidates)
+    return dict(requested=n,errors={k:dict(Counter(r['role'] for r in rows if k in r))
+        for k in ('error','physical_error','dose_error')},roles=each,comparisons=candidates)
 
 
 def main():

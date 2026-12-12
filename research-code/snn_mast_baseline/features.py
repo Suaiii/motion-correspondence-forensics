@@ -101,6 +101,14 @@ def trajectory_features(patches, frames):
     return grid, stats
 
 
+def archive_compatible_rgb(frames):
+    """Match the X-CLIP RGB storage contract used for the frozen native cache."""
+    if frames.ndim != 5 or frames.shape[1:] != (8, 3, 224, 224) or frames.dtype != torch.float32:
+        raise ValueError('expected float32 clips of eight 224x224 RGB frames')
+    flat = frames.flatten(0, 1).contiguous(memory_format=torch.channels_last)
+    return flat.unflatten(0, frames.shape[:2])
+
+
 @torch.inference_mode()
 def encode(backbone, frames):
     batch, time = frames.shape[:2]

@@ -1,0 +1,52 @@
+{
+  "code_commit": "5cfad7a7f23e1ef2e854c3a2ad0f6cbbc8bdfaa1",
+  "config_sha256": "4e45c998f064b34bd0c137f0fb0b75701b263614e1fdd3e48a39419b248713bf",
+  "ancestors": 6,
+  "clips": 18,
+  "normalizer_fingerprint": "f721ca0166283707425a4b9f5092f1f09f535fc40844eed8fa5503f207b96dd3",
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "pyav": "19.0.2",
+  "paths": {
+    "serial": {
+      "wall": 28.88402294740081,
+      "physical_pts_identical": true,
+      "native_and_bookkeeping_sum": 20.267058856785297,
+      "normalize_sum": 8.119357891380787,
+      "encode_sum": 5.328300945460796,
+      "decode_sum": 2.645267203450203,
+      "cache_hits": 0,
+      "identical_to_serial": true
+    },
+    "parallel": {
+      "wall": 13.525798175483942,
+      "physical_pts_identical": true,
+      "native_and_bookkeeping_sum": 26.878109995275736,
+      "normalize_sum": 11.205401111394167,
+      "encode_sum": 7.828112930059433,
+      "decode_sum": 3.219310339540243,
+      "cache_hits": 0,
+      "identical_to_serial": true
+    },
+    "cache_write": {
+      "wall": 32.00303726643324,
+      "physical_pts_identical": true,
+      "native_and_bookkeeping_sum": 20.152307704091072,
+      "normalize_sum": 11.345205910503864,
+      "encode_sum": 5.359613925218582,
+      "decode_sum": 2.7156172767281532,
+      "cache_hits": 0,
+      "identical_to_serial": true
+    },
+    "cache_read_parallel": {
+      "wall": 11.253959834575653,
+      "physical_pts_identical": true,
+      "native_and_bookkeeping_sum": 28.365835934877396,
+      "normalize_sum": 2.348894089460373,
+      "encode_sum": 0,
+      "decode_sum": 0,
+      "cache_hits": 36,
+      "identical_to_serial": true
+    }
+  },
+  "detail_sha256": "fc9b820106888db3cb01bc3c12abf0e57e2311776af414b8e900fd3df7efa739"
+}
