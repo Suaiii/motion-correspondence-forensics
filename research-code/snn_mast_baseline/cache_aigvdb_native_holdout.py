@@ -30,7 +30,10 @@ def manifest_rows(plan, receipt, cohort_root):
         file = paths.get(row["sample_id"])
         if file is None:
             raise ValueError(f"media transfer receipt lacks sample: {row['sample_id']}")
-        path = Path(file["path"]).resolve(strict=True)
+        path = Path(file["path"])
+        if not path.is_absolute():
+            path = cohort_root / path
+        path = path.resolve(strict=True)
         if not path.is_relative_to(cohort_root.resolve()):
             raise ValueError("verified media path escapes the cohort root")
         rows.append(dict(
