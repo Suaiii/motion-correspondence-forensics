@@ -18,3 +18,5 @@ done
 ```
 
 两个脚本都通过 `bash -n`。每项科学准入还需核对 [执行记录](../OVERNIGHT_EXECUTION_20261213.md) 中对应的产物回执。
+
+[独立核验命令](independent-audit.sh)使用仓库 `ee026712d6b100e09413b2f67cd36424cc953c97` 的核验器。脚本在云端评测目录为 `independent-audit-ee02671.sh`，两端 SHA-256 均为 `f45921334ebc9416b52ce47e29d283536972b184a97eacb20d24eb8a2f452133`。`train` 先查队列成功退出，再独立重算训练封签及全量干净集指标；`seed_replication` 复算独立队列的特征准入；`old_pilot`、`old_holdout` 分别复算特征和 LIF 控制。`lif_confirmation` 仅在旧 100 组达标且预留组完成后使用。输出位于评测目录的 `independent_audit_ee02671/`。
