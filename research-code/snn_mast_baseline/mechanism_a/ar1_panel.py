@@ -84,11 +84,11 @@ def load_panel(config):
     return data, lookup, panels, pilot
 
 
-def model_reference(a3, original, seed, arm):
+def model_reference(a3, original, a3_run, seed, arm):
     old = arm.startswith('i1')
     matrix = (original if old else a3)['matrix'][str(seed)][arm]
     frozen = matrix['checkpoints']['918'] if old else matrix
-    root = PROJECT / (original['run'] if old else a3['run'])
+    root = PROJECT / (original['run'] if old else a3_run)
     stamp = root / 'curves' / f'seed{seed}' / arm / 'update918'
     receipt = read(stamp / 'receipt.json')
     require(receipt['seed'] == seed and receipt['arm'] == arm and receipt['update'] == 918

@@ -161,7 +161,11 @@ def score_model(args, config):
         require(gate['pass'] and gate['config_sha256']==sha(args.config), 'No engineering admission')
     a3path=RECORD/'A3_SUMMARY_20261213.json'
     require(sha(a3path)==config['a3_summary_sha256'], 'A3 freeze metadata changed')
-    stamp, rec, archive_ids, archive, cal, cuts = model_reference(read(a3path), read(SUMMARY), args.seed,args.arm)
+    a3_config = RECORD/'A3_CONFIG_20261213.json'
+    a3 = read(a3path)
+    require(sha(a3_config) == a3['config_sha256'], 'A3 source run configuration changed')
+    stamp, rec, archive_ids, archive, cal, cuts = model_reference(
+        a3, read(SUMMARY), read(a3_config)['run'], args.seed, args.arm)
     options = dict(atan_backward='triton' if args.arm.endswith('d1') else 'torch')
     model=make_scoring_model(args.arm,data,2.0,**options).cuda().eval()
     checkpoint=torch.load(stamp/'checkpoint.pt',map_location='cpu',weights_only=True)
@@ -252,6 +256,6 @@ if __name__=='__main__':
     args=ap.parse_args()
     funcs={'native':processes,'features':features,'score':score_model,'admit':admit}
     config=read(args.config)
-    require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2'), 'Run identity')
+    require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2', 'ar1_codec_pair_v3'), 'Run identity')
     require(all(sha(CODE.parent/name)==digest for name,digest in config['source_manifest'].items()), 'Frozen code dependency changed')
     funcs[args.action](args,config)
