@@ -1,10 +1,10 @@
 # 当前研究状态 · 2026-12-13
 
-**B 完成近重复审查，四头尚未比较；总控已冻结两份索引和 O 参考值。A3 继续其训练。** [B 线总汇](records/2026-12-04-snn-propagation/B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](records/2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md) · [冻结参考值](records/2026-12-04-snn-propagation/B_READOUT_REFERENCE_20261213.json)。
+**A3 和 B1 v3 均结项。保留 918 步原头，不强化积分、不改四象限读出。** [双线复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [下一轮计划](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261213.md) · [A4 Goal](records/2026-12-04-snn-propagation/joint-ab/GOAL_A4.md) · [B3 Goal](records/2026-12-04-snn-propagation/joint-ab/GOAL_B3.md)。
 
-B `3c6ca52` 确认 3 个开发祖先与校准复用镜头，另 4 个开发祖先与训练存在未决生成片。训练 399、真实校准 400 保留。B 主分析 989，敏感性 993；原头 989 的宏 AUROC 为 0.81537 / 0.80722，目标 5% 下实测 FPR 6.10% / 5.52%，宏召回 39.92% / 34.90%。这是开积分两臂原头，不能解释为新读出收益。A1 的 +1.83 pp 历史依赖仍来自原 996；A3 不改训练，跨线汇合按同一开发索引重新计分。
+总控 `b9d55fd` 已复核 A `3fb6b85` 与 B `9fe0c71`。989 主集宏 AUROC：离散开/关积分 0.81537 / 0.81168，连续开/关 0.80722 / 0.81367。SNN 积分收益 +0.37 pp [-0.40, +1.14]，交互 +1.01 pp [+0.12, +1.94]，自身收益未过。完整 SNN 对无积分连续臂只高 +0.17 pp [-0.53, +0.87]。干净排名差不能证明低误报或传播优势。B 空间头比原头宏召回低 5.77 pp。993 敏感性不改变两项决定。原 996 只作历史诊断。
 
-**下一项**：手动发送 B1 v3。复用已有特征，由公共锁串行补缺，CPU 统计与 A 并行。B1 科学未过再查 88 个候选的可用交集。A2 真实来源仍为 0，不开传播；目标仍为 ICME 2027 的 SNN 抗传播检测方法。[双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [A3 原任务书](records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [原 996 复核](records/2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md)。
+**下一步待手动发起。** A4 在已暴露的 199 组上做四臂微扰净错误定位，B3 在 399 与 484 组上按原日程做 3 对种子试筛。85 组新增候选仅过资格审计。单卡先短后长，CPU 准备并行。两条线不自动合并。A2 合格真实链仍 0，E2 未过，不开 CRF 38。目标为 ICME 2027 的抗传播 SNN 视频取证方法。[工程与材料边界](records/2026-12-04-snn-propagation/PLAN.md) · [合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md)。
 
 ## 既有证据及其适用范围
 

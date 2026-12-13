@@ -1,6 +1,6 @@
 # 实验记录索引
 
-[B 线总汇](2026-12-04-snn-propagation/B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md) · [冻结参考值](2026-12-04-snn-propagation/B_READOUT_REFERENCE_20261213.json)。A3 维持原训练协议；B 以 989 为主、993 为敏感性。
+[双线复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [下一轮计划](2026-12-04-snn-propagation/joint-ab/NEXT_20261213.md) · [A4 Goal](2026-12-04-snn-propagation/joint-ab/GOAL_A4.md) · [B3 Goal](2026-12-04-snn-propagation/joint-ab/GOAL_B3.md)。A3/B1 已完成，B 的 989 主分析与 993 敏感性已用于四臂复核。
 
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
