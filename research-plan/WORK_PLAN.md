@@ -6,10 +6,10 @@
 
 ## 12 月 4 日批次 · 12 月 13 日起并行推进
 
-**2026-12-13 修订：A3、B1 已结项。新任务待手动发起。** [复盘](../research/records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [本轮协议](../research/records/2026-12-04-snn-propagation/joint-ab/ROUND_CODEC_20261213.md) · [A-R1](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1.md) · [B3 v2](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B3_V2.md)。A 做同片重编码诊断，B 做训练覆盖试筛与来源审计，旧 A4 微扰暂停。原工程权限和公共锁继续有效。
+**2026-12-13 更新：B3 已完成，扩集未过；B4 待用户手动启动。** [B3 总控复核](../research/records/2026-12-04-snn-propagation/joint-ab/B3_REVIEW_CONTROL_20261213.md) · [B4 手动任务书](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B4.md) · [B4 参数](../research/records/2026-12-04-snn-propagation/joint-ab/B4_CONTRACT.json) · [A-R1](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1.md)。A-R1 按原协议独立继续。B4 只做训练留一生成器的迁移与重采样对照，旧 A4 微扰暂停，沿用公共锁和分支权限。
 
 1. A-R1 冻结四臂，先验 12 组，再按 989/993 测同片 H.264 处理引起的误报和召回损失。
-2. B3 v2 审计来源与运动分布，在原头上仅扩训练覆盖，固定 918 步及 57,840 次访问，对照 399 与 484 组，主评测 989，993 看敏感性。先三种子两臂，结果过门才另议扩大。
+2. B3 停止扩集。B4 只用原 399 组，Hunyuan 与 Wan 分别单独训练并交叉测试；同批比较原始与混合重采样训练，14 种子、两个匹配臂。主看原始视图的跨生成器低误报召回，不能推断原生格式因果。
 3. 共用单卡按模型释放锁，CPU 准备并行；不自动派发，需要扩容即停。
 4. 同片开发诊断与严格同母片归因分开。E2 未过，不启 E1b、CRF 38 或真实上传。
 
