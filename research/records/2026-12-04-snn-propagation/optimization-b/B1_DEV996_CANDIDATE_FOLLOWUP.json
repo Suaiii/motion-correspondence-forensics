@@ -1,0 +1,27 @@
+{
+  "run": "b1_dev996_20261213_v2",
+  "cloud_inputs": {
+    "content-screen.json": "a46a5c4fe57d19c0c224709f699bd29f4d6af84827a47e6c31de7414411af145",
+    "content-candidates.json": "3a7017f266ab6f3a9ad47a1046b559573397c77480bb3af0db45415f48743436",
+    "data/video_evidence_expansion_20261008/sources/AIGVDBench/Split_test.jsonl": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7"
+  },
+  "uncertain_hunyuan_pairs": {
+    "6": 0.649650,
+    "8": 0.678165,
+    "23": 0.752366,
+    "24": 0.817154,
+    "25": 0.685162,
+    "37": 0.785843,
+    "38": 0.817783,
+    "39": 0.712640,
+    "41": 0.830209
+  },
+  "uncertain_hunyuan_values": "cosine between each pair's corresponding real X-CLIP embeddings, rounded to six decimal places",
+  "uncertain_pairs_same_real_file_sha256": 0,
+  "uncertain_pairs_max_real_first_window_matching_positions": 0,
+  "uncertain_pairs_same_official_prompt": 0,
+  "confirmed_real_pairs_different_official_prompt": 5,
+  "confirmed_real_pairs_same_official_prompt": 1,
+  "remaining_uncertain_pairs": 9,
+  "denominator_changed": false
+}
