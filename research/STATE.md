@@ -1,10 +1,10 @@
 # 当前研究状态 · 2026-12-13
 
-**A1 历史诊断通过；B1 因内容重复停机，已冻结恢复分母。** 目标仍是 IEEE ICME 2027 的 SNN 抗传播视频取证方法。[总控复核](records/2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](records/2026-12-04-snn-propagation/GOAL_B1_DEV996.md)。
+**B 完成近重复审查，四头尚未比较；总控已冻结两份索引和 O 参考值。A3 继续其训练。** [B 线总汇](records/2026-12-04-snn-propagation/B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](records/2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md) · [冻结参考值](records/2026-12-04-snn-propagation/B_READOUT_REFERENCE_20261213.json)。
 
-已核查 A `69e8119`、B `4b82bbe`，总控 `490a894` 用 14 对冻结权重复算。训练 399、校准 400，开发按原媒体 SHA 碰撞整组去掉 4 个祖先，共 **996 组**；旧 1,000 组仅 ID 隔离。无剩余跨集合精确重复，近重复待查。918 步宏 AUROC 0.8152 / 0.8073；打乱输入历史、恢复末端位置后，SNN 比连续臂额外下降 1.83 pp [0.43, 3.64]。在开发 ROC 同为 5% 误报时，原序宏召回差 +2.70 pp [−0.67, +6.32]。保留 918 步；未证明低误报或传播优势。
+B `3c6ca52` 确认 3 个开发祖先与校准复用镜头，另 4 个开发祖先与训练存在未决生成片。训练 399、真实校准 400 保留。B 主分析 989，敏感性 993；原头 989 的宏 AUROC 为 0.81537 / 0.80722，目标 5% 下实测 FPR 6.10% / 5.52%，宏召回 39.92% / 34.90%。这是开积分两臂原头，不能解释为新读出收益。A1 的 +1.83 pp 历史依赖仍来自原 996；A3 不改训练，跨线汇合按同一开发索引重新计分。
 
-**执行顺序。** 先让 B 做近重复排查、恢复 O/G/S/C 冻结探针；A 可独立准备，复用开积分权重，只补关积分的匹配训练。两份 Goal 等用户手动发起。B1 旧两对仅为工程回执，B2 的 88 组仅为训练候选。A2 真实合格来源仍为 0，不开传播。单卡共用锁，不扩容、不合并两线。 [双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [交接合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [批次索引](records/2026-12-04-snn-propagation/README.md)。
+**下一项**：手动发送 B1 v3。复用已有特征，由公共锁串行补缺，CPU 统计与 A 并行。B1 科学未过再查 88 个候选的可用交集。A2 真实来源仍为 0，不开传播；目标仍为 ICME 2027 的 SNN 抗传播检测方法。[双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [A3 原任务书](records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [原 996 复核](records/2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md)。
 
 ## 既有证据及其适用范围
 

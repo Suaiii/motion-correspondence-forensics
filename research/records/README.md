@@ -1,6 +1,6 @@
 # 实验记录索引
 
-[总控复核](2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](2026-12-04-snn-propagation/GOAL_B1_DEV996.md)。开发集以 996 组更正版本为准。
+[B 线总汇](2026-12-04-snn-propagation/B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md) · [冻结参考值](2026-12-04-snn-propagation/B_READOUT_REFERENCE_20261213.json)。A3 维持原训练协议；B 以 989 为主、993 为敏感性。
 
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
