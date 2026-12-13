@@ -1,0 +1,39 @@
+{
+  "run": "b1_dev996_20261213_v2",
+  "shared_tool_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "summary_sha256": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "mask_sha256": "cfa9507a1a40fd21b9e303865e56af9cc30d2e0bbd1ab6bd04320715ca57323d",
+  "mask_seed": 20261213,
+  "step": 918,
+  "seeds": [101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167],
+  "arms": ["i1d1", "i1d0"],
+  "roles": ["real", "HunyuanVideo", "Wan2.1"],
+  "rows": {"train": 1197, "calibration": 400, "development_test": 2988},
+  "ancestors": {"train": 399, "calibration": 400, "development_test": 996},
+  "l2": 0.01,
+  "constant_scale_floor": 1e-12,
+  "gradient_tolerance": 1e-9,
+  "max_newton_steps": 80,
+  "max_backtracks": 40,
+  "armijo": 0.0001,
+  "alphas": [0.05, 0.01],
+  "bootstrap_seed": 23122026,
+  "bootstrap_draws": 4000,
+  "fpr_increment_limit": 0.005,
+  "dev996": {
+    "control_commit": "57cf395169077d6a8fa0dbe1b54b2de2038a812b",
+    "protocol_commit": "490a8944e92c15ce035315ca404e0195abfd5e8e",
+    "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+    "result_sha256": "73cddf1daf799c5f913deb56c92237d9432da8dc06d8b9750f154457c1c52ed6",
+    "index_file_sha256": "2e2ef47bff5c8b7cb7305e7fce9c8d243367419d52ab66423ba74fbdc3bbd2ef",
+    "indices_le_i64": "1e72d139ee773bbb1aaf471f0f56be683dbcbd014508be93a3f4517d97f83688",
+    "exclude_rows": [103, 104, 105, 1479, 1480, 1481, 1958, 1959, 1960, 2092, 2093, 2094],
+    "legacy_receipts": {
+      "101-i1d0": "de85a98f14c7859795563893c50dbf726739cad5468a6381d9afb4717b076983",
+      "101-i1d1": "1a085d8b8cfe51a8c2b011ef2712a31452f7b01de11cf76a9661a312dc431f8f",
+      "103-i1d0": "91092c7cddd2a36508e1e3a955559b8123c76347df1373ed600df01e59ac5957",
+      "103-i1d1": "acf900707915226d61309ddc8213e24f5a125c5be6ffa0ac83d013f98637ffb2"
+    }
+  }
+}

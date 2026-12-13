@@ -116,7 +116,7 @@ def require_content_isolation(rows):
         require(previous == split, f'Frozen media SHA-256 shared across {previous} and {split}: {digest}')
 
 
-def offsets(rows, cfg):
+def offsets(rows, cfg, validate_content=True):
     require(len(rows) == sum(cfg['rows'].values()), 'Unexpected frozen row count')
     require(len({row['sample_id'] for row in rows}) == len(rows), 'Duplicated cache sample ID')
     seen, indices, role_orders = set(), {}, {}
@@ -138,22 +138,30 @@ def offsets(rows, cfg):
             require(np.array_equal(ancestors[sorted_rows], groups), f'{split}: role pairing')
             order.append(sorted_rows)
         indices[split], role_orders[split] = idx, np.stack(order)
-    require_content_isolation(rows)
+    if validate_content:
+        require_content_isolation(rows)
     return indices, role_orders, np.array([rows[i]['label'] for i in indices['train']], dtype=bool)
 
 
-def original(root, cfg, seed, arm, split, idx, checkpoint, suffix=''):
+def original(root, cfg, seed, arm, split, idx, checkpoint, suffix='', published_only=False):
     start = time.monotonic()
     log = root / f'{seed}-{arm}-{split}{suffix}.log'
     command = [sys.executable, str(HELPER), 'original', str(seed), arm, split]
-    with log.open('w') as stderr:
-        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=stderr, text=True)
+    expected_path = SHARED / 'shared' / f'{seed}-{arm}-918-{split}'
+    wait_log = ''
+    if published_only:
+        path = expected_path
+        receipt = dict(read_json(path / 'ready.json'), status='hit')
+    else:
+        with log.open('w') as stderr:
+            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=stderr, text=True)
+        (root / f'{log.stem}.stdout').write_text(result.stdout)
+        require(result.returncode == 0, f'{command}: exit {result.returncode}; {log}')
+        receipt = json.loads(result.stdout.strip().splitlines()[-1])
+        path = Path(receipt.pop('path'))
+        wait_log = log.read_text()
     elapsed = time.monotonic() - start
-    (root / f'{log.stem}.stdout').write_text(result.stdout)
-    require(result.returncode == 0, f'{command}: exit {result.returncode}; {log}')
-    receipt = json.loads(result.stdout.strip().splitlines()[-1])
-    path = Path(receipt.pop('path'))
-    require(path.resolve() == (SHARED / 'shared' / f'{seed}-{arm}-918-{split}').resolve(), 'Shared path mismatch')
+    require(path.resolve() == expected_path.resolve(), 'Shared path mismatch')
     require(receipt['status'] in ('hit', 'created'), 'Unexpected publish status')
     key = dict(script=cfg['shared_tool_sha256'], summary=cfg['summary_sha256'], cache=cfg['cache_sha256'],
                checkpoint=checkpoint['checkpoint_sha256'], scores=checkpoint['scores_sha256'], seed=seed,
@@ -172,7 +180,7 @@ def original(root, cfg, seed, arm, split, idx, checkpoint, suffix=''):
     mask = arrays['mask']
     require(mask.dtype == np.int64 and mask.shape == (4, 49) and np.array_equal(np.sort(mask.ravel()), np.arange(196)), 'Bad mask')
     require(hashlib.sha256(mask.tobytes()).hexdigest() == ready['details']['mask_sha256'] == cfg['mask_sha256'], 'Mask identity mismatch')
-    found = re.search(r'GPU acquired\s+\S+\s+wait_s\s+([\d.]+)', log.read_text())
+    found = re.search(r'GPU acquired\s+\S+\s+wait_s\s+([\d.]+)', wait_log)
     created = receipt['status'] == 'created'
     require(bool(found) == created, 'GPU wait log inconsistent with publish status')
     wait = float(found[1]) if found else None
@@ -180,7 +188,7 @@ def original(root, cfg, seed, arm, split, idx, checkpoint, suffix=''):
     receipt.update(path=str(path), gpu_wait_seconds=wait, gpu_service_seconds=service,
                    other_call_seconds=max(0., elapsed - (wait or 0.) - service), call_seconds=elapsed,
                    verification_io_seconds=time.monotonic() - check_start, free_bytes=shutil.disk_usage(root).free,
-                   stdout_exit=result.returncode)
+                   stdout_exit=None if published_only else result.returncode)
     return arrays, receipt
 
 
@@ -192,7 +200,7 @@ def decisions(scores, threshold):
     return (scores > threshold).mean(axis=1)
 
 
-def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke):
+def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke, keep=None):
     idx, orders, train_y = identities
     start = time.monotonic()
     checkpoint = summary['matrix'][str(seed)][arm]['checkpoints']['918']
@@ -218,18 +226,45 @@ def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke
             ref_checks[split] = dict(max_abs_delta=delta, changed_decisions=flips)
     require(receipts['train']['details']['max_abs_delta'] is None, 'Training must have no archived replay reference')
     cal, dev, fits, params, working_points = {}, {}, {}, {}, {}
-    for head in HEADS:
+    legacy = None
+    if keep is not None and seed in (101, 103):
+        legacy_path = root.parent / 'b1_20261213_v1' / f'{seed}-{arm}.npz'
+        legacy_entry = read_json(legacy_path.with_suffix('.json'))
+        require(sha(legacy_path.with_suffix('.json')) == cfg['dev996']['legacy_receipts'][legacy_path.stem], 'Legacy receipt changed')
+        require(sha(legacy_path) == legacy_entry['artifact_sha256'] and legacy_entry['replay'] == ref_checks
+                and all(legacy_entry['shared'][split]['sha256'] == item['sha256'] for split, item in receipts.items()), 'Legacy inputs changed')
+        with np.load(legacy_path, allow_pickle=False) as data:
+            legacy = {key: data[key] for key in data.files}
+        require(legacy['dev'].shape == (4, 3, 1000) and legacy['cal'].shape == (4, 400), 'Legacy prediction shape')
+    for hi, head in enumerate(HEADS):
         if head == 'O':
             cal[head] = files['calibration']['logits'][orders['calibration'][0]].astype(np.float64)
             dev[head] = files['development_test']['logits'][orders['development_test']].astype(np.float64)
         else:
-            model, fits[head] = fit(design(files['train'], head), train_y, cfg)
+            train_matrix = design(files['train'], head)
+            if legacy is None:
+                model, fits[head] = fit(train_matrix, train_y, cfg)
+            else:
+                model = tuple(legacy[f'{head}_{field}'] for field in ('keep', 'mean', 'scale', 'coef'))
+                selected, mean, scale, coefficients = model
+                expected_scale = train_matrix.std(axis=0)
+                require(np.array_equal(selected, expected_scale > cfg['constant_scale_floor'])
+                        and np.allclose(scale, expected_scale[selected], rtol=1e-13, atol=1e-13)
+                        and np.allclose(mean, train_matrix.mean(axis=0)[selected], rtol=1e-13, atol=1e-13), 'Legacy train scaling')
+                matrix = with_bias((train_matrix[:, selected] - mean) / scale)
+                _, gradient, _ = objective(matrix, train_y, coefficients, np.r_[0., np.full(len(mean), cfg['l2'])], hessian=True)
+                error = float(np.linalg.norm(gradient, ord=np.inf))
+                require(error <= cfg['gradient_tolerance'], 'Legacy gradient failed')
+                fits[head] = dict(legacy_entry['convergence'][head], gradient_inf=error, cpu_wall_seconds=0., verified_legacy=True)
             for field, values in zip(('keep', 'mean', 'scale', 'coef'), model):
                 params[f'{head}_{field}'] = values
             cal[head] = predict(model, design(files['calibration'], head))[orders['calibration'][0]]
             dev[head] = predict(model, design(files['development_test'], head))[orders['development_test']]
         working_points[head] = {}
         require(np.isfinite(cal[head]).all() and np.isfinite(dev[head]).all(), 'Nonfinite head scores')
+        if legacy is not None:
+            require(np.allclose(cal[head], legacy['cal'][hi], rtol=1e-13, atol=1e-13)
+                    and np.allclose(dev[head], legacy['dev'][hi], rtol=1e-13, atol=1e-13), 'Legacy prediction or order mismatch')
         for alpha in cfg['alphas']:
             threshold = cutoff(cal[head], alpha)
             rates = decisions(dev[head], threshold)
@@ -242,15 +277,23 @@ def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke
                 require(np.array_equal(rates, [archived['fpr'], *[archived['recall'][role] for role in cfg['roles'][1:]]]), 'Original rates differ')
             calibration_rate = float(np.mean(cal[head] > threshold))
             require(calibration_rate <= alpha, 'Calibration violation')
+            if legacy is not None:
+                require(threshold == legacy_entry['points'][head][str(alpha)]['threshold'], 'Legacy threshold drift')
+                require(np.array_equal(legacy['dev'][hi] > threshold, dev[head] > threshold), 'Legacy development decision drift')
+            if keep is not None:
+                rates = decisions(dev[head][:, keep], threshold)
             working_points[head][str(alpha)] = dict(threshold=float(threshold), calibration_fpr=calibration_rate,
                 fpr=float(rates[0]), hunyuan=float(rates[1]), wan=float(rates[2]), macro_recall=float(rates[1:].mean()))
     artifact = root / f'{seed}-{arm}.npz'
     temp = artifact.with_suffix('.tmp.npz')
-    np.savez(temp, cal=np.stack([cal[h] for h in HEADS]), dev=np.stack([dev[h] for h in HEADS]), **params)
+    dev_array = np.stack([dev[h] for h in HEADS])
+    if keep is not None:
+        dev_array = dev_array[:, :, keep]
+    np.savez(temp, cal=np.stack([cal[h] for h in HEADS]), dev=dev_array, **params)
     temp.replace(artifact)
     entry = dict(seed=seed, arm=arm, commit=commit, config_sha256=config_sha, artifact_sha256=sha(artifact),
                  shared=receipts, first_pair_reuse=reuse, replay=ref_checks, convergence=fits, points=working_points,
-                 wall_seconds=time.monotonic() - start)
+                 legacy_verified=legacy is not None, development_groups=dev_array.shape[-1], wall_seconds=time.monotonic() - start)
     write_json(artifact.with_suffix('.json'), entry)
     return entry
 
@@ -268,7 +311,17 @@ def run(config, root, commit, phase):
     summary = read_json(SUMMARY)
     require(summary['paired_seeds'] == cfg['seeds'] and not summary['unresolved_pairs'] and summary['cache_sha256'] == cfg['cache_sha256'], 'Unexpected frozen study')
     torch.set_num_threads(2)
-    identities = offsets(torch.load(CACHE, weights_only=True, map_location='cpu', mmap=True)['rows'], cfg)
+    frozen = torch.load(CACHE, weights_only=True, map_location='cpu', mmap=True)
+    keep = None
+    if 'dev996' in cfg:
+        from dev996 import cohort
+
+        screening = read_json(root / 'content-screen.json')
+        require(screening['config_sha256'] == config_sha and screening['commit'] == commit
+                and screening['status'] == 'clear', 'Content screening has not cleared this run')
+        identities, keep, _ = cohort(frozen, cfg)
+    else:
+        identities = offsets(frozen['rows'], cfg)
     first = cfg['seeds'][0]
     if phase == 'rest':
         accepted = read_json(root / 'first-pair.json')
@@ -285,7 +338,7 @@ def run(config, root, commit, phase):
                 require((entry['seed'], entry['arm'], entry['commit'], entry['config_sha256']) == (seed, arm, commit, config_sha)
                         and sha(path.with_suffix('.npz')) == entry['artifact_sha256'], 'Existing result mismatch')
             else:
-                entry = arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, phase == 'first')
+                entry = arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, phase == 'first', keep)
             print(seed, arm, 'validated', round(entry['wall_seconds'], 2), flush=True)
     if phase == 'first':
         write_json(root / 'first-pair.json', dict(commit=commit, config_sha256=config_sha, seed=first,

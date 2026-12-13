@@ -141,6 +141,21 @@ def analyze(config, root):
         print('analyzed', seed, flush=True)
     points = {alpha: {method: report_table(values, seeds_w, arms, RATE) for (target, method), values in operating.items()
                       if target == alpha} for alpha in map(str, cfg['alphas'])}
+    o_replay = None
+    if 'dev996' in cfg:
+        from dev996 import CHECK
+
+        control = CHECK / 'result.json'
+        require(sha(control) == cfg['dev996']['result_sha256'], 'Control point table changed')
+        metrics = read_json(control)['metrics']
+        observed = {'auc_O': auc[:, :, 0, 0, -1].mean(axis=0)}
+        for alpha in map(str, cfg['alphas']):
+            points_o = operating[alpha, 'frozen'][:, :, 0, 0].mean(axis=0)
+            for column, name in enumerate(('fpr', 'HunyuanVideo', 'Wan2.1', 'macro')):
+                observed[f'{alpha}_{name}_O'] = points_o[:, column]
+        o_replay = {key: float(np.max(np.abs(value - [metrics[key][arm]['point'] for arm in ('snn', 'continuous')])))
+                    for key, value in observed.items()}
+        require(max(o_replay.values()) <= 1e-12, 'DEV996 O control point mismatch')
     main = points['0.05']['resample_calibration']['contrasts']
     gate = {contrast: dict(recall=main[contrast][arms[0]]['macro_recall']['ci95'][0] > 0,
                            fpr=main[contrast][arms[0]]['fpr']['ci95'][1] <= cfg['fpr_increment_limit'])
@@ -151,7 +166,7 @@ def analyze(config, root):
     write_json(root / 'results.json', dict(commit=commit, config_sha256=config_sha, bootstrap_draws=draws,
                seed=cfg['bootstrap_seed'], denominators=cfg['ancestors'], completion=matrix, pair_timing=timing,
                phase_exits={phase: read_json(root / f'{phase}-exit.json') for phase in ('first', 'rest')},
-               screening=gate, space_readout_pass=all(all(check.values()) for check in gate.values()),
+               screening=gate, o_control_max_abs_delta=o_replay, space_readout_pass=all(all(check.values()) for check in gate.values()),
                original_reference_pass=replace, working_points=points,
                auroc=report_table(auc, seeds_w, arms, ROC), analysis_cpu_wall_s=time.monotonic() - started))
     with (root / 'per-seed.csv').open('w', newline='') as output:
