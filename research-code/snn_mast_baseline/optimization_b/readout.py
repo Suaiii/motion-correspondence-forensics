@@ -106,6 +106,16 @@ def predict(model, matrix):
     return with_bias((matrix[:, keep] - mean) / scale) @ coefficients
 
 
+def require_content_isolation(rows):
+    splits_by_digest = {}
+    for row in rows:
+        digest = row.get('expected_sha256')
+        require(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest), 'Missing or invalid frozen media SHA-256')
+        split = row['split']
+        previous = splits_by_digest.setdefault(digest, split)
+        require(previous == split, f'Frozen media SHA-256 shared across {previous} and {split}: {digest}')
+
+
 def offsets(rows, cfg):
     require(len(rows) == sum(cfg['rows'].values()), 'Unexpected frozen row count')
     require(len({row['sample_id'] for row in rows}) == len(rows), 'Duplicated cache sample ID')
@@ -128,6 +138,7 @@ def offsets(rows, cfg):
             require(np.array_equal(ancestors[sorted_rows], groups), f'{split}: role pairing')
             order.append(sorted_rows)
         indices[split], role_orders[split] = idx, np.stack(order)
+    require_content_isolation(rows)
     return indices, role_orders, np.array([rows[i]['label'] for i in indices['train']], dtype=bool)
 
 

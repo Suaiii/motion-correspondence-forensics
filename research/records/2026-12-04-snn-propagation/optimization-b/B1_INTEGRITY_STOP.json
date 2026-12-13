@@ -1,0 +1,34 @@
+{
+  "run": "b1_20261213_v1",
+  "code_commit": "55ac6db1e3cb58b6d99d4dd3d81a7b50e067b348",
+  "config_sha256": "1e66ac8bb15615753b3695fe042c3e64541cd29a724c3c8090e1af9c55c017e8",
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/opt_b/b1_20261213_v1",
+  "first_pair_exit": 0,
+  "rest_queue_exit": 143,
+  "stop_reason": "exact source media duplicates across train and development_test, reproduced as equal frozen residuals",
+  "stop_stage": {"seed": 107, "arm": "i1d1", "split": "calibration"},
+  "cloud_evidence_sha256": {
+    "integrity-stop.json": "1722040d5f83a0b7fffafa09e4f40fcd0bd8a076881e094020407817ff8d6873",
+    "cache-duplicate-check.json": "bbbeb94daf5c2611c8e336d87dbf42cc3d2c58b79ac0c1e98a75ef96793c4e00"
+  },
+  "completed_receipt_sha256": {
+    "101-i1d0.json": "de85a98f14c7859795563893c50dbf726739cad5468a6381d9afb4717b076983",
+    "101-i1d1.json": "1a085d8b8cfe51a8c2b011ef2712a31452f7b01de11cf76a9661a312dc431f8f",
+    "103-i1d0.json": "91092c7cddd2a36508e1e3a955559b8123c76347df1373ed600df01e59ac5957",
+    "103-i1d1.json": "acf900707915226d61309ddc8213e24f5a125c5be6ffa0ac83d013f98637ffb2"
+  },
+  "paired_matrix": {
+    "accepted_engineering_only": [101, 103],
+    "interrupted": [107],
+    "not_started": [109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167]
+  },
+  "full_matrix_comparison": "not run",
+  "timing_seconds": {
+    "101": {"generated": 4, "hits": 2, "reuse_checks": 6, "queue": 138.41, "gpu_service": 13.06, "other_generation_call": 17.09, "hits_wall": 0.14, "reuse_check_wall": 0.41, "consumer_io": 0.079, "cpu_fit": 0.038, "arms_wall": 169.26},
+    "103": {"generated": 4, "hits": 2, "reuse_checks": 0, "queue": 155.09, "gpu_service": 12.78, "other_generation_call": 15.62, "hits_wall": 0.13, "reuse_check_wall": 0, "consumer_io": 0.049, "cpu_fit": 0.034, "arms_wall": 183.73},
+    "107_partial": {"generated": 1, "queue": 25.76, "gpu_service": 4.80}
+  },
+  "minimum_free_bytes_completed_pairs": 98982154240,
+  "peak_gpu_bytes_completed_pairs": 230428160,
+  "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+}

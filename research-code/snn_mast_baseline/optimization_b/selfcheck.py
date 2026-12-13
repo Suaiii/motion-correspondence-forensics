@@ -1,5 +1,6 @@
 """Numerical and small exact reference checks for the registered protocol."""
 
+import hashlib
 from pathlib import Path
 import sys
 
@@ -46,7 +47,8 @@ def main(cfg):
     assert np.array_equal(design(features, 'C')[0], np.tile([0., 0., 0., 2., 2., 2., 2.], 8))
     cfg_tiny = {**cfg, 'rows': {'train': 3, 'calibration': 1, 'development_test': 3},
                 'ancestors': {'train': 1, 'calibration': 1, 'development_test': 1}}
-    rows = [dict(sample_id=f'{split}-{role}', split=split, ancestor_id=split, archive_role=role, label=role != 'real')
+    rows = [dict(sample_id=f'{split}-{role}', split=split, ancestor_id=split, archive_role=role, label=role != 'real',
+                 expected_sha256=hashlib.sha256(f'{split}-{role}'.encode()).hexdigest())
             for split in cfg_tiny['rows'] for role in (cfg['roles'][:1] if split == 'calibration' else cfg['roles'])]
     assert np.array_equal(offsets(rows, cfg_tiny)[2], [False, True, True])
     rows[3]['ancestor_id'] = 'train'
@@ -56,7 +58,15 @@ def main(cfg):
         assert 'ancestor isolation' in str(error)
     else:
         raise AssertionError('Overlapping ancestors were accepted')
-    print('PASS: FP64 derivatives, Newton convergence, constants, ties, weighted AUC, feature order, isolation')
+    rows[3]['ancestor_id'] = 'calibration'
+    rows[4]['expected_sha256'] = rows[0]['expected_sha256']
+    try:
+        offsets(rows, cfg_tiny)
+    except ValueError as error:
+        assert 'shared across train and development_test' in str(error)
+    else:
+        raise AssertionError('Overlapping media content was accepted')
+    print('PASS: FP64 derivatives, Newton convergence, constants, ties, weighted AUC, feature order, ancestor and media isolation')
 
 
 if __name__ == '__main__':
