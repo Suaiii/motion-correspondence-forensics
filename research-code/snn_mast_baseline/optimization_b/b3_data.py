@@ -4,10 +4,12 @@ from collections import defaultdict
 from fractions import Fraction
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 from time import perf_counter
 
 from audit_inputs import N2_WINDOWS, QUALIFICATION, SPLITS, XC_FOLDER, role_of
@@ -16,11 +18,29 @@ from panels import derive
 from readout import CACHE, HELPER, SHARED, SUMMARY, load_config, read_json, require, sha
 import torch
 
-from p08_overnight import atomic, report, tensor_sha
-
 DOCS = Path('research/records/2026-12-04-snn-propagation/optimization-b')
 B1 = SHARED / 'opt_b/b1_panels_20261213_v3'
 FEATURES = ('residual', 'video', 'trajectory')
+
+
+def atomic(path, writer):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f'.{path.name}.', delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            writer(stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def report(path, data):
+    atomic(path, lambda stream: stream.write((json.dumps(data, indent=2, allow_nan=False) + '\n').encode()))
+
+
+def tensor_sha(tensor):
+    return hashlib.sha256(tensor.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
 def context(root):
