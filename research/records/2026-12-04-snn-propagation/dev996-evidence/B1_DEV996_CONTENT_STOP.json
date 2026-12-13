@@ -1,0 +1,39 @@
+{
+  "run": "b1_dev996_20261213_v2",
+  "code_commit": "65bc0fd8fa9e806b013e7f72a8ee14fcd5a8fb19",
+  "control_commit": "57cf395169077d6a8fa0dbe1b54b2de2038a812b",
+  "config_sha256": "b506e7b6ab3fc6e7203541adf6e9a0e7702e6dfded17e292bded0bb23ae7dd8f",
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/opt_b/b1_dev996_20261213_v2",
+  "sha256": {
+    "content-screen.json": "a46a5c4fe57d19c0c224709f699bd29f4d6af84827a47e6c31de7414411af145",
+    "content-candidates.json": "3a7017f266ab6f3a9ad47a1046b559573397c77480bb3af0db45415f48743436",
+    "published-audit.json": "c2afd19b3bce47662f2b06f669dd99805ae9bb29ab0ee2f7e9c0726c48d148e1",
+    "control_result.json": "73cddf1daf799c5f913deb56c92237d9432da8dc06d8b9750f154457c1c52ed6",
+    "control_dev_indices.npy": "2e2ef47bff5c8b7cb7305e7fce9c8d243367419d52ab66423ba74fbdc3bbd2ef",
+    "retained_global_indices_le_i64": "1e72d139ee773bbb1aaf471f0f56be683dbcbd014508be93a3f4517d97f83688"
+  },
+  "metadata_join_rows": 4597,
+  "rehash_exact_collision_files": 12,
+  "screened_rows": 4585,
+  "decode_failures": 0,
+  "comparisons": {"train/calibration": 478800, "train/development_test": 3576636, "calibration/development_test": 1195200},
+  "candidate_pairs": {"train/development_test": 50, "calibration/development_test": 9},
+  "confirmed_calibration_development": {
+    "candidate_numbers": [51, 53, 54, 55, 56, 57],
+    "shot_clusters": 2,
+    "different_media_sha256_for_each_pair": true,
+    "calibration_ancestors": 4,
+    "development_ancestors": 3,
+    "roles": ["real"],
+    "minimum_aligned_rgb_mae_by_pair": [0.0846926048, 0.0041136304, 0.0061041322, 0.0880587921, 0.0038319207, 0.0052138651]
+  },
+  "uncertain_train_development_candidates": [6, 8, 23, 24, 25, 37, 38, 39, 41],
+  "published_features_verified": {"train": 5, "calibration": 4, "development_test": 28},
+  "screen_status": "blocked_by_calibration_development_content_overlap",
+  "screen_exit": 0,
+  "screen_cpu_wall_seconds": 713.4256283,
+  "gpu_service_seconds": 0,
+  "first_pair_started": false,
+  "rest_started": false,
+  "coverage_extension_trigger_evaluated": false
+}
