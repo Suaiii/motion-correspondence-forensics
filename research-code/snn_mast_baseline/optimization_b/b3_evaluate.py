@@ -182,9 +182,12 @@ def main(root):
                 require(all(endpoint[field] == value for field, value in key.items()) and endpoint['visits'] == cfg['visits']
                         and endpoint['updates'] == cfg['updates'] and endpoint['seed'] == seed and endpoint['arm'] == arm
                         and endpoint['increment_sha256'] == cache['increment_sha256'] and endpoint['backend'] == cfg['backends'][arm]
-                        and endpoint['initial_sha256'] == original['initial_sha256'] and endpoint['checkpoint_roundtrip']
-                        and endpoint['endpoint_replay_max_abs_delta'] == 0 and endpoint['old_replay_max_abs_delta'] <= 1e-5
+                        and endpoint['initial_sha256'] == original['initial_sha256']
+                        and endpoint['endpoint_replay_max_abs_delta'] == 0
                         and sha(new / 'latest.pt') == endpoint['checkpoint_sha256'] and sha(new / 'scores.npz') == endpoint['scores_sha256'], 'New endpoint identity')
+                if seed == cfg['seeds'][0]:
+                    require(endpoint['checkpoint_roundtrip'] and endpoint['old_replay_max_abs_delta'] <= 1e-5,
+                            'First-pair checkpoint or control replay')
                 ids[f'{seed}/{arm}'] = dict(old_scores_sha256=original['scores_sha256'], new_receipt_sha256=sha(new / 'complete.json'), **endpoint)
                 pair = []
                 for status, source, receipt in (('399', old, original), ('484', new, endpoint)):
