@@ -26,8 +26,15 @@ def inspect(document, root, policy, *, probe=actual):
     def check(test, label):
         if not test: errors.append(label)
         return test
+    def evidence(path, name):
+        try:
+            value=read(path)
+            if isinstance(value,dict): return value
+        except (OSError, ValueError):
+            pass
+        errors.append(name+'_record_invalid'); return {}
     def artifact(obj,name):
-        if not isinstance(obj,dict) or not HEX.fullmatch(str(obj.get('sha256',''))) or not obj.get('path'):
+        if not isinstance(obj,dict) or not HEX.fullmatch(str(obj.get('sha256',''))) or not isinstance(obj.get('path'),str) or not obj['path']:
             errors.append(name+'_file_or_sha256_missing');return None
         f=(root/obj['path']).resolve()
         if not check(root.resolve() in f.parents and f.is_file(),name+'_file_unavailable'): return None
@@ -40,25 +47,25 @@ def inspect(document, root, policy, *, probe=actual):
     isolation=artifact(document.get('isolation'),'isolation_ledger'); task=artifact(document.get('task_record'),'task_record')
     cert=artifact(document.get('encoding_motion_record'),'encoding_motion_record')
     src=artifact(document.get('source'),'real_source'); out=artifact(document.get('first_export'),'first_export')
-    s=document.get('source') or {}; o=document.get('first_export') or {}
+    s,o=(document[k] if isinstance(document.get(k),dict) else {} for k in ('source','first_export'))
     if src and out:
         check(s['sha256']!=o['sha256'],'source_and_export_identical')
     if isolation:
-        ledger=read(isolation); populations=('train','calibration','test','reserved','previously_exposed')
-        check(all(isinstance(ledger.get(k),list) and ancestor not in ledger[k] and len(set(ledger[k]))==len(ledger[k]) for k in populations)
-              and ancestor in ledger.get('approved_development',[]),'ancestor_isolation_not_demonstrated')
+        ledger=evidence(isolation,'isolation'); populations=('train','calibration','test','reserved','previously_exposed')
+        check(all(isinstance(ledger.get(k),list) and all(isinstance(v,str) for v in ledger[k]) and ancestor not in ledger[k] and len(set(ledger[k]))==len(ledger[k]) for k in populations)
+              and isinstance(ledger.get('approved_development'),list) and ancestor in ledger['approved_development'],'ancestor_isolation_not_demonstrated')
     if task:
-        trace=read(task)
-        check(trace.get('mode') in ('video_conditioned_generation','video_conditioned_redraw') and bool(trace.get('task_id')) and bool(trace.get('model_version')) and 'seed' in trace and HEX.fullmatch(str(trace.get('prompt_sha256',''))),'task_identity_or_not_video_conditioned')
+        trace=evidence(task,'task')
+        check(trace.get('mode') in ('video_conditioned_generation','video_conditioned_redraw') and bool(trace.get('task_id')) and bool(trace.get('model_version')) and type(trace.get('seed')) is int and HEX.fullmatch(str(trace.get('prompt_sha256',''))),'task_identity_or_not_video_conditioned')
         check(bool(s.get('sha256')) and trace.get('submitted_video_sha256')==s.get('sha256'),'submitted_video_binding')
         check(bool(o.get('sha256')) and trace.get('first_export_sha256')==o.get('sha256') and trace.get('export_ordinal')==1 and trace.get('reencoded') is False,'first_export_binding')
         try:
             a,b=(datetime.fromisoformat(trace[k].replace('Z','+00:00')) for k in ('submitted_at','first_export_at'))
             check(a.tzinfo and b.tzinfo and a<b,'task_timestamps_invalid')
-        except (TypeError,KeyError,ValueError): errors.append('task_timestamps_invalid')
+        except (AttributeError,TypeError,KeyError,ValueError): errors.append('task_timestamps_invalid')
     if cert:
-        log=read(cert)
-        checked=log.get('media',{}); entries=[checked.get(k,{}) for k in ('source','first_export')]
+        log=evidence(cert,'encoding_motion')
+        checked=log.get('media'); checked=checked if isinstance(checked,dict) else {}; entries=[checked[k] if isinstance(checked.get(k),dict) else {} for k in ('source','first_export')]
         check(all(e.get('media_sha256')==v.get('sha256') and bool(e.get('encoding_history')) and e.get('native_window') is True for e,v in zip(entries,(s,o))), 'encoding_history_or_native_window_missing')
         check(bool(log.get('encoder_history_match_basis')) and log.get('comparable_encoding_history') is True,'encoding_history_not_comparable')
         bucket=log.get('motion_stratum'); check(bucket in ('low','medium','high') and bool(log.get('motion_measurement_method')) and all(e.get('motion_stratum')==bucket for e in entries),'motion_stratum_unverified_or_different')
@@ -67,10 +74,13 @@ def inspect(document, root, policy, *, probe=actual):
             specs=[]; starts=[]
             for label,path,entry in [('source',src,s),('first_export',out,o)]:
                 info=probe(path); m=info['streams'][0]; base=Fraction(m['time_base']); rate=Fraction(m['avg_frame_rate']); r=Fraction(m['r_frame_rate']); start=Fraction(entry['window_start_seconds'])
-                pts=[Fraction(fr['pts'] if 'pts' in fr else fr['pkt_pts'])*base for fr in info['frames']]; check(pts==sorted(set(pts)) and len(pts)>1 and rate==r and rate>0,f'{label}_native_rate_or_pts_invalid')
+                pts=[Fraction(fr['pts'] if 'pts' in fr else fr['pkt_pts'])*base for fr in info['frames']]
+                if not check(pts==sorted(set(pts)) and len(pts)>1 and rate==r and rate>0 and base>0,f'{label}_native_rate_or_pts_invalid'): continue
                 grid=[start+Fraction(i,policy['window_targets_hz']) for i in range(policy['minimum_targets'])]
-                check(pts[0]<=grid[0] and grid[-1]<=pts[-1],f'{label}_native_window_without_support')
-                if not pts[0]<=grid[0]<=grid[-1]<=pts[-1]: continue
+                end=start+Fraction(policy['minimum_targets'],policy['window_targets_hz'])
+                if not check(pts[0]<=grid[0]<=grid[-1]<=pts[-1] and end<=pts[-1]+1/rate,f'{label}_native_window_without_support'): continue
+                interior=[q for q in pts if start<=q<end]
+                check(all(abs((b-a)-1/rate)<=base for a,b in zip(interior,interior[1:])),f'{label}_native_cadence_mismatch')
                 # Compare native interpolation brackets, relative to the submitted physical window.
                 from bisect import bisect_left
                 def bracket(x):

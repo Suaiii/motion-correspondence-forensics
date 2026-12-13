@@ -29,16 +29,21 @@
     "missing_or_failed": [],
     "verified_sha256": {
       "isolation_ledger": "8e52249451d86025f8a2169440842e77f14498ae90410fcf9b9f8539fabc06b8",
-      "task_record": "59653bedb31d0b92dbc2fbd652c492fdbef37409876a4901c84283055e4f8415",
-      "encoding_motion_record": "239561949165c503b777f27c0fa3e3f832771169be5a595b16ca297a7c54d9cb",
-      "real_source": "2ba2ae2201a3648a19b5990b19372db8968a65b0d3665d08f34fe662efed65f1",
-      "first_export": "50c1f50d6b895bf95c128e4aef44db6f318e3f59c96e9dfdd8b998a2850d8109"
+      "task_record": "9ee5aa1da563fb6db031e7007a69bce197bd373f1c37378b0b16c904cbecb16a",
+      "encoding_motion_record": "22d2a7147ca6f4d63a05d5f3adf7088719b36bbcf3c3b5b2fc83b2e7f9813773",
+      "real_source": "7824d2fddba94f14b2812d17f908d02d1965af3174f3a48f887a4e7477739c36",
+      "first_export": "a86a09704816ff958a11c5ed44b3e5eb4a1956bd6113ecc9621359ea22dcb7ad"
     }
   },
   "fixture_rejections": {
     "pts": [
       "physical_window_starts_differ",
       "rational_pts_brackets_differ"
+    ],
+    "incomplete_physical_window": [
+      "first_export_binding",
+      "encoding_history_or_native_window_missing",
+      "first_export_native_window_without_support"
     ],
     "isolation": [
       "ancestor_isolation_not_demonstrated"

@@ -17,8 +17,8 @@ def main(config, historical):
         path=Path(tmp)
         def file(name): return dict(path=name,sha256=sha(path/name))
         def record(name,obj): (path/name).write_text(json.dumps(obj));return file(name)
-        for name, filt in [('real.mp4','testsrc2=size=64x64:rate=24'),('export.mp4','smptebars=size=64x64:rate=24')]:
-            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i',filt,'-t','1','-an','-c:v','libx264','-threads','1','-vf','setsar=1',
+        for name, filt, duration in [('real.mp4','testsrc2=size=64x64:rate=24','1.125'),('export.mp4','smptebars=size=64x64:rate=24','1.125'),('short.mp4','smptebars=size=64x64:rate=24','0.9167')]:
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i',filt,'-t',duration,'-an','-c:v','libx264','-threads','1','-vf','setsar=1',
                             '-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',str(path/name)],check=True)
         source,export=file('real.mp4'),file('export.mp4')
         task=dict(mode='video_conditioned_redraw',task_id='fixture-task',model_version='fixture',seed=1,prompt_sha256='1'*64,
@@ -35,6 +35,7 @@ def main(config, historical):
             x=inspect(mutation,path,policy); assert not x['qualified'] and expected in x['missing_or_failed'],x
             mutations[name]=x['missing_or_failed']
         cut=copy.deepcopy(doc); cut['first_export']['window_start_seconds']='1/48';reject('pts',cut,'rational_pts_brackets_differ')
+        cut=copy.deepcopy(doc); cut['first_export']=dict(**file('short.mp4'),window_start_seconds='0/1');reject('incomplete_physical_window',cut,'first_export_native_window_without_support')
         cut=copy.deepcopy(doc);cut['ancestor_id']='collision';cut['isolation']=record('leak.json',dict(**{k:v for k,v in ledger.items() if k not in ('approved_development','reserved')},approved_development=['collision'],reserved=['collision']));reject('isolation',cut,'ancestor_isolation_not_demonstrated')
         cut=copy.deepcopy(doc);cut['task_record']=record('t2v.json',dict(task,mode='text_to_video',submitted_video_sha256=None));reject('prompt_only',cut,'submitted_video_binding')
         cut=copy.deepcopy(doc);cut['task_record']=record('transcoded.json',dict(task,reencoded=True,export_ordinal=2));reject('later_transcoded_export',cut,'first_export_binding')

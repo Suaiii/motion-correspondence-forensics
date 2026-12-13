@@ -11,7 +11,7 @@
 | `isolation` | 用同一祖先标准从既有划分生成 `train`、`calibration`、`test`、`reserved`、`previously_exposed`、`approved_development` 列表。提供账本本身的哈希，不只声明「无重叠」。 |
 | `encoding_motion_record` | 保存两侧 `media` 项的原始 `media_sha256`、`native_window`、`encoding_history`、`motion_stratum`，以及可核验的 `encoder_history_match_basis`、`motion_measurement_method`、`motion_stratum`、`comparable_encoding_history`。编码历史和运动测量须保留原始证据，哈希只能证明验收器读取了指定文件。 |
 
-[验收器](../../../../research-code/snn_mast_baseline/mechanism_a/source_admit.py)只读复算文件哈希、检查隔离和任务绑定，并用 FFprobe 比较原生帧率、目标窗口的有理 PTS 括号、分辨率／SAR／像素格式／轮转和编码元数据。输入须有完整提交链；模板输出的 `opens_propagation` 恒为 `false`，通过只说明这对材料可继续准备独立开发协议，既有 E2 三方共同剂量门槛不变。
+[验收器](../../../../research-code/snn_mast_baseline/mechanism_a/source_admit.py)只读复算文件哈希、检查隔离和任务绑定，并用 FFprobe 比较原生帧率、至少一秒物理窗口、原生节律与目标时刻的有理 PTS 括号、分辨率／SAR／像素格式／轮转和编码元数据。输入须有完整提交链；模板输出的 `opens_propagation` 恒为 `false`，通过只说明这对材料可继续准备独立开发协议，既有 E2 三方共同剂量门槛不变。
 
 从仓库根目录运行：
 
@@ -19,4 +19,4 @@
 python3 research-code/snn_mast_baseline/mechanism_a/source_admit.py /path/to/candidate/manifest.json research/records/2026-12-04-snn-propagation/mechanism-a/CONFIG_20261213.json
 ```
 
-[验证回执](SOURCE_ADMISSION_20261213.json)：实际 FFprobe 读取构造视频，完整链通过构造例；祖先泄漏、PTS 窗口错位、仅提示、后续转码、字节哈希偏离均被拒绝。历史 Hunyuan 阴性回执的任务输入、任务和首出均为空；工具也拒绝对应的缺证输入。未读额外真实视频、未生成真实候选、未启动传播或 CRF 38。最小下一步是一条可控的视频条件生成任务，自采集起保存母片、实际任务、首出及原生窗口证据，再用同模板盲验一次。
+[验证回执](SOURCE_ADMISSION_20261213.json)：实际 FFprobe 读取构造视频，完整链通过构造例；祖先泄漏、PTS 窗口错位、不足一秒物理窗口、仅提示、后续转码、字节哈希偏离均被拒绝。历史 Hunyuan 阴性回执的任务输入、任务和首出均为空；工具也拒绝对应的缺证输入。未读额外真实视频、未生成真实候选、未启动传播或 CRF 38。最小下一步是一条可控的视频条件生成任务，自采集起保存母片、实际任务、首出及原生窗口证据，再用同模板盲验一次。
