@@ -10,7 +10,8 @@ def pair_measure(clean, changed, channels=False):
         clean, changed = (x.transpose(1, 2).flatten(2) for x in (clean, changed))
     else:
         clean, changed = (x.flatten(1) for x in (clean, changed))
-    return (changed-clean).abs().mean(-1), clean.square().mean(-1).sqrt()
+    return ((changed-clean).abs().mean(-1), clean.square().mean(-1).sqrt(),
+            changed.square().mean(-1).sqrt())
 
 
 def collect(model, inputs):
@@ -53,9 +54,10 @@ def traced(model, clean, changed):
     batch=len(clean)
     for key, old in a.items():
         new=b[key]
-        delta,rms=pair_measure(old.reshape(batch,-1),new.reshape(batch,-1))
+        delta,rms,view_rms=pair_measure(old.reshape(batch,-1),new.reshape(batch,-1))
         result[key+'_mae']=delta.cpu().numpy()
         result[key+'_rms']=rms.cpu().numpy()
+        result[key+'_view_rms']=view_rms.cpu().numpy()
         if key.startswith(('input_t','activation_')):
             x,y=(z.reshape(batch,-1) for z in (old,new))
             result[key+'_nonzero']=(y!=0).float().mean(-1).cpu().numpy()
@@ -63,7 +65,8 @@ def traced(model, clean, changed):
                 result[key+'_flip']=(x!=y).float().mean(-1).cpu().numpy()
                 for level in range(5):
                     result[f'{key}_level{level}']=(y==level/4).float().mean(-1).cpu().numpy()
-    delta,rms=pair_measure(clean,changed,channels=True)
+    delta,rms,view_rms=pair_measure(clean,changed,channels=True)
     result['operator_mae']=delta.cpu().numpy()
     result['operator_rms']=rms.cpu().numpy()
+    result['operator_view_rms']=view_rms.cpu().numpy()
     return logit, result

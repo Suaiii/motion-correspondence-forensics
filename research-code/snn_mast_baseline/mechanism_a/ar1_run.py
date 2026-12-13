@@ -173,7 +173,7 @@ def score_model(args, config):
             and all(checkpoint['key'][k] == value for k, value in dict(seed=args.seed, arm=args.arm,
                 cache_sha256=config['cache_sha256']).items()), 'Checkpoint payload identity')
     model.load_state_dict(checkpoint['model'])
-    folder=RUN/f'score-{args.stage}'
+    folder=RUN/('diagnostic-scores' if args.diagnostics_only else f'score-{args.stage}')
     folder.mkdir(exist_ok=True)
     root=folder/f'{args.seed}-{args.arm}'
     if root.with_suffix('.json').exists():
@@ -193,7 +193,7 @@ def score_model(args, config):
         if not loc:
             continue
         positions=actual.searchsorted(np.asarray(batch)[loc])
-        diagnostics=args.stage=='pilot' or args.seed in config['diagnostic_seeds']
+        diagnostics=args.diagnostics_only or args.stage=='pilot' or args.seed in config['diagnostic_seeds']
         packs=[]
         for v in range(3):
             x=data['residual'][batch]
@@ -217,6 +217,12 @@ def score_model(args, config):
     require(max_abs<=config['replay_tolerance'],f'Original replay max {max_abs:g} exceeds tolerance')
     for cut in cuts.values():
         require(np.array_equal(table[:,0]>cut,expected>cut),'Original replay decision changed')
+    if args.diagnostics_only:
+        baseline=RUN/'score-full'/f'{args.seed}-{args.arm}.npz'
+        verify_shard(baseline.with_suffix('.json'),baseline,args.config)
+        with np.load(baseline,allow_pickle=False) as f:
+            require(np.array_equal(f['indices'],actual) and np.array_equal(f['calibration'],cal)
+                    and np.array_equal(f['logits'],table), 'Diagnostic replay changed frozen scores')
     atomic(root.with_suffix('.npz'),lambda f:np.savez(f,indices=actual,logits=table,calibration=cal,**diag))
     report(root.with_suffix('.json'),dict(config_sha256=sha(args.config),artifact_sha256=sha(root.with_suffix('.npz')),
            seed=args.seed,arm=args.arm,checkpoint_sha256=rec['checkpoint_sha256'],scores_sha256=rec['scores_sha256'],
@@ -253,9 +259,13 @@ if __name__=='__main__':
     ap.add_argument('--limit',type=int,default=48)
     ap.add_argument('--seed',type=int)
     ap.add_argument('--arm',choices=ARMS)
+    ap.add_argument('--diagnostics-only',action='store_true')
     args=ap.parse_args()
     funcs={'native':processes,'features':features,'score':score_model,'admit':admit}
     config=read(args.config)
+    if args.diagnostics_only:
+        require(args.action=='score' and args.stage=='full' and args.seed in config['diagnostic_seeds'],
+                'Diagnostic replay must use a registered full-panel endpoint')
     require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2', 'ar1_codec_pair_v3'), 'Run identity')
     require(all(sha(CODE.parent/name)==digest for name,digest in config['source_manifest'].items()), 'Frozen code dependency changed')
     funcs[args.action](args,config)
