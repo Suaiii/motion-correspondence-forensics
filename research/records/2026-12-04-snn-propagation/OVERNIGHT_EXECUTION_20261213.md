@@ -12,6 +12,9 @@
 
 [干净宏 AUROC 配对区间独立复算](OVERNIGHT_CLEAN_CONTRASTS_AUDIT_20261213.json)使用[独立实现](../../../research-code/snn_mast_baseline/verify_r016_overnight_clean_contrasts.py)，提交 `44fb853`。从封存分数通过负样本加权顺序统计重算并对并列计半分；非均匀权重和并列样例与直接枚举一致。4000 次训练种子对及祖先配对重采样下，3,060 相对 918 步，SNN 降 0.78 pp [−1.40, −0.16]，连续降 0.77 pp [−1.33, −0.20]；两臂差的变化 −0.01 pp [−0.63, +0.59]。复算同时保留条件于固定种子的祖先区间。云端 `independent_audit_ee02671/clean_contrasts.json`，用 `44fb853` 脚本读取评测快照中的训练配置和 `independent_audit_ee02671/clean_metrics.json`。全项正式汇总完成后会与本次独立区间逐项对照。
 
+
+[干净长训正式汇总](OVERNIGHT_CLEAN_REVIEW_20261213.md)已于 11:47:12 成功退出。注册计算与独立复算的宏 AUROC 点估计及两类区间最大差为 2.22e−16；附冻结阈值下的分角色效果。训练更贴合训练集但两臂的干净开发性能同时下降，不支持再拉长训练。微扰评分使用同一已验收的权重，仍独立验收。
+
 [云端快照字节核验](OVERNIGHT_CLOUD_SNAPSHOT_AUDIT_20261213.json)从本地注册提交的 Git 树重建追踪文件清单，并在云端按 Git blob 规则逐文件重算。训练快照 93/93、评测快照 98/98 与注册提交一致，覆盖已追踪的实验脚本和相关配置；无缺项或错配。
 
 [独立训练回执核验器](../../../research-code/snn_mast_baseline/verify_r016_overnight_training.py)只读重算权重与分数哈希、实际样本访问数、余弦学习率、校准阈值、成对初始化、采样顺序和终点封签。已在云端首份 918 步回执实跑；成对约束将在第二臂落盘后验收。
