@@ -23,7 +23,10 @@ def require(test, message):
 
 def sha(path):
     with Path(path).open('rb') as f:
-        return hashlib.file_digest(f, 'sha256').hexdigest()
+        state=hashlib.sha256()
+        for block in iter(lambda:f.read(1024*1024), b''):
+            state.update(block)
+        return state.hexdigest()
 
 
 def read(path):

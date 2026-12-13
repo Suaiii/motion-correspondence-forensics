@@ -1,0 +1,67 @@
+{
+  "real_new_candidates_checked": 0,
+  "real_qualified": 0,
+  "known_negative_control": {
+    "historical_sha256": "9a4b458e0826683bcdaba94fbaa01c95da6010b9ceb22bd12c6af6727c2f1a15",
+    "verdict": "rejected",
+    "missing": [
+      "source_video_input_link",
+      "generation_job_receipt",
+      "first_export_receipt",
+      "comparable_encoding_history",
+      "matched_motion_stratum"
+    ],
+    "geometry": [
+      [
+        1920,
+        1080
+      ],
+      [
+        960,
+        544
+      ]
+    ]
+  },
+  "fixture_positive": {
+    "qualified": true,
+    "decision": "fixture_only",
+    "opens_propagation": false,
+    "missing_or_failed": [],
+    "verified_sha256": {
+      "isolation_ledger": "8e52249451d86025f8a2169440842e77f14498ae90410fcf9b9f8539fabc06b8",
+      "task_record": "59653bedb31d0b92dbc2fbd652c492fdbef37409876a4901c84283055e4f8415",
+      "encoding_motion_record": "239561949165c503b777f27c0fa3e3f832771169be5a595b16ca297a7c54d9cb",
+      "real_source": "2ba2ae2201a3648a19b5990b19372db8968a65b0d3665d08f34fe662efed65f1",
+      "first_export": "50c1f50d6b895bf95c128e4aef44db6f318e3f59c96e9dfdd8b998a2850d8109"
+    }
+  },
+  "fixture_rejections": {
+    "pts": [
+      "physical_window_starts_differ",
+      "rational_pts_brackets_differ"
+    ],
+    "isolation": [
+      "ancestor_isolation_not_demonstrated"
+    ],
+    "prompt_only": [
+      "task_identity_or_not_video_conditioned",
+      "submitted_video_binding"
+    ],
+    "later_transcoded_export": [
+      "first_export_binding"
+    ],
+    "content_digest": [
+      "real_source_byte_hash_differs",
+      "submitted_video_binding",
+      "encoding_history_or_native_window_missing"
+    ]
+  },
+  "known_negative_missing_evidence_replay": [
+    "development_ancestor_missing",
+    "isolation_ledger_file_or_sha256_missing",
+    "task_record_file_or_sha256_missing",
+    "encoding_motion_record_file_or_sha256_missing",
+    "real_source_file_or_sha256_missing",
+    "first_export_file_or_sha256_missing"
+  ]
+}

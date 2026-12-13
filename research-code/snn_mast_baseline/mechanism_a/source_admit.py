@@ -17,7 +17,7 @@ ENCODE = ('codec_name','profile','color_range','color_space','color_transfer','c
 
 def actual(path):
     return json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-show_frames','-show_entries',
-                 'stream=width,height,sample_aspect_ratio,pix_fmt,codec_name,profile,color_range,color_space,color_transfer,color_primaries,time_base,r_frame_rate,avg_frame_rate:stream_side_data=rotation:stream_tags=rotate:frame=pts',
+                 'stream:frame=pts,pkt_pts',
                  '-of','json',str(path)],text=True))
 
 
@@ -30,7 +30,7 @@ def inspect(document, root, policy, *, probe=actual):
         if not isinstance(obj,dict) or not HEX.fullmatch(str(obj.get('sha256',''))) or not obj.get('path'):
             errors.append(name+'_file_or_sha256_missing');return None
         f=(root/obj['path']).resolve()
-        if not check(f.is_relative_to(root.resolve()) and f.is_file(),name+'_file_unavailable'): return None
+        if not check(root.resolve() in f.parents and f.is_file(),name+'_file_unavailable'): return None
         if not check(sha(f)==obj['sha256'],name+'_byte_hash_differs'): return None
         verified[name]=obj['sha256']; return f
     if not check(document.get('schema_version')==policy['version'],'schema_version'):
@@ -67,7 +67,7 @@ def inspect(document, root, policy, *, probe=actual):
             specs=[]; starts=[]
             for label,path,entry in [('source',src,s),('first_export',out,o)]:
                 info=probe(path); m=info['streams'][0]; base=Fraction(m['time_base']); rate=Fraction(m['avg_frame_rate']); r=Fraction(m['r_frame_rate']); start=Fraction(entry['window_start_seconds'])
-                pts=[Fraction(fr['pts'])*base for fr in info['frames']]; check(pts==sorted(set(pts)) and len(pts)>1 and rate==r and rate>0,f'{label}_native_rate_or_pts_invalid')
+                pts=[Fraction(fr['pts'] if 'pts' in fr else fr['pkt_pts'])*base for fr in info['frames']]; check(pts==sorted(set(pts)) and len(pts)>1 and rate==r and rate>0,f'{label}_native_rate_or_pts_invalid')
                 grid=[start+Fraction(i,policy['window_targets_hz']) for i in range(policy['minimum_targets'])]
                 check(pts[0]<=grid[0] and grid[-1]<=pts[-1],f'{label}_native_window_without_support')
                 if not pts[0]<=grid[0]<=grid[-1]<=pts[-1]: continue
