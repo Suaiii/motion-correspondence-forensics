@@ -10,8 +10,8 @@ from core import PROJECT, SUMMARY, read, report, require, sha
 
 def admit(config, commit):
     c=read(config); root=PROJECT/c['run']; old=read(SUMMARY); idx=locked(c); digest=sha(config)
-    require(read(root/'first-exit.json')==dict(exit=0,commit=commit,config_sha256=digest) and (root/'first.status').read_text().strip()=='0','First queue did not finish normally')
-    paths=['cohort.json','resume-check.json','first-exit.json','first.status']
+    require(read(root/'first-exit.json')==dict(exit=0,commit=commit,config_sha256=digest) and (root/'first-recovery.status').read_text().strip()=='0','First queue did not finish normally')
+    paths=['cohort.json','resume-check.json','first-exit.json','first-recovery.status']
     require(read(root/'cohort.json')['config_sha256']==digest and read(root/'resume-check.json')['passed'],'Cohort or restart gate')
     timing={}; arms={}
     for arm in c['arms']:

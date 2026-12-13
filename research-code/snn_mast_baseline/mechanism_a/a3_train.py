@@ -63,7 +63,10 @@ def main():
         k.arm_run(c,exact,folder,key,marks=[918],stop=918,dev_ids=ids)
         r=read(folder/'update918/receipt.json'); done=read(folder/'complete.json'); state=read(folder/'progress.json')['plan']; train=torch.tensor([i for i,x in enumerate(rows) if x['split']=='train']); groups=list(k.cursor(c,train,a.seed))
         old=torch.load(stamp/'checkpoint.pt',weights_only=True,map_location='cpu')
-        require(old['sampler']==torch.load(folder/'update918/checkpoint.pt',weights_only=True,map_location='cpu')['sampler'] and k.tensor_sha(groups[0][-1])==r['first_step']['batch_sha256']==rec['first_step']['batch_sha256'] and r['next_lr']==rec['next_lr'] and r['visits']==rec['visits'] and r['tau_inactive'],'Frozen schedule, sampler or activation contract changed')
+        original=read(stamp/'receipt.json')
+        require(all(original[k]==rec[k] for k in ('checkpoint_sha256','scores_sha256','initial_sha256','next_lr','visits')) and old['initial_sha256']==rec['initial_sha256'], 'Original checkpoint and raw receipt disagree')
+        require([(h['update'],h['lr']) for h in original['history']]==[(h['update'],h['lr']) for h in r['history']], 'Original learning-rate history differs')
+        require(old['sampler']==torch.load(folder/'update918/checkpoint.pt',weights_only=True,map_location='cpu')['sampler'] and k.tensor_sha(groups[0][-1])==r['first_step']['batch_sha256']==original['first_step']['batch_sha256']==old['first_step']['batch_sha256'] and r['next_lr']==rec['next_lr'] and r['visits']==rec['visits'] and r['tau_inactive'],'Frozen schedule, sampler or activation contract changed')
         old_plan=dict(full_updates=len(groups), train_order_sha256=k.tensor_sha(torch.cat([x[-1] for x in groups[:918]])),next_batch_sha256=k.tensor_sha(groups[918][-1]))
         require(all(state[k]==v for k,v in old_plan.items()) and len(groups)==3230 and state['per_epoch']==323 and done['next']['sha256']==old_plan['next_batch_sha256'],'Sampler timeline differs')
         path=folder/'audit.json'
