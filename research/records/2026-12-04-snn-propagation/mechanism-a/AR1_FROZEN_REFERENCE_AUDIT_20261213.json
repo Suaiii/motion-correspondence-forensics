@@ -1,0 +1,27 @@
+{
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v3",
+  "control_commit": "662c75e88791a1fbcb1da5379aca56204b23bb63",
+  "execution_commit": "be9a28e002ec0120ee1a87d3f02cddb17999fa05",
+  "reference_sha256": "662eee6f7ab9180986e0a5c1fbace143e94271bd3ecd56e49bb9ad43bfd14bb0",
+  "joint_result_sha256": "4a538b7ffb1f3d176d83d902a63253431f09026c68d1afed41dfea01812b6ccd",
+  "frozen_matrix": {
+    "verified_endpoints": 56,
+    "endpoint_manifest_sha256": "1b06b9b9ef90786e7619a9638f033804d849ce1f8a1639ee8de43c15ba07be55",
+    "panel_groups": {
+      "989": 989,
+      "993": 993
+    },
+    "pilot_groups": 12,
+    "calibration_per_model": 400
+  },
+  "clean_control_comparison": {
+    "verified_clean_arm_metric_points": 40,
+    "max_numeric_difference": 2.220446049250313e-16,
+    "panels": [
+      "989",
+      "993"
+    ],
+    "seeds": 14,
+    "calibration_rows_per_model": 400
+  }
+}
