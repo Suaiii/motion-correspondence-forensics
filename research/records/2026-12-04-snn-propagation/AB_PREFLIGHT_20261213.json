@@ -1,0 +1,41 @@
+{
+  "helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "summary": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "cache": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "verified_918_models": 28,
+  "publication": [
+    "single_writer",
+    "atomic_retry",
+    "wrong_key_rejected",
+    "corruption_rejected"
+  ],
+  "lock": [
+    "waited_for_legacy_lock",
+    "exec_inherits_lock",
+    "released_on_exit"
+  ],
+  "smoke": {
+    "i1d1": {
+      "seed": 101,
+      "split": "calibration",
+      "n": 400,
+      "max_abs_delta": 0.0,
+      "threshold_decision_changes": 0,
+      "reuse": "verified",
+      "mask_sha256": "cfa9507a1a40fd21b9e303865e56af9cc30d2e0bbd1ab6bd04320715ca57323d"
+    },
+    "i1d0": {
+      "seed": 101,
+      "split": "calibration",
+      "n": 400,
+      "max_abs_delta": 0.0,
+      "threshold_decision_changes": 0,
+      "reuse": "verified",
+      "mask_sha256": "cfa9507a1a40fd21b9e303865e56af9cc30d2e0bbd1ab6bd04320715ca57323d"
+    }
+  },
+  "device": "single RTX 3080 Ti",
+  "formal_outputs_created": false,
+  "cloud_root": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1",
+  "purpose": "Engineering preflight only, temporary data removed"
+}

@@ -1,4 +1,4 @@
-> 2026-12-13：保留为 A 线操作规程，启动统一使用 [双线 Goal](NEXT_GOAL_AB_20261213.md)。以下 A 为来源、B 为顺序诊断，不是新的双线编号。不要重复派发。
+> 12 月 13 日已拆分为两份独立任务，旧合并入口仅供追溯，不要重复派发。 [交接合同](AB_HANDOFF_20261213.md) · [A 机制 Goal](mechanism-a/GOAL.md) · [B 优化 Goal](optimization-b/GOAL.md)
 
 继续 `r016/propagation-e2`，获取含本文件及 `2f107a7` 的分支版本。先读 `research/STATE.md`、本批次 `REVIEW_AFTER_OVERNIGHT_20261213.md`、`OVERNIGHT_SOURCE_REVIEW_20261213.md`、`OVERNIGHT_EXECUTION_20261213.md` 及 `PLAN.md`。本方案供用户手动发起，尚未执行。只做一次新增来源验收准备和一次固定权重时序诊断。核心问题：正确事件顺序能否提升 SNN 检测，而且这种提升是否比连续模型更多地依赖输入端历史？
 

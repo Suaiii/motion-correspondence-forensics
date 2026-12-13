@@ -2,11 +2,11 @@
 
 **14 对新种子已完成。保留 918 步：干净宏 AUROC 为 SNN 0.8153、连续 0.8074。继续长训两臂都下降；额外翻转不等于净损失。** 目标为 IEEE ICME 2027，核心问题仍是离散放电能否提升社媒传播后的检测可靠性。
 
-[过夜复盘及低误报补算](records/2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) · [已采用的双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [首轮手动 Goal](records/2026-12-04-snn-propagation/NEXT_GOAL_AB_20261213.md)。目标 5% 时 918 步宏召回领先 5.04 pp，开发 ROC 实际误报对齐后为 +2.64 pp [−0.62, +6.38]，重抽校准样本的区间也跨零。暂不改放电或复位；同源材料仍是传播准入前提。
+[过夜复盘及低误报补算](records/2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) · [已采用的双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [交接合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](records/2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](records/2026-12-04-snn-propagation/optimization-b/GOAL.md)。目标 5% 时 918 步宏召回领先 5.04 pp，开发 ROC 实际误报对齐后为 +2.64 pp [−0.62, +6.38]，重抽校准样本的区间也跨零。暂不改放电或复位；同源材料仍是传播准入前提。
 
 [12 月 4 日起的项目进程](records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](records/2026-12-04-snn-propagation/PLAN.md)
 
-**12 月 13 日双线决定：已规划，尚未开跑。** A 拆历史与位置并核验来源，B 先测门图信息压缩、评估训练覆盖与初始化。两线共享原序前向，单卡统一排队，CPU 拟合小头和统计。首对估时后再判断双卡收益。没有启动整网训练、扩卡或真实传播。
+**12 月 13 日双线决定：基础设施已验收，两个 Goal 等待手动启动。** A 拆历史与位置并核验来源，B 先测门图信息压缩、评估训练覆盖与初始化。START 与 OPTIMIZATION 分支独立；[预检](records/2026-12-04-snn-propagation/AB_PREFLIGHT_20261213.json)通过，原序缓存按需生产、单卡锁排队、CPU 独立分析。两条线在各自目录的 STATE.md 交付，项目状态由总控汇总。首对估时后再判断双卡收益。没有启动整网训练、扩卡或真实传播。
 
 ## 可以沿用的证据
 

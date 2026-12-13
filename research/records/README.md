@@ -8,8 +8,8 @@
 
 | 用途 | 记录 | 判读范围 |
 |---|---|---|
-| [双线计划](2026-12-04-snn-propagation/PLAN.md) | [首轮手动 Goal](2026-12-04-snn-propagation/NEXT_GOAL_AB_20261213.md) | A 冻结诊断、B 读出探针和初始化准备；单卡共享，未执行 |
-| [过夜复盘与低误报复算](2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) | [A 线操作规程](2026-12-04-snn-propagation/NEXT_GOAL_ORDER_20261213.md) | 918 步干净开发排序与校准敏感性；未放行真实传播 |
+| [双线计划](2026-12-04-snn-propagation/PLAN.md) | [交接合同](2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](2026-12-04-snn-propagation/optimization-b/GOAL.md) | A 冻结诊断、B 读出探针和初始化准备；单卡共享，未执行 |
+| [过夜复盘与低误报复算](2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) | [A 线计划](2026-12-04-snn-propagation/mechanism-a/PLAN.md) | 918 步干净开发排序与校准敏感性；未放行真实传播 |
 | 14 对长训与独立微扰 | [夜间结项](2026-12-04-snn-propagation/OVERNIGHT_CLOSEOUT_20261213.md) | 开发结果；LIF 未放行，真实传播未执行 |
 | 共同相位与科学停止点 | [E2 试运行](2026-12-04-snn-propagation/E2_PHASE_20261212.md) · [机器回执](2026-12-04-snn-propagation/E2_PHASE_RESULTS_20261212.json) | 18/60 未达到共同剂量门槛，传播未执行 |
 | 反向热点与等价加速 | [A/B 判定](2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md) · [机器回执](2026-12-04-snn-propagation/TRAIN_SPEED_RESULTS_20261212.json) | 同机 FP32 短测与 100 步回放 |

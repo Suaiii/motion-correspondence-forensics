@@ -1,4 +1,4 @@
-/goal
+> 12 月 13 日已拆分为两份独立任务，旧合并入口仅供追溯，不要重复派发。 [交接合同](AB_HANDOFF_20261213.md) · [A 机制 Goal](mechanism-a/GOAL.md) · [B 优化 Goal](optimization-b/GOAL.md)
 
 从 origin/r016/propagation-e2 取得包含本文件和 267f26c 的最新提交。按 research/STATE.md、本批 PLAN.md 和本任务书，执行机制 A 与性能 B 的第一轮。使用已配置的同一台服务器。依据实际卡数调度，本轮默认单卡。一个 START 统筹队列和 Git，同一项目不要另开第二个独立启动入口。用户手动发送本任务书后才执行。
 
