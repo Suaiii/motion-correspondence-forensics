@@ -5,7 +5,7 @@ import csv
 from pathlib import Path
 import time
 
-from readout import HEADS, cutoff, read_json, require, sha, write_json
+from readout import HEADS, cutoff, load_config, read_json, require, sha, write_json
 import numpy as np
 
 ROC = ('auroc_hunyuan', 'auroc_wan', 'auroc_macro')
@@ -90,15 +90,16 @@ def pair_timing(entries):
                 arms_wall_s=sum(arm['wall_seconds'] for arm in entries))
 
 
-def analyze(config, root):
+def analyze(config, root, panel=None):
     started = time.monotonic()
-    cfg = read_json(config)
+    cfg = load_config(config)
     config_sha = sha(config)
     commit = (root / 'commit').read_text().strip()
     require(all(read_json(root / f'{phase}-exit.json')['exit_code'] == 0 for phase in ('first', 'rest')), 'Queue not complete')
     rng = np.random.default_rng(cfg['bootstrap_seed'])
     seeds, arms, draws = cfg['seeds'], cfg['arms'], cfg['bootstrap_draws']
-    n_dev, n_cal = cfg['ancestors']['development_test'], cfg['ancestors']['calibration']
+    n_dev = int(panel) if panel else cfg['ancestors']['development_test']
+    n_cal = cfg['ancestors']['calibration']
     seeds_w, dev_w, cal_w = (counts(rng, length, draws) for length in (len(seeds), n_dev, n_cal))
     shape = (len(seeds), len(arms), len(HEADS), draws + 1)
     auc = np.empty((*shape, len(ROC)))
@@ -119,7 +120,7 @@ def analyze(config, root):
                 features={split: dict(status=info['status'], sha256=info['sha256'], path=info['path'])
                           for split, info in entry['shared'].items()})
             with np.load(artifact, allow_pickle=False) as scores:
-                cal, dev = scores['cal'], scores['dev']
+                cal, dev = scores['cal'], scores[f'dev_{panel}' if panel else 'dev']
             require(cal.shape == (len(HEADS), n_cal) and dev.shape == (len(HEADS), len(cfg['roles']), n_dev), 'Score shapes')
             for hi, head in enumerate(HEADS):
                 neg, *fakes = dev[hi]
@@ -128,6 +129,8 @@ def analyze(config, root):
                 record = dict(seed=seed, arm=arm, head=head, **dict(zip(ROC, auc[si, ai, hi, 0])))
                 for alpha in cfg['alphas']:
                     point = entry['points'][head][str(alpha)]
+                    if panel:
+                        point = point[panel]
                     frozen = rates(dev[hi], dev_w, np.repeat(point['threshold'], draws + 1))
                     require(np.allclose(frozen[0], [point[key] for key in RATE], rtol=0, atol=1e-15), 'Frozen rates differ')
                     cuts = resampled_cutoff(cal[hi], cal_w, alpha)
@@ -143,17 +146,24 @@ def analyze(config, root):
                       if target == alpha} for alpha in map(str, cfg['alphas'])}
     o_replay = None
     if 'dev996' in cfg:
-        from dev996 import CHECK
+        if panel:
+            from panels import reference
 
-        control = CHECK / 'result.json'
-        require(sha(control) == cfg['dev996']['result_sha256'], 'Control point table changed')
-        metrics = read_json(control)['metrics']
+            target = reference(cfg)['original'][panel]
+        else:
+            from dev996 import CHECK
+
+            control = CHECK / 'result.json'
+            require(sha(control) == cfg['dev996']['result_sha256'], 'Control point table changed')
+            metrics = read_json(control)['metrics']
+            target = {arm: {key: value[label]['point'] for key, value in metrics.items() if key.endswith('_O')}
+                      for arm, label in zip(arms, ('snn', 'continuous'))}
         observed = {'auc_O': auc[:, :, 0, 0, -1].mean(axis=0)}
         for alpha in map(str, cfg['alphas']):
             points_o = operating[alpha, 'frozen'][:, :, 0, 0].mean(axis=0)
             for column, name in enumerate(('fpr', 'HunyuanVideo', 'Wan2.1', 'macro')):
                 observed[f'{alpha}_{name}_O'] = points_o[:, column]
-        o_replay = {key: float(np.max(np.abs(value - [metrics[key][arm]['point'] for arm in ('snn', 'continuous')])))
+        o_replay = {key: float(np.max(np.abs(value - [target[arm][key] for arm in arms])))
                     for key, value in observed.items()}
         require(max(o_replay.values()) <= 1e-12, 'DEV996 O control point mismatch')
     main = points['0.05']['resample_calibration']['contrasts']
@@ -163,13 +173,14 @@ def analyze(config, root):
     against_original = main['S-O'][arms[0]]
     replace = (against_original['macro_recall']['mean'] >= 0
                and against_original['fpr']['mean'] <= cfg['fpr_increment_limit'])
-    write_json(root / 'results.json', dict(commit=commit, config_sha256=config_sha, bootstrap_draws=draws,
-               seed=cfg['bootstrap_seed'], denominators=cfg['ancestors'], completion=matrix, pair_timing=timing,
+    suffix = f'-{panel}' if panel else ''
+    write_json(root / f'results{suffix}.json', dict(commit=commit, config_sha256=config_sha, bootstrap_draws=draws,
+               seed=cfg['bootstrap_seed'], denominators={**cfg['ancestors'], 'development_test': n_dev}, completion=matrix, pair_timing=timing,
                phase_exits={phase: read_json(root / f'{phase}-exit.json') for phase in ('first', 'rest')},
                screening=gate, o_control_max_abs_delta=o_replay, space_readout_pass=all(all(check.values()) for check in gate.values()),
                original_reference_pass=replace, working_points=points,
                auroc=report_table(auc, seeds_w, arms, ROC), analysis_cpu_wall_s=time.monotonic() - started))
-    with (root / 'per-seed.csv').open('w', newline='') as output:
+    with (root / f'per-seed{suffix}.csv').open('w', newline='') as output:
         writer = csv.DictWriter(output, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
@@ -179,5 +190,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('config', type=Path)
     parser.add_argument('root', type=Path)
+    parser.add_argument('--panel', choices=('989', '993'))
     args = parser.parse_args()
-    analyze(args.config, args.root)
+    analyze(args.config, args.root, args.panel)

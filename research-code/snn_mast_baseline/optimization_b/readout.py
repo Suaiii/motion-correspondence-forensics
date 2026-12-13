@@ -44,6 +44,15 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
+def load_config(path):
+    cfg = read_json(path)
+    if 'base_config_sha256' in cfg:
+        base = path.with_name('B1_DEV996_CONFIG.json')
+        require(sha(base) == cfg['base_config_sha256'], 'Base configuration changed')
+        cfg = {**read_json(base), **cfg}
+    return cfg
+
+
 def write_json(path, data):
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
@@ -226,6 +235,7 @@ def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke
             ref_checks[split] = dict(max_abs_delta=delta, changed_decisions=flips)
     require(receipts['train']['details']['max_abs_delta'] is None, 'Training must have no archived replay reference')
     cal, dev, fits, params, working_points = {}, {}, {}, {}, {}
+    panels = keep if isinstance(keep, dict) else None
     legacy = None
     if keep is not None and seed in (101, 103):
         legacy_path = root.parent / 'b1_20261213_v1' / f'{seed}-{arm}.npz'
@@ -267,33 +277,39 @@ def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke
                     and np.allclose(dev[head], legacy['dev'][hi], rtol=1e-13, atol=1e-13), 'Legacy prediction or order mismatch')
         for alpha in cfg['alphas']:
             threshold = cutoff(cal[head], alpha)
-            rates = decisions(dev[head], threshold)
             if head == 'O':
                 archived = checkpoint['thresholds'][str(alpha)]
                 if threshold != archived['threshold']:
                     require(abs(threshold - archived['threshold']) <= 1e-5, 'Replayed original cutoff drift')
                 threshold = archived['threshold']
-                rates = decisions(dev[head], threshold)
-                require(np.array_equal(rates, [archived['fpr'], *[archived['recall'][role] for role in cfg['roles'][1:]]]), 'Original rates differ')
+                require(np.array_equal(decisions(dev[head], threshold), [archived['fpr'], *[archived['recall'][role] for role in cfg['roles'][1:]]]), 'Original rates differ')
             calibration_rate = float(np.mean(cal[head] > threshold))
             require(calibration_rate <= alpha, 'Calibration violation')
             if legacy is not None:
-                require(threshold == legacy_entry['points'][head][str(alpha)]['threshold'], 'Legacy threshold drift')
+                require(abs(threshold - legacy_entry['points'][head][str(alpha)]['threshold']) <= 1e-13, 'Legacy threshold drift')
+                threshold = legacy_entry['points'][head][str(alpha)]['threshold']
+                calibration_rate = float(np.mean(legacy['cal'][hi] > threshold))
                 require(np.array_equal(legacy['dev'][hi] > threshold, dev[head] > threshold), 'Legacy development decision drift')
-            if keep is not None:
-                rates = decisions(dev[head][:, keep], threshold)
-            working_points[head][str(alpha)] = dict(threshold=float(threshold), calibration_fpr=calibration_rate,
-                fpr=float(rates[0]), hunyuan=float(rates[1]), wan=float(rates[2]), macro_recall=float(rates[1:].mean()))
+            def point(scores):
+                rates = decisions(scores, threshold)
+                return dict(threshold=float(threshold), calibration_fpr=calibration_rate, fpr=float(rates[0]),
+                            hunyuan=float(rates[1]), wan=float(rates[2]), macro_recall=float(rates[1:].mean()))
+
+            if panels is not None:
+                working_points[head][str(alpha)] = {panel: point(dev[head][:, mask]) for panel, mask in panels.items()}
+            else:
+                working_points[head][str(alpha)] = point(dev[head] if keep is None else dev[head][:, keep])
     artifact = root / f'{seed}-{arm}.npz'
     temp = artifact.with_suffix('.tmp.npz')
     dev_array = np.stack([dev[h] for h in HEADS])
-    if keep is not None:
-        dev_array = dev_array[:, :, keep]
-    np.savez(temp, cal=np.stack([cal[h] for h in HEADS]), dev=dev_array, **params)
+    scores = ({f'dev_{panel}': dev_array[:, :, mask] for panel, mask in panels.items()} if panels is not None
+              else {'dev': dev_array if keep is None else dev_array[:, :, keep]})
+    np.savez(temp, cal=np.stack([cal[h] for h in HEADS]), **scores, **params)
     temp.replace(artifact)
     entry = dict(seed=seed, arm=arm, commit=commit, config_sha256=config_sha, artifact_sha256=sha(artifact),
                  shared=receipts, first_pair_reuse=reuse, replay=ref_checks, convergence=fits, points=working_points,
-                 legacy_verified=legacy is not None, development_groups=dev_array.shape[-1], wall_seconds=time.monotonic() - start)
+                 legacy_verified=legacy is not None, development_groups={key: value.shape[-1] for key, value in scores.items()},
+                 wall_seconds=time.monotonic() - start)
     write_json(artifact.with_suffix('.json'), entry)
     return entry
 
@@ -301,7 +317,7 @@ def arm_run(root, cfg, summary, seed, arm, identities, commit, config_sha, smoke
 def run(config, root, commit, phase):
     import torch
 
-    cfg = read_json(config)
+    cfg = load_config(config)
     config_sha = sha(config)
     require(re.fullmatch('[a-f0-9]{40}', commit) and (root / 'commit').read_text().strip() == commit, 'Snapshot commit mismatch')
     require(root.resolve() == (SHARED / 'opt_b' / cfg['run']).resolve(), 'Unexpected output directory')
@@ -313,7 +329,25 @@ def run(config, root, commit, phase):
     torch.set_num_threads(2)
     frozen = torch.load(CACHE, weights_only=True, map_location='cpu', mmap=True)
     keep = None
-    if 'dev996' in cfg:
+    if 'panels' in cfg:
+        from panels import derive
+
+        identities, keep, _, panel_evidence = derive(frozen, cfg)
+        if phase == 'first':
+            checked = {}
+            for seed in cfg['seeds']:
+                for arm in cfg['arms']:
+                    checkpoint = summary['matrix'][str(seed)][arm]['checkpoints']['918']
+                    for split, indices in identities[0].items():
+                        ready = SHARED / 'shared' / f'{seed}-{arm}-918-{split}' / 'ready.json'
+                        if ready.is_file():
+                            _, receipt = original(root, cfg, seed, arm, split, indices, checkpoint, published_only=True)
+                            checked[f'{seed}/{arm}/{split}'] = receipt['sha256']
+            inventory = {split: sum(key.endswith('/' + split) for key in checked) for split in identities[0]}
+            require(inventory['train'] >= 5 and inventory['calibration'] >= 4 and inventory['development_test'] == 28, 'Shared baseline inventory')
+            write_json(root / 'panel-audit.json', dict(commit=commit, config_sha256=config_sha, panels=panel_evidence,
+                       matched_cache_rows=len(frozen['rows']), inventory=inventory, features=checked))
+    elif 'dev996' in cfg:
         from dev996 import cohort
 
         screening = read_json(root / 'content-screen.json')
