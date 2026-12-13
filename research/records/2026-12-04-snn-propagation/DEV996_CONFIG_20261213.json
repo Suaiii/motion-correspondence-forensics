@@ -1,0 +1,54 @@
+{
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "arms": [
+    "i1d1",
+    "i1d0"
+  ],
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 632491,
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "summary_sha256": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "frozen_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "run": "runs/snn_ab_20261213_v1/checks/dev996_20261213_v1",
+  "mechanism": "69e8119f17baf4d08c1f30d813394706e953943e",
+  "optimization": "4b82bbe87d4637b6138f11d3b8ebce52d8638b64",
+  "a_summary": "1c354819576ed1695058e96ab927d529a22e03dd4124abf637a8baada60f9ac1",
+  "qualification": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+  "b_evidence": "bbbeb94daf5c2611c8e336d87dbf42cc3d2c58b79ac0c1e98a75ef96793c4e00",
+  "dev_indices_le_i64": "1e72d139ee773bbb1aaf471f0f56be683dbcbd014508be93a3f4517d97f83688",
+  "exclude_cache_rows": [
+    103,
+    104,
+    105,
+    1479,
+    1480,
+    1481,
+    1958,
+    1959,
+    1960,
+    2092,
+    2093,
+    2094
+  ],
+  "keep_groups": 996,
+  "exposed": {
+    "old_pilot": "d746790b3584f248d04113c88f05d9bc18397a95992a525ff22c369a38a9f3cc",
+    "old_holdout": "06eb60c7b474bfe818957995c8730e0e97b9c4ffefeb6188c7033cc5c6367ed9",
+    "seed_replication": "8c654c9f5e0fa51eb1cc176bdb84dbb5ed13ca357a2c296503f2360a840149c4"
+  }
+}
