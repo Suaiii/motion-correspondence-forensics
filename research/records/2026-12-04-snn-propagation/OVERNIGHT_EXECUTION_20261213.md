@@ -6,6 +6,9 @@
 - 独立分析 `runs/r016_overnight_assay_20261213_v1/`，选择和提取协议 `eef2edd`，[名单摘要](OVERNIGHT_COHORT_RECEIPT_20261213.json)。`start.sh` 指向 `17ad289` 运行快照，按 `features`、`lif`、`clean`、`micro` 分别记录退出码到 `stage-status.log`。只在 GPU 共享锁空闲时运行需要 GPU 的阶段；任何阶段的失败不阻断下一阶段。LIF 独立复验还需通过单独科学门槛。
 - 来源 `runs/r016_hunyuan_lineage_20261213_v1/summary.json`，提交 `17ad289`，[已结项](OVERNIGHT_SOURCE_REVIEW_20261213.md)，无源视频输入和首出绑定。真实传播仍不放行。
 
+
+**训练工程验收完成。** 北京时间 11:25:15 队列以 0 退出，未生成失败回执。14 对全部在 3,060 步显式停止；28 个终点与 56 个注册检查点均通过[全矩阵封签核验](OVERNIGHT_FULL_TRAINING_AUDIT_20261213.json)。各对共享可比初始化和数据顺序，尾批、余弦学习率及校准阈值通过复核。[全量干净集独立复算](OVERNIGHT_FULL_CLEAN_AUDIT_20261213.json)覆盖同样的 56 份回执：AUROC 最大差为 0，400 条独立校准的两个阈值及实测 FPR、两类召回逐项一致。累计训练段 11.09 小时；离散和连续臂的每臂吞吐中位数分别为 132.63 和 137.99 视频/秒。评测正按独立任务进行；此验收只确认训练和指标可重放，不判定长训或机制收益。
+
 [云端快照字节核验](OVERNIGHT_CLOUD_SNAPSHOT_AUDIT_20261213.json)从本地注册提交的 Git 树重建追踪文件清单，并在云端按 Git blob 规则逐文件重算。训练快照 93/93、评测快照 98/98 与注册提交一致，覆盖已追踪的实验脚本和相关配置；无缺项或错配。
 
 [独立训练回执核验器](../../../research-code/snn_mast_baseline/verify_r016_overnight_training.py)只读重算权重与分数哈希、实际样本访问数、余弦学习率、校准阈值、成对初始化、采样顺序和终点封签。已在云端首份 918 步回执实跑；成对约束将在第二臂落盘后验收。
