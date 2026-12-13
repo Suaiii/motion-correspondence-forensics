@@ -1,0 +1,82 @@
+{
+  "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+  "scope": "Frozen qualification and cache metadata only; no model scores or media read",
+  "panels": {
+    "989": {
+      "ancestors": 989,
+      "global_indices_le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9",
+      "sources": {
+        "real": {
+          "AIGVDBench_real_test_only_unseen": 989
+        },
+        "HunyuanVideo": {
+          "HunyuanVideo": 989
+        },
+        "Wan2.1": {
+          "Wan2.1": 989
+        }
+      },
+      "native_format_counts": {
+        "real": {
+          "1920x1080 2997/100 h264": 399,
+          "1920x1080 30/1 h264": 65,
+          "1920x1080 25/1 h264": 262,
+          "1920x1080 2997/125 h264": 238,
+          "1920x1080 24/1 h264": 23,
+          "1080x1080 30/1 h264": 1,
+          "1080x1080 2997/125 h264": 1
+        },
+        "HunyuanVideo": {
+          "960x544 24/1 h264": 989
+        },
+        "Wan2.1": {
+          "832x480 16/1 h264": 989
+        }
+      },
+      "common_native_format": [],
+      "common_native_format_pairwise": {
+        "real/HunyuanVideo": [],
+        "real/Wan2.1": [],
+        "HunyuanVideo/Wan2.1": []
+      }
+    },
+    "993": {
+      "ancestors": 993,
+      "global_indices_le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367",
+      "sources": {
+        "real": {
+          "AIGVDBench_real_test_only_unseen": 993
+        },
+        "HunyuanVideo": {
+          "HunyuanVideo": 993
+        },
+        "Wan2.1": {
+          "Wan2.1": 993
+        }
+      },
+      "native_format_counts": {
+        "real": {
+          "1920x1080 2997/100 h264": 399,
+          "1920x1080 30/1 h264": 66,
+          "1920x1080 25/1 h264": 263,
+          "1920x1080 2997/125 h264": 240,
+          "1920x1080 24/1 h264": 23,
+          "1080x1080 30/1 h264": 1,
+          "1080x1080 2997/125 h264": 1
+        },
+        "HunyuanVideo": {
+          "960x544 24/1 h264": 993
+        },
+        "Wan2.1": {
+          "832x480 16/1 h264": 993
+        }
+      },
+      "common_native_format": [],
+      "common_native_format_pairwise": {
+        "real/HunyuanVideo": [],
+        "real/Wan2.1": [],
+        "HunyuanVideo/Wan2.1": []
+      }
+    }
+  }
+}
