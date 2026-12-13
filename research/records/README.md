@@ -8,6 +8,7 @@
 
 | 用途 | 记录 | 判读范围 |
 |---|---|---|
+| 14 对长训与独立微扰 | [夜间结项](2026-12-04-snn-propagation/OVERNIGHT_CLOSEOUT_20261213.md) | 开发结果；LIF 未放行，真实传播未执行 |
 | 共同相位与科学停止点 | [E2 试运行](2026-12-04-snn-propagation/E2_PHASE_20261212.md) · [机器回执](2026-12-04-snn-propagation/E2_PHASE_RESULTS_20261212.json) | 18/60 未达到共同剂量门槛，传播未执行 |
 | 反向热点与等价加速 | [A/B 判定](2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md) · [机器回执](2026-12-04-snn-propagation/TRAIN_SPEED_RESULTS_20261212.json) | 同机 FP32 短测与 100 步回放 |
 
