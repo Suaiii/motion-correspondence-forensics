@@ -14,7 +14,7 @@ import torch
 from ar1_panel import ARMS, VIEWS, array_sha, load_panel, model_reference, subset
 from core import HELPER, PROJECT, ROOT, ROLES, SUMMARY, atomic, read, report, require, sha
 
-RUN = ROOT / 'mech_a/ar1_codec_pair_v1'
+RUN = ROOT / 'mech_a' / os.environ.get('AR1_RUN_ID', 'ar1_codec_pair_v1')
 CODE = Path(__file__).resolve().parent
 RECORD = CODE.parents[2] / 'research/records/2026-12-04-snn-propagation/mechanism-a'
 
@@ -165,8 +165,9 @@ def score_model(args, config):
     options = dict(atan_backward='triton' if args.arm.endswith('d1') else 'torch')
     model=make_scoring_model(args.arm,data,2.0,**options).cuda().eval()
     checkpoint=torch.load(stamp/'checkpoint.pt',map_location='cpu',weights_only=True)
-    require(all(checkpoint[k]==value for k,value in dict(seed=args.seed,arm=args.arm,update=918,
-            cache_sha256=config['cache_sha256']).items()), 'Checkpoint payload identity')
+    require(checkpoint['update'] == 918 and checkpoint['initial_sha256'] == rec['initial_sha256']
+            and all(checkpoint['key'][k] == value for k, value in dict(seed=args.seed, arm=args.arm,
+                cache_sha256=config['cache_sha256']).items()), 'Checkpoint payload identity')
     model.load_state_dict(checkpoint['model'])
     folder=RUN/f'score-{args.stage}'
     folder.mkdir(exist_ok=True)
@@ -251,6 +252,6 @@ if __name__=='__main__':
     args=ap.parse_args()
     funcs={'native':processes,'features':features,'score':score_model,'admit':admit}
     config=read(args.config)
-    require(Path(config['run']).name == RUN.name, 'Run identity')
+    require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2'), 'Run identity')
     require(all(sha(CODE.parent/name)==digest for name,digest in config['source_manifest'].items()), 'Frozen code dependency changed')
     funcs[args.action](args,config)

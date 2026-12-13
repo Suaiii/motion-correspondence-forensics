@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd /root/autodl-tmp/cvpr27
-run=runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v1
+export AR1_RUN_ID=${AR1_RUN_ID:-ar1_codec_pair_v1}
+run=runs/snn_ab_20261213_v1/mech_a/$AR1_RUN_ID
 snap=$run/snapshot
 cfg=$snap/research/records/2026-12-04-snn-propagation/mechanism-a/AR1_CONFIG_20261213.json
 code=$snap/research-code/snn_mast_baseline
