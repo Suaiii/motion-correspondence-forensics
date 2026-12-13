@@ -1,0 +1,5605 @@
+{
+  "run": "runs/snn_ab_20261213_v1/opt_b/b3_coverage_484_v2",
+  "control_commit": "662c75e88791a1fbcb1da5379aca56204b23bb63",
+  "trainer_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "extractor_commit": "8bba2844774e4289ae16393e84fad23a840031c2",
+  "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+  "snapshots": {
+    "snapshot-cbf4c8f": {
+      "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+      "sha256": "1e7b366be0a577deba505787c90fa677ded18a47f34be77391b7df4757c6c9e6"
+    },
+    "audit-ba20944": {
+      "commit": "ba209443011db5bcd4fa6cf7e28ac59ec258610e",
+      "sha256": "0a7a7ffbb237f5c49d7a3ba0afe1da38aaef14e9f46abf229b0277b5f68ec9c5"
+    },
+    "analysis-002418d": {
+      "commit": "002418d877c57e1bd380cf1e9274b2a75ec84efe",
+      "sha256": "e1493090842618b60b48207832e1fe7f1368ac0029db2de6dad4fc9be5c8402a"
+    }
+  },
+  "cloud_sha256": {
+    "prepared.json": "36da21e93924de25e70db45bee93ad2a7f47d312537aedd6df145279c6f0c38f",
+    "feature-replay.json": "16eca8236b4d140f1efc131526871e34b9bfef8973cc82d9f0262d20fa7dbc0e",
+    "cache.json": "45b3d9f0b3a55ce04680565822e0032374cdeba993c13902fd53d0a21ddeaeca",
+    "sources.sha256": "7abbfc308e11105682e2c864966c9725c7913ff59a0abdcc1732bc1428e1eebf",
+    "original-bitrate.json": "a369b5f8d8ea14ddd3a08ac5cd7dfba42eeae9a669455f6092cce6a9796b7316",
+    "first-pair.json": "46e41fbc7ae66f111cb9e39039dbc024beafda1daba32256c21ebba937fc11ae",
+    "first-verified.json": "4ede3239184e04486869b2dd85ac4191dace2da2f3cabaff7c8043e74c23f9eb",
+    "rest.exit.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+    "result.json": "1569488aad3a7360dd45c4ae34e7bbd838f54c9de3da3a6282138e9b300ae6a2",
+    "final-verified.json": "4c4a0649f84b24eb06cbf82e84d81edf15d287dc4235c1b3762052ad4c36ad76",
+    "continuation.exit": "532e0120b18a29772e8ee0bed0f5ef9579ea8c8e0e9fb532a7f1bf1a2a49c897",
+    "attempt-8b773eb/commit": "4f15c3295e385a597e1ae53f070265766eaf569d99fd33c7693957b15b3b9081"
+  },
+  "queue": {
+    "prepare": {
+      "exit_code": 0,
+      "wall_seconds": 319.9008342884481,
+      "gpu_wait_seconds": null,
+      "gpu_uuid": null
+    },
+    "encode": {
+      "exit_code": 0,
+      "wall_seconds": 29.00359922274947,
+      "gpu_wait_seconds": 0.08,
+      "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+    },
+    "first": {
+      "exit_code": 0
+    },
+    "rest": {
+      "exit_code": 0
+    }
+  },
+  "cache": {
+    "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+    "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+    "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+    "rows": 255,
+    "ancestors": 85,
+    "gpu_encode_seconds": 12.478185765445232,
+    "io_seconds": 7.789615239948034,
+    "service_wall_seconds": 26.377205163240433,
+    "peak_gpu_bytes": 1284036096,
+    "free_bytes": 95794429952
+  },
+  "feature_replay": {
+    "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+    "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+    "indices": [
+      0,
+      1,
+      2
+    ],
+    "max_abs_delta": {
+      "residual": 0.0,
+      "video": 0.0,
+      "trajectory": 0.0
+    }
+  },
+  "timing_seconds": {
+    "source_and_cache_io_seconds": 11.346437599509954,
+    "train_input_io_seconds": 8.496917925775051,
+    "checkpoint_io_seconds": 22.442865047603846,
+    "train_compute_seconds": 2580.2782672531903,
+    "evaluation_wall_seconds": 121.80751670151949,
+    "gpu_service_wall_seconds": 2774.0192649252713,
+    "training_gpu_lock_wait_seconds": 33.19,
+    "bitrate_cpu_seconds": 274.1892493851483,
+    "preparation_cpu_seconds": 319.9008342884481,
+    "feature_gpu_service_seconds": 26.377205163240433,
+    "feature_gpu_lock_wait_seconds": 0.08,
+    "feature_io_seconds": 7.789615239948034,
+    "analysis_cpu_seconds": 19.868010319769382
+  },
+  "resources": {
+    "peak_gpu_allocated_bytes": 2157640704,
+    "minimum_recorded_free_bytes": 95435636736
+  },
+  "bitrate": {
+    "coverage": {
+      "old399": {
+        "total": 1197,
+        "known_by_role": {
+          "HunyuanVideo": 399,
+          "Wan2.1": 399,
+          "real": 399
+        }
+      },
+      "dev_union": {
+        "total": 2979,
+        "known_by_role": {
+          "HunyuanVideo": 993,
+          "Wan2.1": 993,
+          "real": 993
+        }
+      }
+    },
+    "missing": 0,
+    "ffprobe": "ffprobe version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2007-2021 the FFmpeg developers"
+  },
+  "cohorts": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  },
+  "seeds": [
+    101,
+    103,
+    107
+  ],
+  "bootstrap_draws": 4000,
+  "pass_gate": false,
+  "gate": {
+    "recall": false,
+    "fpr": true,
+    "seed_direction": false,
+    "matched_fpr": true,
+    "sensitivity": false
+  },
+  "endpoints": {
+    "101/i1d1": {
+      "receipt_sha256": "c20aa1c9fee12b2c563c8c6972f83082c01727b96683855437d6da15b4989221",
+      "schedule_sha256": "634407b1a612e07e9137303bfcbb69bf751c1b31a9f67d9081cbfde080e407d2",
+      "old_scores_sha256": "d27d448d563d09827d85cf818b0063a3b53fbce1e78a0c30b9db11e1591e1b2e",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 479.253795363009,
+        "gpu_wait_seconds": 0.07,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 101,
+        "arm": "i1d1",
+        "backend": "triton",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "e4420d0202225b5c417a99667c942ebd086034d52178368d3c4eca65c7f56a2b",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "checkpoint_roundtrip": true,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": 0.0,
+        "scores_sha256": "ea66aa2228f4d17068a8dc676c3b011bc843e0b472f0aa40c418453eef9a2296",
+        "checkpoint_sha256": "926593669175f8acdf0a2906b4a56e00459c4a92b9da481ae0c0aa844acaf2f2",
+        "thresholds": {
+          "0.05": 2.4490811824798584,
+          "0.01": 3.015608310699463
+        },
+        "source_and_cache_io_seconds": 1.934133779257536,
+        "train_input_io_seconds": 1.2803391627967358,
+        "checkpoint_io_seconds": 3.8737051226198673,
+        "train_compute_seconds": 434.9814306795597,
+        "train_wall_this_call_seconds": 440.1371375657618,
+        "train_throughput": 132.58095024210013,
+        "evaluation_wall_seconds": 21.94943691417575,
+        "gpu_service_wall_seconds": 476.6083132252097,
+        "peak_gpu_bytes": 2157640704,
+        "free_bytes": 95731961856
+      },
+      "role_visits": {
+        "real": 19284,
+        "HunyuanVideo": 19276,
+        "Wan2.1": 19280
+      },
+      "new_visits": 10152,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    },
+    "101/i1d0": {
+      "receipt_sha256": "f17f1279e2e9c8f74d4399e2229c80bf91e1872f6657db61a0233e4066eab74e",
+      "schedule_sha256": "1f2879b74cdc2d6b369cbd4304530297ffb44aa5be2abba5192954b5a82e7d00",
+      "old_scores_sha256": "5578313f36600e378802b6067e7d86c3e9dcacccd4b4132246c25397ae586de7",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 467.5618794038892,
+        "gpu_wait_seconds": 8.97,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 101,
+        "arm": "i1d0",
+        "backend": "torch",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "e4420d0202225b5c417a99667c942ebd086034d52178368d3c4eca65c7f56a2b",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "checkpoint_roundtrip": true,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": 0.0,
+        "scores_sha256": "963d3b82e37d91eaa09e630984f6814243236bff3356c6e1bebac128dd0abeff",
+        "checkpoint_sha256": "b675174b34ab7f303ea6b11c9df68c643318e59f64040974c6c8873c24920c94",
+        "thresholds": {
+          "0.05": 2.0756051540374756,
+          "0.01": 2.632803201675415
+        },
+        "source_and_cache_io_seconds": 1.826965730637312,
+        "train_input_io_seconds": 1.5374909490346909,
+        "checkpoint_io_seconds": 3.8011124171316624,
+        "train_compute_seconds": 419.45374063402414,
+        "train_wall_this_call_seconds": 424.79388730600476,
+        "train_throughput": 137.3900349004978,
+        "evaluation_wall_seconds": 18.611517421901226,
+        "gpu_service_wall_seconds": 456.2367028929293,
+        "peak_gpu_bytes": 2157640704,
+        "free_bytes": 95673499648
+      },
+      "role_visits": {
+        "real": 19284,
+        "HunyuanVideo": 19276,
+        "Wan2.1": 19280
+      },
+      "new_visits": 10152,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    },
+    "103/i1d1": {
+      "receipt_sha256": "944badbf05aac2e01453210ac789534ec627d74ffc52352da4ec9aaa7e237df9",
+      "schedule_sha256": "2c2a936a55ea7e5dfec9851cb8e01093c0dddf66f53433e29863c79b004cea72",
+      "old_scores_sha256": "6f1ced65d81d476154cfe48b478c585076951e0942a36caf93661d225c3be4b0",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 477.36404947936535,
+        "gpu_wait_seconds": 3.59,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 103,
+        "arm": "i1d1",
+        "backend": "triton",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "3f46f8f0ece69ce2e7cae7875b9b7ff0404d6cce824d43eca8baa6f71657c87f",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "checkpoint_roundtrip": false,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": null,
+        "scores_sha256": "336618126a25a5869ebff1d14ce748a746f9342d03f7ff807a056cbee1f81e80",
+        "checkpoint_sha256": "2f9e6f8d1d4711fc90ed9b86d49a61f9cff547f16a7568ab8b084aaa79a492cf",
+        "thresholds": {
+          "0.05": 2.2686896324157715,
+          "0.01": 2.8527917861938477
+        },
+        "source_and_cache_io_seconds": 1.8543453812599182,
+        "train_input_io_seconds": 1.4736479967832565,
+        "checkpoint_io_seconds": 3.7839473001658916,
+        "train_compute_seconds": 440.9599153101444,
+        "train_wall_this_call_seconds": 446.21910075843334,
+        "train_throughput": 130.73149235713586,
+        "evaluation_wall_seconds": 21.846390798687935,
+        "gpu_service_wall_seconds": 471.3991801403463,
+        "peak_gpu_bytes": 2119349248,
+        "free_bytes": 95553249280
+      },
+      "role_visits": {
+        "real": 19291,
+        "HunyuanVideo": 19286,
+        "Wan2.1": 19263
+      },
+      "new_visits": 10160,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    },
+    "103/i1d0": {
+      "receipt_sha256": "3c294df57bd449ce7af1107ac14e91c9fb86ae0c603e671df7097d7bc0495bc4",
+      "schedule_sha256": "af3d8786e88ba55f0a339ffa1ae54e71e9b1b9ba61bc6fe3cc60570ced4c1f4e",
+      "old_scores_sha256": "f4e60d81e9c7dd81f135cbd36be2068f4ac49457933396c9427a59df5206f610",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 461.57619613036513,
+        "gpu_wait_seconds": 7.27,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 103,
+        "arm": "i1d0",
+        "backend": "torch",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "3f46f8f0ece69ce2e7cae7875b9b7ff0404d6cce824d43eca8baa6f71657c87f",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "checkpoint_roundtrip": false,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": null,
+        "scores_sha256": "dae971c6e4e35eefe6e788b491167d7f6ebef9babbf9c266ed87dc99ac51e1b2",
+        "checkpoint_sha256": "f55af59a86181786307031078fd6276714dbcbfcd0ae06b02666d6c4a3d9d8aa",
+        "thresholds": {
+          "0.05": 1.9878562688827515,
+          "0.01": 2.2882883548736572
+        },
+        "source_and_cache_io_seconds": 1.9339747317135334,
+        "train_input_io_seconds": 1.3841158412396908,
+        "checkpoint_io_seconds": 3.5810347497463226,
+        "train_compute_seconds": 424.8105287179351,
+        "train_wall_this_call_seconds": 429.77740953862667,
+        "train_throughput": 135.71263913892102,
+        "evaluation_wall_seconds": 18.66825944557786,
+        "gpu_service_wall_seconds": 451.8651927597821,
+        "peak_gpu_bytes": 2119349248,
+        "free_bytes": 95614353408
+      },
+      "role_visits": {
+        "real": 19291,
+        "HunyuanVideo": 19286,
+        "Wan2.1": 19263
+      },
+      "new_visits": 10160,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    },
+    "107/i1d1": {
+      "receipt_sha256": "cc4ae63e86f2751ed256a7dc598964ce94cb84ef75d04d67fc3da98f282b830a",
+      "schedule_sha256": "4d4efdb3434e97ff2c8d69c9752c4b0089756a521dd3142e76e24a00d76b11cd",
+      "old_scores_sha256": "820c9c7f6eba578e76661217a8740b483459b1b54eb06eab2299e482997a75c5",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 481.6965951099992,
+        "gpu_wait_seconds": 9.05,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 107,
+        "arm": "i1d1",
+        "backend": "triton",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "9ad84debbd5b2f6feadb102d76f38007af27a8fb423ccfda875d4d3a1fe49ec6",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "checkpoint_roundtrip": false,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": null,
+        "scores_sha256": "e54b44b72498068ba6954dd9d95c760c7293c3cb2c4e78fc0e24bf46a42a496c",
+        "checkpoint_sha256": "c93c34eade4a89d35057971f107aa3929b83d9cc2b921cb24f0e1b210a8e86ce",
+        "thresholds": {
+          "0.05": 3.0267670154571533,
+          "0.01": 3.7723984718322754
+        },
+        "source_and_cache_io_seconds": 1.8417185507714748,
+        "train_input_io_seconds": 1.3675374388694763,
+        "checkpoint_io_seconds": 3.7057333812117577,
+        "train_compute_seconds": 439.86844607815146,
+        "train_wall_this_call_seconds": 444.94326194003224,
+        "train_throughput": 131.08631698386583,
+        "evaluation_wall_seconds": 21.993329294025898,
+        "gpu_service_wall_seconds": 470.2425014860928,
+        "peak_gpu_bytes": 2119349248,
+        "free_bytes": 95494803456
+      },
+      "role_visits": {
+        "real": 19270,
+        "HunyuanVideo": 19287,
+        "Wan2.1": 19283
+      },
+      "new_visits": 10155,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    },
+    "107/i1d0": {
+      "receipt_sha256": "fb2dd5d0711254f6c776e0476218ce5aaf24d53354b267978df39b87db4edc6e",
+      "schedule_sha256": "18eb9048630b6f29e6df994f5098c68d66005a8ea38e8656a03c3f881cc0da07",
+      "old_scores_sha256": "d8e594bf787bf066d777195bbe8a6daba9cb74127484b534dbed4af655282d77",
+      "queue": {
+        "exit_code": 0,
+        "wall_seconds": 454.4608934633434,
+        "gpu_wait_seconds": 4.24,
+        "gpu_uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e"
+      },
+      "endpoint": {
+        "commit": "cbf4c8f7d96e8bd0ae5523cef475cb5587bf3a6e",
+        "config_sha256": "58b4daa4babfa38f8b07f1ed30de54002a5b1b500cc5d8a201d8d5090e932044",
+        "seed": 107,
+        "arm": "i1d0",
+        "backend": "torch",
+        "increment_sha256": "01d6eaf40f9d2de6bdc25c534d34f2001f96a89fbb8f42e90de7c676fb43a8ca",
+        "order": "9ad84debbd5b2f6feadb102d76f38007af27a8fb423ccfda875d4d3a1fe49ec6",
+        "lrs": "590f013d88c2886787d517d629104b2b437c52756bc266218c615efbe1d48de6",
+        "visits": 57840,
+        "updates": 918,
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "checkpoint_roundtrip": false,
+        "resumed": false,
+        "endpoint_replay_max_abs_delta": 0.0,
+        "old_replay_max_abs_delta": null,
+        "scores_sha256": "800fb9fb4841451f3f88f1c792ece4220510a571a1cef9481e68d1bfb5c5d21a",
+        "checkpoint_sha256": "35b60ce28fda192d0aa492f6db9536419f70dcce9030dc0460c555b8c0c8fe45",
+        "thresholds": {
+          "0.05": 3.176118850708008,
+          "0.01": 3.6417593955993652
+        },
+        "source_and_cache_io_seconds": 1.9552994258701801,
+        "train_input_io_seconds": 1.4537865370512009,
+        "checkpoint_io_seconds": 3.697332076728344,
+        "train_compute_seconds": 420.20420583337545,
+        "train_wall_this_call_seconds": 425.3570485673845,
+        "train_throughput": 137.17278231782583,
+        "evaluation_wall_seconds": 18.73858282715082,
+        "gpu_service_wall_seconds": 447.6673744209111,
+        "peak_gpu_bytes": 2119349248,
+        "free_bytes": 95436365824
+      },
+      "role_visits": {
+        "real": 19270,
+        "HunyuanVideo": 19287,
+        "Wan2.1": 19283
+      },
+      "new_visits": 10155,
+      "train_clips": 1452,
+      "min_max_clip_visits": [
+        39,
+        40
+      ]
+    }
+  },
+  "metrics": {
+    "989": {
+      "i1d1": {
+        "399": {
+          "0.05:fixed:fpr": {
+            "point": 0.07212672733400742,
+            "ci95": [
+              0.05931917762049208,
+              0.08560835861139199
+            ],
+            "per_seed": [
+              0.056622851365015166,
+              0.07785642062689585,
+              0.08190091001011122
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.4233232221098753,
+            "ci95": [
+              0.39770812268284467,
+              0.4492753623188406
+            ],
+            "per_seed": [
+              0.3902932254802831,
+              0.39635995955510617,
+              0.4833164812942366
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.446241995281429,
+            "ci95": [
+              0.4196157735085945,
+              0.4738793394000674
+            ],
+            "per_seed": [
+              0.40141557128412536,
+              0.455005055611729,
+              0.48230535894843274
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.43478260869565216,
+            "ci95": [
+              0.41472868217054265,
+              0.4551777890124705
+            ],
+            "per_seed": [
+              0.39585439838220426,
+              0.4256825075834176,
+              0.48281092012133464
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.07212672733400742,
+            "ci95": [
+              0.05123019885406135,
+              0.09740478597910347
+            ],
+            "per_seed": [
+              0.056622851365015166,
+              0.07785642062689585,
+              0.08190091001011122
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.4233232221098753,
+            "ci95": [
+              0.3521991911021234,
+              0.49207954162453654
+            ],
+            "per_seed": [
+              0.3902932254802831,
+              0.39635995955510617,
+              0.4833164812942366
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.446241995281429,
+            "ci95": [
+              0.3727586788001348,
+              0.5038759689922481
+            ],
+            "per_seed": [
+              0.40141557128412536,
+              0.455005055611729,
+              0.48230535894843274
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.43478260869565216,
+            "ci95": [
+              0.36568503538928215,
+              0.4946073474890462
+            ],
+            "per_seed": [
+              0.39585439838220426,
+              0.4256825075834176,
+              0.48281092012133464
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.01314459049544995,
+            "ci95": [
+              0.007751937984496124,
+              0.019211324570273
+            ],
+            "per_seed": [
+              0.011122345803842264,
+              0.012133468149646108,
+              0.016177957532861477
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.15672396359959553,
+            "ci95": [
+              0.138860802157061,
+              0.17559824738793395
+            ],
+            "per_seed": [
+              0.16076845298281092,
+              0.14560161779575329,
+              0.16380182002022245
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.15739804516346478,
+            "ci95": [
+              0.13986349848331647,
+              0.1769464105156724
+            ],
+            "per_seed": [
+              0.14762386248736098,
+              0.16885743174924167,
+              0.1557128412537917
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.15706100438153017,
+            "ci95": [
+              0.1429052915402764,
+              0.1722278395685878
+            ],
+            "per_seed": [
+              0.15419615773508594,
+              0.15722952477249746,
+              0.1597573306370071
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.01314459049544995,
+            "ci95": [
+              0.0047185709470845974,
+              0.03774856757667677
+            ],
+            "per_seed": [
+              0.011122345803842264,
+              0.012133468149646108,
+              0.016177957532861477
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.15672396359959553,
+            "ci95": [
+              0.09504550050556117,
+              0.2841338051904281
+            ],
+            "per_seed": [
+              0.16076845298281092,
+              0.14560161779575329,
+              0.16380182002022245
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.15739804516346478,
+            "ci95": [
+              0.0997556454330974,
+              0.2905375800471857
+            ],
+            "per_seed": [
+              0.14762386248736098,
+              0.16885743174924167,
+              0.1557128412537917
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.15706100438153017,
+            "ci95": [
+              0.09858021570610044,
+              0.28750000000000003
+            ],
+            "per_seed": [
+              0.15419615773508594,
+              0.15722952477249746,
+              0.1597573306370071
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.3543983822042467,
+            "ci95": [
+              0.29743849005729694,
+              0.3992290192113246
+            ],
+            "per_seed": [
+              0.3665318503538928,
+              0.3185035389282103,
+              0.378159757330637
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.34074823053589487,
+            "ci95": [
+              0.28547354229861815,
+              0.3946747556454331
+            ],
+            "per_seed": [
+              0.3518705763397371,
+              0.29221435793731043,
+              0.378159757330637
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.8116618496075638,
+            "ci95": [
+              0.7968066663872194,
+              0.8267628953881984
+            ],
+            "per_seed": [
+              0.8208186921658976,
+              0.7978506749164981,
+              0.816316181740296
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.36804853387259856,
+            "ci95": [
+              0.3046848668688911,
+              0.4098415908324908
+            ],
+            "per_seed": [
+              0.38119312436804853,
+              0.3447927199191102,
+              0.378159757330637
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8175961869748223,
+            "ci95": [
+              0.8023066675799825,
+              0.8324222326958185
+            ],
+            "per_seed": [
+              0.8132184054937989,
+              0.8177178488142061,
+              0.8218523066164616
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.814629018291193,
+            "ci95": [
+              0.8011650931565044,
+              0.8280855120855873
+            ],
+            "per_seed": [
+              0.8170185488298483,
+              0.8077842618653521,
+              0.8190842441783788
+            ]
+          }
+        },
+        "484": {
+          "0.05:fixed:fpr": {
+            "point": 0.059993259184361304,
+            "ci95": [
+              0.047859791034715195,
+              0.07280080889787664
+            ],
+            "per_seed": [
+              0.05055611729019211,
+              0.057633973710819006,
+              0.0717896865520728
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.3832153690596562,
+            "ci95": [
+              0.3579373104145602,
+              0.4098415908324908
+            ],
+            "per_seed": [
+              0.36804853387259856,
+              0.3832153690596562,
+              0.39838220424671383
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.45365689248399055,
+            "ci95": [
+              0.42804179305695983,
+              0.48062015503875966
+            ],
+            "per_seed": [
+              0.42163801820020225,
+              0.43882709807886755,
+              0.5005055611729019
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.4184361307718234,
+            "ci95": [
+              0.3988835524098416,
+              0.4395011796427368
+            ],
+            "per_seed": [
+              0.3948432760364004,
+              0.4110212335692619,
+              0.44944388270980784
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.059993259184361304,
+            "ci95": [
+              0.044480957195820695,
+              0.08324907313784968
+            ],
+            "per_seed": [
+              0.05055611729019211,
+              0.057633973710819006,
+              0.0717896865520728
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.3832153690596562,
+            "ci95": [
+              0.31545331985170205,
+              0.45028648466464444
+            ],
+            "per_seed": [
+              0.36804853387259856,
+              0.3832153690596562,
+              0.39838220424671383
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.45365689248399055,
+            "ci95": [
+              0.38051904280417936,
+              0.5237613751263903
+            ],
+            "per_seed": [
+              0.42163801820020225,
+              0.43882709807886755,
+              0.5005055611729019
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.4184361307718234,
+            "ci95": [
+              0.35018537243006403,
+              0.4851744186046512
+            ],
+            "per_seed": [
+              0.3948432760364004,
+              0.4110212335692619,
+              0.44944388270980784
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.02291877317155376,
+            "ci95": [
+              0.016177957532861473,
+              0.03033367037411527
+            ],
+            "per_seed": [
+              0.024266936299292215,
+              0.0262891809908999,
+              0.01820020222446916
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.1911021233569262,
+            "ci95": [
+              0.1715537580047186,
+              0.2123356926188069
+            ],
+            "per_seed": [
+              0.1911021233569262,
+              0.2204246713852376,
+              0.16177957532861476
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.23154701718907988,
+            "ci95": [
+              0.2106504887091338,
+              0.2534546680148298
+            ],
+            "per_seed": [
+              0.22851365015166836,
+              0.2770475227502528,
+              0.1890798786653185
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.21132457027300303,
+            "ci95": [
+              0.1956521739130435,
+              0.22767104819683182
+            ],
+            "per_seed": [
+              0.2098078867542973,
+              0.2487360970677452,
+              0.17542972699696663
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.02291877317155376,
+            "ci95": [
+              0.008763060330299966,
+              0.03707448601280755
+            ],
+            "per_seed": [
+              0.024266936299292215,
+              0.0262891809908999,
+              0.01820020222446916
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.1911021233569262,
+            "ci95": [
+              0.10380013481631277,
+              0.25110380856083586
+            ],
+            "per_seed": [
+              0.1911021233569262,
+              0.2204246713852376,
+              0.16177957532861476
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.23154701718907988,
+            "ci95": [
+              0.13211156049882036,
+              0.30131445904954496
+            ],
+            "per_seed": [
+              0.22851365015166836,
+              0.2770475227502528,
+              0.1890798786653185
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.21132457027300303,
+            "ci95": [
+              0.11846983485001684,
+              0.27367711493090663
+            ],
+            "per_seed": [
+              0.2098078867542973,
+              0.2487360970677452,
+              0.17542972699696663
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.36181327940680824,
+            "ci95": [
+              0.3011459386585777,
+              0.42534546680148294
+            ],
+            "per_seed": [
+              0.38220424671385234,
+              0.37057633973710824,
+              0.3326592517694641
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.32962588473205257,
+            "ci95": [
+              0.26929558476575666,
+              0.3943377148634985
+            ],
+            "per_seed": [
+              0.3538928210313448,
+              0.34074823053589487,
+              0.2942366026289181
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.8154168383393602,
+            "ci95": [
+              0.8002250318041769,
+              0.8307016463198316
+            ],
+            "per_seed": [
+              0.8229881579068439,
+              0.81244651735317,
+              0.8108158397580667
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.39400067408156386,
+            "ci95": [
+              0.3306370070778564,
+              0.4607347489046174
+            ],
+            "per_seed": [
+              0.41051567239635994,
+              0.40040444893832156,
+              0.3710819009100101
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8333084557023108,
+            "ci95": [
+              0.8184480967419504,
+              0.8477609109711374
+            ],
+            "per_seed": [
+              0.8308445478626878,
+              0.8324573340108228,
+              0.836623485233422
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8243626470208355,
+            "ci95": [
+              0.8108901063024583,
+              0.8376669889683042
+            ],
+            "per_seed": [
+              0.8269163528847658,
+              0.8224519256819964,
+              0.8237196624957444
+            ]
+          }
+        },
+        "gain": {
+          "0.05:fixed:fpr": {
+            "point": -0.01213346814964611,
+            "ci95": [
+              -0.019885406134142237,
+              -0.004044489383215372
+            ],
+            "per_seed": [
+              -0.006066734074823055,
+              -0.020222446916076844,
+              -0.01011122345803843
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": -0.0401078530502191,
+            "ci95": [
+              -0.05561172901921133,
+              -0.024603977081226802
+            ],
+            "per_seed": [
+              -0.022244691607684552,
+              -0.01314459049544997,
+              -0.08493427704752277
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.007414897202561536,
+            "ci95": [
+              -0.0070778564206268975,
+              0.022918773171553736
+            ],
+            "per_seed": [
+              0.020222446916076886,
+              -0.016177957532861442,
+              0.018200202224469164
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": -0.01634647792382878,
+            "ci95": [
+              -0.026630434782608722,
+              -0.005561172901921133
+            ],
+            "per_seed": [
+              -0.001011122345803861,
+              -0.014661274014155679,
+              -0.0333670374115268
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": -0.01213346814964611,
+            "ci95": [
+              -0.02831142568250758,
+              0.005392652510953826
+            ],
+            "per_seed": [
+              -0.006066734074823055,
+              -0.020222446916076844,
+              -0.01011122345803843
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": -0.0401078530502191,
+            "ci95": [
+              -0.09639366363329961,
+              0.015166835187057637
+            ],
+            "per_seed": [
+              -0.022244691607684552,
+              -0.01314459049544997,
+              -0.08493427704752277
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.007414897202561536,
+            "ci95": [
+              -0.043141220087630605,
+              0.06707111560498817
+            ],
+            "per_seed": [
+              0.020222446916076886,
+              -0.016177957532861442,
+              0.018200202224469164
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": -0.01634647792382878,
+            "ci95": [
+              -0.0667382878328278,
+              0.03960650488709135
+            ],
+            "per_seed": [
+              -0.001011122345803861,
+              -0.014661274014155679,
+              -0.0333670374115268
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.00977418267610381,
+            "ci95": [
+              0.005392652510953826,
+              0.014492753623188406
+            ],
+            "per_seed": [
+              0.013144590495449951,
+              0.014155712841253791,
+              0.0020222446916076837
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.034378159757330634,
+            "ci95": [
+              0.02156218402426693,
+              0.04752275025278058
+            ],
+            "per_seed": [
+              0.030333670374115274,
+              0.07482305358948432,
+              -0.002022244691607694
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.0741489720256151,
+            "ci95": [
+              0.06134142231209976,
+              0.08729356252106506
+            ],
+            "per_seed": [
+              0.08088978766430738,
+              0.10819009100101112,
+              0.0333670374115268
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.054263565891472874,
+            "ci95": [
+              0.04499494438827099,
+              0.06353218739467476
+            ],
+            "per_seed": [
+              0.05561172901921135,
+              0.09150657229524772,
+              0.01567239635995954
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.00977418267610381,
+            "ci95": [
+              -0.008088978766430737,
+              0.01988540613414223
+            ],
+            "per_seed": [
+              0.013144590495449951,
+              0.014155712841253791,
+              0.0020222446916076837
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.034378159757330634,
+            "ci95": [
+              -0.059327603640040444,
+              0.08797607010448269
+            ],
+            "per_seed": [
+              0.030333670374115274,
+              0.07482305358948432,
+              -0.002022244691607694
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.0741489720256151,
+            "ci95": [
+              -0.026297607010448275,
+              0.13044320862824405
+            ],
+            "per_seed": [
+              0.08088978766430738,
+              0.10819009100101112,
+              0.0333670374115268
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.054263565891472874,
+            "ci95": [
+              -0.04162874957869902,
+              0.1071873946747557
+            ],
+            "per_seed": [
+              0.05561172901921135,
+              0.09150657229524772,
+              0.01567239635995954
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.007414897202561517,
+            "ci95": [
+              -0.029832322210987534,
+              0.05240984159083251
+            ],
+            "per_seed": [
+              0.01567239635995954,
+              0.05207280080889792,
+              -0.04550050556117291
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": -0.011122345803842268,
+            "ci95": [
+              -0.051567239635995944,
+              0.03201887428378832
+            ],
+            "per_seed": [
+              0.0020222446916076664,
+              0.04853387259858444,
+              -0.0839231547017189
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.0037549887317962862,
+            "ci95": [
+              -0.0024362783336621713,
+              0.00985429375983818
+            ],
+            "per_seed": [
+              0.0021694657409462303,
+              0.01459584243667189,
+              -0.005500341982229262
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.025952140208965285,
+            "ci95": [
+              -0.011796427367711507,
+              0.0761796427367712
+            ],
+            "per_seed": [
+              0.029322548028311413,
+              0.05561172901921135,
+              -0.007077856420626916
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.015712268727488692,
+            "ci95": [
+              0.009570134983299628,
+              0.021861009527451097
+            ],
+            "per_seed": [
+              0.01762614236888893,
+              0.01473948519661672,
+              0.014771178616960423
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.009733628729642488,
+            "ci95": [
+              0.004453734933271818,
+              0.015068131908015505
+            ],
+            "per_seed": [
+              0.00989780405491758,
+              0.014667663816644305,
+              0.0046354183173655805
+            ]
+          }
+        }
+      },
+      "i1d0": {
+        "399": {
+          "0.05:fixed:fpr": {
+            "point": 0.04718570947084597,
+            "ci95": [
+              0.0357263228850691,
+              0.05864509605662285
+            ],
+            "per_seed": [
+              0.056622851365015166,
+              0.041456016177957536,
+              0.043478260869565216
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.31782945736434104,
+            "ci95": [
+              0.29389956184698346,
+              0.34277890124705096
+            ],
+            "per_seed": [
+              0.3417593528816987,
+              0.3235591506572295,
+              0.28816986855409504
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.3006403774856758,
+            "ci95": [
+              0.2750252780586451,
+              0.3255813953488372
+            ],
+            "per_seed": [
+              0.31749241658240646,
+              0.3134479271991911,
+              0.27098078867542974
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.3092349174250084,
+            "ci95": [
+              0.28985085945399397,
+              0.32895601617795756
+            ],
+            "per_seed": [
+              0.32962588473205257,
+              0.3185035389282103,
+              0.2795753286147624
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.04718570947084597,
+            "ci95": [
+              0.029996629592180652,
+              0.08560835861139197
+            ],
+            "per_seed": [
+              0.056622851365015166,
+              0.041456016177957536,
+              0.043478260869565216
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.31782945736434104,
+            "ci95": [
+              0.2419952814290529,
+              0.431412200876306
+            ],
+            "per_seed": [
+              0.3417593528816987,
+              0.3235591506572295,
+              0.28816986855409504
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.3006403774856758,
+            "ci95": [
+              0.21907650825749916,
+              0.42837883383889447
+            ],
+            "per_seed": [
+              0.31749241658240646,
+              0.3134479271991911,
+              0.27098078867542974
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.3092349174250084,
+            "ci95": [
+              0.2318840579710145,
+              0.4288843950117964
+            ],
+            "per_seed": [
+              0.32962588473205257,
+              0.3185035389282103,
+              0.2795753286147624
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.013818672059319179,
+            "ci95": [
+              0.008088978766430738,
+              0.020222446916076844
+            ],
+            "per_seed": [
+              0.014155712841253791,
+              0.019211324570273004,
+              0.008088978766430738
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.13211998651836873,
+            "ci95": [
+              0.11594202898550725,
+              0.14964610717896865
+            ],
+            "per_seed": [
+              0.1486349848331648,
+              0.15166835187057634,
+              0.09605662285136501
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.1122345803842265,
+            "ci95": [
+              0.09740478597910347,
+              0.12807549713515334
+            ],
+            "per_seed": [
+              0.12133468149646107,
+              0.1486349848331648,
+              0.06673407482305359
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.1221772834512976,
+            "ci95": [
+              0.1098752949106842,
+              0.13549039433771484
+            ],
+            "per_seed": [
+              0.13498483316481294,
+              0.15015166835187058,
+              0.08139534883720931
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.013818672059319179,
+            "ci95": [
+              0.007077856420626895,
+              0.0262891809908999
+            ],
+            "per_seed": [
+              0.014155712841253791,
+              0.019211324570273004,
+              0.008088978766430738
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.13211998651836873,
+            "ci95": [
+              0.09605662285136501,
+              0.18739467475564542
+            ],
+            "per_seed": [
+              0.1486349848331648,
+              0.15166835187057634,
+              0.09605662285136501
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.1122345803842265,
+            "ci95": [
+              0.08257499157398046,
+              0.16514998314796092
+            ],
+            "per_seed": [
+              0.12133468149646107,
+              0.1486349848331648,
+              0.06673407482305359
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.1221772834512976,
+            "ci95": [
+              0.09048281092012134,
+              0.1747640714526458
+            ],
+            "per_seed": [
+              0.13498483316481294,
+              0.15015166835187058,
+              0.08139534883720931
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.31749241658240646,
+            "ci95": [
+              0.2684529828109201,
+              0.37108611391978436
+            ],
+            "per_seed": [
+              0.30535894843276035,
+              0.3437815975733064,
+              0.3033367037411527
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.32659251769464104,
+            "ci95": [
+              0.27839568587799124,
+              0.3771486349848332
+            ],
+            "per_seed": [
+              0.3225480283114257,
+              0.3488372093023256,
+              0.3083923154701719
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.7901684283778114,
+            "ci95": [
+              0.7746799220137387,
+              0.805759567749457
+            ],
+            "per_seed": [
+              0.7883676968391437,
+              0.7833253758993008,
+              0.79881221239499
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.30839231547017193,
+            "ci95": [
+              0.25445736434108523,
+              0.3673744523087294
+            ],
+            "per_seed": [
+              0.28816986855409504,
+              0.33872598584428715,
+              0.2982810920121335
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8095426503128618,
+            "ci95": [
+              0.7940639075669915,
+              0.8243645128431621
+            ],
+            "per_seed": [
+              0.808848802959961,
+              0.8153725357087722,
+              0.8044066122698521
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.7998555393453367,
+            "ci95": [
+              0.786073723666772,
+              0.8136742944720882
+            ],
+            "per_seed": [
+              0.7986082498995524,
+              0.7993489558040365,
+              0.8016094123324211
+            ]
+          }
+        },
+        "484": {
+          "0.05:fixed:fpr": {
+            "point": 0.04887091338051904,
+            "ci95": [
+              0.03875968992248062,
+              0.060330299966295915
+            ],
+            "per_seed": [
+              0.057633973710819006,
+              0.041456016177957536,
+              0.047522750252780584
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.3259184361307718,
+            "ci95": [
+              0.30266262217728346,
+              0.35018537243006403
+            ],
+            "per_seed": [
+              0.3640040444893832,
+              0.3023255813953488,
+              0.3114256825075834
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.35894843276036403,
+            "ci95": [
+              0.3356926188068756,
+              0.38422649140546006
+            ],
+            "per_seed": [
+              0.39635995955510617,
+              0.3316481294236603,
+              0.3488372093023256
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.3424334344455679,
+            "ci95": [
+              0.32406471183013147,
+              0.3614762386248736
+            ],
+            "per_seed": [
+              0.3801820020222447,
+              0.31698685540950455,
+              0.33013144590495447
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.04887091338051904,
+            "ci95": [
+              0.03302999662959218,
+              0.07853050219076507
+            ],
+            "per_seed": [
+              0.057633973710819006,
+              0.041456016177957536,
+              0.047522750252780584
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.3259184361307718,
+            "ci95": [
+              0.26693629929221435,
+              0.41152679474216375
+            ],
+            "per_seed": [
+              0.3640040444893832,
+              0.3023255813953488,
+              0.3114256825075834
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.35894843276036403,
+            "ci95": [
+              0.2952477249747219,
+              0.4462504213009775
+            ],
+            "per_seed": [
+              0.39635995955510617,
+              0.3316481294236603,
+              0.3488372093023256
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.3424334344455679,
+            "ci95": [
+              0.2826086956521739,
+              0.4278774856757668
+            ],
+            "per_seed": [
+              0.3801820020222447,
+              0.31698685540950455,
+              0.33013144590495447
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.016852039096730703,
+            "ci95": [
+              0.010785305021907651,
+              0.023929895517357597
+            ],
+            "per_seed": [
+              0.020222446916076844,
+              0.016177957532861477,
+              0.014155712841253791
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.15166835187057634,
+            "ci95": [
+              0.13447084597236264,
+              0.17054263565891473
+            ],
+            "per_seed": [
+              0.1769464105156724,
+              0.17795753286147623,
+              0.10010111223458039
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.16885743174924164,
+            "ci95": [
+              0.15099427030670712,
+              0.1890798786653185
+            ],
+            "per_seed": [
+              0.17997977755308392,
+              0.19716885743174925,
+              0.12942366026289182
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.16026289180990902,
+            "ci95": [
+              0.14627148634984832,
+              0.17509268621503202
+            ],
+            "per_seed": [
+              0.17846309403437816,
+              0.18756319514661274,
+              0.11476238624873611
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.016852039096730703,
+            "ci95": [
+              0.009437141894169195,
+              0.025615099427030674
+            ],
+            "per_seed": [
+              0.020222446916076844,
+              0.016177957532861477,
+              0.014155712841253791
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.15166835187057634,
+            "ci95": [
+              0.11829288843950118,
+              0.19886248736097073
+            ],
+            "per_seed": [
+              0.1769464105156724,
+              0.17795753286147623,
+              0.10010111223458039
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.16885743174924164,
+            "ci95": [
+              0.1338051904280418,
+              0.22413211998651836
+            ],
+            "per_seed": [
+              0.17997977755308392,
+              0.19716885743174925,
+              0.12942366026289182
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.16026289180990902,
+            "ci95": [
+              0.12807549713515334,
+              0.20930653859116954
+            ],
+            "per_seed": [
+              0.17846309403437816,
+              0.18756319514661274,
+              0.11476238624873611
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.34327603640040444,
+            "ci95": [
+              0.3046848668688911,
+              0.38625294910684194
+            ],
+            "per_seed": [
+              0.3488372093023256,
+              0.33872598584428715,
+              0.3422649140546006
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.32591843613077187,
+            "ci95": [
+              0.2861476238624873,
+              0.37276710481968317
+            ],
+            "per_seed": [
+              0.3367037411526795,
+              0.3195146612740142,
+              0.32153690596562184
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.8037512741266162,
+            "ci95": [
+              0.7890218166600383,
+              0.8186405192540936
+            ],
+            "per_seed": [
+              0.8132679903611107,
+              0.7864318422771824,
+              0.8115539897415555
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.3606336366700371,
+            "ci95": [
+              0.31648129423660265,
+              0.4044573643410853
+            ],
+            "per_seed": [
+              0.3609706774519717,
+              0.3579373104145602,
+              0.36299292214357937
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8232028552704626,
+            "ci95": [
+              0.8085560562888776,
+              0.8383230278598797
+            ],
+            "per_seed": [
+              0.8248596032597194,
+              0.8178001494702598,
+              0.8269488130814081
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8134770646985393,
+            "ci95": [
+              0.8003398757243053,
+              0.8270352287702646
+            ],
+            "per_seed": [
+              0.8190637968104151,
+              0.8021159958737212,
+              0.8192514014114818
+            ]
+          }
+        },
+        "gain": {
+          "0.05:fixed:fpr": {
+            "point": 0.0016852039096730692,
+            "ci95": [
+              -0.006066734074823057,
+              0.009774182676103806
+            ],
+            "per_seed": [
+              0.0010111223458038401,
+              0.0,
+              0.0040444893832153675
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.00808897876643074,
+            "ci95": [
+              -0.0070778564206268975,
+              0.023255813953488375
+            ],
+            "per_seed": [
+              0.022244691607684552,
+              -0.02123356926188069,
+              0.023255813953488358
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.05830805527468824,
+            "ci95": [
+              0.043141220087630584,
+              0.07482305358948432
+            ],
+            "per_seed": [
+              0.07886754297269971,
+              0.018200202224469164,
+              0.07785642062689585
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.03319851702055948,
+            "ci95": [
+              0.022076171216717233,
+              0.04516346477923829
+            ],
+            "per_seed": [
+              0.05055611729019216,
+              -0.0015166835187057637,
+              0.05055611729019205
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.0016852039096730692,
+            "ci95": [
+              -0.022244691607684535,
+              0.019211324570273
+            ],
+            "per_seed": [
+              0.0010111223458038401,
+              0.0,
+              0.0040444893832153675
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.00808897876643074,
+            "ci95": [
+              -0.06370913380519044,
+              0.07280080889787666
+            ],
+            "per_seed": [
+              0.022244691607684552,
+              -0.02123356926188069,
+              0.023255813953488358
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.05830805527468824,
+            "ci95": [
+              -0.026971688574317487,
+              0.12908661948095718
+            ],
+            "per_seed": [
+              0.07886754297269971,
+              0.018200202224469164,
+              0.07785642062689585
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.03319851702055948,
+            "ci95": [
+              -0.04482642399730369,
+              0.09926272328951806
+            ],
+            "per_seed": [
+              0.05055611729019216,
+              -0.0015166835187057637,
+              0.05055611729019205
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.003033367037411526,
+            "ci95": [
+              -0.002022244691607684,
+              0.008088978766430738
+            ],
+            "per_seed": [
+              0.006066734074823053,
+              -0.0030333670374115274,
+              0.006066734074823053
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.019548365352207612,
+            "ci95": [
+              0.009100101112234577,
+              0.03033367037411526
+            ],
+            "per_seed": [
+              0.02831142568250758,
+              0.026289180990899885,
+              0.0040444893832153744
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.05662285136501518,
+            "ci95": [
+              0.0451634647792383,
+              0.06808223795079205
+            ],
+            "per_seed": [
+              0.05864509605662285,
+              0.04853387259858444,
+              0.06268958543983823
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.03808560835861139,
+            "ci95": [
+              0.029996629592180666,
+              0.04634310751600945
+            ],
+            "per_seed": [
+              0.043478260869565216,
+              0.03741152679474216,
+              0.0333670374115268
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.003033367037411526,
+            "ci95": [
+              -0.006066734074823055,
+              0.009437141894169195
+            ],
+            "per_seed": [
+              0.006066734074823053,
+              -0.0030333670374115274,
+              0.006066734074823053
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.019548365352207612,
+            "ci95": [
+              -0.0215706100438153,
+              0.06268958543983821
+            ],
+            "per_seed": [
+              0.02831142568250758,
+              0.026289180990899885,
+              0.0040444893832153744
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.05662285136501518,
+            "ci95": [
+              0.017863161442534543,
+              0.09740478597910347
+            ],
+            "per_seed": [
+              0.05864509605662285,
+              0.04853387259858444,
+              0.06268958543983823
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.03808560835861139,
+            "ci95": [
+              -0.0013481631277384447,
+              0.07937731715537581
+            ],
+            "per_seed": [
+              0.043478260869565216,
+              0.03741152679474216,
+              0.0333670374115268
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.025783619817997965,
+            "ci95": [
+              -0.006572295247724995,
+              0.06134142231209977
+            ],
+            "per_seed": [
+              0.043478260869565244,
+              -0.005055611729019249,
+              0.0389282103134479
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": -0.0006740815638692221,
+            "ci95": [
+              -0.03100775193798448,
+              0.03606336366700369
+            ],
+            "per_seed": [
+              0.014155712841253776,
+              -0.029322548028311413,
+              0.01314459049544997
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.013582845748804714,
+            "ci95": [
+              0.0073391695233343815,
+              0.020033291722939515
+            ],
+            "per_seed": [
+              0.0249002935219671,
+              0.0031064663778815893,
+              0.012741777346565453
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.05224132119986519,
+            "ci95": [
+              0.013818672059319173,
+              0.0910010111223458
+            ],
+            "per_seed": [
+              0.07280080889787666,
+              0.019211324570273025,
+              0.06471183013144588
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.013660204957600675,
+            "ci95": [
+              0.008029485445393073,
+              0.019440974071715078
+            ],
+            "per_seed": [
+              0.016010800299758432,
+              0.0024276137614875903,
+              0.022542200811556
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.013621525353202676,
+            "ci95": [
+              0.008660966196070432,
+              0.018870590482499967
+            ],
+            "per_seed": [
+              0.02045554691086271,
+              0.0027670400696846453,
+              0.01764198907906067
+            ]
+          }
+        }
+      },
+      "snn_minus_continuous_gain": {
+        "0.05:fixed:fpr": {
+          "point": -0.013818672059319179,
+          "ci95": [
+            -0.02494101786316144,
+            -0.0026963262554769185
+          ],
+          "per_seed": [
+            -0.007077856420626895,
+            -0.020222446916076844,
+            -0.014155712841253797
+          ]
+        },
+        "0.05:fixed:hunyuan": {
+          "point": -0.048196831816649834,
+          "ci95": [
+            -0.06808223795079205,
+            -0.028985507246376812
+          ],
+          "per_seed": [
+            -0.044489383215369105,
+            0.008088978766430721,
+            -0.10819009100101112
+          ]
+        },
+        "0.05:fixed:wan": {
+          "point": -0.05089315807212671,
+          "ci95": [
+            -0.07145264577013817,
+            -0.031007751937984496
+          ],
+          "per_seed": [
+            -0.058645096056622825,
+            -0.034378159757330606,
+            -0.059656218402426686
+          ]
+        },
+        "0.05:fixed:macro": {
+          "point": -0.049544994944388264,
+          "ci95": [
+            -0.06403774856757666,
+            -0.03505224132119985
+          ],
+          "per_seed": [
+            -0.05156723963599602,
+            -0.013144590495449915,
+            -0.08392315470171885
+          ]
+        },
+        "0.05:recalibrated:fpr": {
+          "point": -0.013818672059319179,
+          "ci95": [
+            -0.03640040444893832,
+            0.014164138860802188
+          ],
+          "per_seed": [
+            -0.007077856420626895,
+            -0.020222446916076844,
+            -0.014155712841253797
+          ]
+        },
+        "0.05:recalibrated:hunyuan": {
+          "point": -0.048196831816649834,
+          "ci95": [
+            -0.1263902932254803,
+            0.03438658577687906
+          ],
+          "per_seed": [
+            -0.044489383215369105,
+            0.008088978766430721,
+            -0.10819009100101112
+          ]
+        },
+        "0.05:recalibrated:wan": {
+          "point": -0.05089315807212671,
+          "ci95": [
+            -0.13582743511964948,
+            0.05528311425682511
+          ],
+          "per_seed": [
+            -0.058645096056622825,
+            -0.034378159757330606,
+            -0.059656218402426686
+          ]
+        },
+        "0.05:recalibrated:macro": {
+          "point": -0.049544994944388264,
+          "ci95": [
+            -0.12993343444556796,
+            0.04146022918773172
+          ],
+          "per_seed": [
+            -0.05156723963599602,
+            -0.013144590495449915,
+            -0.08392315470171885
+          ]
+        },
+        "0.01:fixed:fpr": {
+          "point": 0.006740815638692281,
+          "ci95": [
+            0.00033704078193461513,
+            0.01348163127738456
+          ],
+          "per_seed": [
+            0.007077856420626898,
+            0.017189079878665317,
+            -0.004044489383215369
+          ]
+        },
+        "0.01:fixed:hunyuan": {
+          "point": 0.01482979440512302,
+          "ci95": [
+            0.0006740815638692405,
+            0.028985507246376812
+          ],
+          "per_seed": [
+            0.002022244691607694,
+            0.04853387259858444,
+            -0.006066734074823069
+          ]
+        },
+        "0.01:fixed:wan": {
+          "point": 0.017526120660599928,
+          "ci95": [
+            0.0030333670374115274,
+            0.032018874283788336
+          ],
+          "per_seed": [
+            0.022244691607684525,
+            0.059656218402426686,
+            -0.029322548028311426
+          ]
+        },
+        "0.01:fixed:macro": {
+          "point": 0.01617795753286148,
+          "ci95": [
+            0.006235254465790365,
+            0.026120660599932583
+          ],
+          "per_seed": [
+            0.012133468149646137,
+            0.05409504550050556,
+            -0.01769464105156726
+          ]
+        },
+        "0.01:recalibrated:fpr": {
+          "point": 0.006740815638692281,
+          "ci95": [
+            -0.009437141894169195,
+            0.01954836535220762
+          ],
+          "per_seed": [
+            0.007077856420626898,
+            0.017189079878665317,
+            -0.004044489383215369
+          ]
+        },
+        "0.01:recalibrated:hunyuan": {
+          "point": 0.01482979440512302,
+          "ci95": [
+            -0.07887596899224807,
+            0.07718233906302663
+          ],
+          "per_seed": [
+            0.002022244691607694,
+            0.04853387259858444,
+            -0.006066734074823069
+          ]
+        },
+        "0.01:recalibrated:wan": {
+          "point": 0.017526120660599928,
+          "ci95": [
+            -0.08796764408493428,
+            0.08291203235591506
+          ],
+          "per_seed": [
+            0.022244691607684525,
+            0.059656218402426686,
+            -0.029322548028311426
+          ]
+        },
+        "0.01:recalibrated:macro": {
+          "point": 0.01617795753286148,
+          "ci95": [
+            -0.08157229524772498,
+            0.07751937984496123
+          ],
+          "per_seed": [
+            0.012133468149646137,
+            0.05409504550050556,
+            -0.01769464105156726
+          ]
+        },
+        "matched5:macro": {
+          "point": -0.018368722615436445,
+          "ci95": [
+            -0.06825075834175938,
+            0.03758004718570949
+          ],
+          "per_seed": [
+            -0.027805864509605704,
+            0.05712841253791717,
+            -0.08442871587462081
+          ]
+        },
+        "matched5:hunyuan": {
+          "point": -0.010448264239973045,
+          "ci95": [
+            -0.06302662622177285,
+            0.03943377148634982
+          ],
+          "per_seed": [
+            -0.01213346814964611,
+            0.07785642062689585,
+            -0.09706774519716888
+          ]
+        },
+        "auroc:hunyuan": {
+          "point": -0.009827857017008427,
+          "ci95": [
+            -0.01754252115365413,
+            -0.002252068847651099
+          ],
+          "per_seed": [
+            -0.022730827781020868,
+            0.011489376058790302,
+            -0.018242119328794715
+          ]
+        },
+        "matched5:wan": {
+          "point": -0.026289180990899903,
+          "ci95": [
+            -0.07751937984496121,
+            0.039433771486349856
+          ],
+          "per_seed": [
+            -0.043478260869565244,
+            0.03640040444893833,
+            -0.0717896865520728
+          ]
+        },
+        "auroc:wan": {
+          "point": 0.0020520637698880164,
+          "ci95": [
+            -0.005105222155541088,
+            0.009067692034012089
+          ],
+          "per_seed": [
+            0.0016153420691304987,
+            0.01231187143512913,
+            -0.007771022194595578
+          ]
+        },
+        "auroc:macro": {
+          "point": -0.0038878966235601866,
+          "ci95": [
+            -0.010052769544872286,
+            0.0020859851013661627
+          ],
+          "per_seed": [
+            -0.01055774285594513,
+            0.01190062374695966,
+            -0.013006570761695091
+          ]
+        }
+      }
+    },
+    "993": {
+      "i1d1": {
+        "399": {
+          "0.05:fixed:fpr": {
+            "point": 0.07250755287009064,
+            "ci95": [
+              0.059415911379657606,
+              0.08559919436052367
+            ],
+            "per_seed": [
+              0.05639476334340383,
+              0.07854984894259819,
+              0.08257804632426989
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.4256461899966432,
+            "ci95": [
+              0.3987915407854985,
+              0.4514937898623699
+            ],
+            "per_seed": [
+              0.39274924471299094,
+              0.3987915407854985,
+              0.48539778449144005
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.4471299093655589,
+            "ci95": [
+              0.4202752601544142,
+              0.47499160792212153
+            ],
+            "per_seed": [
+              0.4028197381671702,
+              0.4551863041289023,
+              0.48338368580060426
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.436388049681101,
+            "ci95": [
+              0.4157435381000336,
+              0.4572004028197381
+            ],
+            "per_seed": [
+              0.39778449144008055,
+              0.42698892245720044,
+              0.48439073514602216
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.07250755287009064,
+            "ci95": [
+              0.05068815038603558,
+              0.09634105404498154
+            ],
+            "per_seed": [
+              0.05639476334340383,
+              0.07854984894259819,
+              0.08257804632426989
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.4256461899966432,
+            "ci95": [
+              0.3527945619335347,
+              0.49211983887210475
+            ],
+            "per_seed": [
+              0.39274924471299094,
+              0.3987915407854985,
+              0.48539778449144005
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.4471299093655589,
+            "ci95": [
+              0.3739425981873111,
+              0.5038687479019806
+            ],
+            "per_seed": [
+              0.4028197381671702,
+              0.4551863041289023,
+              0.48338368580060426
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.436388049681101,
+            "ci95": [
+              0.36555891238670696,
+              0.49480110775428
+            ],
+            "per_seed": [
+              0.39778449144008055,
+              0.42698892245720044,
+              0.48439073514602216
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.01309164149043303,
+            "ci95": [
+              0.007720711648204095,
+              0.019133937562940587
+            ],
+            "per_seed": [
+              0.011077542799597181,
+              0.012084592145015106,
+              0.016112789526686808
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.157771064115475,
+            "ci95": [
+              0.13897280966767372,
+              0.17656931856327626
+            ],
+            "per_seed": [
+              0.16314199395770393,
+              0.1470292044310171,
+              0.16314199395770393
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.1574353810003357,
+            "ci95": [
+              0.13896441758979522,
+              0.17623363544813697
+            ],
+            "per_seed": [
+              0.1470292044310171,
+              0.1691842900302115,
+              0.15609264853977844
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.15760322255790535,
+            "ci95": [
+              0.14299681101040615,
+              0.17270896273917424
+            ],
+            "per_seed": [
+              0.15508559919436052,
+              0.1581067472306143,
+              0.15961732124874117
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.01309164149043303,
+            "ci95": [
+              0.005035246727089627,
+              0.03793219201074186
+            ],
+            "per_seed": [
+              0.011077542799597181,
+              0.012084592145015106,
+              0.016112789526686808
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.157771064115475,
+            "ci95": [
+              0.09666834508224238,
+              0.290038603558241
+            ],
+            "per_seed": [
+              0.16314199395770393,
+              0.1470292044310171,
+              0.16314199395770393
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.1574353810003357,
+            "ci95": [
+              0.10001678415575699,
+              0.29607250755287007
+            ],
+            "per_seed": [
+              0.1470292044310171,
+              0.1691842900302115,
+              0.15609264853977844
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.15760322255790535,
+            "ci95": [
+              0.09935800604229608,
+              0.29272826451829476
+            ],
+            "per_seed": [
+              0.15508559919436052,
+              0.1581067472306143,
+              0.15961732124874117
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.3559919436052367,
+            "ci95": [
+              0.29489342061094326,
+              0.399131419939577
+            ],
+            "per_seed": [
+              0.36858006042296076,
+              0.31923464249748235,
+              0.3801611278952669
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.34306814367237326,
+            "ci95": [
+              0.28298086606243705,
+              0.3954347096341054
+            ],
+            "per_seed": [
+              0.3544813695871098,
+              0.2940584088620342,
+              0.3806646525679758
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.8118851091578613,
+            "ci95": [
+              0.7957220685787421,
+              0.8263098994066218
+            ],
+            "per_seed": [
+              0.821426724229729,
+              0.7976261828773216,
+              0.8166024203665335
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.3689157435381,
+            "ci95": [
+              0.3031218529707956,
+              0.4095334004699564
+            ],
+            "per_seed": [
+              0.3826787512588117,
+              0.34441087613293053,
+              0.3796576032225579
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8175107592692318,
+            "ci95": [
+              0.8025661503637244,
+              0.8321190681193329
+            ],
+            "per_seed": [
+              0.8134636311177234,
+              0.8172301782162955,
+              0.8218384684736763
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8146979342135464,
+            "ci95": [
+              0.8007891151961009,
+              0.8276313960225777
+            ],
+            "per_seed": [
+              0.8174451776737262,
+              0.8074281805468085,
+              0.8192204444201049
+            ]
+          }
+        },
+        "484": {
+          "0.05:fixed:fpr": {
+            "point": 0.06075864384021484,
+            "ci95": [
+              0.048338368580060416,
+              0.07351460221550855
+            ],
+            "per_seed": [
+              0.0513595166163142,
+              0.05840886203423968,
+              0.07250755287009064
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.38402148371936895,
+            "ci95": [
+              0.3581738838536422,
+              0.4092061094326956
+            ],
+            "per_seed": [
+              0.36958710976837866,
+              0.3826787512588117,
+              0.3997985901309164
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.4541792547834844,
+            "ci95": [
+              0.4273246055723397,
+              0.4800268546492112
+            ],
+            "per_seed": [
+              0.4229607250755287,
+              0.4390735146022155,
+              0.500503524672709
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.41910036925142674,
+            "ci95": [
+              0.3984558576703592,
+              0.4395812353138638
+            ],
+            "per_seed": [
+              0.39627391742195367,
+              0.4108761329305136,
+              0.4501510574018127
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.06075864384021484,
+            "ci95": [
+              0.044637462235649544,
+              0.08459214501510574
+            ],
+            "per_seed": [
+              0.0513595166163142,
+              0.05840886203423968,
+              0.07250755287009064
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.38402148371936895,
+            "ci95": [
+              0.3151980530379322,
+              0.4538519637462236
+            ],
+            "per_seed": [
+              0.36958710976837866,
+              0.3826787512588117,
+              0.3997985901309164
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.4541792547834844,
+            "ci95": [
+              0.3779791876468614,
+              0.5313863712655253
+            ],
+            "per_seed": [
+              0.4229607250755287,
+              0.4390735146022155,
+              0.500503524672709
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.41910036925142674,
+            "ci95": [
+              0.3480991943605236,
+              0.48992950654582074
+            ],
+            "per_seed": [
+              0.39627391742195367,
+              0.4108761329305136,
+              0.4501510574018127
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.022826451829472977,
+            "ci95": [
+              0.0157771064115475,
+              0.03054716347767707
+            ],
+            "per_seed": [
+              0.02416918429003021,
+              0.026183282980866064,
+              0.01812688821752266
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.19066800939912723,
+            "ci95": [
+              0.1705270224907687,
+              0.21115307150050355
+            ],
+            "per_seed": [
+              0.19133937562940584,
+              0.21953675730110775,
+              0.16112789526686808
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.23094998321584426,
+            "ci95": [
+              0.2098019469620678,
+              0.25243370258476
+            ],
+            "per_seed": [
+              0.22759315206445116,
+              0.2769385699899295,
+              0.18831822759315206
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.21080899630748573,
+            "ci95": [
+              0.19486404833836857,
+              0.22659029875797249
+            ],
+            "per_seed": [
+              0.2094662638469285,
+              0.24823766364551864,
+              0.17472306143001007
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.022826451829472977,
+            "ci95": [
+              0.00872776099362202,
+              0.03793219201074186
+            ],
+            "per_seed": [
+              0.02416918429003021,
+              0.026183282980866064,
+              0.01812688821752266
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.19066800939912723,
+            "ci95": [
+              0.10439744880832495,
+              0.25176233635448136
+            ],
+            "per_seed": [
+              0.19133937562940584,
+              0.21953675730110775,
+              0.16112789526686808
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.23094998321584426,
+            "ci95": [
+              0.13225075528700905,
+              0.3038016112789527
+            ],
+            "per_seed": [
+              0.22759315206445116,
+              0.2769385699899295,
+              0.18831822759315206
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.21080899630748573,
+            "ci95": [
+              0.118324102047667,
+              0.27509650889560255
+            ],
+            "per_seed": [
+              0.2094662638469285,
+              0.24823766364551864,
+              0.17472306143001007
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.3598522994293387,
+            "ci95": [
+              0.3007720711648204,
+              0.42262923799932867
+            ],
+            "per_seed": [
+              0.378147029204431,
+              0.36858006042296076,
+              0.3328298086606244
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.32863376972138303,
+            "ci95": [
+              0.26753944276602887,
+              0.38973648875461564
+            ],
+            "per_seed": [
+              0.35347432024169184,
+              0.338368580060423,
+              0.2940584088620342
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.815542635305142,
+            "ci95": [
+              0.7996767909099852,
+              0.8304467796901235
+            ],
+            "per_seed": [
+              0.8233333231918495,
+              0.8122567945406364,
+              0.8110377881829401
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.3910708291372944,
+            "ci95": [
+              0.32896945283652235,
+              0.45820745216515607
+            ],
+            "per_seed": [
+              0.4028197381671702,
+              0.3987915407854985,
+              0.3716012084592145
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8333539543504768,
+            "ci95": [
+              0.818420348954937,
+              0.8474436868756015
+            ],
+            "per_seed": [
+              0.8310474428755569,
+              0.8322598572687564,
+              0.8367545629071171
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8244482948278095,
+            "ci95": [
+              0.8107999386947301,
+              0.8372821250093386
+            ],
+            "per_seed": [
+              0.8271903830337032,
+              0.8222583259046964,
+              0.8238961755450287
+            ]
+          }
+        },
+        "gain": {
+          "0.05:fixed:fpr": {
+            "point": -0.011748909029875793,
+            "ci95": [
+              -0.02014098690835851,
+              -0.003692514266532392
+            ],
+            "per_seed": [
+              -0.005035246727089625,
+              -0.020140986908358506,
+              -0.01007049345417925
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": -0.04162470627727425,
+            "ci95": [
+              -0.057066129573682456,
+              -0.026183282980866068
+            ],
+            "per_seed": [
+              -0.023162134944612278,
+              -0.01611278952668682,
+              -0.08559919436052366
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.007049345417925457,
+            "ci95": [
+              -0.008392077878482729,
+              0.02181940248405506
+            ],
+            "per_seed": [
+              0.02014098690835847,
+              -0.01611278952668682,
+              0.01711983887210472
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": -0.01728768042967438,
+            "ci95": [
+              -0.0275260154414233,
+              -0.006713662302786176
+            ],
+            "per_seed": [
+              -0.0015105740181268756,
+              -0.01611278952668682,
+              -0.03423967774420944
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": -0.011748909029875793,
+            "ci95": [
+              -0.028197381671701913,
+              0.005043638804968147
+            ],
+            "per_seed": [
+              -0.005035246727089625,
+              -0.020140986908358506,
+              -0.01007049345417925
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": -0.04162470627727425,
+            "ci95": [
+              -0.09801946962067809,
+              0.01444276602886878
+            ],
+            "per_seed": [
+              -0.023162134944612278,
+              -0.01611278952668682,
+              -0.08559919436052366
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.007049345417925457,
+            "ci95": [
+              -0.044318563276267216,
+              0.0664736488754616
+            ],
+            "per_seed": [
+              0.02014098690835847,
+              -0.01611278952668682,
+              0.01711983887210472
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": -0.01728768042967438,
+            "ci95": [
+              -0.06982628398791543,
+              0.03827207116482042
+            ],
+            "per_seed": [
+              -0.0015105740181268756,
+              -0.01611278952668682,
+              -0.03423967774420944
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.009734810339039947,
+            "ci95": [
+              0.005362537764350455,
+              0.014434373950990264
+            ],
+            "per_seed": [
+              0.01309164149043303,
+              0.014098690835850958,
+              0.0020140986908358527
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.03289694528365223,
+            "ci95": [
+              0.02014098690835851,
+              0.04565290365894597
+            ],
+            "per_seed": [
+              0.02819738167170191,
+              0.07250755287009064,
+              -0.0020140986908358527
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.07351460221550855,
+            "ci95": [
+              0.060758643840214836,
+              0.08661463578382013
+            ],
+            "per_seed": [
+              0.08056394763343405,
+              0.10775427995971801,
+              0.032225579053373615
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.05320577374958041,
+            "ci95": [
+              0.04414232964081905,
+              0.06260490097348104
+            ],
+            "per_seed": [
+              0.054380664652567995,
+              0.09013091641490434,
+              0.015105740181268895
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.009734810339039947,
+            "ci95": [
+              -0.008064786841221885,
+              0.0198053037932192
+            ],
+            "per_seed": [
+              0.01309164149043303,
+              0.014098690835850958,
+              0.0020140986908358527
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.03289694528365223,
+            "ci95": [
+              -0.06310842564619,
+              0.0832494125545485
+            ],
+            "per_seed": [
+              0.02819738167170191,
+              0.07250755287009064,
+              -0.0020140986908358527
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.07351460221550855,
+            "ci95": [
+              -0.0275260154414233,
+              0.12755958375293722
+            ],
+            "per_seed": [
+              0.08056394763343405,
+              0.10775427995971801,
+              0.032225579053373615
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.05320577374958041,
+            "ci95": [
+              -0.04498153742866734,
+              0.10540869419268212
+            ],
+            "per_seed": [
+              0.054380664652567995,
+              0.09013091641490434,
+              0.015105740181268895
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.0038603558241020464,
+            "ci95": [
+              -0.030887042631755627,
+              0.04716347767707282
+            ],
+            "per_seed": [
+              0.009566968781470231,
+              0.04934541792547842,
+              -0.04733131923464251
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": -0.014434373950990268,
+            "ci95": [
+              -0.05337361530715007,
+              0.02585599194360528
+            ],
+            "per_seed": [
+              -0.001007049345417954,
+              0.04431017119838876,
+              -0.08660624370594161
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.003657526147280654,
+            "ci95": [
+              -0.00248393673471941,
+              0.009612411080314801
+            ],
+            "per_seed": [
+              0.0019065989621205315,
+              0.014630611663314808,
+              -0.0055646321835933765
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.022155085599194362,
+            "ci95": [
+              -0.011757301107754277,
+              0.07218026183282984
+            ],
+            "per_seed": [
+              0.020140986908358527,
+              0.05438066465256797,
+              -0.00805639476334341
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.0158431950812451,
+            "ci95": [
+              0.009793753488247873,
+              0.022102916116068627
+            ],
+            "per_seed": [
+              0.017583811757833523,
+              0.015029679052460887,
+              0.014916094433440885
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.009750360614262895,
+            "ci95": [
+              0.0045710942525844945,
+              0.014932584908728327
+            ],
+            "per_seed": [
+              0.009745205359977027,
+              0.014830145357887847,
+              0.00467573112492381
+            ]
+          }
+        }
+      },
+      "i1d0": {
+        "399": {
+          "0.05:fixed:fpr": {
+            "point": 0.04699563611950319,
+            "ci95": [
+              0.03591809331990601,
+              0.05874454514937899
+            ],
+            "per_seed": [
+              0.05639476334340383,
+              0.041289023162134945,
+              0.0433031218529708
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.319906008727761,
+            "ci95": [
+              0.2937227257468949,
+              0.34441926821080904
+            ],
+            "per_seed": [
+              0.34441087613293053,
+              0.32628398791540786,
+              0.2890231621349446
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.30077207116482035,
+            "ci95": [
+              0.2759315206445116,
+              0.3256126216851292
+            ],
+            "per_seed": [
+              0.3162134944612286,
+              0.31419939577039274,
+              0.2719033232628399
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.3103390399462907,
+            "ci95": [
+              0.2903616985565626,
+              0.3304800268546492
+            ],
+            "per_seed": [
+              0.33031218529707956,
+              0.3202416918429003,
+              0.2804632426988922
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.04699563611950319,
+            "ci95": [
+              0.030211480362537763,
+              0.08459214501510574
+            ],
+            "per_seed": [
+              0.05639476334340383,
+              0.041289023162134945,
+              0.0433031218529708
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.319906008727761,
+            "ci95": [
+              0.2440416247062773,
+              0.4350453172205438
+            ],
+            "per_seed": [
+              0.34441087613293053,
+              0.32628398791540786,
+              0.2890231621349446
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.30077207116482035,
+            "ci95": [
+              0.22087948976166502,
+              0.43236824437730786
+            ],
+            "per_seed": [
+              0.3162134944612286,
+              0.31419939577039274,
+              0.2719033232628399
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.3103390399462907,
+            "ci95": [
+              0.2341221886539107,
+              0.4340424639140652
+            ],
+            "per_seed": [
+              0.33031218529707956,
+              0.3202416918429003,
+              0.2804632426988922
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.013763007720711649,
+            "ci95": [
+              0.008392077878482713,
+              0.02014098690835851
+            ],
+            "per_seed": [
+              0.014098690835850957,
+              0.019133937562940583,
+              0.008056394763343404
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.13360187982544477,
+            "ci95": [
+              0.11681772406847936,
+              0.15005874454514942
+            ],
+            "per_seed": [
+              0.1510574018126888,
+              0.15307150050352467,
+              0.09667673716012085
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.11178247734138973,
+            "ci95": [
+              0.09700402819738167,
+              0.12722390063779793
+            ],
+            "per_seed": [
+              0.12084592145015106,
+              0.14803625377643503,
+              0.06646525679758308
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.12269217858341726,
+            "ci95": [
+              0.1101040617656932,
+              0.1357838200738503
+            ],
+            "per_seed": [
+              0.13595166163141995,
+              0.15055387713997986,
+              0.08157099697885196
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.013763007720711649,
+            "ci95": [
+              0.007049345417925478,
+              0.02618328298086606
+            ],
+            "per_seed": [
+              0.014098690835850957,
+              0.019133937562940583,
+              0.008056394763343404
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.13360187982544477,
+            "ci95": [
+              0.09701242027526015,
+              0.19066800939912723
+            ],
+            "per_seed": [
+              0.1510574018126888,
+              0.15307150050352467,
+              0.09667673716012085
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.11178247734138973,
+            "ci95": [
+              0.08224236320913059,
+              0.16382175226586104
+            ],
+            "per_seed": [
+              0.12084592145015106,
+              0.14803625377643503,
+              0.06646525679758308
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.12269217858341726,
+            "ci95": [
+              0.09079808660624372,
+              0.17606579389056728
+            ],
+            "per_seed": [
+              0.13595166163141995,
+              0.15055387713997986,
+              0.08157099697885196
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.31856327626720377,
+            "ci95": [
+              0.2690458207452165,
+              0.3690835850956697
+            ],
+            "per_seed": [
+              0.30614300100704933,
+              0.34541792547834843,
+              0.3041289023162135
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.328633769721383,
+            "ci95": [
+              0.2782729103726082,
+              0.3766364551863041
+            ],
+            "per_seed": [
+              0.3252769385699899,
+              0.351460221550856,
+              0.30916414904330314
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.7905675410992083,
+            "ci95": [
+              0.7744493089761935,
+              0.8057524102081473
+            ],
+            "per_seed": [
+              0.7890753907767261,
+              0.783721701457027,
+              0.7989055310638721
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.30849278281302456,
+            "ci95": [
+              0.2547834843907351,
+              0.3648875461564283
+            ],
+            "per_seed": [
+              0.28700906344410876,
+              0.3393756294058409,
+              0.2990936555891239
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8095280592884668,
+            "ci95": [
+              0.7941710131376163,
+              0.823942437613817
+            ],
+            "per_seed": [
+              0.8088178173701307,
+              0.8155385787116056,
+              0.8042277817836639
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8000478001938376,
+            "ci95": [
+              0.786221006765384,
+              0.812839302357185
+            ],
+            "per_seed": [
+              0.7989466040734283,
+              0.7996301400843163,
+              0.801566656423768
+            ]
+          }
+        },
+        "484": {
+          "0.05:fixed:fpr": {
+            "point": 0.04867405169519973,
+            "ci95": [
+              0.038267875125881166,
+              0.059415911379657606
+            ],
+            "per_seed": [
+              0.05740181268882175,
+              0.041289023162134945,
+              0.0473313192346425
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.3266196710305471,
+            "ci95": [
+              0.3021148036253776,
+              0.34944612286002014
+            ],
+            "per_seed": [
+              0.36656596173212486,
+              0.3021148036253776,
+              0.311178247734139
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.3598522994293387,
+            "ci95": [
+              0.33635448136958707,
+              0.3843571668345082
+            ],
+            "per_seed": [
+              0.39778449144008055,
+              0.3323262839879154,
+              0.34944612286002014
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.3432359852299429,
+            "ci95": [
+              0.32443353474320236,
+              0.3625377643504531
+            ],
+            "per_seed": [
+              0.3821752265861027,
+              0.31722054380664655,
+              0.33031218529707956
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.04867405169519973,
+            "ci95": [
+              0.032561262168512926,
+              0.0788855320577375
+            ],
+            "per_seed": [
+              0.05740181268882175,
+              0.041289023162134945,
+              0.0473313192346425
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.3266196710305471,
+            "ci95": [
+              0.270896273917422,
+              0.41222725746894934
+            ],
+            "per_seed": [
+              0.36656596173212486,
+              0.3021148036253776,
+              0.311178247734139
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.3598522994293387,
+            "ci95": [
+              0.29942094662638463,
+              0.4521651560926485
+            ],
+            "per_seed": [
+              0.39778449144008055,
+              0.3323262839879154,
+              0.34944612286002014
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.3432359852299429,
+            "ci95": [
+              0.28600201409869086,
+              0.4303499496475327
+            ],
+            "per_seed": [
+              0.3821752265861027,
+              0.31722054380664655,
+              0.33031218529707956
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.016784155756965426,
+            "ci95": [
+              0.010406176569318564,
+              0.02350621013763011
+            ],
+            "per_seed": [
+              0.02014098690835851,
+              0.016112789526686808,
+              0.014098690835850957
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.15273581738838535,
+            "ci95": [
+              0.1346089291708627,
+              0.1705270224907687
+            ],
+            "per_seed": [
+              0.18026183282980865,
+              0.1782477341389728,
+              0.09969788519637462
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.16884860691507217,
+            "ci95": [
+              0.1497146693521316,
+              0.18831822759315206
+            ],
+            "per_seed": [
+              0.17925478348439072,
+              0.1973816717019134,
+              0.1299093655589124
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.16079221215172876,
+            "ci95": [
+              0.14618999664316887,
+              0.175730110775428
+            ],
+            "per_seed": [
+              0.1797583081570997,
+              0.1878147029204431,
+              0.1148036253776435
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.016784155756965426,
+            "ci95": [
+              0.009399127223900638,
+              0.02551191675058745
+            ],
+            "per_seed": [
+              0.02014098690835851,
+              0.016112789526686808,
+              0.014098690835850957
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.15273581738838535,
+            "ci95": [
+              0.11916750587445452,
+              0.19906847935548846
+            ],
+            "per_seed": [
+              0.18026183282980865,
+              0.1782477341389728,
+              0.09969788519637462
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.16884860691507217,
+            "ci95": [
+              0.1335934877475663,
+              0.22121517287680428
+            ],
+            "per_seed": [
+              0.17925478348439072,
+              0.1973816717019134,
+              0.1299093655589124
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.16079221215172876,
+            "ci95": [
+              0.12805891238670694,
+              0.20812353138637127
+            ],
+            "per_seed": [
+              0.1797583081570997,
+              0.1878147029204431,
+              0.1148036253776435
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.3437395099026519,
+            "ci95": [
+              0.3041289023162135,
+              0.3848606915072172
+            ],
+            "per_seed": [
+              0.350956696878147,
+              0.337865055387714,
+              0.3423967774420947
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": 0.3266196710305472,
+            "ci95": [
+              0.28499496475327296,
+              0.37126552534407525
+            ],
+            "per_seed": [
+              0.3393756294058409,
+              0.3192346424974824,
+              0.32124874118831825
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.803912212611476,
+            "ci95": [
+              0.7883031548127932,
+              0.8189260878516179
+            ],
+            "per_seed": [
+              0.8136801517977301,
+              0.7867783446867245,
+              0.8112781413499734
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.36085934877475667,
+            "ci95": [
+              0.31687646861362867,
+              0.4041624706277274
+            ],
+            "per_seed": [
+              0.36253776435045315,
+              0.3564954682779456,
+              0.3635448136958711
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.8231453676913284,
+            "ci95": [
+              0.8082734478712518,
+              0.8373473453144823
+            ],
+            "per_seed": [
+              0.8249179300420162,
+              0.8177844103082098,
+              0.8267337627237592
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.8135287901514022,
+            "ci95": [
+              0.8004747038433182,
+              0.8264627104400153
+            ],
+            "per_seed": [
+              0.8192990409198732,
+              0.8022813774974671,
+              0.8190059520368663
+            ]
+          }
+        },
+        "gain": {
+          "0.05:fixed:fpr": {
+            "point": 0.0016784155756965416,
+            "ci95": [
+              -0.006377979187646862,
+              0.009399127223900636
+            ],
+            "per_seed": [
+              0.0010070493454179263,
+              0.0,
+              0.0040281973816716984
+            ]
+          },
+          "0.05:fixed:hunyuan": {
+            "point": 0.006713662302786157,
+            "ci95": [
+              -0.008392077878482692,
+              0.021827794561933574
+            ],
+            "per_seed": [
+              0.022155085599194324,
+              -0.024169184290030232,
+              0.02215508559919438
+            ]
+          },
+          "0.05:fixed:wan": {
+            "point": 0.05908022826451829,
+            "ci95": [
+              0.04295904665995299,
+              0.07452165156092648
+            ],
+            "per_seed": [
+              0.08157099697885195,
+              0.018126888217522674,
+              0.07754279959718025
+            ]
+          },
+          "0.05:fixed:macro": {
+            "point": 0.032896945283652244,
+            "ci95": [
+              0.021315877811346102,
+              0.04397868412218868
+            ],
+            "per_seed": [
+              0.05186304128902314,
+              -0.0030211480362537513,
+              0.04984894259818734
+            ]
+          },
+          "0.05:recalibrated:fpr": {
+            "point": 0.0016784155756965416,
+            "ci95": [
+              -0.02181940248405505,
+              0.019133937562940583
+            ],
+            "per_seed": [
+              0.0010070493454179263,
+              0.0,
+              0.0040281973816716984
+            ]
+          },
+          "0.05:recalibrated:hunyuan": {
+            "point": 0.006713662302786157,
+            "ci95": [
+              -0.06278113460892917,
+              0.0694947969117154
+            ],
+            "per_seed": [
+              0.022155085599194324,
+              -0.024169184290030232,
+              0.02215508559919438
+            ]
+          },
+          "0.05:recalibrated:wan": {
+            "point": 0.05908022826451829,
+            "ci95": [
+              -0.02484055052030883,
+              0.12688821752265864
+            ],
+            "per_seed": [
+              0.08157099697885195,
+              0.018126888217522674,
+              0.07754279959718025
+            ]
+          },
+          "0.05:recalibrated:macro": {
+            "point": 0.032896945283652244,
+            "ci95": [
+              -0.043303121852970826,
+              0.09718445787176906
+            ],
+            "per_seed": [
+              0.05186304128902314,
+              -0.0030211480362537513,
+              0.04984894259818734
+            ]
+          },
+          "0.01:fixed:fpr": {
+            "point": 0.003021148036253777,
+            "ci95": [
+              -0.002014098690835851,
+              0.007720711648204096
+            ],
+            "per_seed": [
+              0.006042296072507553,
+              -0.0030211480362537756,
+              0.006042296072507553
+            ]
+          },
+          "0.01:fixed:hunyuan": {
+            "point": 0.019133937562940583,
+            "ci95": [
+              0.00839207787848271,
+              0.03021148036253776
+            ],
+            "per_seed": [
+              0.029204431017119836,
+              0.02517623363544813,
+              0.003021148036253779
+            ]
+          },
+          "0.01:fixed:wan": {
+            "point": 0.057066129573682435,
+            "ci95": [
+              0.04598858677408526,
+              0.06814367237327963
+            ],
+            "per_seed": [
+              0.05840886203423966,
+              0.04934541792547836,
+              0.0634441087613293
+            ]
+          },
+          "0.01:fixed:macro": {
+            "point": 0.038100033568311514,
+            "ci95": [
+              0.02987579724739847,
+              0.04615642833165492
+            ],
+            "per_seed": [
+              0.043806646525679754,
+              0.03726082578046325,
+              0.03323262839879154
+            ]
+          },
+          "0.01:recalibrated:fpr": {
+            "point": 0.003021148036253777,
+            "ci95": [
+              -0.006042296072507554,
+              0.009734810339039945
+            ],
+            "per_seed": [
+              0.006042296072507553,
+              -0.0030211480362537756,
+              0.006042296072507553
+            ]
+          },
+          "0.01:recalibrated:hunyuan": {
+            "point": 0.019133937562940583,
+            "ci95": [
+              -0.024513259483048017,
+              0.06008727760993623
+            ],
+            "per_seed": [
+              0.029204431017119836,
+              0.02517623363544813,
+              0.003021148036253779
+            ]
+          },
+          "0.01:recalibrated:wan": {
+            "point": 0.057066129573682435,
+            "ci95": [
+              0.017119838872104734,
+              0.09667673716012086
+            ],
+            "per_seed": [
+              0.05840886203423966,
+              0.04934541792547836,
+              0.0634441087613293
+            ]
+          },
+          "0.01:recalibrated:macro": {
+            "point": 0.038100033568311514,
+            "ci95": [
+              -0.0030211480362537704,
+              0.0778868747901981
+            ],
+            "per_seed": [
+              0.043806646525679754,
+              0.03726082578046325,
+              0.03323262839879154
+            ]
+          },
+          "matched5:macro": {
+            "point": 0.025176233635448148,
+            "ci95": [
+              -0.005874454514937918,
+              0.0610985229942934
+            ],
+            "per_seed": [
+              0.04481369587109768,
+              -0.007552870090634434,
+              0.0382678751258812
+            ]
+          },
+          "matched5:hunyuan": {
+            "point": -0.002014098690835834,
+            "ci95": [
+              -0.031889895938234304,
+              0.035246727089627373
+            ],
+            "per_seed": [
+              0.014098690835850969,
+              -0.03222557905337359,
+              0.012084592145015116
+            ]
+          },
+          "auroc:hunyuan": {
+            "point": 0.013344671512267628,
+            "ci95": [
+              0.007150481365530506,
+              0.01969459682023915
+            ],
+            "per_seed": [
+              0.024604761021004062,
+              0.0030566432296974533,
+              0.012372610286101371
+            ]
+          },
+          "matched5:wan": {
+            "point": 0.052366565961732114,
+            "ci95": [
+              0.016112789526686804,
+              0.09164149043303121
+            ],
+            "per_seed": [
+              0.07552870090634439,
+              0.01711983887210472,
+              0.06445115810674723
+            ]
+          },
+          "auroc:wan": {
+            "point": 0.013617308402861647,
+            "ci95": [
+              0.007852665029831228,
+              0.019369803123374177
+            ],
+            "per_seed": [
+              0.01610011267188549,
+              0.0022458315966041864,
+              0.02250598094009526
+            ]
+          },
+          "auroc:macro": {
+            "point": 0.013480989957564637,
+            "ci95": [
+              0.00841860630996366,
+              0.01866041900554631
+            ],
+            "per_seed": [
+              0.020352436846444832,
+              0.0026512374131507643,
+              0.017439295613098316
+            ]
+          }
+        }
+      },
+      "snn_minus_continuous_gain": {
+        "0.05:fixed:fpr": {
+          "point": -0.013427324605572334,
+          "ci95": [
+            -0.02450486740516952,
+            -0.0026854649211144714
+          ],
+          "per_seed": [
+            -0.006042296072507551,
+            -0.020140986908358506,
+            -0.014098690835850948
+          ]
+        },
+        "0.05:fixed:hunyuan": {
+          "point": -0.04833836858006041,
+          "ci95": [
+            -0.06847935548841894,
+            -0.027861698556562637
+          ],
+          "per_seed": [
+            -0.0453172205438066,
+            0.00805639476334341,
+            -0.10775427995971804
+          ]
+        },
+        "0.05:fixed:wan": {
+          "point": -0.05203088284659283,
+          "ci95": [
+            -0.07317891910036924,
+            -0.03155421282309503
+          ],
+          "per_seed": [
+            -0.06143001007049348,
+            -0.034239677744209496,
+            -0.060422960725075525
+          ]
+        },
+        "0.05:fixed:macro": {
+          "point": -0.050184625713326624,
+          "ci95": [
+            -0.06495468277945617,
+            -0.035918093319905996
+          ],
+          "per_seed": [
+            -0.05337361530715001,
+            -0.01309164149043307,
+            -0.08408862034239678
+          ]
+        },
+        "0.05:recalibrated:fpr": {
+          "point": -0.013427324605572334,
+          "ci95": [
+            -0.035918093319906,
+            0.014778449144008091
+          ],
+          "per_seed": [
+            -0.006042296072507551,
+            -0.020140986908358506,
+            -0.014098690835850948
+          ]
+        },
+        "0.05:recalibrated:hunyuan": {
+          "point": -0.04833836858006041,
+          "ci95": [
+            -0.1272239006377979,
+            0.03794897616649885
+          ],
+          "per_seed": [
+            -0.0453172205438066,
+            0.00805639476334341,
+            -0.10775427995971804
+          ]
+        },
+        "0.05:recalibrated:wan": {
+          "point": -0.05203088284659283,
+          "ci95": [
+            -0.1339375629405841,
+            0.0560590802282645
+          ],
+          "per_seed": [
+            -0.06143001007049348,
+            -0.034239677744209496,
+            -0.060422960725075525
+          ]
+        },
+        "0.05:recalibrated:macro": {
+          "point": -0.050184625713326624,
+          "ci95": [
+            -0.12823514602215508,
+            0.04548925814031554
+          ],
+          "per_seed": [
+            -0.05337361530715001,
+            -0.01309164149043307,
+            -0.08408862034239678
+          ]
+        },
+        "0.01:fixed:fpr": {
+          "point": 0.006713662302786171,
+          "ci95": [
+            0.000671366230278617,
+            0.01309164149043303
+          ],
+          "per_seed": [
+            0.0070493454179254775,
+            0.017119838872104734,
+            -0.0040281973816717
+          ]
+        },
+        "0.01:fixed:hunyuan": {
+          "point": 0.01376300772071165,
+          "ci95": [
+            4.510281037539738e-18,
+            0.027861698556562606
+          ],
+          "per_seed": [
+            -0.0010070493454179263,
+            0.04733131923464251,
+            -0.005035246727089632
+          ]
+        },
+        "0.01:fixed:wan": {
+          "point": 0.016448472641826115,
+          "ci95": [
+            0.0023413897280966686,
+            0.03088284659281638
+          ],
+          "per_seed": [
+            0.022155085599194393,
+            0.058408862034239645,
+            -0.03121852970795569
+          ]
+        },
+        "0.01:fixed:macro": {
+          "point": 0.015105740181268895,
+          "ci95": [
+            0.0052030882846592725,
+            0.02534407519301779
+          ],
+          "per_seed": [
+            0.01057401812688824,
+            0.05287009063444109,
+            -0.018126888217522646
+          ]
+        },
+        "0.01:recalibrated:fpr": {
+          "point": 0.006713662302786171,
+          "ci95": [
+            -0.00906344410876133,
+            0.019469620678079894
+          ],
+          "per_seed": [
+            0.0070493454179254775,
+            0.017119838872104734,
+            -0.0040281973816717
+          ]
+        },
+        "0.01:recalibrated:hunyuan": {
+          "point": 0.01376300772071165,
+          "ci95": [
+            -0.07688821752265859,
+            0.07587277609936224
+          ],
+          "per_seed": [
+            -0.0010070493454179263,
+            0.04733131923464251,
+            -0.005035246727089632
+          ]
+        },
+        "0.01:recalibrated:wan": {
+          "point": 0.016448472641826115,
+          "ci95": [
+            -0.08560758643840213,
+            0.08157938905673048
+          ],
+          "per_seed": [
+            0.022155085599194393,
+            0.058408862034239645,
+            -0.03121852970795569
+          ]
+        },
+        "0.01:recalibrated:macro": {
+          "point": 0.015105740181268895,
+          "ci95": [
+            -0.0790575696542464,
+            0.07737915407854988
+          ],
+          "per_seed": [
+            0.01057401812688824,
+            0.05287009063444109,
+            -0.018126888217522646
+          ]
+        },
+        "matched5:macro": {
+          "point": -0.021315877811346102,
+          "ci95": [
+            -0.06881503860355825,
+            0.03139476334340386
+          ],
+          "per_seed": [
+            -0.03524672708962745,
+            0.05689828801611285,
+            -0.08559919436052371
+          ]
+        },
+        "matched5:hunyuan": {
+          "point": -0.012420275260154434,
+          "ci95": [
+            -0.06411547499160791,
+            0.03423967774420946
+          ],
+          "per_seed": [
+            -0.015105740181268923,
+            0.07653575025176235,
+            -0.09869083585095673
+          ]
+        },
+        "auroc:hunyuan": {
+          "point": -0.009687145364986974,
+          "ci95": [
+            -0.01748939031765498,
+            -0.002476381329257857
+          ],
+          "per_seed": [
+            -0.02269816205888353,
+            0.011573968433617354,
+            -0.017937242469694747
+          ]
+        },
+        "matched5:wan": {
+          "point": -0.030211480362537752,
+          "ci95": [
+            -0.07855824102047669,
+            0.03592648539778456
+          ],
+          "per_seed": [
+            -0.055387713997985866,
+            0.03726082578046325,
+            -0.07250755287009064
+          ]
+        },
+        "auroc:wan": {
+          "point": 0.002225886678383452,
+          "ci95": [
+            -0.0050780437888989045,
+            0.009356706242117157
+          ],
+          "per_seed": [
+            0.0014836990859480315,
+            0.0127838474558567,
+            -0.007589886506654375
+          ]
+        },
+        "auroc:macro": {
+          "point": -0.0037306293433017426,
+          "ci95": [
+            -0.010196440119439636,
+            0.0024032844716641655
+          ],
+          "per_seed": [
+            -0.010607231486467805,
+            0.012178907944737083,
+            -0.012763564488174506
+          ]
+        }
+      }
+    }
+  },
+  "bias": {
+    "groups": {
+      "old399": {
+        "real": {
+          "n": 399,
+          "formats": {
+            "1920x1080x25xh264": 100,
+            "1920x1080x2997/100xh264": 174,
+            "1920x1080x2997/125xh264": 81,
+            "1920x1080x30xh264": 35,
+            "1920x1080x7397/250xh264": 1,
+            "1920x1080x24xh264": 7,
+            "1920x1080x29169/1000xh264": 1
+          },
+          "pixel_format": {
+            "yuv420p": 399
+          },
+          "origins": {
+            "AIGVDBench_real_test_only_unseen": 399
+          },
+          "motion": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              2.6942976474761964,
+              4.091211318969727,
+              6.435798454284668
+            ]
+          },
+          "motion_layers": {
+            "2": 133,
+            "1": 133,
+            "0": 133
+          },
+          "bitrate_bps": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              2425668.4,
+              3868929.0,
+              6450158.799999998
+            ]
+          },
+          "joint_types": {
+            "1920/1080/25/h264/2": 23,
+            "1920/1080/25/h264/1": 39,
+            "1920/1080/2997/100/h264/2": 66,
+            "1920/1080/2997/100/h264/1": 58,
+            "1920/1080/25/h264/0": 38,
+            "1920/1080/2997/100/h264/0": 50,
+            "1920/1080/2997/125/h264/1": 23,
+            "1920/1080/30/h264/0": 12,
+            "1920/1080/2997/125/h264/0": 30,
+            "1920/1080/2997/125/h264/2": 28,
+            "1920/1080/30/h264/2": 12,
+            "1920/1080/30/h264/1": 11,
+            "1920/1080/7397/250/h264/0": 1,
+            "1920/1080/24/h264/2": 3,
+            "1920/1080/24/h264/1": 2,
+            "1920/1080/29169/1000/h264/2": 1,
+            "1920/1080/24/h264/0": 2
+          }
+        },
+        "HunyuanVideo": {
+          "n": 399,
+          "formats": {
+            "960x544x24xh264": 399
+          },
+          "pixel_format": {
+            "yuv420p": 399
+          },
+          "origins": {
+            "HunyuanVideo": 399
+          },
+          "motion": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.894269585609436,
+              3.2825734615325928,
+              5.148340129852294
+            ]
+          },
+          "motion_layers": {
+            "0": 133,
+            "1": 133,
+            "2": 133
+          },
+          "bitrate_bps": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              441031.4,
+              835141.0,
+              2003324.7999999993
+            ]
+          },
+          "joint_types": {
+            "960/544/24/h264/0": 133,
+            "960/544/24/h264/1": 133,
+            "960/544/24/h264/2": 133
+          }
+        },
+        "Wan2.1": {
+          "n": 399,
+          "formats": {
+            "832x480x16xh264": 399
+          },
+          "pixel_format": {
+            "yuv420p": 399
+          },
+          "origins": {
+            "Wan2.1": 399
+          },
+          "motion": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.993053460121155,
+              3.7043824195861816,
+              5.916868114471435
+            ]
+          },
+          "motion_layers": {
+            "0": 133,
+            "1": 133,
+            "2": 133
+          },
+          "bitrate_bps": {
+            "n": 399,
+            "missing": 0,
+            "q10_q50_q90": [
+              3283052.0,
+              5646356.0,
+              11713751.599999998
+            ]
+          },
+          "joint_types": {
+            "832/480/16/h264/0": 133,
+            "832/480/16/h264/1": 133,
+            "832/480/16/h264/2": 133
+          }
+        }
+      },
+      "increment85": {
+        "real": {
+          "n": 85,
+          "formats": {
+            "1920x1080x2997/100xh264": 35,
+            "1920x1080x30xh264": 8,
+            "1920x1080x24xh264": 4,
+            "1920x1080x25xh264": 19,
+            "1920x1080x2997/125xh264": 19
+          },
+          "pixel_format": {
+            "yuv420p": 85
+          },
+          "origins": {
+            "AIGVDBench_real": 85
+          },
+          "motion": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              2.710663843154907,
+              4.298558235168457,
+              6.503123950958254
+            ]
+          },
+          "motion_layers": {
+            "2": 36,
+            "1": 23,
+            "0": 26
+          },
+          "bitrate_bps": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              2349568.0,
+              3661676.0,
+              6124836.000000001
+            ]
+          },
+          "joint_types": {
+            "1920/1080/2997/100/h264/2": 19,
+            "1920/1080/30/h264/2": 7,
+            "1920/1080/24/h264/1": 3,
+            "1920/1080/25/h264/0": 8,
+            "1920/1080/2997/100/h264/1": 7,
+            "1920/1080/30/h264/0": 1,
+            "1920/1080/2997/125/h264/0": 8,
+            "1920/1080/2997/125/h264/1": 7,
+            "1920/1080/25/h264/1": 6,
+            "1920/1080/2997/100/h264/0": 9,
+            "1920/1080/25/h264/2": 5,
+            "1920/1080/2997/125/h264/2": 4,
+            "1920/1080/24/h264/2": 1
+          }
+        },
+        "HunyuanVideo": {
+          "n": 85,
+          "formats": {
+            "960x544x24xh264": 85
+          },
+          "pixel_format": {
+            "yuv420p": 85
+          },
+          "origins": {
+            "HunyuanVideo": 85
+          },
+          "motion": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.8584089279174805,
+              3.029017210006714,
+              5.663408184051517
+            ]
+          },
+          "motion_layers": {
+            "0": 34,
+            "2": 28,
+            "1": 23
+          },
+          "bitrate_bps": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              436369.2,
+              815749.0,
+              1549513.0000000007
+            ]
+          },
+          "joint_types": {
+            "960/544/24/h264/0": 34,
+            "960/544/24/h264/2": 28,
+            "960/544/24/h264/1": 23
+          }
+        },
+        "Wan2.1": {
+          "n": 85,
+          "formats": {
+            "832x480x16xh264": 85
+          },
+          "pixel_format": {
+            "yuv420p": 85
+          },
+          "origins": {
+            "Wan2.1": 85
+          },
+          "motion": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.9547654151916505,
+              3.296739339828491,
+              5.9090724945068365
+            ]
+          },
+          "motion_layers": {
+            "0": 35,
+            "2": 26,
+            "1": 24
+          },
+          "bitrate_bps": {
+            "n": 85,
+            "missing": 0,
+            "q10_q50_q90": [
+              3278965.0,
+              5610288.0,
+              9720466.4
+            ]
+          },
+          "joint_types": {
+            "832/480/16/h264/0": 35,
+            "832/480/16/h264/2": 26,
+            "832/480/16/h264/1": 24
+          }
+        }
+      },
+      "989": {
+        "real": {
+          "n": 989,
+          "formats": {
+            "1920x1080x2997/100xh264": 399,
+            "1920x1080x30xh264": 65,
+            "1920x1080x25xh264": 262,
+            "1920x1080x2997/125xh264": 238,
+            "1920x1080x24xh264": 23,
+            "1080x1080x30xh264": 1,
+            "1080x1080x2997/125xh264": 1
+          },
+          "pixel_format": {
+            "yuv420p": 989
+          },
+          "origins": {
+            "AIGVDBench_real_test_only_unseen": 989
+          },
+          "motion": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              2.5655665397644043,
+              4.159894943237305,
+              6.269349479675293
+            ]
+          },
+          "motion_layers": {
+            "1": 317,
+            "2": 329,
+            "0": 343
+          },
+          "bitrate_bps": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              2205370.8,
+              3851663.0,
+              6765258.6000000015
+            ]
+          },
+          "joint_types": {
+            "1920/1080/2997/100/h264/1": 131,
+            "1920/1080/30/h264/2": 31,
+            "1920/1080/2997/100/h264/2": 141,
+            "1920/1080/25/h264/0": 100,
+            "1920/1080/2997/125/h264/1": 74,
+            "1920/1080/2997/100/h264/0": 127,
+            "1920/1080/25/h264/2": 70,
+            "1920/1080/25/h264/1": 92,
+            "1920/1080/2997/125/h264/2": 76,
+            "1920/1080/2997/125/h264/0": 88,
+            "1920/1080/24/h264/1": 4,
+            "1920/1080/30/h264/0": 19,
+            "1920/1080/24/h264/2": 11,
+            "1920/1080/30/h264/1": 15,
+            "1920/1080/24/h264/0": 8,
+            "1080/1080/30/h264/1": 1,
+            "1080/1080/2997/125/h264/0": 1
+          }
+        },
+        "HunyuanVideo": {
+          "n": 989,
+          "formats": {
+            "960x544x24xh264": 989
+          },
+          "pixel_format": {
+            "yuv420p": 989
+          },
+          "origins": {
+            "HunyuanVideo": 989
+          },
+          "motion": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.9018906831741333,
+              3.2279183864593506,
+              5.278375053405762
+            ]
+          },
+          "motion_layers": {
+            "2": 333,
+            "0": 321,
+            "1": 335
+          },
+          "bitrate_bps": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              465083.8,
+              861974.0,
+              2316560.2
+            ]
+          },
+          "joint_types": {
+            "960/544/24/h264/2": 333,
+            "960/544/24/h264/0": 321,
+            "960/544/24/h264/1": 335
+          }
+        },
+        "Wan2.1": {
+          "n": 989,
+          "formats": {
+            "832x480x16xh264": 989
+          },
+          "pixel_format": {
+            "yuv420p": 989
+          },
+          "origins": {
+            "Wan2.1": 989
+          },
+          "motion": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.9976309299468995,
+              3.759190320968628,
+              6.0152935028076175
+            ]
+          },
+          "motion_layers": {
+            "1": 283,
+            "0": 326,
+            "2": 380
+          },
+          "bitrate_bps": {
+            "n": 989,
+            "missing": 0,
+            "q10_q50_q90": [
+              3375363.2,
+              5987748.0,
+              12401454.000000002
+            ]
+          },
+          "joint_types": {
+            "832/480/16/h264/1": 283,
+            "832/480/16/h264/0": 326,
+            "832/480/16/h264/2": 380
+          }
+        }
+      },
+      "993": {
+        "real": {
+          "n": 993,
+          "formats": {
+            "1920x1080x2997/100xh264": 399,
+            "1920x1080x30xh264": 66,
+            "1920x1080x25xh264": 263,
+            "1920x1080x2997/125xh264": 240,
+            "1920x1080x24xh264": 23,
+            "1080x1080x30xh264": 1,
+            "1080x1080x2997/125xh264": 1
+          },
+          "pixel_format": {
+            "yuv420p": 993
+          },
+          "origins": {
+            "AIGVDBench_real_test_only_unseen": 993
+          },
+          "motion": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              2.5670151233673097,
+              4.145927906036377,
+              6.266514301300049
+            ]
+          },
+          "motion_layers": {
+            "1": 320,
+            "2": 329,
+            "0": 344
+          },
+          "bitrate_bps": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              2203081.2,
+              3845679.0,
+              6755519.000000001
+            ]
+          },
+          "joint_types": {
+            "1920/1080/2997/100/h264/1": 131,
+            "1920/1080/30/h264/2": 31,
+            "1920/1080/2997/100/h264/2": 141,
+            "1920/1080/25/h264/0": 100,
+            "1920/1080/2997/125/h264/1": 75,
+            "1920/1080/2997/100/h264/0": 127,
+            "1920/1080/25/h264/2": 70,
+            "1920/1080/25/h264/1": 93,
+            "1920/1080/2997/125/h264/2": 76,
+            "1920/1080/2997/125/h264/0": 89,
+            "1920/1080/24/h264/1": 4,
+            "1920/1080/30/h264/0": 19,
+            "1920/1080/24/h264/2": 11,
+            "1920/1080/30/h264/1": 16,
+            "1920/1080/24/h264/0": 8,
+            "1080/1080/30/h264/1": 1,
+            "1080/1080/2997/125/h264/0": 1
+          }
+        },
+        "HunyuanVideo": {
+          "n": 993,
+          "formats": {
+            "960x544x24xh264": 993
+          },
+          "pixel_format": {
+            "yuv420p": 993
+          },
+          "origins": {
+            "HunyuanVideo": 993
+          },
+          "motion": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              1.9023978471755982,
+              3.2299752235412598,
+              5.27350482940674
+            ]
+          },
+          "motion_layers": {
+            "2": 334,
+            "0": 322,
+            "1": 337
+          },
+          "bitrate_bps": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              465734.2,
+              857852.0,
+              2314216.0000000005
+            ]
+          },
+          "joint_types": {
+            "960/544/24/h264/2": 334,
+            "960/544/24/h264/0": 322,
+            "960/544/24/h264/1": 337
+          }
+        },
+        "Wan2.1": {
+          "n": 993,
+          "formats": {
+            "832x480x16xh264": 993
+          },
+          "pixel_format": {
+            "yuv420p": 993
+          },
+          "origins": {
+            "Wan2.1": 993
+          },
+          "motion": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              2.0010824680328367,
+              3.759190320968628,
+              6.0458091735839865
+            ]
+          },
+          "motion_layers": {
+            "1": 284,
+            "0": 327,
+            "2": 382
+          },
+          "bitrate_bps": {
+            "n": 993,
+            "missing": 0,
+            "q10_q50_q90": [
+              3377426.8,
+              5991264.0,
+              12392517.6
+            ]
+          },
+          "joint_types": {
+            "832/480/16/h264/1": 284,
+            "832/480/16/h264/0": 327,
+            "832/480/16/h264/2": 382
+          }
+        }
+      }
+    },
+    "common_support": {
+      "old399": {
+        "all_roles_format_cells": 0,
+        "matched_role_rows": {
+          "real": 0,
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "format_intersections_real_to_generator": {
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        }
+      },
+      "increment85": {
+        "all_roles_format_cells": 0,
+        "matched_role_rows": {
+          "real": 0,
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "format_intersections_real_to_generator": {
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        }
+      },
+      "989": {
+        "all_roles_format_cells": 0,
+        "matched_role_rows": {
+          "real": 0,
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "format_intersections_real_to_generator": {
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "development_on_training_formats": {
+          "real": {
+            "old399": 987,
+            "increment85": 987
+          },
+          "HunyuanVideo": {
+            "old399": 989,
+            "increment85": 989
+          },
+          "Wan2.1": {
+            "old399": 989,
+            "increment85": 989
+          }
+        },
+        "development_on_training_joint_types": {
+          "real": {
+            "old399": 987,
+            "increment85": 964
+          },
+          "HunyuanVideo": {
+            "old399": 989,
+            "increment85": 989
+          },
+          "Wan2.1": {
+            "old399": 989,
+            "increment85": 989
+          }
+        },
+        "development_on_union_formats": {
+          "real": 987,
+          "HunyuanVideo": 989,
+          "Wan2.1": 989
+        },
+        "development_on_union_joint_types": {
+          "real": 987,
+          "HunyuanVideo": 989,
+          "Wan2.1": 989
+        }
+      },
+      "993": {
+        "all_roles_format_cells": 0,
+        "matched_role_rows": {
+          "real": 0,
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "format_intersections_real_to_generator": {
+          "HunyuanVideo": 0,
+          "Wan2.1": 0
+        },
+        "development_on_training_formats": {
+          "real": {
+            "old399": 991,
+            "increment85": 991
+          },
+          "HunyuanVideo": {
+            "old399": 993,
+            "increment85": 993
+          },
+          "Wan2.1": {
+            "old399": 993,
+            "increment85": 993
+          }
+        },
+        "development_on_training_joint_types": {
+          "real": {
+            "old399": 991,
+            "increment85": 967
+          },
+          "HunyuanVideo": {
+            "old399": 993,
+            "increment85": 993
+          },
+          "Wan2.1": {
+            "old399": 993,
+            "increment85": 993
+          }
+        },
+        "development_on_union_formats": {
+          "real": 991,
+          "HunyuanVideo": 993,
+          "Wan2.1": 993
+        },
+        "development_on_union_joint_types": {
+          "real": 991,
+          "HunyuanVideo": 993,
+          "Wan2.1": 993
+        }
+      }
+    },
+    "strata": {
+      "989": {
+        "real": {
+          "motion:0": {
+            "n": 343,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.02040816326530612,
+                "per_seed": [
+                  -0.011661807580174918,
+                  -0.02332361516034985,
+                  -0.026239067055393597
+                ]
+              },
+              "i1d0": {
+                "point": -0.006802721088435372,
+                "per_seed": [
+                  0.002915451895043733,
+                  -0.017492711370262384,
+                  -0.005830903790087466
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 317,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.010515247108307044,
+                "per_seed": [
+                  -0.009463722397476337,
+                  -0.01892744479495268,
+                  -0.0031545741324921148
+                ]
+              },
+              "i1d0": {
+                "point": 0.0031545741324921135,
+                "per_seed": [
+                  -0.006309148264984226,
+                  0.012618296529968452,
+                  0.0031545741324921148
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 329,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.005065856129685918,
+                "per_seed": [
+                  0.0030395136778115506,
+                  -0.018237082066869303,
+                  0.0
+                ]
+              },
+              "i1d0": {
+                "point": 0.00911854103343465,
+                "per_seed": [
+                  0.006079027355623101,
+                  0.006079027355623099,
+                  0.01519756838905775
+                ]
+              }
+            }
+          },
+          "format:1080x1080x2997/125xh264": {
+            "n": 1
+          },
+          "format:1080x1080x30xh264": {
+            "n": 1
+          },
+          "format:1920x1080x24xh264": {
+            "n": 23
+          },
+          "format:1920x1080x25xh264": {
+            "n": 262,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.0025445292620865207,
+                "per_seed": [
+                  0.007633587786259541,
+                  -0.007633587786259548,
+                  -0.007633587786259555
+                ]
+              },
+              "i1d0": {
+                "point": 0.006361323155216286,
+                "per_seed": [
+                  0.0038167938931297773,
+                  0.0038167938931297704,
+                  0.011450381679389311
+                ]
+              }
+            }
+          },
+          "format:1920x1080x2997/100xh264": {
+            "n": 399,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.010025062656641603,
+                "per_seed": [
+                  -0.010025062656641603,
+                  -0.020050125313283207,
+                  0.0
+                ]
+              },
+              "i1d0": {
+                "point": 0.0,
+                "per_seed": [
+                  0.002506265664160401,
+                  0.0,
+                  -0.002506265664160401
+                ]
+              }
+            }
+          },
+          "format:1920x1080x2997/125xh264": {
+            "n": 238,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.0196078431372549,
+                "per_seed": [
+                  -0.0042016806722689065,
+                  -0.046218487394957986,
+                  -0.008403361344537813
+                ]
+              },
+              "i1d0": {
+                "point": -0.002801120448179271,
+                "per_seed": [
+                  -0.008403361344537813,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "format:1920x1080x30xh264": {
+            "n": 65,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.020512820512820513,
+                "per_seed": [
+                  -0.03076923076923077,
+                  0.015384615384615385,
+                  -0.046153846153846156
+                ]
+              },
+              "i1d0": {
+                "point": 0.010256410256410256,
+                "per_seed": [
+                  0.0,
+                  -0.015384615384615385,
+                  0.046153846153846156
+                ]
+              }
+            }
+          }
+        },
+        "HunyuanVideo": {
+          "motion:0": {
+            "n": 321,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.04672897196261681,
+                "per_seed": [
+                  0.0031152647975077885,
+                  -0.03738317757009341,
+                  -0.10591900311526481
+                ]
+              },
+              "i1d0": {
+                "point": -0.023883696780893027,
+                "per_seed": [
+                  0.05919003115264798,
+                  -0.10280373831775697,
+                  -0.028037383177570097
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 335,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.015920398009950248,
+                "per_seed": [
+                  0.020895522388059695,
+                  0.0029850746268657025,
+                  -0.07164179104477614
+                ]
+              },
+              "i1d0": {
+                "point": 0.0318407960199005,
+                "per_seed": [
+                  0.03880597014925374,
+                  -0.005970149253731349,
+                  0.06268656716417911
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 333,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.058058058058058075,
+                "per_seed": [
+                  -0.09009009009009009,
+                  -0.006006006006006037,
+                  -0.0780780780780781
+                ]
+              },
+              "i1d0": {
+                "point": 0.01501501501501501,
+                "per_seed": [
+                  -0.030030030030030047,
+                  0.04204204204204204,
+                  0.03303303303303304
+                ]
+              }
+            }
+          },
+          "format:960x544x24xh264": {
+            "n": 989,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.0401078530502191,
+                "per_seed": [
+                  -0.022244691607684552,
+                  -0.01314459049544997,
+                  -0.08493427704752277
+                ]
+              },
+              "i1d0": {
+                "point": 0.00808897876643074,
+                "per_seed": [
+                  0.022244691607684552,
+                  -0.02123356926188069,
+                  0.023255813953488358
+                ]
+              }
+            }
+          }
+        },
+        "Wan2.1": {
+          "motion:0": {
+            "n": 326,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.011247443762781232,
+                "per_seed": [
+                  0.039877300613496924,
+                  -0.033742331288343586,
+                  -0.039877300613497035
+                ]
+              },
+              "i1d0": {
+                "point": 0.018404907975460145,
+                "per_seed": [
+                  0.06748466257668717,
+                  -0.03987730061349687,
+                  0.027607361963190136
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 283,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.010600706713780902,
+                "per_seed": [
+                  0.017667844522968212,
+                  -0.02826855123674915,
+                  0.04240282685512364
+                ]
+              },
+              "i1d0": {
+                "point": 0.08480565371024734,
+                "per_seed": [
+                  0.09187279151943462,
+                  0.038869257950530034,
+                  0.12367491166077738
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 380,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.021052631578947396,
+                "per_seed": [
+                  0.0052631578947368585,
+                  0.007894736842105288,
+                  0.050000000000000044
+                ]
+              },
+              "i1d0": {
+                "point": 0.07280701754385965,
+                "per_seed": [
+                  0.07894736842105265,
+                  0.05263157894736842,
+                  0.08684210526315789
+                ]
+              }
+            }
+          },
+          "format:832x480x16xh264": {
+            "n": 989,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.007414897202561536,
+                "per_seed": [
+                  0.020222446916076886,
+                  -0.016177957532861442,
+                  0.018200202224469164
+                ]
+              },
+              "i1d0": {
+                "point": 0.05830805527468824,
+                "per_seed": [
+                  0.07886754297269971,
+                  0.018200202224469164,
+                  0.07785642062689585
+                ]
+              }
+            }
+          }
+        }
+      },
+      "993": {
+        "real": {
+          "motion:0": {
+            "n": 344,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.019379844961240317,
+                "per_seed": [
+                  -0.008720930232558141,
+                  -0.023255813953488372,
+                  -0.026162790697674437
+                ]
+              },
+              "i1d0": {
+                "point": -0.006782945736434107,
+                "per_seed": [
+                  0.0029069767441860517,
+                  -0.017441860465116282,
+                  -0.0058139534883720895
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 320,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.010416666666666666,
+                "per_seed": [
+                  -0.009375000000000001,
+                  -0.018749999999999996,
+                  -0.0031250000000000028
+                ]
+              },
+              "i1d0": {
+                "point": 0.0031249999999999993,
+                "per_seed": [
+                  -0.006250000000000002,
+                  0.0125,
+                  0.0031249999999999993
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 329,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.005065856129685918,
+                "per_seed": [
+                  0.0030395136778115506,
+                  -0.018237082066869303,
+                  0.0
+                ]
+              },
+              "i1d0": {
+                "point": 0.00911854103343465,
+                "per_seed": [
+                  0.006079027355623101,
+                  0.006079027355623099,
+                  0.01519756838905775
+                ]
+              }
+            }
+          },
+          "format:1080x1080x2997/125xh264": {
+            "n": 1
+          },
+          "format:1080x1080x30xh264": {
+            "n": 1
+          },
+          "format:1920x1080x24xh264": {
+            "n": 23
+          },
+          "format:1920x1080x25xh264": {
+            "n": 263,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.0025348542458808626,
+                "per_seed": [
+                  0.007604562737642581,
+                  -0.007604562737642588,
+                  -0.007604562737642581
+                ]
+              },
+              "i1d0": {
+                "point": 0.006337135614702158,
+                "per_seed": [
+                  0.0038022813688212975,
+                  0.0038022813688212975,
+                  0.011406844106463879
+                ]
+              }
+            }
+          },
+          "format:1920x1080x2997/100xh264": {
+            "n": 399,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.010025062656641603,
+                "per_seed": [
+                  -0.010025062656641603,
+                  -0.020050125313283207,
+                  0.0
+                ]
+              },
+              "i1d0": {
+                "point": 0.0,
+                "per_seed": [
+                  0.002506265664160401,
+                  0.0,
+                  -0.002506265664160401
+                ]
+              }
+            }
+          },
+          "format:1920x1080x2997/125xh264": {
+            "n": 240,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.01805555555555556,
+                "per_seed": [
+                  0.0,
+                  -0.04583333333333334,
+                  -0.008333333333333345
+                ]
+              },
+              "i1d0": {
+                "point": -0.0027777777777777796,
+                "per_seed": [
+                  -0.008333333333333338,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "format:1920x1080x30xh264": {
+            "n": 66,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.020202020202020204,
+                "per_seed": [
+                  -0.030303030303030304,
+                  0.015151515151515152,
+                  -0.045454545454545456
+                ]
+              },
+              "i1d0": {
+                "point": 0.010101010101010102,
+                "per_seed": [
+                  0.0,
+                  -0.015151515151515152,
+                  0.045454545454545456
+                ]
+              }
+            }
+          }
+        },
+        "HunyuanVideo": {
+          "motion:0": {
+            "n": 322,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.047619047619047596,
+                "per_seed": [
+                  0.0031055900621118626,
+                  -0.04037267080745344,
+                  -0.10559006211180122
+                ]
+              },
+              "i1d0": {
+                "point": -0.02484472049689442,
+                "per_seed": [
+                  0.05900621118012417,
+                  -0.10559006211180122,
+                  -0.02795031055900621
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 337,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.01681503461918891,
+                "per_seed": [
+                  0.020771513353115723,
+                  0.0,
+                  -0.07121661721068245
+                ]
+              },
+              "i1d0": {
+                "point": 0.030662710187932724,
+                "per_seed": [
+                  0.03857566765578635,
+                  -0.008902077151335341,
+                  0.06231454005934717
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 334,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.06087824351297405,
+                "per_seed": [
+                  -0.09281437125748504,
+                  -0.008982035928143672,
+                  -0.08083832335329344
+                ]
+              },
+              "i1d0": {
+                "point": 0.012974051896207586,
+                "per_seed": [
+                  -0.029940119760479028,
+                  0.038922155688622756,
+                  0.029940119760479028
+                ]
+              }
+            }
+          },
+          "format:960x544x24xh264": {
+            "n": 993,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.04162470627727425,
+                "per_seed": [
+                  -0.023162134944612278,
+                  -0.01611278952668682,
+                  -0.08559919436052366
+                ]
+              },
+              "i1d0": {
+                "point": 0.006713662302786157,
+                "per_seed": [
+                  0.022155085599194324,
+                  -0.024169184290030232,
+                  0.02215508559919438
+                ]
+              }
+            }
+          }
+        },
+        "Wan2.1": {
+          "motion:0": {
+            "n": 327,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": -0.011213047910295612,
+                "per_seed": [
+                  0.039755351681957096,
+                  -0.033639143730886834,
+                  -0.039755351681957096
+                ]
+              },
+              "i1d0": {
+                "point": 0.018348623853211028,
+                "per_seed": [
+                  0.07033639143730885,
+                  -0.04281345565749234,
+                  0.02752293577981657
+                ]
+              }
+            }
+          },
+          "motion:1": {
+            "n": 284,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.009389671361502353,
+                "per_seed": [
+                  0.017605633802816878,
+                  -0.028169014084507005,
+                  0.03873239436619719
+                ]
+              },
+              "i1d0": {
+                "point": 0.0868544600938967,
+                "per_seed": [
+                  0.09507042253521125,
+                  0.04225352112676056,
+                  0.12323943661971831
+                ]
+              }
+            }
+          },
+          "motion:2": {
+            "n": 382,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.020942408376963356,
+                "per_seed": [
+                  0.005235602094240843,
+                  0.007853403141361237,
+                  0.04973821989528798
+                ]
+              },
+              "i1d0": {
+                "point": 0.07329842931937172,
+                "per_seed": [
+                  0.08115183246073296,
+                  0.05235602094240838,
+                  0.08638743455497383
+                ]
+              }
+            }
+          },
+          "format:832x480x16xh264": {
+            "n": 993,
+            "delta_fixed_5pct": {
+              "i1d1": {
+                "point": 0.007049345417925457,
+                "per_seed": [
+                  0.02014098690835847,
+                  -0.01611278952668682,
+                  0.01711983887210472
+                ]
+              },
+              "i1d0": {
+                "point": 0.05908022826451829,
+                "per_seed": [
+                  0.08157099697885195,
+                  0.018126888217522674,
+                  0.07754279959718025
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_distinguishable": {
+      "989": {
+        "real": false,
+        "HunyuanVideo": false,
+        "Wan2.1": false
+      },
+      "993": {
+        "real": false,
+        "HunyuanVideo": false,
+        "Wan2.1": false
+      }
+    },
+    "motion_tertile_cut": {
+      "real": [
+        3.6497082710266113,
+        4.872385342915853
+      ],
+      "HunyuanVideo": [
+        2.6558881600697837,
+        3.843926032384237
+      ],
+      "Wan2.1": [
+        3.062442302703857,
+        4.288365205128987
+      ]
+    },
+    "minimum_stratum": 30
+  }
+}
