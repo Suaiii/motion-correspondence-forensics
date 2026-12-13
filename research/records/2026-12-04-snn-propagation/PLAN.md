@@ -1,6 +1,8 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**2026-12-13 已采用，尚未启动新队列。** [过夜复盘](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [A 机制 Goal](mechanism-a/GOAL.md) · [B 优化 Goal](optimization-b/GOAL.md) · [项目执行顺序](../../../research-plan/WORK_PLAN.md) · [当前状态](../../STATE.md)
+**2026-12-13 第二轮已采用，待用户手动启动。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
+
+**首轮协议（已执行至 A 结项、B1 停机）。** [过夜复盘](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [首轮 A 任务书](mechanism-a/GOAL.md) · [首轮 B 任务书](optimization-b/GOAL.md) · [项目执行顺序](../../../research-plan/WORK_PLAN.md) · [当前状态](../../STATE.md)
 
 研究问题不变：在采样和处理可比的条件下，SNN 能否减少社媒传播带来的误报与漏检？现在把提升干净性能与验证传播机制分开推进。B 不必等 A 获得同源材料；A 的原始基线不因 B 分数更高而替换。首轮由 START 与 OPTIMIZATION 分别接管，以各自子目录的 PLAN.md / GOAL.md 和共同合同定义范围。
 

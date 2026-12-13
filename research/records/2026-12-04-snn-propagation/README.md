@@ -1,8 +1,10 @@
 # SNN 视频取证：从独立时序判别到传播鲁棒性
 
+**2026-12-13 第二轮已采用，待用户手动启动。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
+
 批次起点：2026-12-04。整理至 2026-12-13。**独立 SNN 支路已过夜复验，保留 918 步。** A 线查输入历史与读出位置，B 线提高检测能力；传播仍缺合格同源材料。
 
-[最新复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [A 机制 Goal](mechanism-a/GOAL.md) · [B 优化 Goal](optimization-b/GOAL.md)
+[最新复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [首轮 A 任务书](mechanism-a/GOAL.md) · [首轮 B 任务书](optimization-b/GOAL.md)
 
 [当前状态](../../STATE.md) · [下一项实验与停止条件](PLAN.md) · [既有基线结项](../R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 

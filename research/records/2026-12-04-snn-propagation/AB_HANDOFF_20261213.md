@@ -1,11 +1,13 @@
 # A / B 独立交接合同 · 2026-12-13
 
-**已采用，替代单 START 合并派发。** 共同协议基于 0368e80；冻结训练 b93bc9c、过夜结项 2f107a7。总控维护 r016/propagation-e2 的全局状态、共同工具和复核，两个任务可任意顺序手动启动。Agent 不相互派单、互相改分支或等待对方完工。
+**2026-12-13 第二轮已采用，待用户手动启动。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
+
+**首轮交接原文，第二轮按上方任务书执行。** 共同协议基于 0368e80；冻结训练 b93bc9c、过夜结项 2f107a7。总控维护 r016/propagation-e2 的全局状态、共同工具和复核，两个任务可任意顺序手动启动。Agent 不相互派单、互相改分支或等待对方完工。
 
 | 负责人 | 分支与本机工作树入口 | 能写的仓库目录 | 云端私有目录 | 唯一任务书 |
 |---|---|---|---|---|
-| START / A | snn/mechanism-a，~/Research/worktrees/snn-mechanism-a | 本批 mechanism-a/、research-code/snn_mast_baseline/mechanism_a/ | mech_a/ | [A Goal](mechanism-a/GOAL.md) |
-| OPTIMIZATION / B | snn/optimization-b，~/Research/worktrees/snn-optimization-b | 本批 optimization-b/、research-code/snn_mast_baseline/optimization_b/ | opt_b/ | [B Goal](optimization-b/GOAL.md) |
+| START / A | snn/mechanism-a，~/Research/worktrees/snn-mechanism-a | 本批 mechanism-a/、research-code/snn_mast_baseline/mechanism_a/ | mech_a/ | [首轮 A 任务书](mechanism-a/GOAL.md) |
+| OPTIMIZATION / B | snn/optimization-b，~/Research/worktrees/snn-optimization-b | 本批 optimization-b/、research-code/snn_mast_baseline/optimization_b/ | opt_b/ | [首轮 B 任务书](optimization-b/GOAL.md) |
 
 每条线的 PLAN.md、STATE.md、配置、判读和回执写入本批对应子目录；本轮各线以其 STATE.md 履行阶段更新义务。共同状态、总计划、原基线脚本、另一线的文件全程只读。开跑前核对 git branch --show-current 和 git status，fetch 自己的分支，仅允许无冲突快进；不得 reset、强推或切换另一工作树。每阶段仅提交自己的文件，推送本分支并验证远端 SHA。运行前先提交计划、配置、脚本与判读规则，记录实际 SHA 和所有版本差异。异常需另立运行号，结果不理想也必须交付。所有涉及指标的结果均为开发性，不是终测。不得自动合并或启动下一轮。
 
@@ -28,4 +30,4 @@
 
 ## 工程预检与边界
 
-预检核对 28 个 918 步权重及分数、缓存和训练源码；在独立临时目录回放种子 101 两臂各 400 条校准，分数差为零、阈值无翻转、重复调用命中。检验并发写者、异常重试、损坏文件拒绝、旧锁争用、exec 持锁和退出释放。临时数据已删除，两线正式结果尚未生成；这些检查不替代每条线的首对验收。现有 NumPy / PyTorch 可用，没有 SciPy 或 sklearn，B 使用双精度 CPU 实现并做收敛和数值检查。
+预检核对 28 个 918 步权重及分数、缓存和训练源码；在独立临时目录回放种子 101 两臂各 400 条校准，分数差为零、阈值无翻转、重复调用命中。检验并发写者、异常重试、损坏文件拒绝、旧锁争用、exec 持锁和退出释放。临时数据已删除，预检时两线正式结果尚未生成；这些检查不替代每条线的首对验收。现有 NumPy / PyTorch 可用，没有 SciPy 或 sklearn，B 使用双精度 CPU 实现并做收敛和数值检查。

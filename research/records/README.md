@@ -1,5 +1,7 @@
 # 实验记录索引
 
+[总控复核](2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](2026-12-04-snn-propagation/GOAL_B1_DEV996.md)。开发集以 996 组更正版本为准。
+
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
 新工作按 **批次起始日期 + 研究问题** 归档，批次内按决定组织结果。12 月 4 日之前的 N3 是历史参照。为保证脚本、哈希和报告互相可查，本批已经产生的原件继续保留旧路径。

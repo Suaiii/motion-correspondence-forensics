@@ -1,17 +1,15 @@
 # 当前研究状态 · 2026-12-13
 
-**14 对新种子已完成。保留 918 步：干净宏 AUROC 为 SNN 0.8153、连续 0.8074。继续长训两臂都下降；额外翻转不等于净损失。** 目标为 IEEE ICME 2027，核心问题仍是离散放电能否提升社媒传播后的检测可靠性。
+**A1 历史诊断通过；B1 因内容重复停机，已冻结恢复分母。** 目标仍是 IEEE ICME 2027 的 SNN 抗传播视频取证方法。[总控复核](records/2026-12-04-snn-propagation/AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](records/2026-12-04-snn-propagation/GOAL_B1_DEV996.md)。
 
-[过夜复盘及低误报补算](records/2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) · [已采用的双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [交接合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](records/2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](records/2026-12-04-snn-propagation/optimization-b/GOAL.md)。目标 5% 时 918 步宏召回领先 5.04 pp，开发 ROC 实际误报对齐后为 +2.64 pp [−0.62, +6.38]，重抽校准样本的区间也跨零。暂不改放电或复位；同源材料仍是传播准入前提。
+已核查 A `69e8119`、B `4b82bbe`，总控 `490a894` 用 14 对冻结权重复算。训练 399、校准 400，开发按原媒体 SHA 碰撞整组去掉 4 个祖先，共 **996 组**；旧 1,000 组仅 ID 隔离。无剩余跨集合精确重复，近重复待查。918 步宏 AUROC 0.8152 / 0.8073；打乱输入历史、恢复末端位置后，SNN 比连续臂额外下降 1.83 pp [0.43, 3.64]。在开发 ROC 同为 5% 误报时，原序宏召回差 +2.70 pp [−0.67, +6.32]。保留 918 步；未证明低误报或传播优势。
 
-[12 月 4 日起的项目进程](records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](records/2026-12-04-snn-propagation/PLAN.md)
+**执行顺序。** 先让 B 做近重复排查、恢复 O/G/S/C 冻结探针；A 可独立准备，复用开积分权重，只补关积分的匹配训练。两份 Goal 等用户手动发起。B1 旧两对仅为工程回执，B2 的 88 组仅为训练候选。A2 真实合格来源仍为 0，不开传播。单卡共用锁，不扩容、不合并两线。 [双线计划](records/2026-12-04-snn-propagation/PLAN.md) · [交接合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [批次索引](records/2026-12-04-snn-propagation/README.md)。
 
-**12 月 13 日双线决定：基础设施已验收，两个 Goal 等待手动启动。** A 拆历史与位置并核验来源，B 先测门图信息压缩、评估训练覆盖与初始化。START 与 OPTIMIZATION 分支独立；[预检](records/2026-12-04-snn-propagation/AB_PREFLIGHT_20261213.json)通过，原序缓存按需生产、单卡锁排队、CPU 独立分析。两条线在各自目录的 STATE.md 交付，项目状态由总控汇总。首对估时后再判断双卡收益。没有启动整网训练、扩卡或真实传播。
-
-## 可以沿用的证据
+## 既有证据及其适用范围
 
 - [缓存事故与修复](records/R-016-snn-robustness-plan-20261127/CACHE_FIX_P0_20261212.md)：12/11 错位缓存上的结果已撤回，不能用接近随机的旧分数判断模型。修复没有改变 P0.7 未通过的结论。
-- [918 步、三种子开发结果](records/R-016-snn-robustness-plan-20261127/P08_FOLLOWUP_20261212.md)：独立 SNN 时序支路宏 AUROC **0.8127**，同样积分的连续臂 **0.8147**，统计 MLP **0.7374**。离散减连续为 −0.0020，条件 95% 区间 [−0.0083, +0.0041]。时序支路能独立判别，尚无离散优势证据。旧 N3 的 0.8177 来自融合模型，不能连成一条提升曲线。
+- [918 步、三种子开发结果](records/R-016-snn-robustness-plan-20261127/P08_FOLLOWUP_20261212.md)：独立 SNN 时序支路宏 AUROC **0.8127**（原 1,000 组历史口径），同样积分的连续臂 **0.8147**，统计 MLP **0.7374**。离散减连续为 −0.0020，条件 95% 区间 [−0.0083, +0.0041]。时序支路能独立判别，尚无离散优势证据。旧 N3 的 0.8177 来自融合模型，不能连成一条提升曲线。
 - [采样审计](records/R-016-snn-robustness-plan-20261127/SNN_OPTIMIZATION_REVIEW_20261212.md)：八个 8 Hz 目标时刻全部精确落在原生帧上的真实视频只有 23/1,000，生成视频为 2,000/2,000。处理可能只改变真实侧；尚不能断言模型利用了这个差异。
 
 - [训练加速](records/2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md)：保持 FP32 与同训练语义，ATan 反向融合将同机吞吐 **66.16 → 138.83 视频/秒**，首步及 100 步回放记录差值为 0。[常规训练入口](records/2026-12-04-snn-propagation/TRAIN_ENTRY_20261212.md)现可显式启用，FP32 8 步实测权重、梯度、膜电位、放电及预测逐项一致；原版仍为默认。
@@ -28,7 +26,7 @@
 
 [结项证据和云端运行路径](records/R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md) · [记录索引](records/README.md) · [历史状态与同步快照](archive/README.md)。服务器资源以执行前实测为准，需要扩容时停下报告。
 
-[独立微扰结项](records/2026-12-04-snn-propagation/RGB_MICRODOSE_V3_REVIEW_20261212.md)：v3 独立 100 组已验收。5% 主条件下 SNN 翻转率比连续高 **2.56 pp [1.44, 3.67]**，匹配干净判决边界后 **2.11 pp [0.54, 3.75]**，方向复现但总体 3 pp 未确认。首个明显内部放大在输入 LIF 到融合；优先做固定权重的阈值裕量归因，暂不改结构。[传播材料](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)仍无可放行配对，不启动 CRF 38。P0.7 与 187 个备用祖先不变。
+**旧 100 组含 1 个与训练精确重合的祖先，下列旧翻转与 LIF 数值只作历史记录。** [独立微扰结项](records/2026-12-04-snn-propagation/RGB_MICRODOSE_V3_REVIEW_20261212.md)：v3 独立 100 组已验收。5% 主条件下 SNN 翻转率比连续高 **2.56 pp [1.44, 3.67]**，匹配干净判决边界后 **2.11 pp [0.54, 3.75]**，方向复现但总体 3 pp 未确认。首个明显内部放大在输入 LIF 到融合；优先做固定权重的阈值裕量归因，暂不改结构。[传播材料](records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_20261212.md)仍无可放行配对，不启动 CRF 38。P0.7 与 187 个备用祖先不变。
 
 [翻转方向复算](records/2026-12-04-snn-propagation/RGB_MICRODOSE_FLIP_REVIEW_20261212.md)：主条件 900 次判决中，SNN 新增错误 14 次、纠正 13 次；连续臂分别为 1、3 次。两臂净错误变化差 +0.33 pp [−0.89, +1.56]。[固定权重干预](records/2026-12-04-snn-propagation/OVERNIGHT_LIF_REVIEW_20261213.md)已在 12 月 13 日完成，未达到独立确认门槛。
 
