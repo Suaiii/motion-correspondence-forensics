@@ -1,10 +1,10 @@
 # 当前研究状态 · 2026-12-13
 
-**A3 和 B1 v3 均结项。保留 918 步原头，不强化积分、不改四象限读出。** [双线复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [下一轮计划](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261213.md) · [A4 Goal](records/2026-12-04-snn-propagation/joint-ab/GOAL_A4.md) · [B3 Goal](records/2026-12-04-snn-propagation/joint-ab/GOAL_B3.md)。
+**2026-12-13 修订：A3、B1 已结项。新任务待手动发起。** [复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [本轮协议](records/2026-12-04-snn-propagation/joint-ab/ROUND_CODEC_20261213.md) · [A-R1](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1.md) · [B3 v2](records/2026-12-04-snn-propagation/joint-ab/GOAL_B3_V2.md)。A 做同片重编码诊断，B 做训练覆盖试筛与来源审计，旧 A4 微扰暂停。原工程权限和公共锁继续有效。
 
 总控 `b9d55fd` 已复核 A `3fb6b85` 与 B `9fe0c71`。989 主集宏 AUROC：离散开/关积分 0.81537 / 0.81168，连续开/关 0.80722 / 0.81367。SNN 积分收益 +0.37 pp [-0.40, +1.14]，交互 +1.01 pp [+0.12, +1.94]，自身收益未过。完整 SNN 对无积分连续臂只高 +0.17 pp [-0.53, +0.87]。干净排名差不能证明低误报或传播优势。B 空间头比原头宏召回低 5.77 pp。993 敏感性不改变两项决定。原 996 只作历史诊断。
 
-**下一步待手动发起。** A4 在已暴露的 199 组上做四臂微扰净错误定位，B3 在 399 与 484 组上按原日程做 3 对种子试筛。85 组新增候选仅过资格审计。单卡先短后长，CPU 准备并行。两条线不自动合并。A2 合格真实链仍 0，E2 未过，不开 CRF 38。目标为 ICME 2027 的抗传播 SNN 视频取证方法。[工程与材料边界](records/2026-12-04-snn-propagation/PLAN.md) · [合同](records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md)。
+冻结 918 步原头。A 在原生域做同片 H.264 CRF 32 与 23 的开发诊断，B 仅扩训练 399→484。989 主、993 复核。E2 未过，E1b、CRF 38、真实平台上传均不开放；严谨同源归因仍须独立材料。
 
 ## 既有证据及其适用范围
 

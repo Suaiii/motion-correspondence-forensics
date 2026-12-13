@@ -6,12 +6,12 @@
 
 ## 12 月 4 日批次 · 12 月 13 日起并行推进
 
-**A3、B1 已结项，A4、B3 为下一轮手动任务。** [双线复盘](../research/records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [下一轮计划](../research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261213.md) · [A4 Goal](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_A4.md) · [B3 Goal](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B3.md)。
+**2026-12-13 修订：A3、B1 已结项。新任务待手动发起。** [复盘](../research/records/2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [本轮协议](../research/records/2026-12-04-snn-propagation/joint-ab/ROUND_CODEC_20261213.md) · [A-R1](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1.md) · [B3 v2](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B3_V2.md)。A 做同片重编码诊断，B 做训练覆盖试筛与来源审计，旧 A4 微扰暂停。原工程权限和公共锁继续有效。
 
-1. A4 复用 14 个种子四臂冻结权重，在 199 组交集区分保护、伤害与未决。无新材料不重复旧库存审核。
-2. B3 在原头上仅扩训练覆盖，固定 918 步及 57,840 次访问，对照 399 与 484 组，主评测 989，993 看敏感性。先三种子两臂，结果过门才另议扩大。
-3. 单卡优先完成 A 的短回放，B 可先准备增量。公共锁串行，不自动派发。需要扩容立即停下报告。
-4. 实际传播仍缺原片、生成任务、首出可验证绑定。取得后先做盲验与 E2，共同支持通过再讨论 E1b。
+1. A-R1 冻结四臂，先验 12 组，再按 989/993 测同片 H.264 处理引起的误报和召回损失。
+2. B3 v2 审计来源与运动分布，在原头上仅扩训练覆盖，固定 918 步及 57,840 次访问，对照 399 与 484 组，主评测 989，993 看敏感性。先三种子两臂，结果过门才另议扩大。
+3. 共用单卡按模型释放锁，CPU 准备并行；不自动派发，需要扩容即停。
+4. 同片开发诊断与严格同母片归因分开。E2 未过，不启 E1b、CRF 38 或真实上传。
 
 **并行工程任务：训练加速。** E2 起分段记录整轮耗时；另用 GPU 空档定位反向热点并短测一个优化。已通过[同机吞吐和数值复验](../research/records/2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md)。[常规入口](../research/records/2026-12-04-snn-propagation/TRAIN_ENTRY_20261212.md)已通过 8 步等价复验，可显式启用候选和切回原版；默认仍是原版，本轮不启动长训。详见[计划中的训练加速验收](../research/records/2026-12-04-snn-propagation/PLAN.md#工程任务缩短实验周转与训练时间)。
 

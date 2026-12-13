@@ -1,6 +1,6 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**2026-12-13 A3 与 B1 已结项，下一轮待手动启动。** [双线复盘](joint-ab/REVIEW_20261213.md) · [下一轮计划](joint-ab/NEXT_20261213.md) · [A4 Goal](joint-ab/GOAL_A4.md) · [B3 Goal](joint-ab/GOAL_B3.md)。保留原头和两种连续基线。A4 冻结四臂重放 199 组，B3 小试 399 到 484 组。以下为此前协议，分支权限和公共锁继续有效。
+**2026-12-13 修订：A3、B1 已结项。新任务待手动发起。** [复盘](joint-ab/REVIEW_20261213.md) · [本轮协议](joint-ab/ROUND_CODEC_20261213.md) · [A-R1](joint-ab/GOAL_AR1.md) · [B3 v2](joint-ab/GOAL_B3_V2.md)。A 做同片重编码诊断，B 做训练覆盖试筛与来源审计，旧 A4 微扰暂停。原工程权限和公共锁继续有效。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 
