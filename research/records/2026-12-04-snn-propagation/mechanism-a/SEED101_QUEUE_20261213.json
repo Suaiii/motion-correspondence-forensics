@@ -1,0 +1,44 @@
+{
+  "seed": 101,
+  "start": "2026-12-13T06:04:26.715095+00:00",
+  "originals": {
+    "i1d1": {
+      "start": "2026-12-13T06:04:26.715119+00:00",
+      "finish": "2026-12-13T06:04:41.341100+00:00",
+      "wall_s": 14.626006755977869,
+      "exit": 0,
+      "lock_wait_s": 0.11,
+      "log": "i1d1.log",
+      "status": "created",
+      "shared_sha256": "fb9db1720e292c37f80160d1183342c85de48a898e2e683185d0c49e53671945",
+      "created_gpu_s": 10.533741056919098,
+      "peak_allocated_bytes": 230428160,
+      "verified_hit_s": 0.06744788214564323
+    },
+    "i1d0": {
+      "start": "2026-12-13T06:04:41.409346+00:00",
+      "finish": "2026-12-13T06:04:54.613497+00:00",
+      "wall_s": 13.20417783409357,
+      "exit": 0,
+      "lock_wait_s": 0.08,
+      "log": "i1d0.log",
+      "status": "created",
+      "shared_sha256": "c2b9ecfb3165217da686fe857f1c56238f8d0ecd8a5e41fcd9ea04e0691f4864",
+      "created_gpu_s": 9.01983742415905,
+      "peak_allocated_bytes": 230428160,
+      "verified_hit_s": 0.0874289982020855
+    }
+  },
+  "replay": {
+    "start": "2026-12-13T06:04:54.701557+00:00",
+    "finish": "2026-12-13T06:06:13.305584+00:00",
+    "wall_s": 78.60405951365829,
+    "exit": 0,
+    "lock_wait_s": 0.08,
+    "log": "replay.log"
+  },
+  "exit": 0,
+  "finish": "2026-12-13T06:06:13.309991+00:00",
+  "receipt_sha256": "35fade83c09ab3c9dfb9b2ef365edb4f7fddb3053854afa268d9840c16983044",
+  "attempt": 1
+}
