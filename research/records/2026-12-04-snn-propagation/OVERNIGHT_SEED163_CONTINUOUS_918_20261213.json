@@ -1,0 +1,344 @@
+{
+  "run": "runs/r016_overnight_20261213_v1",
+  "code_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "config_sha256": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "protocol": "paired",
+  "complete_pairs": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157
+  ],
+  "missing_pairs": [
+    163,
+    167
+  ],
+  "matrix": {
+    "101": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "5a7f37434ae9680eb65ce823583423f466733d0b92deb869b1544f5854b1dcfa",
+          "3060": "a17163f06c69d2d51104829a3a58afd0b6cc9d95f67467cf9ff9054e0bcd58ab"
+        },
+        "complete": true,
+        "completion_sha256": "91f6baa864c256f094fd5948bd6e2e8ac804dc5b13075478d268edad8ab05d44",
+        "train_seconds": 1459.9873209893703,
+        "videos_per_second": 132.04292751622023,
+        "peak_allocated_bytes": 2119349248
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "40de7b832e5637665141b4f5f815061b9937010e75c34032fc4b086d76425c21",
+          "3060": "d47dfa132535616cae7ab51358c9f2209add5efc03de9afd2792bc666bee4834"
+        },
+        "complete": true,
+        "completion_sha256": "d9decab13c7a7c2c978f630591a66db02850c06eb35aab560b8ec89deaa898f5",
+        "train_seconds": 1406.8169453851879,
+        "videos_per_second": 137.03346454020453,
+        "peak_allocated_bytes": 2177594880
+      }
+    },
+    "103": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "cfd8ac929362a433717f6c49c1e1479b2574b0792d45eb5bbf221b25590767d4",
+          "3060": "2488e3a3bd38b6af32b92c98a467d739449cdd42efef4b525d617518f0497dce"
+        },
+        "complete": true,
+        "completion_sha256": "024c32906654df26947e2e6ba84980d65adc2f979fa90373ce817888bc47a85f",
+        "train_seconds": 1454.6030740104616,
+        "videos_per_second": 132.5316874716116,
+        "peak_allocated_bytes": 2235840512
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "7afa1cf2fb30858b78799f4753b8a4400c816301bb1f31978b3c51cd3da6ad61",
+          "3060": "04560645d7ea2f7f32d7e7750bcf08d3f6dec870027fb87c75f510806c94bd58"
+        },
+        "complete": true,
+        "completion_sha256": "f106def2aaa95c0e599af47b7fe4b8b44dedf298147e277e3464848b4c8724fd",
+        "train_seconds": 1400.9888003244996,
+        "videos_per_second": 137.6035268485713,
+        "peak_allocated_bytes": 2177594880
+      }
+    },
+    "107": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "854f5f48d6c9ef1e5ce2dab8ef6c827745455bfd9c9a45f1a0783f8ce888bae0",
+          "3060": "ef7403cb5c492b5c394292b5243776225f808754de25f998c0bd3252bea887f9"
+        },
+        "complete": true,
+        "completion_sha256": "2d3446bc742d90f02e923961699af096655d046a26dedd0fb40137dae89703b7",
+        "train_seconds": 1459.0057548098266,
+        "videos_per_second": 132.13176121099534,
+        "peak_allocated_bytes": 2294086144
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "12e2c61849491cd6c1b4e623e10680436338bdb0280a272f9c0d8caed570b4bd",
+          "3060": "00c5a610ae08a8bd7670ea02c9f649eb4bbed7ec5762c882bc92ee40aa67437c"
+        },
+        "complete": true,
+        "completion_sha256": "11136e604f83e0521a04ee06f79cf6904db2be6a632cdb0db94196bf6578f1f9",
+        "train_seconds": 1404.259675733745,
+        "videos_per_second": 137.2830134848594,
+        "peak_allocated_bytes": 2352331776
+      }
+    },
+    "109": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "6efbbfe701159be67342c504225d9459f52ce82799c1bfcd9109b30e9d1266b4",
+          "3060": "a80b512ae963325a0e4113dd269f80e5be4c50b8c435a0ad4290554b3542f134"
+        },
+        "complete": true,
+        "completion_sha256": "0a24261df1701168e8612befd2c5fedb3ccf5a778e509b3bdccfa6fc30ee5084",
+        "train_seconds": 1458.4764864258468,
+        "videos_per_second": 132.17971067358826,
+        "peak_allocated_bytes": 2468823040
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "8b62d7970ead5e6223fc90919d7b25cdaed8ca621aaf3a00b01d38545470a30b",
+          "3060": "e7d0746443a63e01b5606a286cb3bcea286e69206afb3cea4c1a6c7eea89165c"
+        },
+        "complete": true,
+        "completion_sha256": "5a98d9e0477fe16b1ad02aca7ed7340abbf0378928fd77435489c533abc3d843",
+        "train_seconds": 1402.547066923231,
+        "videos_per_second": 137.45064571908014,
+        "peak_allocated_bytes": 2410577408
+      }
+    },
+    "113": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "8bc62d6b676b32c0bc063e4b93e5ed195b0ee13e55e0a4db8146a8b62cf1e61f",
+          "3060": "1b4eb3b23a5dc5dc65de62b7cfa83e9b8c93bf3b826568d53d6c1323c1e92891"
+        },
+        "complete": true,
+        "completion_sha256": "e99f585f982cdf6989ea31544c24430d906443bbe8ef81984033644572ca7d31",
+        "train_seconds": 1455.7568480484188,
+        "videos_per_second": 132.4266482128807,
+        "peak_allocated_bytes": 2527068672
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "e3ba708177c32475d980fe585bab93402c204ab82aafd0330f87e3dc28fe1bfc",
+          "3060": "8d62c040c660c6a9b77676d6c4dc36cbe873d8251201ab1d9a53c3b6ba75ad5b"
+        },
+        "complete": true,
+        "completion_sha256": "885260f2699647b916684178b08773221dcb91331923f949948722d5fef0e22e",
+        "train_seconds": 1409.691375065595,
+        "videos_per_second": 136.75404660188804,
+        "peak_allocated_bytes": 2585314304
+      }
+    },
+    "127": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "8bfe3199a6aa6ed1283dc545bcd4ad81d69d4a99fb3a1e6e50f578565544fd15",
+          "3060": "745a4ae433334c0fe4472b97be753b7db44e1ec7dcab99bab0d2b3fcb44ab60d"
+        },
+        "complete": true,
+        "completion_sha256": "7a1d58ba8732e8baeabba7510c6ef0ad1d55870c63fa6989f47c02dafa6fd885",
+        "train_seconds": 1459.3207810334861,
+        "videos_per_second": 132.1032376880655,
+        "peak_allocated_bytes": 2643559936
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "f64bc18613d5b56f520e3fbfa14aed2e7fea6c0c00c144d9ea5d4e2f05b73cda",
+          "3060": "c8ec03d89c78056ea0a8a17be163a1dd987cca262373ae44706eb33ed4546a19"
+        },
+        "complete": true,
+        "completion_sha256": "6447cc3eb06b3acec59a20dea452846ee1cda9df86bbb5443047d8262d7bfd68",
+        "train_seconds": 1410.2191474176943,
+        "videos_per_second": 136.7028666097809,
+        "peak_allocated_bytes": 2585314304
+      }
+    },
+    "131": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "4577de82d334c2e8ecf57d1364a83be608cd773fda339b57c72eddf03ff2cf5c",
+          "3060": "08c4692756038d7be6c50c157b4e0641f2b73345b5cfaef178b1e9578197b0e5"
+        },
+        "complete": true,
+        "completion_sha256": "88949cfd3b8fe6c8db3a9cc9f31be43246c771180a86333c88a6a631b344a9cd",
+        "train_seconds": 1445.2026117928326,
+        "videos_per_second": 133.39375283915888,
+        "peak_allocated_bytes": 2701805568
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "77b884c5bf97256ccb929831ca106d35c1b09ba7b4619fcaad81bcdd68c20a37",
+          "3060": "36a6a474768b6142f0fa2830398176b3800ea54623ead08ba9f0c764ac081b0d"
+        },
+        "complete": true,
+        "completion_sha256": "d01cd3c7272ecde84f95e105215856de7a6a4bc2cbd256b3e207bccc0e0b136a",
+        "train_seconds": 1391.5376905612648,
+        "videos_per_second": 138.53810881848514,
+        "peak_allocated_bytes": 2760051200
+      }
+    },
+    "137": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "ec63ad4484da571c9a12292fc0986dd2933103adebca83f43cbf48af45e1bffc",
+          "3060": "0acafb3f128d7733e5eb0d56329ed8f22edfd3c32ea614892d043cc6112e88b1"
+        },
+        "complete": true,
+        "completion_sha256": "6a89e0ee8cd790a5b6a2787c44e1b6c85b2f361d2cf299a8333bc4df45a16e5c",
+        "train_seconds": 1444.983016576618,
+        "videos_per_second": 133.4140247936804,
+        "peak_allocated_bytes": 2177594880
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "49aac04258400355e2252cdc82da3b3b971e327360047fdd1e7a7caee5c3124b",
+          "3060": "f87dcd22109fc1b53404b6f30ac28665497f1cef47c24ca24d7501ef5e354e0e"
+        },
+        "complete": true,
+        "completion_sha256": "3d6a40859379fa7e2bf981b91478f35561267f6a6eafa7d72fc3c0738ccf8d79",
+        "train_seconds": 1391.8843126222491,
+        "videos_per_second": 138.50360856270376,
+        "peak_allocated_bytes": 2818296832
+      }
+    },
+    "139": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "8cbef6a7cf0711dfd87ad5527b34a23e183595b580221abc71522bb0ea7f7fb3",
+          "3060": "98206f9178688fa94fcb37e91d4eb0ee944cbc0a32453f8c760850196d8fb9fe"
+        },
+        "complete": true,
+        "completion_sha256": "e9600e351affb2ae6bce37b848248da4109fd75cdfea442283bca94a0f628c90",
+        "train_seconds": 1454.2139814123511,
+        "videos_per_second": 132.56714793291192,
+        "peak_allocated_bytes": 2235840512
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "dd944cac1a460697dc7a1e547386a7ee84e842c879786c543f14ae970b4d7754",
+          "3060": "993bae85b68a19e0e8f469ccacd2aa9c5660f4ec2a5ab749fa690fb13869a89d"
+        },
+        "complete": true,
+        "completion_sha256": "53274f39f3ea3c6acb40cf62b99b62dca84cea16a260a348ba522f5247ef902b",
+        "train_seconds": 1390.559029430151,
+        "videos_per_second": 138.63561051342163,
+        "peak_allocated_bytes": 2294086144
+      }
+    },
+    "149": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "b15b18d5cc6f93539fe70f9c6d3e4d8d7f4ba9a06333da9fe77454c30ba12cb1",
+          "3060": "d9accfc85ecaef8a4e3b1e3a0b250fbbc8211b00a09d24bcc6e54bb4e92660d9"
+        },
+        "complete": true,
+        "completion_sha256": "fa123f354b998872691d93b64037434c49ee9c0ab0c33234e31f8485a74aed31",
+        "train_seconds": 1445.6048428043723,
+        "videos_per_second": 133.3566368150914,
+        "peak_allocated_bytes": 2410577408
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "48727220f49ac2509d2ec4556881b7f3b2ed86e6bd0133e618a05d5d1374633f",
+          "3060": "49ad1b819e576ab2d80e426ecc12b0bd877fb59bc9c51f1176b6048806ca63dd"
+        },
+        "complete": true,
+        "completion_sha256": "bd174389a536d611cf9f18499862839913340f1cfc633f764611e5deac741639",
+        "train_seconds": 1396.04161516577,
+        "videos_per_second": 138.0911556688148,
+        "peak_allocated_bytes": 2352331776
+      }
+    },
+    "151": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "22920f40b90c85303239655fc1c00f3270c37583f2d570b6e629e2ea33c997fd",
+          "3060": "e9d6708a594c91778e04af552561925e1122713c1d0509102c9322a53763a994"
+        },
+        "complete": true,
+        "completion_sha256": "825e66b9e786648507f779ae43f83c637c51c69da920a5a08e26dcaae75653eb",
+        "train_seconds": 1448.485982492566,
+        "videos_per_second": 133.0913811594234,
+        "peak_allocated_bytes": 2468823040
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "3a5a610688d5acabcb5f9d8372c3604744c4739fde0e3a28ba939edeca294952",
+          "3060": "effd70f1752fad07707ffb05e3e4bfc182c1c51d557dddd1df0f75d6a96a7c27"
+        },
+        "complete": true,
+        "completion_sha256": "bcd402d86f7e0536f7e37bb8a6e215e5058b15e45835abb7793557afa479b106",
+        "train_seconds": 1393.8058569915593,
+        "videos_per_second": 138.31266315389536,
+        "peak_allocated_bytes": 2527068672
+      }
+    },
+    "157": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "2f05e2dff48c8da8f55efb78f0897d360cae15a99787f3d1aee3222e35333247",
+          "3060": "a73ed1fbfd5dc1578add973e20a9e393b48cd6c72974b399aab96704ce927f82"
+        },
+        "complete": true,
+        "completion_sha256": "69ac39f0c261f84e7e9c1af4a0707f19987966d5c4ad7ceb1b4df5641e916bae",
+        "train_seconds": 1452.1147523000836,
+        "videos_per_second": 132.75879175157726,
+        "peak_allocated_bytes": 2643559936
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "dcf391d651467e415ebd493370538251d8e69e887d014967c9ecd33c76e5afe8",
+          "3060": "ce59c80aa287980afc074e8f5be89e850157fe8d29fb9659a0f362976ffcfd21"
+        },
+        "complete": true,
+        "completion_sha256": "1e160433457e1f53bb56eaf54485c940dca0b8418e7df4749ec89b363719b82a",
+        "train_seconds": 1392.2013384960592,
+        "videos_per_second": 138.47206913926243,
+        "peak_allocated_bytes": 2585314304
+      }
+    },
+    "163": {
+      "i1d1": {
+        "checkpoints": {
+          "918": "841de07efde3cbdebefa097db3b4ca2a88e9afcc789736df59dbce4b386e26de",
+          "3060": "38e78c242e19a99289e7de92d3d57f3e3a6a21bcd0669c26ff2d6e77bd81319a"
+        },
+        "complete": true,
+        "completion_sha256": "056a46f06d3189702955534790bb3fc01c597afe2473ce36927d0c8d860af9d8",
+        "train_seconds": 1452.7925960980356,
+        "videos_per_second": 132.69684917019703,
+        "peak_allocated_bytes": 2701805568
+      },
+      "i1d0": {
+        "checkpoints": {
+          "918": "9aa6fe8303e43db87644f58df7a931e45b325f54cf5937044f2d737ceda1d15d"
+        },
+        "complete": false
+      }
+    },
+    "167": {
+      "i1d1": {
+        "checkpoints": {},
+        "complete": false
+      },
+      "i1d0": {
+        "checkpoints": {},
+        "complete": false
+      }
+    }
+  }
+}
