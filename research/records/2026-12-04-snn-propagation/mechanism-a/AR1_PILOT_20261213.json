@@ -1,0 +1,118 @@
+{
+  "pass_": true,
+  "pass": true,
+  "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+  "groups": 12,
+  "rows": 36,
+  "indices_le_i64": "2720b1ad653ccb0867f1321437888db914ef4461d7e530867c618e887581b879",
+  "endpoints": [
+    {
+      "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+      "artifact_sha256": "f74891f5f616c2ec243fb1a7bc4084a59ab1ac8299218a068e7d2d81f9715dfe",
+      "seed": 101,
+      "arm": "i1d1",
+      "checkpoint_sha256": "96e94258415562593b822b331a012bac0f5e2f4cc925c66bc3ca0e38c0e1f40a",
+      "scores_sha256": "d27d448d563d09827d85cf818b0063a3b53fbce1e78a0c30b9db11e1591e1b2e",
+      "views": [
+        "original",
+        "crf23",
+        "crf32"
+      ],
+      "rows": 36,
+      "indices_le_i64": "2720b1ad653ccb0867f1321437888db914ef4461d7e530867c618e887581b879",
+      "thresholds": {
+        "0.05": 2.7353322505950928,
+        "0.01": 3.6591525077819824
+      },
+      "max_clean_replay": 0.0,
+      "zero_threshold_flips": true,
+      "max_hook_replay": 0.0,
+      "gpu_service_s": 7.32704771310091,
+      "setup_and_io_s": 2.3206594325602055,
+      "wall_s": 9.699914902448654,
+      "peak_allocated_bytes": 2662796288,
+      "free_bytes": 95673090048
+    },
+    {
+      "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+      "artifact_sha256": "7c38cb6ba1c3dcf7e66f4863ba47b485a004f63bae0ddf60ee4b7b1e349872d8",
+      "seed": 101,
+      "arm": "i1d0",
+      "checkpoint_sha256": "442f03d97e9dc1126c109b4fdabf7f35be8e90b6f1f21e36fa0d7d10d66fe26b",
+      "scores_sha256": "5578313f36600e378802b6067e7d86c3e9dcacccd4b4132246c25397ae586de7",
+      "views": [
+        "original",
+        "crf23",
+        "crf32"
+      ],
+      "rows": 36,
+      "indices_le_i64": "2720b1ad653ccb0867f1321437888db914ef4461d7e530867c618e887581b879",
+      "thresholds": {
+        "0.05": 2.7582156658172607,
+        "0.01": 3.5056662559509277
+      },
+      "max_clean_replay": 0.0,
+      "zero_threshold_flips": true,
+      "max_hook_replay": 0.0,
+      "gpu_service_s": 4.946990754455328,
+      "setup_and_io_s": 2.2838585637509823,
+      "wall_s": 7.263836696743965,
+      "peak_allocated_bytes": 2662796288,
+      "free_bytes": 95672782848
+    },
+    {
+      "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+      "artifact_sha256": "372588a976110d6da5023f32571a9b97f0f97127675429b3b0dead932942e0b0",
+      "seed": 101,
+      "arm": "i0d1",
+      "checkpoint_sha256": "69aaf49e4ebe5ebd9594cab402a46e691ab4f4b8e8f973f119f857b21a88f883",
+      "scores_sha256": "5f79244290b4b2d57ee4300d4ff4998d629fdbcaf592fac7449da177497c55a5",
+      "views": [
+        "original",
+        "crf23",
+        "crf32"
+      ],
+      "rows": 36,
+      "indices_le_i64": "2720b1ad653ccb0867f1321437888db914ef4461d7e530867c618e887581b879",
+      "thresholds": {
+        "0.05": 2.388158082962036,
+        "0.01": 3.108255624771118
+      },
+      "max_clean_replay": 0.0,
+      "zero_threshold_flips": true,
+      "max_hook_replay": 0.0,
+      "gpu_service_s": 6.474657911807299,
+      "setup_and_io_s": 2.3636673986911774,
+      "wall_s": 8.88795978948474,
+      "peak_allocated_bytes": 2662796288,
+      "free_bytes": 95435956224
+    },
+    {
+      "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+      "artifact_sha256": "c8a38d5a19aac3d9bbd24588a5422fa131a9203664ac689a62c9ef38e3c39a6a",
+      "seed": 101,
+      "arm": "i0d0",
+      "checkpoint_sha256": "0cb018c3d8bbc521f0dfa5f0fa7f4394adc356cac2af8eb16b381d2f3f710043",
+      "scores_sha256": "eb51c45b87fcb75730f946843ccfee916c4a757c0c21f27c44b7fbb1e48fe04c",
+      "views": [
+        "original",
+        "crf23",
+        "crf32"
+      ],
+      "rows": 36,
+      "indices_le_i64": "2720b1ad653ccb0867f1321437888db914ef4461d7e530867c618e887581b879",
+      "thresholds": {
+        "0.05": 1.968901515007019,
+        "0.01": 1.9690395593643188
+      },
+      "max_clean_replay": 0.0,
+      "zero_threshold_flips": true,
+      "max_hook_replay": 0.0,
+      "gpu_service_s": 4.375156793743372,
+      "setup_and_io_s": 2.333477921783924,
+      "wall_s": 6.741125393658876,
+      "peak_allocated_bytes": 2662796288,
+      "free_bytes": 95435640832
+    }
+  ]
+}
