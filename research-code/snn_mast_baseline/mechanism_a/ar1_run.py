@@ -15,6 +15,7 @@ from ar1_panel import ARMS, VIEWS, array_sha, load_panel, model_reference, subse
 from core import HELPER, PROJECT, ROOT, ROLES, SUMMARY, atomic, read, report, require, sha
 
 RUN = ROOT / 'mech_a' / os.environ.get('AR1_RUN_ID', 'ar1_codec_pair_v1')
+RECOVERY_RUN = 'ar1_codec_pair_v4'
 CODE = Path(__file__).resolve().parent
 RECORD = CODE.parents[2] / 'research/records/2026-12-04-snn-propagation/mechanism-a'
 
@@ -26,16 +27,32 @@ def task_plan(config):
     return data, lookup, groups, pilot, all_ids
 
 
+def selected(stage, groups, pilot, all_ids):
+    if stage == 'pilot':
+        return pilot
+    others = [a for a in all_ids if a not in set(pilot)]
+    if stage == 'recovery':
+        receipt = read(RUN/'reuse.json')
+        expected = others[receipt['rgb']['groups'] - len(pilot)]
+        require(min(groups[expected].values()) == receipt['next_group_min_index'] == 3303,
+                'Unexpected first recovery ancestor')
+        return [expected]
+    return others
+
+
 def processes(args, config):
     started = perf_counter()
     RUN.mkdir(exist_ok=True)
     work = RUN / 'rgb'
     work.mkdir(exist_ok=True)
     data, lookup, groups, pilot, all_ids = task_plan(config)
-    chosen = pilot if args.stage == 'pilot' else [a for a in all_ids if a not in set(pilot)]
-    if args.stage == 'full':
+    chosen = selected(args.stage, groups, pilot, all_ids)
+    if args.stage != 'pilot':
         gate = read(RUN/'pilot.json')
         require(gate['pass'] and gate['config_sha256'] == sha(args.config), 'No engineering admission')
+    timing = RUN/f'native-{args.stage}.json'
+    if RUN.name == RECOVERY_RUN and timing.exists():
+        return
     from ar1_media import prepare_video
     torch.set_num_threads(1)
     temp = RUN / 'scratch'
@@ -51,7 +68,9 @@ def processes(args, config):
                 continue
             require(shutil.disk_usage(RUN).free >= config['minimum_free_bytes'], 'Disk floor reached. Stop and report.')
             batch = [lookup[data['rows'][i]['sample_id']] for i in indices]
-            results = list(pool.map(lambda row: prepare_video(row, temp, config['codec']), batch))
+            encode_timeout = 1200 if RUN.name == RECOVERY_RUN else 240
+            results = list(pool.map(lambda row: prepare_video(
+                row, temp, config['codec'], encode_timeout=encode_timeout), batch))
             pixels = torch.stack([x[0] for x in results]) * 255
             meta = [x[1] for x in results]
             repeats = [row['sparse_repeat_map'] for row in batch]
@@ -60,7 +79,7 @@ def processes(args, config):
             report(seal, dict(config_sha256=sha(args.config), artifact_sha256=sha(out),
                               ancestor=ancestor, videos=meta, ffmpeg=version))
             print('native',name,flush=True)
-    report(RUN/f'native-{args.stage}.json',dict(groups=len(chosen),cpu_wall_s=perf_counter()-started))
+    report(timing, dict(groups=len(chosen),cpu_wall_s=perf_counter()-started))
 
 
 def verify_shard(seal, artifact, config):
@@ -86,11 +105,12 @@ def features(args, config):
     work = RUN/'features'
     work.mkdir(exist_ok=True)
     data, _, groups, pilot, all_ids = task_plan(config)
-    chosen = pilot if args.stage=='pilot' else [a for a in all_ids if a not in set(pilot)]
-    if args.stage == 'full':
+    chosen = selected(args.stage, groups, pilot, all_ids)
+    if args.stage != 'pilot':
         gate = read(RUN/'pilot.json')
         require(gate['pass'] and gate['config_sha256'] == sha(args.config), 'No engineering admission')
-        chosen = chosen[args.offset:args.offset+args.limit]
+        if args.stage == 'full':
+            chosen = chosen[args.offset:args.offset+args.limit]
     backbone_path = PROJECT/config['xclip']
     require(sha(backbone_path/'model.safetensors') == config['xclip_sha256'], 'X-CLIP weights changed')
     model = load_backbone(str(backbone_path),'cuda')
@@ -104,6 +124,7 @@ def features(args, config):
         if seal.exists():
             cache_err = max(cache_err, verify_shard(seal,output,args.config)['cache_max_difference'])
             continue
+        require(shutil.disk_usage(RUN).free >= config['minimum_free_bytes'], 'Disk floor reached. Stop and report.')
         stage_start=perf_counter()
         inp = RUN/'rgb'/f'{name}.npz'
         verify_shard(inp.with_suffix('.json'),inp,args.config)
@@ -111,7 +132,8 @@ def features(args, config):
             require(f['indices'].tolist()==indices, 'RGB indices moved')
             pixels=torch.from_numpy(f['rgb']).float().div_(255)
             repeat=f['repeats'].tolist()
-        io_s += perf_counter()-stage_start
+        input_io_s = perf_counter()-stage_start
+        io_s += input_io_s
         stage_start=perf_counter()
         values=[]
         for view in range(3):
@@ -120,15 +142,20 @@ def features(args, config):
             pack = archive_compatible_rgb(pack.to('cuda'))
             require(pack.flatten(0,1).is_contiguous(memory_format=torch.channels_last), 'X-CLIP RGB layout changed')
             values.append(encode(model,pack)['residual'][::2].cpu())
-        service_s+=perf_counter()-stage_start
+        group_service_s = perf_counter()-stage_start
+        service_s += group_service_s
         gap=(values[0]-data['residual'][indices]).abs().max().item()
         require(gap <= config['feature_replay_tolerance'], f'Re-extracted features differ at shard {name}: {gap:g}')
         cache_err=max(cache_err,gap)
         stage_start=perf_counter()
         atomic(output,lambda f:np.savez(f,indices=np.asarray(indices,dtype='<i8'),residual=torch.stack(values).numpy()))
-        report(seal,dict(config_sha256=sha(args.config),artifact_sha256=sha(output),cache_max_difference=gap))
+        record = dict(config_sha256=sha(args.config),artifact_sha256=sha(output),cache_max_difference=gap)
+        if RUN.name == RECOVERY_RUN:
+            record.update(gpu_service_s=group_service_s, elapsed_io_s=input_io_s+perf_counter()-stage_start)
+        report(seal,record)
         io_s += perf_counter()-stage_start
-    report(RUN/('features-pilot.json' if args.stage == 'pilot' else f'features-full-{args.offset}.json'),dict(groups=len(chosen),cache_max_difference=cache_err,
+    timing = f'features-full-{args.offset}.json' if args.stage == 'full' else f'features-{args.stage}.json'
+    report(RUN/timing,dict(groups=len(chosen),cache_max_difference=cache_err,
            setup_and_io_s=io_s,gpu_service_s=service_s,wall_s=perf_counter()-start,
            peak_allocated_bytes=torch.cuda.max_memory_allocated(),free_bytes=shutil.disk_usage(RUN).free))
 
@@ -153,10 +180,10 @@ def score_model(args, config):
     from p08_learning import predict
     from ar1_trace import traced
     data,_,groups,pilot,all_ids=task_plan(config)
-    chosen=pilot if args.stage=='pilot' else all_ids
-    require(args.seed in (config['seeds'][:1] if args.stage=='pilot' else config['seeds']) and args.arm in ARMS,
+    chosen=all_ids if args.stage == 'full' else selected(args.stage, groups, pilot, all_ids)
+    require(args.seed in (config['seeds'] if args.stage == 'full' else config['seeds'][:1]) and args.arm in ARMS,
             'Wrong frozen endpoint')
-    if args.stage=='full':
+    if args.stage != 'pilot':
         gate = read(RUN/'pilot.json')
         require(gate['pass'] and gate['config_sha256']==sha(args.config), 'No engineering admission')
     a3path=RECORD/'A3_SUMMARY_20261213.json'
@@ -193,7 +220,7 @@ def score_model(args, config):
         if not loc:
             continue
         positions=actual.searchsorted(np.asarray(batch)[loc])
-        diagnostics=args.diagnostics_only or args.stage=='pilot' or args.seed in config['diagnostic_seeds']
+        diagnostics=args.diagnostics_only or args.stage in ('pilot', 'recovery') or args.seed in config['diagnostic_seeds']
         packs=[]
         for v in range(3):
             x=data['residual'][batch]
@@ -254,7 +281,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('config',type=Path)
     ap.add_argument('action',choices=('native','features','score','admit'))
-    ap.add_argument('stage',choices=('pilot','full'))
+    ap.add_argument('stage',choices=('pilot','recovery','full'))
     ap.add_argument('--offset',type=int,default=0)
     ap.add_argument('--limit',type=int,default=48)
     ap.add_argument('--seed',type=int)
@@ -266,6 +293,7 @@ if __name__=='__main__':
     if args.diagnostics_only:
         require(args.action=='score' and args.stage=='full' and args.seed in config['diagnostic_seeds'],
                 'Diagnostic replay must use a registered full-panel endpoint')
-    require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2', 'ar1_codec_pair_v3'), 'Run identity')
+    require(RUN.name in (Path(config['run']).name, 'ar1_codec_pair_v2', 'ar1_codec_pair_v3', RECOVERY_RUN), 'Run identity')
+    require(args.stage != 'recovery' or RUN.name == RECOVERY_RUN, 'Recovery stage in wrong run')
     require(all(sha(CODE.parent/name)==digest for name,digest in config['source_manifest'].items()), 'Frozen code dependency changed')
     funcs[args.action](args,config)

@@ -3,12 +3,13 @@ import argparse
 from datetime import datetime
 from pathlib import Path
 import re
+import shutil
 from time import perf_counter
 
 import numpy as np
 
 from ar1_panel import ARMS, VIEWS, array_sha, load_panel
-from ar1_run import RUN, verify_shard
+from ar1_run import RECOVERY_RUN, RUN, verify_shard
 from core import PROJECT, ROLES, read, report, require, sha
 
 
@@ -35,7 +36,9 @@ def collect(config_path, *, running=False):
     native = seals('rgb', expected)
     features = seals('features', expected)
     require(set(features) <= set(native), 'Feature shard without native seal')
+    recovering = RUN.name == RECOVERY_RUN
     videos = []
+    native_service = {'reused': [], 'new': []}
     scratch = []
     for key, receipt in native.items():
         ancestor = expected[key]
@@ -50,6 +53,12 @@ def collect(config_path, *, running=False):
                     and set(row['outputs']) == {'23','32'}
                     and all(o['relative_pts_match'] and o['frame_count'] == row['frame_count']
                             for o in row['outputs'].values()), 'Native identity or alignment failure')
+        origin = 'reused' if recovering and (RUN/'rgb'/f'{key}.json').is_symlink() else 'new'
+        native_service[origin].extend(records)
+        if recovering and origin == 'new':
+            require(all(o['duration'] == v['duration'] and o['geometry'] == v['geometry']
+                        and o['exact_grid_match'] for v in records for o in v['outputs'].values()),
+                    'New native transcode failed duration, geometry or exact time grid')
         videos.extend(records)
         scratch.append(sum(x['temp_peak_bytes'] for x in records))
     for key, receipt in features.items():
@@ -73,6 +82,9 @@ def collect(config_path, *, running=False):
                 with np.load(RUN/folder/f'{key}.npz', allow_pickle=False) as f:
                     require(np.array_equal(f['indices'], union) and f['operator_view_rms'].shape ==
                             (len(union),3,7), 'Diagnostic rows or operators missing')
+                    with np.load(RUN/'score-full'/f'{key}.npz', allow_pickle=False) as baseline:
+                        require(all(np.array_equal(f[k], baseline[k]) for k in ('indices','calibration','logits')),
+                                'Diagnostic output changed baseline logits or calibration')
         score_stats[folder] = dict(endpoints=len(records),
             gpu_service_s=sum(x['gpu_service_s'] for x in records.values()),
             setup_and_io_s=sum(x['setup_and_io_s'] for x in records.values()),
@@ -80,7 +92,10 @@ def collect(config_path, *, running=False):
             min_free_bytes=min((x['free_bytes'] for x in records.values()),default=None))
 
     outputs, exits = {}, {}
-    for name in ('pilot.exit','full.exit','diagnostic-control/exit','independent-operating/exit'):
+    stage_exits = ['pilot.exit','full.exit','diagnostic-control/exit','independent-operating/exit']
+    if recovering:
+        stage_exits.extend(('reuse.exit','recovery.exit'))
+    for name in stage_exits:
         f = RUN/name
         if running and not f.exists():
             continue
@@ -102,15 +117,40 @@ def collect(config_path, *, running=False):
                 'Independent operating-point output does not verify the science summary')
 
     original_run = PROJECT/config['run']
-    feature_timing = [read(f) for f in dict.fromkeys((
-        original_run/'features-pilot.json', RUN/'features-pilot.json', *RUN.glob('features-full-*.json'),
-    ))]
+    feature_timing = [read(f) for f in (
+        original_run/'features-pilot.json', *RUN.glob('features-full-*.json'),
+    )]
+    if not recovering and RUN != original_run:
+        feature_timing.append(read(RUN/'features-pilot.json'))
     if not running:
         require(sum(read(f)['groups'] for f in RUN.glob('features-full-*.json')) == len(groups)-len(pilot),
                 'Full feature timing does not cover the admitted union')
     waits = {}
-    for name in ('pilot.log','full.log','diagnostic-control/launcher.log'):
-        waits[name] = sum(map(float,re.findall(r'\bwait_s ([0-9.]+)',(RUN/name).read_text())))
+    logs = ['pilot.log','full.log','diagnostic-control/launcher.log']
+    if recovering:
+        logs.append('recovery.log')
+    for name in logs:
+        if (RUN/name).exists():
+            waits[name] = sum(map(float,re.findall(r'\bwait_s ([0-9.]+)',(RUN/name).read_text())))
+    recovery = {}
+    if recovering and (RUN/'recovery-admission.json').exists():
+        reuse = read(RUN/'reuse.json')
+        first = read(RUN/'recovery-admission.json')
+        new_features = [x for k, x in features.items() if not (RUN/'features'/f'{k}.json').is_symlink()]
+        if not running:
+            require(len(native_service['reused']) == 719*3 and len(native_service['new']) == 274*3
+                    and len(new_features) == 981 and first['passed'], 'Wrong recovered coverage')
+        recovery = dict(reuse=reuse, first_group=first, computed_feature_groups=len(new_features),
+            new_feature_gpu_service_s=sum(x['gpu_service_s'] for x in new_features),
+            new_feature_group_io_s=sum(x['elapsed_io_s'] for x in new_features),
+            first_feature_timing=read(RUN/'features-recovery.json'),
+            first_native_timing=read(RUN/'native-recovery.json'),
+            native={k:dict(groups=len(v)//3, encode_service_s=sum(o['encode_s'] for row in v
+                    for o in row['outputs'].values()), media_hash_io_s=sum(x['sha_io_s'] for x in v))
+                    for k,v in native_service.items()},
+            final_free_bytes=shutil.disk_usage(RUN).free,
+            artifact_bytes={name:sum(f.stat().st_size for f in (RUN/name).glob('*.npz') if not f.is_symlink())
+                            for name in ('rgb','features','score-recovery','score-full','diagnostic-scores')})
     return dict(observed_at=datetime.now().astimezone().isoformat(), run=str(RUN.relative_to(PROJECT)),
         originally_registered_run=config['run'], config_sha256=digest, verified_native_groups=len(native),
         verified_native_variants=2*len(videos), verified_feature_groups=len(features),
@@ -125,7 +165,7 @@ def collect(config_path, *, running=False):
         commits={label:(RUN/folder/'commit.txt').read_text().strip()
                  for label,folder in (('execution',''),('diagnostics','diagnostic-control'),
                                       ('independent_operating','independent-operating'))},
-        exits=exits, outputs=outputs, receipt_audit_cpu_s=perf_counter()-start)
+        exits=exits, outputs=outputs, recovery=recovery, receipt_audit_cpu_s=perf_counter()-start)
 
 
 if __name__ == '__main__':

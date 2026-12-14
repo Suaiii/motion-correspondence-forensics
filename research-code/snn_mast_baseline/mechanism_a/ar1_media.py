@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from cache_native_pairs import normalize_pixels
-from core import require, sha
+from core import report, require, sha
 
 COLOR = ('color_range', 'color_space', 'color_primaries', 'color_transfer', 'chroma_location')
 GEOMETRY = ('width', 'height', 'pix_fmt', 'sample_aspect_ratio', 'field_order')
@@ -93,7 +93,7 @@ def common_metadata(stream):
     return data
 
 
-def prepare_video(row, temporary, config):
+def prepare_video(row, temporary, config, *, encode_timeout=240):
     started = perf_counter()
     source = Path(row['path']).resolve(strict=True)
     t = perf_counter()
@@ -117,7 +117,15 @@ def prepare_video(row, temporary, config):
             out = Path(scratch)/f'crf{crf}.mp4'
             command = encode_command(source, out, original, config, crf)
             t = perf_counter()
-            subprocess.run(command, check=True, timeout=240, capture_output=True)
+            try:
+                subprocess.run(command, check=True, timeout=encode_timeout, capture_output=True)
+            except subprocess.TimeoutExpired as error:
+                stderr = error.stderr or b''
+                report(temporary.parent / f'encode-timeout-{hashlib.sha256(str(source).encode()).hexdigest()[:16]}-{crf}.json',
+                       dict(sample_id=row['sample_id'], ancestor=row['ancestor_id'], stage='native',
+                            command=command, timeout_s=encode_timeout, elapsed_s=perf_counter()-t,
+                            stderr=stderr.decode('utf-8', errors='replace')))
+                raise
             encoding_s = perf_counter()-t
             derived = probe(out)
             require(derived['codec_name'] == 'h264' and common_metadata(original) == common_metadata(derived),
@@ -136,6 +144,10 @@ def prepare_video(row, temporary, config):
             changes[str(crf)] = dict(sha256=code_sha, command=command, bytes=size,
                 bitrate=int(derived['bit_rate']), frame_count=len(relative), relative_pts_match=True,
                 mae=delta.abs().mean().item(), mse=delta.square().mean().item(), encode_s=encoding_s)
+            if encode_timeout != 240:
+                changes[str(crf)].update(duration=str(Fraction(derived['duration_ts']) *
+                    Fraction(derived['time_base'])), geometry=common_metadata(derived),
+                    exact_grid_match=True)
             views.append(normalized)
             out.unlink()
     pts_text = list(map(str, pts))
@@ -146,5 +158,7 @@ def prepare_video(row, temporary, config):
         source_rate=original['avg_frame_rate'], time_base=original['time_base'],
         geometry=common_metadata(original), frame_count=len(pts), first_pts=str(first),
         relative_pts=pts_text, pts_sha256=hashlib.sha256('\n'.join(pts_text).encode()).hexdigest(),
+        **({'duration': str(Fraction(original['duration_ts']) * timebase)}
+           if encode_timeout != 240 else {}),
         brackets=brackets, motion_mae=motion, outputs=changes, temp_peak_bytes=peak,
         sha_io_s=read_s, service_s=perf_counter()-started)

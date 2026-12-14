@@ -1,0 +1,44 @@
+{
+  "run": "ar1_codec_pair_v3",
+  "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+  "exits": {
+    "pilot.exit": "2026-12-13T21:45:22+08:00 0",
+    "full.exit": "2026-12-14T10:20:25+08:00 1",
+    "diagnostic-control/exit": "2026-12-14T10:20:47+08:00 1",
+    "independent-operating/exit": "2026-12-14T10:20:54+08:00 3",
+    "final-receipt/exit": "2026-12-14T10:21:17+08:00 1"
+  },
+  "progress": {
+    "rgb": {
+      "groups": 719,
+      "main": 717,
+      "ordered_sha256": "347d52e71a98bf0315f2032fbcad751f74a384b163d3bd50dc34f0b31ca77383"
+    },
+    "features": {
+      "groups": 12,
+      "main": 12,
+      "ordered_sha256": "9cf0619ea8ff4776378f560dfe6ade901a6b1ca80a0a12ed29ff4c2b54da84d3"
+    }
+  },
+  "verified_pts_receipts": 4314,
+  "remaining": 274,
+  "timeout_seconds": 240,
+  "crf": 23,
+  "next_group_min_index": 3303,
+  "source_sha256": "23184eb40d6fa3d398263815e4abd40dd2555cd11a94a71f7dff4d1f82a13ba1",
+  "stream": {
+    "width": 1920,
+    "height": 1080,
+    "avg_frame_rate": "2997/100",
+    "time_base": "1/11988",
+    "duration": "52.952953",
+    "nb_frames": "1587"
+  },
+  "real_crf23_seconds_median_p95_max": [
+    18.997140545397997,
+    86.61756868176168,
+    192.82721941545606
+  ],
+  "available_GiB": 75.23,
+  "script_sha256": "01b494c7ad4e5c999f4881f86da9381af23f523e875d6a751801f625ba52025b"
+}
