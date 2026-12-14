@@ -38,12 +38,14 @@ def stage(root, label, script, *args):
         worker(root,label,script,args)
 
 
-def exports(root, cfg, key, models):
-    cpu, paths, verified = (read_json(root/f'{stage}.json') for stage in ('cpu','paths','verified'))
+def exports(root, cfg, key, models, destination=None):
+    destination = root if destination is None else destination
+    cpu, paths = (read_json(root/f'{stage}.json') for stage in ('cpu','paths'))
+    verified = read_json(destination/'verified.json')
     require(len(models) == cfg['gpu_frozen_endpoints'] and verified['cpu_sha256'] == sha(root/'cpu.json')
             and verified['paths_sha256'] == sha(root/'paths.json') and all(
             envelope['input_sha256'] == sha(root/'inputs.json') for envelope in (cpu,paths)), 'Export provenance')
-    folder = root / 'evidence'
+    folder = destination / 'evidence'
     folder.mkdir(exist_ok=True)
     log_data = {name: read_json(root/'logs'/f'replay-{name}.json')['invocations'] for name in models}
     for name, invocations in log_data.items():
@@ -69,11 +71,16 @@ def exports(root, cfg, key, models):
                         writer.writerow((panel,condition,metric,s['point'],*s['ci95'],
                                          min(loo,default=None),max(loo,default=None),s['valid_draws']))
         manifest[path.name] = sha(path)
-    sources = ('inputs.json','cpu.json','cases.json','paths.json','verified.json','first-block.json','sources.sha256',
+    sources = ('inputs.json','cpu.json','cases.json','paths.json','first-block.json','sources.sha256',
                'snapshot.tgz')
     report(folder/'B5_RECEIPT.json',dict(**key, run=str(root), control=cfg['control'],
            contract_sha256=cfg['contract_sha256'], exports=manifest,
-           cloud_sha256={name:sha(root/name) for name in sources}, b4_reproduction=cpu['b4_reproduction'],
+           cloud_sha256={**{name:sha(root/name) for name in sources},
+                         'verified.json':sha(destination/'verified.json')},
+           verification_run=str(destination),
+           verification_provenance={field:verified[field] for field in
+               ('verification_commit','verification_snapshot_sha256','verification_script_sha256') if field in verified},
+           b4_reproduction=cpu['b4_reproduction'],
            draws=cfg['bootstrap_draws'], panels=cfg['source_index'], priors=cfg['prior_hashes'],
            strata_cuts=cpu['strata_cuts'], doses=paths['input_doses'], cases=cpu['cases_opaque'],
            checks=verified['panels'], first=read_json(root/'first-block.json'), model_count=len(models),
@@ -87,7 +94,7 @@ def exports(root, cfg, key, models):
                peak_gpu_bytes=max(r['peak_bytes'] for r in models.values()),
                minimum_free_bytes=min(headroom(root,cfg), *(r['free_bytes'] for r in models.values())))))
     files = sorted(folder.glob('B5_*'))
-    (root/'evidence.sha256').write_text(''.join(f'{sha(path)}  {path}\n' for path in files))
+    (destination/'evidence.sha256').write_text(''.join(f'{sha(path)}  {path}\n' for path in files))
 
 
 def main(root):

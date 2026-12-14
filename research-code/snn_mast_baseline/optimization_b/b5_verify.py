@@ -80,7 +80,9 @@ def independent_panel(root, cfg, inputs, panel, cpu, channel):
                 losses = np.stack([seen[0]&~held[0] for seen,held in raw])
                 repairs = np.stack([~seen[0]&held[0] for seen,held in raw])
                 fixed_diffs = np.stack([seen[0].mean()-held[0].mean() for seen,held in raw])
-                expected = cpu[f'D/original/{alpha}/{mode}'][f'{target}/{arm}/migration']
+                table = cpu[f'D/original/{alpha}/{mode}']
+                expected = {key: table[f'{target}/{arm}/migration/{key}']
+                            for key in ('first_only','second_only','net')}
                 counted = [losses.mean(1).tolist(), repairs.mean(1).tolist(), fixed_diffs.tolist()]
                 check(counted, [expected[k]['per_seed'] for k in ('first_only','second_only','net')])
                 estimates = []
@@ -129,15 +131,16 @@ def independent_panel(root, cfg, inputs, panel, cpu, channel):
     return dict(numeric_checks=checked, max_abs_difference=max_error)
 
 
-def main(root):
+def main(root, destination=None, provenance=None):
     began = perf_counter()
     cfg,key = context(root)
     inputs = read_json(root/'inputs.json')
     cpu, paths = [read_json(root/f'{label}.json') for label in ('cpu','paths')]
     require(all(x['input_sha256'] == sha(root/'inputs.json') for x in (cpu, paths)), 'Independent inputs envelope')
     verified = {p: independent_panel(root,cfg,inputs,p,cpu['panels'][p],paths['panels'][p]) for p in ('989','993')}
-    report(root/'verified.json', dict(**key, panels=verified, cpu_sha256=sha(root/'cpu.json'),
-          paths_sha256=sha(root/'paths.json'), seconds=perf_counter()-began))
+    destination = root if destination is None else destination
+    report(destination/'verified.json', dict(**key, panels=verified, cpu_sha256=sha(root/'cpu.json'),
+          paths_sha256=sha(root/'paths.json'), seconds=perf_counter()-began, **(provenance or {})))
 
 
 if __name__ == '__main__':
