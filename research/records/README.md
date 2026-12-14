@@ -1,6 +1,6 @@
 # 实验记录索引
 
-[双线复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_20261213.md) · [下一轮计划](2026-12-04-snn-propagation/joint-ab/NEXT_20261213.md) · [A4 Goal](2026-12-04-snn-propagation/joint-ab/GOAL_A4.md) · [B3 Goal](2026-12-04-snn-propagation/joint-ab/GOAL_B3.md)。A3/B1 已完成，B 的 989 主分析与 993 敏感性已用于四臂复核。
+**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](2026-12-04-snn-propagation/joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](2026-12-04-snn-propagation/joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
 
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 

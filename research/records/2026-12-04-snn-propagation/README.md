@@ -1,14 +1,14 @@
 # SNN 视频取证：从独立时序判别到传播鲁棒性
 
-**2026-12-13 更新：B3 已完成，扩集未过；B4 待用户手动启动。** [B3 总控复核](joint-ab/B3_REVIEW_CONTROL_20261213.md) · [B4 手动任务书](joint-ab/GOAL_B4.md) · [B4 参数](joint-ab/B4_CONTRACT.json) · [A-R1](joint-ab/GOAL_AR1.md)。A-R1 按原协议独立继续。B4 只做训练留一生成器的迁移与重采样对照，旧 A4 微扰暂停，沿用公共锁和分支权限。
+**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 
 **2026-12-13 第二轮原合同（B 已由 v3 更新）。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
 
-批次起点：2026-12-04。整理至 2026-12-13。**独立 SNN 支路已过夜复验，保留 918 步。** A 线查输入历史与读出位置，B 线提高检测能力；传播仍缺合格同源材料。
+批次起点：2026-12-04。整理至 2026-12-14。**独立 SNN 支路已过夜复验，保留 918 步。** A 线查输入历史与读出位置，B 线提高检测能力；传播仍缺合格同源材料。
 
-[最新复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [首轮 A 任务书](mechanism-a/GOAL.md) · [首轮 B 任务书](optimization-b/GOAL.md)
+[过夜复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [首轮 A 任务书](mechanism-a/GOAL.md) · [首轮 B 任务书](optimization-b/GOAL.md)
 
 [当前状态](../../STATE.md) · [下一项实验与停止条件](PLAN.md) · [既有基线结项](../R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
