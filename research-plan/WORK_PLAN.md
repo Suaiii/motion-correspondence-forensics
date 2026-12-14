@@ -6,10 +6,10 @@
 
 ## 12 月 4 日批次 · 12 月 13 日起并行推进
 
-**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](../research/records/2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](../research/records/2026-12-04-snn-propagation/joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](../research/records/2026-12-04-snn-propagation/joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
+**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B5.md) · [冻结参数](../research/records/2026-12-04-snn-propagation/joint-ab/B5_CONTRACT.json) · [B4 复核](../research/records/2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
 
-1. A-R1 保留 719 组已核验分片，待 START 按新号续跑。剩余 274 组编码、981 组特征及全量冻结评分和独立复算。
-2. B4 收口，停止 M 扩验。沿用原始 D 双臂，后续来源与输入控制需新材料和独立登记。
+1. A-R1 由 START 按新号恢复 v3 中断作业，旧 719 组已核验分片优先复用。
+2. B5 先分析 112 份预测的配对迁移错误、运动与码率分层，再用 56 个 D 冻结端点做同片通道组替换。停止 M 扩验；分离原生格式与来源仍需独立材料。
 3. 共用单卡按模型释放锁，CPU 准备并行；不自动派发，需要扩容即停。
 4. 同片开发诊断与严格同母片归因分开。E2 未过，不启 E1b、CRF 38 或真实上传。
 

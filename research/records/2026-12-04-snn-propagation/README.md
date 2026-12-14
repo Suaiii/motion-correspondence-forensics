@@ -1,6 +1,6 @@
 # SNN 视频取证：从独立时序判别到传播鲁棒性
 
-**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
+**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](joint-ab/GOAL_B5.md) · [冻结参数](joint-ab/B5_CONTRACT.json) · [B4 复核](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 

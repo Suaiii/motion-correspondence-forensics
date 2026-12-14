@@ -1,6 +1,8 @@
 # 当前研究状态 · 2026-12-14
 
-**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](records/2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](records/2026-12-04-snn-propagation/joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](records/2026-12-04-snn-propagation/joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
+**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](records/2026-12-04-snn-propagation/joint-ab/GOAL_B5.md) · [冻结参数](records/2026-12-04-snn-propagation/joint-ab/B5_CONTRACT.json) · [B4 复核](records/2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+
+B5 先查同一目标片从检出变为漏检时，两臂是否一起失效；再用同片分组替换区分像素与轨迹对重采样的响应。总控已查到 112 份预测、权重、两种缓存和码率清单，尚未运行诊断。来源与原生格式的独立验证仍待合格材料。
 
 B4 112/112 端点复核通过。989 面板上，同域→跨域 SNN 宏 AUROC 85.18%→69.83%，目标 5% 宏召回 42.15%→18.85%。等误报后两目标仍损失 19.33、27.86 pp。M 跨域 +1.09 pp，未达到 +2 pp；无法分离生成器、来源和原生格式。A 在 719/993 组 RGB 后超时，12 组先导特征可复用，尚无全量重编码结论。旧 A4 继续暂停。
 

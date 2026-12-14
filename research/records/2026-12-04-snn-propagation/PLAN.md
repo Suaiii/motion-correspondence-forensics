@@ -1,6 +1,8 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**2026-12-14：B4 已复核，M 未过；A-R1 v3 编码超时，待手动恢复。** [总控复盘](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [B4 复算](joint-ab/B4_REPLAY_20261214.json) · [A 中断核查](joint-ab/AR1_INTERRUPTION_20261214.json) · [START 续跑指令](joint-ab/GOAL_AR1_RESUME_20261214.md)。保留 D，不追加 M；未启动新实验。
+**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](joint-ab/GOAL_B5.md) · [冻结参数](joint-ab/B5_CONTRACT.json) · [B4 复核](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+
+B5 是已暴露开发面板上的诊断。只分析 B4 既有材料，不启动新训练或跨来源材料扩展。若 SNN 和连续模型重合失效，先排查共同难片与共享输入；若独有收益经校准和等误报复核后保留，再考虑 SNN 干预。五路像素与两路轨迹的同片混合回放只能解释当前缩放的响应。
 
 [原始 A-R1 任务书](joint-ab/GOAL_AR1.md)和[联合判读规则](joint-ab/ROUND_CODEC_20261213.md)保持不变。恢复只调整任务超时，不用部分完成面板选方法。B 的共享原生格式对照尚未登记。以下为历史协议。
 
