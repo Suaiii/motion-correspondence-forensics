@@ -1,0 +1,338 @@
+{
+  "gate": {
+    "magnitude": false,
+    "paired_lower": true,
+    "both_directions": true,
+    "fpr_each": true,
+    "seen": true,
+    "matched": true,
+    "recalibrated": true,
+    "sensitivity": true
+  },
+  "pass_gate": false,
+  "draws": 4000,
+  "panels": {
+    "989": {
+      "values": 14616,
+      "max_error": 3.3306690738754696e-16,
+      "intervals": {
+        "migration_loss|H|i1d1|D|original/0.05|fixed|hunyuan": [
+          0.14848873320814676,
+          0.2066318792431027
+        ],
+        "M_minus_D|H|i1d1|original/0.05|fixed|real": [
+          -0.0051278347537194804,
+          0.008522316914632386
+        ],
+        "M_minus_D|H|i1d1|original/0.05|fixed|wan": [
+          0.004044489383215333,
+          0.030261447349414966
+        ],
+        "migration_loss|W|i1d1|D|original/0.05|fixed|wan": [
+          0.2553806153401704,
+          0.3214682940921566
+        ],
+        "M_minus_D|W|i1d1|original/0.05|fixed|real": [
+          -0.003466705185613178,
+          0.008377870865231833
+        ],
+        "M_minus_D|W|i1d1|original/0.05|fixed|hunyuan": [
+          -0.010905676729741437,
+          0.01993536039289328
+        ],
+        "M_minus_D|cross|i1d1|original/0.05|fixed": [
+          0.0007935504838942824,
+          0.021341903798931097
+        ],
+        "M_minus_D|seen|i1d1|original/0.05|fixed": [
+          0.012024230824786937,
+          0.03950599451105011
+        ],
+        "M_minus_D|cross|i1d1|original/0.05|recalibrated": [
+          -0.007294525494727699,
+          0.028853098367759636
+        ],
+        "migration_loss|H|i1d0|D|original/0.05|fixed|hunyuan": [
+          0.09381590351003903,
+          0.16907771197457752
+        ],
+        "M_minus_D|H|i1d0|original/0.05|fixed|real": [
+          -0.004261158457316193,
+          0.007872309692329917
+        ],
+        "M_minus_D|H|i1d0|original/0.05|fixed|wan": [
+          0.00028889209880109123,
+          0.03401704463382926
+        ],
+        "migration_loss|W|i1d0|D|original/0.05|fixed|wan": [
+          0.29170699118879095,
+          0.36472808031200343
+        ],
+        "M_minus_D|W|i1d0|original/0.05|fixed|real": [
+          -0.005490755452838378,
+          0.007296331070345247
+        ],
+        "M_minus_D|W|i1d0|original/0.05|fixed|hunyuan": [
+          -0.015890871009677884,
+          0.024628051422793562
+        ],
+        "M_minus_D|cross|i1d0|original/0.05|fixed": [
+          -0.0035398309981222375,
+          0.024197421638018222
+        ],
+        "M_minus_D|seen|i1d0|original/0.05|fixed": [
+          -0.008596345514950157,
+          0.02957532861476242
+        ],
+        "M_minus_D|cross|i1d0|original/0.05|recalibrated": [
+          -0.007728766430738117,
+          0.02860212335692621
+        ],
+        "augmentation_interaction|cross|original/0.05|fixed": [
+          -0.019500216669074116,
+          0.021345514950166164
+        ],
+        "SNN_minus_continuous|cross|D|original/0.05|fixed": [
+          -0.0024916943521594583,
+          0.03163458760652896
+        ]
+      },
+      "macro": {
+        "i1d1/D/seen/fixed": 0.42152968366315174,
+        "i1d1/D/held/fixed": 0.1885020944677163,
+        "i1d1/D/seen/matched": 0.42821031344792726,
+        "i1d1/D/held/matched": 0.19229380326448073,
+        "i1d1/D/seen/auroc": 0.8518323470642765,
+        "i1d1/D/held/auroc": 0.6982687797755667,
+        "i1d1/M/seen/fixed": 0.4475299725552507,
+        "i1d1/M/held/fixed": 0.1993716596851076,
+        "i1d1/M/seen/matched": 0.4418965766286292,
+        "i1d1/M/held/matched": 0.19897443304925613,
+        "i1d1/M/seen/auroc": 0.8570080323103467,
+        "i1d1/M/held/auroc": 0.704350593784263,
+        "i1d0/D/seen/fixed": 0.4039072656362848,
+        "i1d0/D/held/fixed": 0.17416582406471187,
+        "i1d0/D/seen/matched": 0.4064711830131446,
+        "i1d0/D/held/matched": 0.1749241658240647,
+        "i1d0/D/seen/auroc": 0.8460409039372431,
+        "i1d0/D/held/auroc": 0.6895535638520913,
+        "i1d0/M/seen/fixed": 0.41441571573017477,
+        "i1d0/M/held/fixed": 0.18438538205980068,
+        "i1d0/M/seen/matched": 0.4097212191246569,
+        "i1d0/M/held/matched": 0.18218257980644229,
+        "i1d0/M/seen/auroc": 0.8508033697846613,
+        "i1d0/M/held/auroc": 0.6921453225112231
+      },
+      "loss_same_target": {
+        "H": {
+          "fixed": {
+            "point": 0.177885309836776,
+            "positive": 14
+          },
+          "matched": {
+            "point": 0.19326881409793445,
+            "positive": 14
+          },
+          "auroc": {
+            "point": 0.13232222072437133,
+            "positive": 14
+          }
+        },
+        "W": {
+          "fixed": {
+            "point": 0.2881698685540951,
+            "positive": 14
+          },
+          "matched": {
+            "point": 0.2785642062689585,
+            "positive": 14
+          },
+          "auroc": {
+            "point": 0.174804913853048,
+            "positive": 14
+          }
+        }
+      },
+      "main": {
+        "point": 0.010869565217391306,
+        "positive": 11,
+        "loo_min": 0.008011200124445828,
+        "loo_max": 0.012989033211480129
+      },
+      "matched": {
+        "point": 0.006680629784775389,
+        "positive": 8,
+        "loo_min": 0.003500038889320995,
+        "loo_max": 0.009800108890098781
+      },
+      "interaction": {
+        "point": 0.0006500072223024721,
+        "positive": 7,
+        "loo_min": -0.003227813642373802,
+        "loo_max": 0.005444504938943768
+      }
+    },
+    "993": {
+      "values": 14616,
+      "max_error": 4.440892098500626e-16,
+      "intervals": {
+        "migration_loss|H|i1d1|D|original/0.05|fixed|hunyuan": [
+          0.1495414328873543,
+          0.2086048769961157
+        ],
+        "M_minus_D|H|i1d1|original/0.05|fixed|real": [
+          -0.0046755862465832285,
+          0.008847647820457473
+        ],
+        "M_minus_D|H|i1d1|original/0.05|fixed|wan": [
+          0.004387857862178102,
+          0.03064307293914545
+        ],
+        "migration_loss|W|i1d1|D|original/0.05|fixed|wan": [
+          0.2558606675298517,
+          0.3225435189181412
+        ],
+        "M_minus_D|W|i1d1|original/0.05|fixed|real": [
+          -0.003452740612861452,
+          0.0084160552438498
+        ],
+        "M_minus_D|W|i1d1|original/0.05|fixed|hunyuan": [
+          -0.011293339087901033,
+          0.021004172061573873
+        ],
+        "M_minus_D|cross|i1d1|original/0.05|fixed": [
+          0.0012579125305711633,
+          0.02179632426988924
+        ],
+        "M_minus_D|seen|i1d1|original/0.05|fixed": [
+          0.012514386419220163,
+          0.039814415192058694
+        ],
+        "M_minus_D|cross|i1d1|original/0.05|recalibrated": [
+          -0.007518702344986345,
+          0.027550891957991663
+        ],
+        "migration_loss|H|i1d0|D|original/0.05|fixed|hunyuan": [
+          0.09624334628111066,
+          0.17170191339375623
+        ],
+        "M_minus_D|H|i1d0|original/0.05|fixed|real": [
+          -0.0038843331894691316,
+          0.008056394763343404
+        ],
+        "M_minus_D|H|i1d0|original/0.05|fixed|wan": [
+          0.0009351172493166623,
+          0.03380988347000433
+        ],
+        "migration_loss|W|i1d0|D|original/0.05|fixed|wan": [
+          0.292472306143001,
+          0.3652046468134082
+        ],
+        "M_minus_D|W|i1d0|original/0.05|fixed|real": [
+          -0.005251043015393475,
+          0.007552870090634441
+        ],
+        "M_minus_D|W|i1d0|original/0.05|fixed|hunyuan": [
+          -0.014963674291468845,
+          0.024962235649546853
+        ],
+        "M_minus_D|cross|i1d0|original/0.05|fixed": [
+          -0.0033448424687095306,
+          0.02438498057833404
+        ],
+        "M_minus_D|seen|i1d0|original/0.05|fixed": [
+          -0.008309955402100484,
+          0.030211480362537766
+        ],
+        "M_minus_D|cross|i1d0|original/0.05|recalibrated": [
+          -0.008452920443101732,
+          0.028017551431448726
+        ],
+        "augmentation_interaction|cross|original/0.05|fixed": [
+          -0.019278700906344433,
+          0.02053751258811681
+        ],
+        "SNN_minus_continuous|cross|D|original/0.05|fixed": [
+          -0.0024816573154941846,
+          0.031686987483815314
+        ]
+      },
+      "macro": {
+        "i1d1/D/seen/fixed": 0.42285282693137677,
+        "i1d1/D/held/fixed": 0.18842612573730397,
+        "i1d1/D/seen/matched": 0.4289670550999856,
+        "i1d1/D/held/matched": 0.1918069342540642,
+        "i1d1/D/seen/auroc": 0.8520361853938583,
+        "i1d1/D/held/auroc": 0.6981433695775479,
+        "i1d1/M/seen/fixed": 0.44914400805639476,
+        "i1d1/M/held/fixed": 0.19932383829664793,
+        "i1d1/M/seen/matched": 0.4431376780319379,
+        "i1d1/M/held/matched": 0.19856855128758455,
+        "i1d1/M/seen/auroc": 0.8571939086481214,
+        "i1d1/M/held/auroc": 0.704214713757343,
+        "i1d0/D/seen/fixed": 0.4052654294346137,
+        "i1d0/D/held/fixed": 0.17393180837289599,
+        "i1d0/D/seen/matched": 0.40749532441375347,
+        "i1d0/D/held/matched": 0.17450726514170625,
+        "i1d0/D/seen/auroc": 0.8461799674400419,
+        "i1d0/D/held/auroc": 0.6894551241513208,
+        "i1d0/M/seen/fixed": 0.41591137965760316,
+        "i1d0/M/held/fixed": 0.18418213206732847,
+        "i1d0/M/seen/matched": 0.41101999712271614,
+        "i1d0/M/held/matched": 0.1819882031362394,
+        "i1d0/M/seen/auroc": 0.850949271863192,
+        "i1d0/M/held/auroc": 0.6921277854490858
+      },
+      "loss_same_target": {
+        "H": {
+          "fixed": {
+            "point": 0.17918285138828943,
+            "positive": 14
+          },
+          "matched": {
+            "point": 0.1935692706085455,
+            "positive": 14
+          },
+          "auroc": {
+            "point": 0.1319790975325335,
+            "positive": 14
+          }
+        },
+        "W": {
+          "fixed": {
+            "point": 0.2896705509998561,
+            "positive": 14
+          },
+          "matched": {
+            "point": 0.28075097108329733,
+            "positive": 14
+          },
+          "auroc": {
+            "point": 0.17580653410008745,
+            "positive": 14
+          }
+        }
+      },
+      "main": {
+        "point": 0.010897712559343978,
+        "positive": 11,
+        "loo_min": 0.007978929429080486,
+        "loo_max": 0.013052908823301571
+      },
+      "matched": {
+        "point": 0.0067616170335203585,
+        "positive": 8,
+        "loo_min": 0.0035246727089627418,
+        "loo_max": 0.009915562785653424
+      },
+      "interaction": {
+        "point": 0.0006473888649115202,
+        "positive": 7,
+        "loo_min": -0.0032148113719110724,
+        "loo_max": 0.005538771399798586
+      }
+    }
+  },
+  "script_sha256": "d5aef7a4b5d3c1c74f3d7f7c0c4f8311c44de8a1edc185eea2c0bfdd5ecf4db2",
+  "support_sha256": "69b5ddcf17b37d020fcd992c591c15ebc614d5078133999447619c438ad4573c"
+}
