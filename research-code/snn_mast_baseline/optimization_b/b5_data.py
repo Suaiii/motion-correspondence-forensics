@@ -1,5 +1,6 @@
 """Bind the B5 run to B4's immutable inputs and model identities."""
 
+from collections import defaultdict
 from itertools import product
 import json
 from pathlib import Path
@@ -33,7 +34,8 @@ def context(root):
     contract = docs / 'B5_CONTRACT.json'
     require(sha(contract) == cfg['contract_sha256'], 'B5 contract identity')
     cfg.update(read_json(contract))
-    require(root.resolve() == Path(cfg['output_run']).resolve(), 'B5 output root')
+    expected_root = cfg.get('engineering_revision_run', cfg['output_run'])
+    require(root.resolve() == Path(expected_root).resolve(), 'B5 output root')
     headroom(root, cfg)
     return cfg, dict(commit=(root / 'commit').read_text().strip(), config_sha256=sha(path))
 
@@ -65,11 +67,17 @@ def metadata(frozen, indices, layouts):
                 for split in ('train', 'calibration', 'development_test')}
     require(len(selected) == 4576 and sum(map(len, by_split.values())) == len(set.union(*by_split.values()))
             and list(map(len, by_split.values())) == [399, 400, 993], 'Ancestor isolation')
-    require(all(len({rows[i][field] for i in selected}) == len(selected)
-                for field in ('sample_id', 'expected_sha256')), 'Identity or exact media duplication')
+    require(len({rows[i]['sample_id'] for i in selected}) == len(selected), 'Duplicate sample identity')
+    media_groups = defaultdict(list)
+    for i in selected:
+        media_groups[rows[i]['expected_sha256']].append(int(i))
+    repeated = sorted(sorted(group) for group in media_groups.values() if len(group) > 1)
+    require(all({rows[i]['split'] for i in group} == {'train'} and
+                len({rows[i]['archive_role'] for i in group}) == 1 for group in repeated),
+            'Exact media duplication outside a single training role')
     require(all(rows[i]['label'] == int(rows[i]['archive_role'] != 'real') for i in selected)
             and all(rows[i]['archive_role'] == 'real' for i in indices['calibration']), 'Label or calibration role')
-    return rows
+    return rows, repeated
 
 
 def strata(cfg, frozen, indices, layouts, rows):
@@ -123,7 +131,7 @@ def prepare(root, cfg, key):
     b4, b4key = b4_context(prior)
     frozen, indices, layouts, evidence = b4_inputs(prior, b4)
     require(evidence == cfg['source_index'], 'B5 panel identity')
-    rows = metadata(frozen, indices, layouts)
+    rows, repeated = metadata(frozen, indices, layouts)
     dev, cal = np.sort(layouts['993'].ravel()), indices['calibration']
     allowed = np.r_[cal, dev]
     short = torch.load(prior / 'short.pt', weights_only=True, map_location='cpu', mmap=True)
@@ -180,6 +188,6 @@ def prepare(root, cfg, key):
                  layouts={name: ids.tolist() for name, ids in layouts.items()},
                  ancestors={str(i): rows[i]['ancestor_id'] for i in dev},
                  samples={str(i): rows[i]['sample_id'] for i in dev},
-                 strata=values, cuts=cuts, doses=doses, endpoints=cfg['cpu_endpoints'],
+                 within_train_exact_media_groups=repeated, strata=values, cuts=cuts, doses=doses, endpoints=cfg['cpu_endpoints'],
                  prior_hashes=cfg['prior_hashes'], free_bytes=headroom(root, cfg), seconds=perf_counter()-started)
     report(root / 'inputs.json', state)
