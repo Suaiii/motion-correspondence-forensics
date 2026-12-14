@@ -54,7 +54,7 @@ def groups(input_record, name):
     axes = np.asarray(input_record['layouts'][name])
     values = {}
     for metric, row_values in input_record['strata'].items():
-        for role, axis in zip(('HunyuanVideo', 'Wan2.1', 'real'), axes, strict=True):
+        for role, axis in zip(input_record['layout_roles'], axes, strict=True):
             limits = input_record['cuts'][metric][role]['cut']
             raw = np.asarray([row_values[str(i)] for i in axis], dtype=float)
             valid = np.isfinite(raw)
@@ -248,7 +248,8 @@ def cpu_panel(cfg, source, panel, scores, cal, scenario, result, case_output):
 
 
 def panel_positions(source, panel):
-    layout = np.array(source['layouts'][panel])[[2, 0, 1]]
+    order = [source['layout_roles'].index(role) for role in ROLES]
+    layout = np.asarray(source['layouts'][panel])[order]
     position = np.searchsorted(source['dev'], layout)
     require(np.array_equal(np.asarray(source['dev'])[position], layout), 'Explicit analysis row mapping')
     return position

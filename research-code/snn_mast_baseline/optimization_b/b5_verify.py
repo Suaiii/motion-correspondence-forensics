@@ -46,8 +46,10 @@ def independent_panel(root, cfg, inputs, panel, cpu, channel):
         return prediction > threshold[:,None] if recalibrated else point
 
     for t, target in enumerate(('H','W')):
-        pos = np.searchsorted(dev, inputs['layouts'][panel][t])
-        require(np.array_equal(dev[pos], inputs['layouts'][panel][t]), 'Independent target row join')
+        role = cfg['target'][target]
+        axis = inputs['layouts'][panel][inputs['layout_roles'].index(role)]
+        pos = np.searchsorted(dev, axis)
+        require(np.array_equal(dev[pos], axis), 'Independent target row join')
         for arm, seed in product(cfg['arms'], seeds):
             opposite = 'W' if target == 'H' else 'H'
             for direction in (target, opposite):

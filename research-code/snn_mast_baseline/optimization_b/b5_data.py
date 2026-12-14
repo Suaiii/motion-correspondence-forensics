@@ -132,6 +132,9 @@ def prepare(root, cfg, key):
     frozen, indices, layouts, evidence = b4_inputs(prior, b4)
     require(evidence == cfg['source_index'], 'B5 panel identity')
     rows, repeated = metadata(frozen, indices, layouts)
+    for layout in layouts.values():
+        require(all({rows[i]['archive_role'] for i in axis} == {role}
+                    for role,axis in zip(b4['role_order'],layout,strict=True)), 'Computed panel role axis')
     dev, cal = np.sort(layouts['993'].ravel()), indices['calibration']
     allowed = np.r_[cal, dev]
     short = torch.load(prior / 'short.pt', weights_only=True, map_location='cpu', mmap=True)
@@ -185,7 +188,7 @@ def prepare(root, cfg, key):
                 == row['cutoffs'], f'B4 thresholds: {name}')
     values, cuts = strata(cfg, frozen, indices, layouts, rows)
     state = dict(**key, panels=evidence, dev=dev.tolist(), cal=cal.tolist(),
-                 layouts={name: ids.tolist() for name, ids in layouts.items()},
+                 layout_roles=b4['role_order'], layouts={name: ids.tolist() for name, ids in layouts.items()},
                  ancestors={str(i): rows[i]['ancestor_id'] for i in dev},
                  samples={str(i): rows[i]['sample_id'] for i in dev},
                  within_train_exact_media_groups=repeated, strata=values, cuts=cuts, doses=doses, endpoints=cfg['cpu_endpoints'],
