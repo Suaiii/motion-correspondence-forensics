@@ -127,8 +127,10 @@ def verify():
         calibration_weights = np.vstack((
             np.ones(400, dtype=np.int64),
             rng.multinomial(400, np.full(400, 1/400), size=draws)))
-        seed_weights = rng.multinomial(
-            len(seeds), np.full(len(seeds), 1/len(seeds)), size=draws)[1:]
+        seed_weights = np.vstack((
+            np.ones((1, len(seeds)), dtype=np.int64),
+            rng.multinomial(
+                len(seeds), np.full(len(seeds), 1/len(seeds)), size=draws)))[1:]
         observations = {}
 
         for seed in seeds:
