@@ -3,7 +3,7 @@ from time import perf_counter
 
 import numpy as np
 
-from ar2_data import ARMS, RUN, SOURCES, VIEWS, admitted, cells, context
+from ar2_data import ARMS, ROLES, RUN, SOURCES, VIEWS, admitted, cells, context
 from ar2_replay import sealed
 from core import read, report, require, sha
 
@@ -48,6 +48,70 @@ def rebuild(scores, calibration, w, cw, mode):
     return np.array([[counts(role,cut,w) for role in view] for view in scores])
 
 
+def absolute_endpoint(scores, calibration, weights, calibration_weights):
+    """Recount absolute work points and four-way transitions from sealed logits."""
+    from audit_primary import auc_rank
+
+    count = weights.shape[1]
+    groups = np.arange(count)
+    output = {}
+
+    def strict_rate(values, cutoffs):
+        cutoffs = np.asarray(cutoffs).reshape(-1, 1)
+        flags = values[None, :] > cutoffs
+        return np.einsum('di,di->d', flags, weights) / values.size
+
+    for view_index, view in enumerate(VIEWS):
+        logits = scores[view_index]
+        for role_index, role in enumerate(ROLES[1:], 1):
+            output[f'auroc/{view}/{role}'] = auc_rank(
+                logits[0], logits[role_index], groups, groups, weights)
+
+        matched = interpolated(logits, weights)
+        for role_index, role in enumerate(ROLES):
+            output[f'equal5/{view}/{role}'] = matched[role_index]
+
+        if view_index == 0:
+            continue
+
+        for alpha, rank in (('0.05', 21), ('0.01', 5)):
+            fixed = np.repeat(np.sort(calibration)[-rank], len(weights))
+            recalibrated = feature_cut(calibration, calibration_weights, rank)
+            for mode, cutoffs in ((f'fixed{alpha}', fixed), (f'recal{alpha}', recalibrated)):
+                rates = []
+                for role_index, role in enumerate(ROLES):
+                    rate = strict_rate(logits[role_index], cutoffs)
+                    rates.append(rate)
+                    output[f'{mode}/{view}/{role}'] = rate
+
+                    clean_correct = (
+                        (scores[0, role_index][None, :] > cutoffs) == (role_index > 0))
+                    changed_correct = (
+                        (logits[role_index][None, :] > cutoffs) == (role_index > 0))
+                    categories = {
+                        'new_error': clean_correct & ~changed_correct,
+                        'corrected': ~clean_correct & changed_correct,
+                        'persistent_error': ~clean_correct & ~changed_correct,
+                        'persistent_correct': clean_correct & changed_correct,
+                    }
+                    transition = {
+                        name: np.einsum('di,di->d', flags, weights) / count
+                        for name, flags in categories.items()
+                    }
+                    eligible = transition['new_error'] + transition['persistent_correct']
+                    transition['clean_hits'] = eligible
+                    transition['loss_given_clean_hit'] = np.divide(
+                        transition['new_error'], eligible, out=np.full(len(eligible), np.nan),
+                        where=eligible > 0)
+                    require(np.allclose(sum(transition[name] for name in categories), 1,
+                                        rtol=0, atol=1e-12),
+                            'Independent transition classes do not partition the panel')
+                    for name, values in transition.items():
+                        output[f'{mode}/{view}/{role}/{name}'] = values
+
+    return output
+
+
 def transfer(endpoint, view, arm, target):
     col = 1+SOURCES.index(target)
     other = SOURCES[1-SOURCES.index(target)]
@@ -77,6 +141,34 @@ def run():
         w,cw,sw = (sample(n) for n in (int(size),400,len(seeds)))
         errors = []
         checked = 0
+        absolute_values = {}
+
+        for seed in seeds:
+            for source in SOURCES:
+                for arm in ARMS:
+                    scores, calibration = archived[seed, source, arm]
+                    metrics = absolute_endpoint(scores[:, layout], calibration, w, cw)
+                    for name, values in metrics.items():
+                        absolute_values.setdefault(f'{source}/{arm}/{name}', []).append(values)
+
+        absolute_errors = []
+        for name, seed_values in absolute_values.items():
+            calculated = estimate(np.stack(seed_values), sw[1:])
+            expected = reference['panels'][size]['absolute'][name]
+            require(expected['undefined_draws'] == 0,
+                    f'Primary absolute metric has undefined bootstrap draws: {name}')
+            for statistic, values in calculated.items():
+                measured = np.asarray(values, dtype=float)
+                target = np.asarray(expected[statistic], dtype=float)
+                require(np.isfinite(measured).all() and np.isfinite(target).all(),
+                        f'Nonfinite absolute audit value: {name}, {statistic}')
+                difference = np.abs(measured - target)
+                absolute_errors.append(float(np.nanmax(difference)))
+        require(set(absolute_values) == set(reference['panels'][size]['absolute']),
+                f'Independent absolute metric coverage on {size}')
+        require(max(absolute_errors) < 1e-12,
+                f'Independent absolute discrepancy on {size}: {max(absolute_errors)}')
+
         for mode in ('fixed0.05','recal0.05','equal5','fixed0.01','recal0.01'):
             matrices = []
             for seed in seeds:
@@ -102,7 +194,9 @@ def run():
                 errors.extend(float(np.max(np.abs(np.asarray(v)-want[k]))) for k,v in got.items())
                 checked += 1
         require(max(errors)<1e-12, f'Independent discrepancy on {size}: {max(errors)}')
-        result[size] = dict(metrics=checked, maximum_difference=max(errors))
+        result[size] = dict(metrics=checked, maximum_difference=max(errors),
+                            absolute_metrics=len(absolute_values),
+                            absolute_maximum_difference=max(absolute_errors))
     report(RUN/'independent.json',dict(**key,results_sha256=sha(RUN/'results.json'),
                                       panels=result,cpu_seconds=perf_counter()-started))
 
