@@ -172,15 +172,15 @@ def evaluate(root,cfg,key,source,scores):
     expected_shared = {'989':{'H':10315,'W':10705},'993':{'H':10346,'W':10760}}
     expected_losses = {'989':{'H':3429-966,'W':4764-774},'993':{'H':3460-969,'W':4801-774}}
     for panel in expected_shared:
-        for d in TARGETS:
+        for target in TARGETS:
             transitions_table = all_panels[panel]['transitions']
-            held_name = 'W' if d=='H' else 'H'
-            require(transitions_table[f'{d}->{held_name}/i1d1/0.05']['shared_missed']['count']==
-                    expected_shared[panel][held_name], 'B5 shared miss count')
+            other = 'W' if target=='H' else 'H'
+            require(transitions_table[f'{other}->{target}/i1d1/0.05']['shared_missed']['count']==
+                    expected_shared[panel][target], 'B5 shared miss count')
             points = all_panels[panel]['operating_points']
-            held = points[f'i1d1/{d}/O']['0.05/fixed/held']['point']
-            seen = points[f'i1d1/{d}/O']['0.05/fixed/seen']['point']
-            require(abs(seen-held-expected_losses[panel][d]/(int(panel)*len(cfg['seeds'])))<1e-12,
+            seen = points[f'i1d1/{target}/O']['0.05/fixed/seen']['point']
+            held = points[f'i1d1/{other}/O']['0.05/fixed/held']['point']
+            require(abs(seen-held-expected_losses[panel][target]/(int(panel)*len(cfg['seeds'])))<1e-12,
                     'B4 original migration loss reproduction')
     return all_panels, max_original_error
 
