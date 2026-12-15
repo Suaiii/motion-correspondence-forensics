@@ -1,0 +1,75 @@
+{
+  "run": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/mech_a/ar2_transfer_codec_v1",
+  "execution_commit": "69d5d94dd27522e8554ef2c9a834fb868b8f7600",
+  "config_sha256": "2af2a4ec19938912ab80078bf231643308ce78ef165a3172d669c95aeb43b670",
+  "input_manifest_sha256": "7f80f53114dcb71711a4bc90539fa5918088a0f311cfbc7f0582a4f8b86a66b9",
+  "ordered_feature_sha256": "02fe371313faea7e8c35ae02b17b797c129b08bcb730cceb4934590003c7bcd5",
+  "ordered_weight_sha256": "370db2221ff78274cabc94f86386496dc1d4487a6cec5d40266728be6ea471b9",
+  "paired_feature_sha256": "e2c71850b33f361f806f760f60921f0a40f8112cbee270d6749e2eeacbda5163",
+  "feature_shards": 993,
+  "frozen_b4_endpoints": 56,
+  "views": [
+    "original",
+    "crf23",
+    "crf32"
+  ],
+  "stage_exits_beijing": {
+    "inputs": "2026-12-15T21:34:35+08:00 0",
+    "pilot": "2026-12-15T21:37:40+08:00 0",
+    "full": "2026-12-15T22:19:11+08:00 0",
+    "statistics": "2026-12-15T22:39:27+08:00 0",
+    "independent_interaction_audit": "2026-12-15T22:41:45+08:00 0",
+    "queue": "2026-12-15T22:41:45+08:00 0",
+    "absolute_audit_finalizer": "2026-12-16T00:03:22+08:00 0"
+  },
+  "sha256": {
+    "inputs.json": "7f80f53114dcb71711a4bc90539fa5918088a0f311cfbc7f0582a4f8b86a66b9",
+    "results.json": "3a995b14eaad02d5ace71cfeba91e4043b681b01227315b83082d092e5a52808",
+    "independent.json": "feb8e3c7ddd23ed2e8a58e22314e39bc4867de5e75bb5a04ab85b1bbc4d62c9f",
+    "independent-absolute.json": "24081bfa6fedafb92ff9b9f9ef90f53aa645bc0893c247e0958ef26237e1e413"
+  },
+  "independent_interaction_audit": {
+    "989": {
+      "metrics": 240,
+      "maximum_absolute_difference": 2.498001805406602e-16
+    },
+    "993": {
+      "metrics": 240,
+      "maximum_absolute_difference": 3.3306690738754696e-16
+    }
+  },
+  "independent_absolute_audit": {
+    "989": {
+      "metrics": 780,
+      "maximum_absolute_difference": 3.3306690738754696e-16
+    },
+    "993": {
+      "metrics": 780,
+      "maximum_absolute_difference": 2.220446049250313e-16
+    }
+  },
+  "stop_decision": {
+    "priority_to_localize": false,
+    "discrete_priority": false,
+    "actual_fpr_warning": {
+      "i1d0/H": false,
+      "i1d0/W": false,
+      "i1d1/H": true,
+      "i1d1/W": false
+    }
+  },
+  "cloud_state_at_final_check": {
+    "active_A_processes": 0,
+    "free_bytes": 76069023744
+  },
+  "acceptance_tests": {
+    "path": "research-code/snn_mast_baseline/mechanism_a/test_ar2.py",
+    "source_commit": "69d5d94dd27522e8554ef2c9a834fb868b8f7600",
+    "source_sha256": "672e6403a36313f36521d56bda068b35ddee9f0266b345e196367668443cc0be",
+    "command": "python test_ar2.py",
+    "tests_passed": 4,
+    "exit": 0,
+    "duration_seconds": 0.036
+  },
+  "source_scope": "Aggregate A-R2 evidence only; raw features, checkpoints, and per-sample scores remain on the cloud host."
+}
