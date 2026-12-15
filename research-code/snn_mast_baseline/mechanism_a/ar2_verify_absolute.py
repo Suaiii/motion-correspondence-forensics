@@ -76,6 +76,14 @@ def absolute_endpoint(scores, calibration, ancestor_weights, calibration_weights
             output[f'equal5/{view}/{role}'] = matched[role_index]
 
         if view_index == 0:
+            for alpha, rank in (('0.05', 21), ('0.01', 5)):
+                fixed = np.repeat(np.sort(calibration)[-rank], len(ancestor_weights))
+                recalibrated = feature_cut(calibration, calibration_weights, rank)
+                for mode, cutoffs in ((f'fixed{alpha}', fixed),
+                                      (f'recal{alpha}', recalibrated)):
+                    for role_index, role in enumerate(ROLES):
+                        output[f'{mode}/{view}/{role}'] = strict_rate(
+                            current[role_index], cutoffs, ancestor_weights)
             continue
 
         for alpha, rank in (('0.05', 21), ('0.01', 5)):
