@@ -14,7 +14,7 @@ for stage in inputs pilot full statistics independent queue; do
     test "$(awk '{print $2}' "$run/$stage.exit")" = 0
 done
 
-mkdir "$out"
+mkdir -p "$out"
 exec 8>"$out/queue.lock"
 flock -n 8
 test -s "$source"
