@@ -115,7 +115,7 @@ def verify_panel(root,cfg,source,panel,entry,rng):
                 for label,values in events.items():
                     check(sum(values),summary[label]['count'])
                     check(np.asarray(values)/n,summary[label]['per_seed'])
-                net = (summary['recovered']['count']-summary['new_miss']['count'])/n
+                net = (summary['recovered']['count']-summary['new_miss']['count'])/summary['denominator']
                 check(net,main[f'{arm}/{target}/P-O'][f'{alpha}/fixed/held']['point'])
 
     def verify_interval(key, field, per_seed_draws):
