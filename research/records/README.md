@@ -1,6 +1,6 @@
 # 实验记录索引
 
-**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](2026-12-04-snn-propagation/joint-ab/GOAL_B5.md) · [冻结参数](2026-12-04-snn-propagation/joint-ab/B5_CONTRACT.json) · [B4 复核](2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+**2026-12-15 · A-R1 和 B5 已结案。** [双线复核](2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](2026-12-04-snn-propagation/joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](2026-12-04-snn-propagation/joint-ab/NEXT_20261215.md) · [B6 门前与门后读出](2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md)。两份任务书待手动发起。
 
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 

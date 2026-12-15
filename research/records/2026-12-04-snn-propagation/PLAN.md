@@ -1,10 +1,12 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](joint-ab/GOAL_B5.md) · [冻结参数](joint-ab/B5_CONTRACT.json) · [B4 复核](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+**2026-12-15 · A-R1 和 B5 已结案。** [双线复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](joint-ab/NEXT_20261215.md)。H.264 同片处理未触发净损失门槛。单生成器训练下的跨域漏检更突出，现有证据无法选定像素或轨迹一路，也不能归因离散机制。
 
-B5 是已暴露开发面板上的诊断。只分析 B4 既有材料，不启动新训练或跨来源材料扩展。若 SNN 和连续模型重合失效，先排查共同难片与共享输入；若独有收益经校准和等误报复核后保留，再考虑 SNN 干预。五路像素与两路轨迹的同片混合回放只能解释当前缩放的响应。
+**下一轮为建议方案，待用户手动发起。** [B6 门前与门后读出](joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](joint-ab/GOAL_AR2.md) · [共同参数](joint-ab/ROUND_TRANSFER_20261215.json)。优先 B6。两项使用相同的 56 个冻结 B4 D 端点。B 只拟合固定诊断头，A 只做交叉回放。具体通过和停止条件以本轮任务书为准，未启动新队列。
 
-[原始 A-R1 任务书](joint-ab/GOAL_AR1.md)和[联合判读规则](joint-ab/ROUND_CODEC_20261213.md)保持不变。恢复只调整任务超时，不用部分完成面板选方法。B 的共享原生格式对照尚未登记。以下为历史协议。
+## 已执行协议与历史安排
+
+[上一轮 A-R1](joint-ab/GOAL_AR1.md) · [B5](joint-ab/GOAL_B5.md) · [原判据](joint-ab/ROUND_CODEC_20261213.md)。以下为历史协议。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 

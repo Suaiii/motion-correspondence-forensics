@@ -1,17 +1,14 @@
-# 当前工作计划 · 2026-12-14
+# 当前工作计划 · 2026-12-15
 
 目标是提出面向社媒传播的 SNN 视频伪造检测方法，近期投稿目标为 IEEE ICME 2027。研究约束见 [BRIEF](../research/BRIEF.md)，进展与证据见 [STATE](../research/STATE.md)。
 
 [12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](../research/records/2026-12-04-snn-propagation/PLAN.md)
 
-## 12 月 4 日批次 · 12 月 13 日起并行推进
+## 12 月 15 日 · 已结项与待决行动
 
-**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B5.md) · [冻结参数](../research/records/2026-12-04-snn-propagation/joint-ab/B5_CONTRACT.json) · [B4 复核](../research/records/2026-12-04-snn-propagation/joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+[总控复核](../research/records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md)完成。已结束双生成器训练下的单次 H.264 筛查与短边 320 通道诊断。保留原模型和 399 组基准，不扩大 CRF 强度、变体 M 或长训。来源与原生输入控制仅在有独立合格材料后继续。
 
-1. A-R1 由 START 按新号恢复 v3 中断作业，旧 719 组已核验分片优先复用。
-2. B5 先分析 112 份预测的配对迁移错误、运动与码率分层，再用 56 个 D 冻结端点做同片通道组替换。停止 M 扩验；分离原生格式与来源仍需独立材料。
-3. 共用单卡按模型释放锁，CPU 准备并行；不自动派发，需要扩容即停。
-4. 同片开发诊断与严格同母片归因分开。E2 未过，不启 E1b、CRF 38 或真实上传。
+已准备[下一轮建议方案](../research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261215.md)。首选 B6 复用单生成器冻结权重检查跨域判决，A-R2 可并行检查同一批模型的同片重编码响应。两线均待用户分别手动发起，未新增实验队列。[B6 门前与门后读出](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](../research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md)。共用单卡、逐模型释放锁，需扩容即停。E2 不放行，封存集、E1b、CRF 38 和平台上传继续关闭。
 
 **并行工程任务：训练加速。** E2 起分段记录整轮耗时；另用 GPU 空档定位反向热点并短测一个优化。已通过[同机吞吐和数值复验](../research/records/2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md)。[常规入口](../research/records/2026-12-04-snn-propagation/TRAIN_ENTRY_20261212.md)已通过 8 步等价复验，可显式启用候选和切回原版；默认仍是原版，本轮不启动长训。详见[计划中的训练加速验收](../research/records/2026-12-04-snn-propagation/PLAN.md#工程任务缩短实验周转与训练时间)。
 

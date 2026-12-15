@@ -1,8 +1,8 @@
 # A / B 独立交接合同 · 2026-12-13
 
-**2026-12-14：B4 已复核，B5 待手动发起。** [B5 手动任务书](joint-ab/GOAL_B5.md) · [冻结参数](joint-ab/B5_CONTRACT.json) · [B4 复核](joint-ab/B4_REVIEW_CONTROL_20261214.md) · [A 续跑](joint-ab/GOAL_AR1_RESUME_20261214.md)。B 复用已归档预测和冻结权重，不新增训练。A-R1 的超时恢复由 START 独立处理。
+**2026-12-15 · A-R1 和 B5 已结案。** [双线复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](joint-ab/NEXT_20261215.md)。本轮建议由用户分别手动发起，[B6 门前与门后读出](joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](joint-ab/GOAL_AR2.md)。以[本轮输入清单](joint-ab/ROUND_TRANSFER_20261215.json)与任务书为准。
 
-本轮沿用写入范围和公共锁。B5 的输入目录全部只读，输出另用 opt_b/b5_transfer_diagnosis_v1；CPU 不锁卡，GPU 回放每个模型后释放。两线无需互等。下文旧任务只供追溯。
+保留分支、写入范围、公共锁和封存约束。A 可只读 B4 D 的已封签分数、模型和回执，B6 仅读本线既有材料与共同索引。两线可独立排队，禁止写对方目录或引用未完成产物。下列旧任务、旧分母及原序命令只供追溯。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 
