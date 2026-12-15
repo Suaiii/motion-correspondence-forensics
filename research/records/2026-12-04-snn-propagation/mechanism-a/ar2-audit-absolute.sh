@@ -25,5 +25,8 @@ printf '%s\n' "$$" > "$out/pid"
 printf '%s\n' "$audit_commit" > "$out/commit.txt"
 trap 'rc=$?; printf "%s %s\n" "$(date -Is)" "$rc" > "$out/exit.tmp"; mv "$out/exit.tmp" "$out/exit"' EXIT
 
-"$py" -u "$source"
+if [ ! -s "$run/independent-absolute.json" ]; then
+    "$py" -u "$source"
+fi
+cp "$run/independent-absolute.json" "$out/independent-absolute.json"
 sha256sum "$source" "$out/independent-absolute.json"
