@@ -1,0 +1,1047 @@
+{
+  "cloud": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v4",
+  "cloud_sha256": {
+    "diagnostic-control/operating-points.json": "d353bd7776716dcab755f53725eae61329353674bdef312af620fde01101786a",
+    "diagnostic-control/layers-and-support.json": "764eaee252ba5d421e5203cb5e3b961d7dcd5b7c2326de8eae306a837a2ed1c0",
+    "independent-operating/result.json": "6c7df0e3b42cc6e5bbeebf952066d3a1ac2f01b518a59158ca7d55630fb39ec8",
+    "independent-rank/result.json": "3c9a2b295b2f3ad2242f0790ec07a4926c4dbf4a251aa9b8215a0d02fd8026cf",
+    "final-receipt/result.json": "efa2b8d59adb9f39ee489899c1fcedfb0e53605d62c1a4ab153a6c566730fceb",
+    "reuse.exit": "7c46663ed3c674c5bcb7b4c143bb596cbc28e7e55398b6df2b8b91e0aa819acf",
+    "recovery.exit": "5040b360d03d1b2dcb541050b1cb5912debfe66d14fb6db32a9e0679ed2ff95e",
+    "full.exit": "49299f2c622ed1fdd5c84037c823ad0e1657fc51881396fc553c210ab6ee1af8",
+    "diagnostic-control/exit": "93b2d15efb824339d88a9543811c4cca53d783a5190d347733d976f29706cf53",
+    "independent-operating/exit": "9d074d22ec9454a067a5ec7d8920ff5c692a67ea9c8dbcb031ea25fee9f7a0dc",
+    "independent-rank/exit": "f9fedb5fac3e44d964fb0d4f40f993c6ed847d5c48d7cc06a8103c03d783ae7a",
+    "final-receipt/exit": "fb4c2d24bd046075db38e0a51032e4b4e889acbe7864e11401f396c4e97f9f83",
+    "commit.txt": "51ad9eafecea37a0f4196174f72e1e57dddc7e9a13fa73ccdd6a6be7f90f1621",
+    "snapshot.sha256": "0ea3977b1ef19cc8eac20e6723dc433ea2b0c372e38e00318779c4d42fd63695",
+    "independent-rank/commit.txt": "704aa8726c71ad65982c78216fab829d6b2d09b6caf5e907fb412b721846d083"
+  },
+  "execution_commit": "7275270f1e8d0dbf1d607a7116058c163ed622d8",
+  "execution_snapshot_sha256": "7ea61ef3bf83af366ae70ac73a7eebe8b7af4c40013c8e561c95b0cf71ed8559",
+  "independent_rank_commit": "9b70abe8bc6a8eccb8eb230ad0bc9ad21a161fe1",
+  "exits": {
+    "reuse.exit": "2026-12-14T20:50:01+08:00 0",
+    "recovery.exit": "2026-12-14T20:57:59+08:00 0",
+    "full.exit": "2026-12-15T01:59:46+08:00 0",
+    "diagnostic-control/exit": "2026-12-15T02:32:01+08:00 0",
+    "independent-operating/exit": "2026-12-15T02:40:31+08:00 0",
+    "independent-rank/exit": "2026-12-15T11:02:46+08:00 0",
+    "final-receipt/exit": "2026-12-15T02:41:07+08:00 0"
+  },
+  "endpoints": {
+    "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+    "final_receipt_sha256": "efa2b8d59adb9f39ee489899c1fcedfb0e53605d62c1a4ab153a6c566730fceb",
+    "scores": {
+      "score-full": {
+        "endpoints": 56,
+        "rows_per_endpoint": 2979,
+        "ordered_artifact_sha256": "5e86c9df2d619a834c894814b9624ba68c73f95d5bcc449078723c7ce090042b",
+        "ordered_global_indices_sha256": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367",
+        "max_clean_logit_difference": 0.0,
+        "zero_1pct_and_5pct_threshold_flips": true
+      },
+      "diagnostic-scores": {
+        "endpoints": 12,
+        "rows_per_endpoint": 2979,
+        "ordered_artifact_sha256": "6dbfffb2696c44d6f65ce89cf2bafc6391f24d7b471390437c692900caab0a2e",
+        "ordered_global_indices_sha256": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367",
+        "max_clean_logit_difference": 0.0,
+        "zero_1pct_and_5pct_threshold_flips": true,
+        "max_hook_logit_difference": 0.0
+      }
+    }
+  },
+  "independent_operating": {
+    "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+    "summary_sha256": "d353bd7776716dcab755f53725eae61329353674bdef312af620fde01101786a",
+    "panels": {
+      "989": {
+        "ancestors": 989,
+        "weighted_comparisons": 800,
+        "max_difference": 1.6653345369377348e-16
+      },
+      "993": {
+        "ancestors": 993,
+        "weighted_comparisons": 800,
+        "max_difference": 1.6653345369377348e-16
+      }
+    },
+    "cpu_wall_s": 508.1106601394713
+  },
+  "independent_rank": {
+    "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+    "primary_sha256": "d353bd7776716dcab755f53725eae61329353674bdef312af620fde01101786a",
+    "panels": {
+      "989": {
+        "ancestors": 989,
+        "max_difference": 3.3306690738754696e-16,
+        "auc_checks": 50,
+        "transition_checks": 2688,
+        "transition_totals": {
+          "crf23/0.05/frozen/real/i1d1": {
+            "stable_error": 631,
+            "corrected": 214,
+            "new_error": 194,
+            "stable_correct": 12807
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 7840,
+            "corrected": 675,
+            "new_error": 665,
+            "stable_correct": 4666
+          },
+          "crf23/0.05/frozen/Wan2.1/i1d1": {
+            "stable_error": 7373,
+            "corrected": 748,
+            "new_error": 754,
+            "stable_correct": 4971
+          },
+          "crf32/0.05/frozen/real/i1d1": {
+            "stable_error": 618,
+            "corrected": 227,
+            "new_error": 229,
+            "stable_correct": 12772
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 7739,
+            "corrected": 776,
+            "new_error": 812,
+            "stable_correct": 4519
+          },
+          "crf32/0.05/frozen/Wan2.1/i1d1": {
+            "stable_error": 7131,
+            "corrected": 990,
+            "new_error": 853,
+            "stable_correct": 4872
+          },
+          "crf23/0.01/frozen/real/i1d1": {
+            "stable_error": 160,
+            "corrected": 56,
+            "new_error": 66,
+            "stable_correct": 13564
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 11244,
+            "corrected": 423,
+            "new_error": 467,
+            "stable_correct": 1712
+          },
+          "crf23/0.01/frozen/Wan2.1/i1d1": {
+            "stable_error": 11026,
+            "corrected": 481,
+            "new_error": 502,
+            "stable_correct": 1837
+          },
+          "crf32/0.01/frozen/real/i1d1": {
+            "stable_error": 137,
+            "corrected": 79,
+            "new_error": 65,
+            "stable_correct": 13565
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 11171,
+            "corrected": 496,
+            "new_error": 573,
+            "stable_correct": 1606
+          },
+          "crf32/0.01/frozen/Wan2.1/i1d1": {
+            "stable_error": 10798,
+            "corrected": 709,
+            "new_error": 596,
+            "stable_correct": 1743
+          },
+          "crf23/0.05/frozen/real/i1d0": {
+            "stable_error": 604,
+            "corrected": 160,
+            "new_error": 145,
+            "stable_correct": 12937
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 8622,
+            "corrected": 493,
+            "new_error": 532,
+            "stable_correct": 4199
+          },
+          "crf23/0.05/frozen/Wan2.1/i1d0": {
+            "stable_error": 8334,
+            "corrected": 579,
+            "new_error": 573,
+            "stable_correct": 4360
+          },
+          "crf32/0.05/frozen/real/i1d0": {
+            "stable_error": 580,
+            "corrected": 184,
+            "new_error": 170,
+            "stable_correct": 12912
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 8498,
+            "corrected": 617,
+            "new_error": 665,
+            "stable_correct": 4066
+          },
+          "crf32/0.05/frozen/Wan2.1/i1d0": {
+            "stable_error": 8054,
+            "corrected": 859,
+            "new_error": 647,
+            "stable_correct": 4286
+          },
+          "crf23/0.01/frozen/real/i1d0": {
+            "stable_error": 158,
+            "corrected": 43,
+            "new_error": 44,
+            "stable_correct": 13601
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 11733,
+            "corrected": 280,
+            "new_error": 302,
+            "stable_correct": 1531
+          },
+          "crf23/0.01/frozen/Wan2.1/i1d0": {
+            "stable_error": 11588,
+            "corrected": 327,
+            "new_error": 368,
+            "stable_correct": 1563
+          },
+          "crf32/0.01/frozen/real/i1d0": {
+            "stable_error": 139,
+            "corrected": 62,
+            "new_error": 51,
+            "stable_correct": 13594
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 11676,
+            "corrected": 337,
+            "new_error": 362,
+            "stable_correct": 1471
+          },
+          "crf32/0.01/frozen/Wan2.1/i1d0": {
+            "stable_error": 11413,
+            "corrected": 502,
+            "new_error": 391,
+            "stable_correct": 1540
+          },
+          "crf23/0.05/frozen/real/i0d1": {
+            "stable_error": 658,
+            "corrected": 218,
+            "new_error": 224,
+            "stable_correct": 12746
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 7789,
+            "corrected": 723,
+            "new_error": 683,
+            "stable_correct": 4651
+          },
+          "crf23/0.05/frozen/Wan2.1/i0d1": {
+            "stable_error": 7195,
+            "corrected": 812,
+            "new_error": 807,
+            "stable_correct": 5032
+          },
+          "crf32/0.05/frozen/real/i0d1": {
+            "stable_error": 654,
+            "corrected": 222,
+            "new_error": 278,
+            "stable_correct": 12692
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 7786,
+            "corrected": 726,
+            "new_error": 882,
+            "stable_correct": 4452
+          },
+          "crf32/0.05/frozen/Wan2.1/i0d1": {
+            "stable_error": 6972,
+            "corrected": 1035,
+            "new_error": 924,
+            "stable_correct": 4915
+          },
+          "crf23/0.01/frozen/real/i0d1": {
+            "stable_error": 158,
+            "corrected": 77,
+            "new_error": 84,
+            "stable_correct": 13527
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 11066,
+            "corrected": 486,
+            "new_error": 499,
+            "stable_correct": 1795
+          },
+          "crf23/0.01/frozen/Wan2.1/i0d1": {
+            "stable_error": 10791,
+            "corrected": 577,
+            "new_error": 598,
+            "stable_correct": 1880
+          },
+          "crf32/0.01/frozen/real/i0d1": {
+            "stable_error": 149,
+            "corrected": 86,
+            "new_error": 99,
+            "stable_correct": 13512
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 11006,
+            "corrected": 546,
+            "new_error": 681,
+            "stable_correct": 1613
+          },
+          "crf32/0.01/frozen/Wan2.1/i0d1": {
+            "stable_error": 10647,
+            "corrected": 721,
+            "new_error": 679,
+            "stable_correct": 1799
+          },
+          "crf23/0.05/frozen/real/i0d0": {
+            "stable_error": 678,
+            "corrected": 160,
+            "new_error": 143,
+            "stable_correct": 12865
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 8335,
+            "corrected": 515,
+            "new_error": 526,
+            "stable_correct": 4470
+          },
+          "crf23/0.05/frozen/Wan2.1/i0d0": {
+            "stable_error": 7663,
+            "corrected": 654,
+            "new_error": 608,
+            "stable_correct": 4921
+          },
+          "crf32/0.05/frozen/real/i0d0": {
+            "stable_error": 658,
+            "corrected": 180,
+            "new_error": 165,
+            "stable_correct": 12843
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 8256,
+            "corrected": 594,
+            "new_error": 652,
+            "stable_correct": 4344
+          },
+          "crf32/0.05/frozen/Wan2.1/i0d0": {
+            "stable_error": 7538,
+            "corrected": 779,
+            "new_error": 710,
+            "stable_correct": 4819
+          },
+          "crf23/0.01/frozen/real/i0d0": {
+            "stable_error": 130,
+            "corrected": 49,
+            "new_error": 47,
+            "stable_correct": 13620
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 11798,
+            "corrected": 365,
+            "new_error": 341,
+            "stable_correct": 1342
+          },
+          "crf23/0.01/frozen/Wan2.1/i0d0": {
+            "stable_error": 11554,
+            "corrected": 425,
+            "new_error": 397,
+            "stable_correct": 1470
+          },
+          "crf32/0.01/frozen/real/i0d0": {
+            "stable_error": 128,
+            "corrected": 51,
+            "new_error": 56,
+            "stable_correct": 13611
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 11759,
+            "corrected": 404,
+            "new_error": 440,
+            "stable_correct": 1243
+          },
+          "crf32/0.01/frozen/Wan2.1/i0d0": {
+            "stable_error": 11405,
+            "corrected": 574,
+            "new_error": 511,
+            "stable_correct": 1356
+          }
+        },
+        "generator_auroc": {
+          "original": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.8062652780177503,
+                "ci95": [
+                  0.7906242254646554,
+                  0.822104705640421
+                ]
+              },
+              "i1d0": {
+                "point": 0.7971421371033995,
+                "ci95": [
+                  0.7818876822061308,
+                  0.8128448695070886
+                ]
+              },
+              "i0d1": {
+                "point": 0.8053140007363974,
+                "ci95": [
+                  0.7903255880042304,
+                  0.8203009903682674
+                ]
+              },
+              "i0d0": {
+                "point": 0.8049642777179044,
+                "ci95": [
+                  0.7893344584375844,
+                  0.8202323301148688
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8244752292551594,
+                "ci95": [
+                  0.8086168951197538,
+                  0.8400785217268621
+                ]
+              },
+              "i1d0": {
+                "point": 0.817297984020966,
+                "ci95": [
+                  0.8006103913597018,
+                  0.8328070634191184
+                ]
+              },
+              "i0d1": {
+                "point": 0.8180480372936624,
+                "ci95": [
+                  0.8023855825535462,
+                  0.8327560682311141
+                ]
+              },
+              "i0d0": {
+                "point": 0.8223692964075289,
+                "ci95": [
+                  0.80637620772744,
+                  0.8374849693588887
+                ]
+              }
+            }
+          },
+          "crf23": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.8043560415472991,
+                "ci95": [
+                  0.7888347074208026,
+                  0.8203541571762886
+                ]
+              },
+              "i1d0": {
+                "point": 0.7939911246738827,
+                "ci95": [
+                  0.7784767335242048,
+                  0.8095509108060981
+                ]
+              },
+              "i0d1": {
+                "point": 0.8037931547177847,
+                "ci95": [
+                  0.7888937683652052,
+                  0.8187901489546942
+                ]
+              },
+              "i0d0": {
+                "point": 0.8040076695156179,
+                "ci95": [
+                  0.7883093396858437,
+                  0.8195141975569195
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8228613111991547,
+                "ci95": [
+                  0.8065120321076256,
+                  0.838999061356271
+                ]
+              },
+              "i1d0": {
+                "point": 0.8155340699156852,
+                "ci95": [
+                  0.7987091038035462,
+                  0.8309669819553439
+                ]
+              },
+              "i0d1": {
+                "point": 0.8183768017599926,
+                "ci95": [
+                  0.8029241379280126,
+                  0.8335945901449237
+                ]
+              },
+              "i0d0": {
+                "point": 0.8212355993934143,
+                "ci95": [
+                  0.8051032787427556,
+                  0.8364787534685673
+                ]
+              }
+            }
+          },
+          "crf32": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.7998801857263643,
+                "ci95": [
+                  0.7841307539076016,
+                  0.8162550696692945
+                ]
+              },
+              "i1d0": {
+                "point": 0.7909886477673591,
+                "ci95": [
+                  0.7752192094770045,
+                  0.806879257707964
+                ]
+              },
+              "i0d1": {
+                "point": 0.7952644845138207,
+                "ci95": [
+                  0.779665967963064,
+                  0.8111915062874926
+                ]
+              },
+              "i0d0": {
+                "point": 0.7996376653370522,
+                "ci95": [
+                  0.7837915065138742,
+                  0.8154073592195065
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8246301910937983,
+                "ci95": [
+                  0.808766931333503,
+                  0.8401798420864378
+                ]
+              },
+              "i1d0": {
+                "point": 0.8202312684948269,
+                "ci95": [
+                  0.802987775796655,
+                  0.8360166840298899
+                ]
+              },
+              "i0d1": {
+                "point": 0.8172896225079953,
+                "ci95": [
+                  0.8016501674055226,
+                  0.8325249901524016
+                ]
+              },
+              "i0d0": {
+                "point": 0.8219404128644908,
+                "ci95": [
+                  0.8061341264088421,
+                  0.8372906855885637
+                ]
+              }
+            }
+          }
+        }
+      },
+      "993": {
+        "ancestors": 993,
+        "max_difference": 3.3306690738754696e-16,
+        "auc_checks": 50,
+        "transition_checks": 2688,
+        "transition_totals": {
+          "crf23/0.05/frozen/real/i1d1": {
+            "stable_error": 639,
+            "corrected": 215,
+            "new_error": 196,
+            "stable_correct": 12852
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 7840,
+            "corrected": 676,
+            "new_error": 666,
+            "stable_correct": 4720
+          },
+          "crf23/0.05/frozen/Wan2.1/i1d1": {
+            "stable_error": 7392,
+            "corrected": 756,
+            "new_error": 757,
+            "stable_correct": 4997
+          },
+          "crf32/0.05/frozen/real/i1d1": {
+            "stable_error": 620,
+            "corrected": 234,
+            "new_error": 232,
+            "stable_correct": 12816
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 7740,
+            "corrected": 776,
+            "new_error": 813,
+            "stable_correct": 4573
+          },
+          "crf32/0.05/frozen/Wan2.1/i1d1": {
+            "stable_error": 7152,
+            "corrected": 996,
+            "new_error": 859,
+            "stable_correct": 4895
+          },
+          "crf23/0.01/frozen/real/i1d1": {
+            "stable_error": 160,
+            "corrected": 56,
+            "new_error": 67,
+            "stable_correct": 13619
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 11266,
+            "corrected": 427,
+            "new_error": 475,
+            "stable_correct": 1734
+          },
+          "crf23/0.01/frozen/Wan2.1/i1d1": {
+            "stable_error": 11075,
+            "corrected": 482,
+            "new_error": 503,
+            "stable_correct": 1842
+          },
+          "crf32/0.01/frozen/real/i1d1": {
+            "stable_error": 137,
+            "corrected": 79,
+            "new_error": 65,
+            "stable_correct": 13621
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i1d1": {
+            "stable_error": 11194,
+            "corrected": 499,
+            "new_error": 578,
+            "stable_correct": 1631
+          },
+          "crf32/0.01/frozen/Wan2.1/i1d1": {
+            "stable_error": 10845,
+            "corrected": 712,
+            "new_error": 598,
+            "stable_correct": 1747
+          },
+          "crf23/0.05/frozen/real/i1d0": {
+            "stable_error": 607,
+            "corrected": 160,
+            "new_error": 147,
+            "stable_correct": 12988
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 8629,
+            "corrected": 495,
+            "new_error": 535,
+            "stable_correct": 4243
+          },
+          "crf23/0.05/frozen/Wan2.1/i1d0": {
+            "stable_error": 8362,
+            "corrected": 585,
+            "new_error": 577,
+            "stable_correct": 4378
+          },
+          "crf32/0.05/frozen/real/i1d0": {
+            "stable_error": 580,
+            "corrected": 187,
+            "new_error": 173,
+            "stable_correct": 12962
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 8506,
+            "corrected": 618,
+            "new_error": 667,
+            "stable_correct": 4111
+          },
+          "crf32/0.05/frozen/Wan2.1/i1d0": {
+            "stable_error": 8084,
+            "corrected": 863,
+            "new_error": 654,
+            "stable_correct": 4301
+          },
+          "crf23/0.01/frozen/real/i1d0": {
+            "stable_error": 158,
+            "corrected": 43,
+            "new_error": 44,
+            "stable_correct": 13657
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 11760,
+            "corrected": 283,
+            "new_error": 303,
+            "stable_correct": 1556
+          },
+          "crf23/0.01/frozen/Wan2.1/i1d0": {
+            "stable_error": 11637,
+            "corrected": 330,
+            "new_error": 370,
+            "stable_correct": 1565
+          },
+          "crf32/0.01/frozen/real/i1d0": {
+            "stable_error": 139,
+            "corrected": 62,
+            "new_error": 51,
+            "stable_correct": 13650
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i1d0": {
+            "stable_error": 11701,
+            "corrected": 342,
+            "new_error": 365,
+            "stable_correct": 1494
+          },
+          "crf32/0.01/frozen/Wan2.1/i1d0": {
+            "stable_error": 11464,
+            "corrected": 503,
+            "new_error": 392,
+            "stable_correct": 1543
+          },
+          "crf23/0.05/frozen/real/i0d1": {
+            "stable_error": 661,
+            "corrected": 220,
+            "new_error": 225,
+            "stable_correct": 12796
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 7794,
+            "corrected": 725,
+            "new_error": 685,
+            "stable_correct": 4698
+          },
+          "crf23/0.05/frozen/Wan2.1/i0d1": {
+            "stable_error": 7218,
+            "corrected": 814,
+            "new_error": 810,
+            "stable_correct": 5060
+          },
+          "crf32/0.05/frozen/real/i0d1": {
+            "stable_error": 655,
+            "corrected": 226,
+            "new_error": 279,
+            "stable_correct": 12742
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 7790,
+            "corrected": 729,
+            "new_error": 883,
+            "stable_correct": 4500
+          },
+          "crf32/0.05/frozen/Wan2.1/i0d1": {
+            "stable_error": 6993,
+            "corrected": 1039,
+            "new_error": 926,
+            "stable_correct": 4944
+          },
+          "crf23/0.01/frozen/real/i0d1": {
+            "stable_error": 158,
+            "corrected": 77,
+            "new_error": 85,
+            "stable_correct": 13582
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 11093,
+            "corrected": 488,
+            "new_error": 501,
+            "stable_correct": 1820
+          },
+          "crf23/0.01/frozen/Wan2.1/i0d1": {
+            "stable_error": 10838,
+            "corrected": 581,
+            "new_error": 600,
+            "stable_correct": 1883
+          },
+          "crf32/0.01/frozen/real/i0d1": {
+            "stable_error": 149,
+            "corrected": 86,
+            "new_error": 99,
+            "stable_correct": 13568
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i0d1": {
+            "stable_error": 11033,
+            "corrected": 548,
+            "new_error": 687,
+            "stable_correct": 1634
+          },
+          "crf32/0.01/frozen/Wan2.1/i0d1": {
+            "stable_error": 10693,
+            "corrected": 726,
+            "new_error": 681,
+            "stable_correct": 1802
+          },
+          "crf23/0.05/frozen/real/i0d0": {
+            "stable_error": 678,
+            "corrected": 161,
+            "new_error": 146,
+            "stable_correct": 12917
+          },
+          "crf23/0.05/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 8337,
+            "corrected": 518,
+            "new_error": 529,
+            "stable_correct": 4518
+          },
+          "crf23/0.05/frozen/Wan2.1/i0d0": {
+            "stable_error": 7682,
+            "corrected": 658,
+            "new_error": 614,
+            "stable_correct": 4948
+          },
+          "crf32/0.05/frozen/real/i0d0": {
+            "stable_error": 658,
+            "corrected": 181,
+            "new_error": 166,
+            "stable_correct": 12897
+          },
+          "crf32/0.05/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 8258,
+            "corrected": 597,
+            "new_error": 654,
+            "stable_correct": 4393
+          },
+          "crf32/0.05/frozen/Wan2.1/i0d0": {
+            "stable_error": 7561,
+            "corrected": 779,
+            "new_error": 717,
+            "stable_correct": 4845
+          },
+          "crf23/0.01/frozen/real/i0d0": {
+            "stable_error": 130,
+            "corrected": 49,
+            "new_error": 47,
+            "stable_correct": 13676
+          },
+          "crf23/0.01/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 11828,
+            "corrected": 371,
+            "new_error": 347,
+            "stable_correct": 1356
+          },
+          "crf23/0.01/frozen/Wan2.1/i0d0": {
+            "stable_error": 11599,
+            "corrected": 428,
+            "new_error": 402,
+            "stable_correct": 1473
+          },
+          "crf32/0.01/frozen/real/i0d0": {
+            "stable_error": 128,
+            "corrected": 51,
+            "new_error": 56,
+            "stable_correct": 13667
+          },
+          "crf32/0.01/frozen/HunyuanVideo/i0d0": {
+            "stable_error": 11790,
+            "corrected": 409,
+            "new_error": 444,
+            "stable_correct": 1259
+          },
+          "crf32/0.01/frozen/Wan2.1/i0d0": {
+            "stable_error": 11450,
+            "corrected": 577,
+            "new_error": 516,
+            "stable_correct": 1359
+          }
+        },
+        "generator_auroc": {
+          "original": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.8064943309829721,
+                "ci95": [
+                  0.7900539742446876,
+                  0.8223374421555115
+                ]
+              },
+              "i1d0": {
+                "point": 0.7975422620985367,
+                "ci95": [
+                  0.7814369274679629,
+                  0.813141762152359
+                ]
+              },
+              "i0d1": {
+                "point": 0.805587283912144,
+                "ci95": [
+                  0.790405583111416,
+                  0.8206942465044116
+                ]
+              },
+              "i0d0": {
+                "point": 0.8053360648695668,
+                "ci95": [
+                  0.7890011949565531,
+                  0.8208507449934029
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8243680805199045,
+                "ci95": [
+                  0.8089111987045559,
+                  0.839353687581159
+                ]
+              },
+              "i1d0": {
+                "point": 0.8172775172140821,
+                "ci95": [
+                  0.8007550144566851,
+                  0.8329276459095122
+                ]
+              },
+              "i0d1": {
+                "point": 0.8178982484643258,
+                "ci95": [
+                  0.8022860326196483,
+                  0.8322691240496163
+                ]
+              },
+              "i0d0": {
+                "point": 0.8223375381374122,
+                "ci95": [
+                  0.8065600586641377,
+                  0.8370033271673112
+                ]
+              }
+            }
+          },
+          "crf23": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.8044331106118603,
+                "ci95": [
+                  0.7874608113143607,
+                  0.8205952692440813
+                ]
+              },
+              "i1d0": {
+                "point": 0.7942273007875731,
+                "ci95": [
+                  0.777950972590032,
+                  0.8096532257234971
+                ]
+              },
+              "i0d1": {
+                "point": 0.8038069826434299,
+                "ci95": [
+                  0.7888303707161465,
+                  0.818764121110759
+                ]
+              },
+              "i0d0": {
+                "point": 0.8042309691071569,
+                "ci95": [
+                  0.7881274472668193,
+                  0.8198964875043153
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8226055992870825,
+                "ci95": [
+                  0.8069832166048545,
+                  0.8378973741235405
+                ]
+              },
+              "i1d0": {
+                "point": 0.8153676947088836,
+                "ci95": [
+                  0.7991107720595744,
+                  0.8311066501259065
+                ]
+              },
+              "i0d1": {
+                "point": 0.8179948098783268,
+                "ci95": [
+                  0.802373669527869,
+                  0.8322286033887333
+                ]
+              },
+              "i0d0": {
+                "point": 0.821078291820618,
+                "ci95": [
+                  0.8057973783322562,
+                  0.8361294318827679
+                ]
+              }
+            }
+          },
+          "crf32": {
+            "HunyuanVideo": {
+              "i1d1": {
+                "point": 0.8001107377596274,
+                "ci95": [
+                  0.7836063647155755,
+                  0.8160147757073214
+                ]
+              },
+              "i1d0": {
+                "point": 0.791271022028317,
+                "ci95": [
+                  0.7750104357679702,
+                  0.8071417624058962
+                ]
+              },
+              "i0d1": {
+                "point": 0.7954213156315182,
+                "ci95": [
+                  0.7795820645612658,
+                  0.8112519455350161
+                ]
+              },
+              "i0d0": {
+                "point": 0.7999453591338478,
+                "ci95": [
+                  0.7840383855887776,
+                  0.8156617769140132
+                ]
+              }
+            },
+            "Wan2.1": {
+              "i1d1": {
+                "point": 0.8243700363775026,
+                "ci95": [
+                  0.8091138581493268,
+                  0.8391299329445089
+                ]
+              },
+              "i1d0": {
+                "point": 0.8199316521940448,
+                "ci95": [
+                  0.8035089298662789,
+                  0.8359346456703179
+                ]
+              },
+              "i0d1": {
+                "point": 0.8169887384617078,
+                "ci95": [
+                  0.8011283070835513,
+                  0.8318540747685242
+                ]
+              },
+              "i0d0": {
+                "point": 0.8217010151480447,
+                "ci95": [
+                  0.8061741598106614,
+                  0.8366151410470328
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "cpu_wall_s": 118.35274543985724
+  }
+}
