@@ -94,10 +94,6 @@ def absolute_endpoint(scores, calibration, ancestor_weights, calibration_weights
                     for name, value in transitions.items():
                         output[f'{mode}/{view}/{role}/{name}'] = value
 
-                for role_index, role in enumerate(ROLES[1:], 1):
-                    clean_recall = strict_rate(scores[0, role_index], cutoffs, ancestor_weights)
-                    output[f'{mode}/{view}/{role}/loss'] = clean_recall - rates[role_index]
-
     return output
 
 
