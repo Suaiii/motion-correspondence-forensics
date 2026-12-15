@@ -1,6 +1,7 @@
 """Direct counting verifier, independent of the primary B6 statistics code."""
 
 from pathlib import Path
+import os
 import sys
 from time import perf_counter
 
@@ -152,6 +153,7 @@ def main(root):
     rng = np.random.default_rng(cfg['bootstrap_seed'])
     panels = {panel:verify_panel(root,cfg,source,panel,data['panels'][panel],rng) for panel in ('989','993')}
     report(root/'verified.json',dict(**key,analysis_sha256=sha(root/'analysis.json'),panels=panels,
+                                    analysis_source_commit=os.environ.get('B6_ANALYSIS_SOURCE_COMMIT','working-tree'),
                                     seconds=perf_counter()-started))
 
 

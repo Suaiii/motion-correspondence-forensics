@@ -1,6 +1,7 @@
 """Paired finite-panel analysis and frozen decision gates for B6."""
 
 from pathlib import Path
+import os
 import sys
 from time import perf_counter
 
@@ -216,6 +217,7 @@ def main(root):
     scores = read_scores(root,cfg,key,source)
     panels,error = evaluate(root,cfg,key,source,scores)
     report(root/'analysis.json',dict(**key,input_sha256=sha(root/'inputs.json'),
+        analysis_source_commit=os.environ.get('B6_ANALYSIS_SOURCE_COMMIT','working-tree'),
         original_b4_max_error=error,draws=cfg['bootstrap_draws'],panels=panels,
         decision=gates(cfg,panels),seconds=perf_counter()-started))
 
