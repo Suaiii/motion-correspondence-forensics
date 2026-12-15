@@ -43,7 +43,7 @@ class B6Test(unittest.TestCase):
                 table[i,'W',arm] = {'O':(C,np.array([0]*4+[-1,1,-1,-1]+[1,1,-1,-1])),
                                     'P':(C,np.array([0]*4+[1,-1,1,-1]+[1,1,-1,-1]))}
         data = transitions(cfg,table,rows,np.ones((2,4),dtype=np.int16),np.ones((2,2),dtype=np.int16))
-        row = data['H/i1d1/0.05']
+        row = data['H->W/i1d1/0.05']
         self.assertEqual(row['lost_recovered']['count'],2)
         self.assertEqual(row['neither_recovered']['count'],2)
         self.assertEqual(row['new_miss']['count'],2)

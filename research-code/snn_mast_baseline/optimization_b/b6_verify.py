@@ -95,23 +95,27 @@ def verify_panel(root,cfg,source,panel,entry,rng):
                 numbers[arm,d,h,seed] = arr
 
     for target_i,target in enumerate(TARGETS,1):
-        t = 'W' if target=='H' else 'H'
+        held_i = 3-target_i
+        held_name = TARGETS[held_i-1]
         for alpha in cfg['strict_greater_ranks']:
             for arm in ARMS:
                 events = {label:[] for label in ('lost','neither','lost_recovered','neither_recovered',
                           'recovered','new_miss','shared_missed','shared_recovered')}
                 for seed in cfg['seeds']:
-                    left = original[seed,target,arm,alpha][target_i]
-                    right = original[seed,t,arm,alpha][target_i]
-                    now = replacement[seed,t,arm,alpha][target_i]
-                    shared = ~original[seed,t,ARMS[0],alpha][target_i] & ~original[seed,t,ARMS[1],alpha][target_i]
-                    for label, event in zip(events,(left&~right,~left&~right,left&~right&now,
-                          ~left&~right&now,~right&now,right&~now,shared,shared&now),strict=True):
+                    seen = original[seed,target,arm,alpha][target_i]
+                    held = original[seed,target,arm,alpha][held_i]
+                    now = replacement[seed,target,arm,alpha][held_i]
+                    shared = (~original[seed,target,ARMS[0],alpha][held_i] &
+                              ~original[seed,target,ARMS[1],alpha][held_i])
+                    for label, event in zip(events,(seen&~held,~seen&~held,seen&~held&now,
+                          ~seen&~held&now,~held&now,held&~now,shared,shared&now),strict=True):
                         events[label].append(int(np.count_nonzero(event)))
-                summary = entry['transitions'][f'{target}/{arm}/{alpha}']
+                summary = entry['transitions'][f'{target}->{held_name}/{arm}/{alpha}']
                 for label,values in events.items():
                     check(sum(values),summary[label]['count'])
                     check(np.asarray(values)/n,summary[label]['per_seed'])
+                net = (summary['recovered']['count']-summary['new_miss']['count'])/n
+                check(net,main[f'{arm}/{target}/P-O'][f'{alpha}/fixed/held']['point'])
 
     def verify_interval(key, field, per_seed_draws):
         stats = main[key][field]

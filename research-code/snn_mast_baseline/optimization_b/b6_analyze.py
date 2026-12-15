@@ -88,16 +88,19 @@ def contrasts(raw):
 def transitions(cfg,scores,pos,w,seed):
     result = {}
     n = w.shape[1]
-    for t,seen,held in [(1,'H','W'),(2,'W','H')]:
+    for d in TARGETS:
+        seen = TARGETS.index(d)+1
+        held = 3-seen
+        held_name = TARGETS[held-1]
         for alpha,rank in cfg['strict_greater_ranks'].items():
             strata = {}
             for arm in ARMS:
-                def hit(direction,head):
-                    series = [scores[s,direction,arm][head] for s in cfg['seeds']]
-                    return np.asarray([dev[pos[t]]>np.sort(cal)[-rank] for cal,dev in series])
-                old_held = hit(held,'O')
-                old_seen = hit(seen,'O')
-                new_held = hit(held,'P')
+                def hit(head,role):
+                    series = [scores[s,d,arm][head] for s in cfg['seeds']]
+                    return np.asarray([dev[pos[role]]>np.sort(cal)[-rank] for cal,dev in series])
+                old_held = hit('O',held)
+                old_seen = hit('O',seen)
+                new_held = hit('P',held)
                 lost = old_seen & ~old_held
                 neither = ~old_seen & ~old_held
                 recovered = ~old_held & new_held
@@ -119,7 +122,7 @@ def transitions(cfg,scores,pos,w,seed):
                     tab[label] = dict(**summarize(values,seed),count=int(mask.sum()))
                 tab['denominator'] = int(shared.size)
                 tab['shared_recovery_conditional'] = tab['shared_recovered']['count']/tab['shared_missed']['count']
-                result[f'{seen}/{arm}/{alpha}'] = tab
+                result[f'{d}->{held_name}/{arm}/{alpha}'] = tab
     return result
 
 
@@ -142,12 +145,12 @@ def evaluate(root,cfg,key,source,scores):
                  for k,stats in contrasts(matrix).items()}
         switches = transitions(cfg,scores,pos,w,seed)
         for arm in ARMS:
-            for t in TARGETS:
-                other = 'W' if t=='H' else 'H'
+            for d in TARGETS:
+                held_name = 'W' if d=='H' else 'H'
                 for alpha in cfg['strict_greater_ranks']:
-                    data = switches[f'{t}/{arm}/{alpha}']
+                    data = switches[f'{d}->{held_name}/{arm}/{alpha}']
                     actual = (data['recovered']['count']-data['new_miss']['count'])/data['denominator']
-                    require(abs(actual-table[f'{arm}/{other}/P-O'][f'{alpha}/fixed/held']['point'])<1e-12,
+                    require(abs(actual-table[f'{arm}/{d}/P-O'][f'{alpha}/fixed/held']['point'])<1e-12,
                             'Transition net does not reproduce the head contrast')
         all_panels[panel] = dict(operating_points=table,transitions=switches)
 
@@ -168,16 +171,15 @@ def evaluate(root,cfg,key,source,scores):
     expected_shared = {'989':{'H':10315,'W':10705},'993':{'H':10346,'W':10760}}
     expected_losses = {'989':{'H':3429-966,'W':4764-774},'993':{'H':3460-969,'W':4801-774}}
     for panel in expected_shared:
-        for target in TARGETS:
+        for d in TARGETS:
             transitions_table = all_panels[panel]['transitions']
-            for arm in ARMS:
-                require(transitions_table[f'{target}/{arm}/0.05']['shared_missed']['count']==
-                        expected_shared[panel][target], 'B5 shared miss count')
+            held_name = 'W' if d=='H' else 'H'
+            require(transitions_table[f'{d}->{held_name}/i1d1/0.05']['shared_missed']['count']==
+                    expected_shared[panel][held_name], 'B5 shared miss count')
             points = all_panels[panel]['operating_points']
-            other = 'W' if target=='H' else 'H'
-            seen = points[f'i1d1/{target}/O']['0.05/fixed/seen']['point']
-            held = points[f'i1d1/{other}/O']['0.05/fixed/held']['point']
-            require(abs(seen-held-expected_losses[panel][target]/(int(panel)*len(cfg['seeds'])))<1e-12,
+            held = points[f'i1d1/{d}/O']['0.05/fixed/held']['point']
+            seen = points[f'i1d1/{d}/O']['0.05/fixed/seen']['point']
+            require(abs(seen-held-expected_losses[panel][d]/(int(panel)*len(cfg['seeds'])))<1e-12,
                     'B4 original migration loss reproduction')
     return all_panels, max_original_error
 
