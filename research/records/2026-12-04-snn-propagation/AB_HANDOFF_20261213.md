@@ -1,8 +1,8 @@
 # A / B 独立交接合同 · 2026-12-13
 
-**2026-12-15 · A-R1 和 B5 已结案。** [双线复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](joint-ab/NEXT_20261215.md)。本轮建议由用户分别手动发起，[B6 门前与门后读出](joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](joint-ab/GOAL_AR2.md)。以[本轮输入清单](joint-ab/ROUND_TRANSFER_20261215.json)与任务书为准。
+**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](joint-ab/NEXT_20261216.md)。[B7 监督初始化审查](joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](joint-ab/GOAL_AR3.md)。B 使用已核验的旧训练资产做资格检查，A 只处理新增独立材料。两份任务书均由用户手动发起，不自动开新训练或评分。
 
-保留分支、写入范围、公共锁和封存约束。A 可只读 B4 D 的已封签分数、模型和回执，B6 仅读本线既有材料与共同索引。两线可独立排队，禁止写对方目录或引用未完成产物。下列旧任务、旧分母及原序命令只供追溯。
+保留分支、写入范围、公共锁和封存约束。各自核对总控完整 SHA，正式执行前提交本轮方案与代码。禁止写对方目录或引用未完成产物。[A-R1 与 B5 复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](joint-ab/GOAL_AR2.md) · [B6 任务书](joint-ab/GOAL_B6.md) · [共同输入](joint-ab/ROUND_TRANSFER_20261215.json)。以下旧任务、分母与原序命令只供追溯。
 
 **2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 

@@ -1,6 +1,8 @@
 # 实验记录索引
 
-**2026-12-15 · A-R1 和 B5 已结案。** [双线复核](2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](2026-12-04-snn-propagation/joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](2026-12-04-snn-propagation/joint-ab/NEXT_20261215.md) · [B6 门前与门后读出](2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [A-R2 跨域重编码](2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md)。两份任务书待手动发起。
+**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md) · [N3 预检](2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json) · [B7 监督初始化审查](2026-12-04-snn-propagation/joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md)。
+
+[A-R1 与 B5 复核](2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md) · [B6 任务书](2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [共同输入](2026-12-04-snn-propagation/joint-ab/ROUND_TRANSFER_20261215.json)。
 
 [12 月 4 日起的项目进程](2026-12-04-snn-propagation/README.md) · [当前状态](../STATE.md) · [传播机制与采样控制](2026-12-04-snn-propagation/PLAN.md) · [基线结项](R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
@@ -10,7 +12,7 @@
 
 | 用途 | 记录 | 判读范围 |
 |---|---|---|
-| [双线计划](2026-12-04-snn-propagation/PLAN.md) | [交接合同](2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](2026-12-04-snn-propagation/optimization-b/GOAL.md) | A 冻结诊断、B 读出探针和初始化准备；单卡共享，未执行 |
+| [双线计划](2026-12-04-snn-propagation/PLAN.md) | [交接合同](2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](2026-12-04-snn-propagation/optimization-b/GOAL.md) | 首轮历史合同。当前任务与判据见本页顶部 |
 | [过夜复盘与低误报复算](2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) | [A 线计划](2026-12-04-snn-propagation/mechanism-a/PLAN.md) | 918 步干净开发排序与校准敏感性；未放行真实传播 |
 | 14 对长训与独立微扰 | [夜间结项](2026-12-04-snn-propagation/OVERNIGHT_CLOSEOUT_20261213.md) | 开发结果；LIF 未放行，真实传播未执行 |
 | 共同相位与科学停止点 | [E2 试运行](2026-12-04-snn-propagation/E2_PHASE_20261212.md) · [机器回执](2026-12-04-snn-propagation/E2_PHASE_RESULTS_20261212.json) | 18/60 未达到共同剂量门槛，传播未执行 |
