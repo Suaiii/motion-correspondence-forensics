@@ -314,6 +314,8 @@ def contact_sheet(left_row, right_row, destination, label):
     import av
     from PIL import Image, ImageDraw
 
+    if Path(destination).is_file():
+        return sha(destination)
     tiles = []
     for row in (left_row, right_row):
         with av.open(row["path"]) as container:
@@ -387,7 +389,8 @@ def content_screen(out, n3, current):
     current_vectors /= np.maximum(np.linalg.norm(current_vectors, axis=1, keepdims=True), 1e-12)
     n3_vectors /= np.maximum(np.linalg.norm(n3_vectors, axis=1, keepdims=True), 1e-12)
     top_k = 50
-    candidate_pairs = set()
+    embedding_candidates = set()
+    embedding_scores = {}
     for start in range(0, len(n3_vectors), 128):
         scores = n3_vectors[start:start + 128] @ current_vectors.T
         local = np.argpartition(scores, -top_k, axis=1)[:, -top_k:]
@@ -395,7 +398,10 @@ def content_screen(out, n3, current):
             query = start + offset
             for target_index in indices:
                 target_index = int(target_index)
-                candidate_pairs.add((query, target_index))
+                similarity = float(scores[offset, target_index])
+                if similarity >= .8:
+                    embedding_candidates.add((query, target_index))
+                    embedding_scores[query, target_index] = similarity
     # Hash/source identities are included even when embedding retrieval misses them.
     current_lookup = defaultdict(list)
     for index, row in enumerate(current_rows):
@@ -410,7 +416,7 @@ def content_screen(out, n3, current):
             value = row.get(field)
             if value is not None:
                 direct.update((qi, ci) for ci in current_lookup.get((field, str(value)), ()))
-    candidate_pairs.update(direct)
+    candidate_pairs = set(direct)
     all_rows = [(f"N3/{sample_id}", row) for sample_id, row in zip(n3_ids, n3_rows, strict=True)]
     all_rows.extend((f"B4/{row['sample_id']}", row) for row in current_rows)
 
@@ -421,10 +427,37 @@ def content_screen(out, n3, current):
         except Exception as error:
             return key, None, repr(error)
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        signatures = list(pool.map(safe_signature, all_rows, chunksize=4))
-    cache = {key: signature for key, signature, error in signatures if error is None}
-    failures = [{"key": key, "error": error} for key, signature, error in signatures if error is not None]
+    signature_path = out / "multitime-signatures.jsonl"
+    cache = {}
+    failures = []
+    if signature_path.exists():
+        with signature_path.open() as stream:
+            for line in stream:
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                key = record["key"]
+                if record.get("error"):
+                    failures.append({"key": key, "error": record["error"]})
+                else:
+                    cache[key] = (np.asarray(record["pts"], dtype=np.float64),
+                                  np.asarray(record["hashes"], dtype=np.uint64))
+    failed_keys = {row["key"] for row in failures}
+    pending = [(key, row) for key, row in all_rows if key not in cache and key not in failed_keys]
+    with signature_path.open("a") as stream, ThreadPoolExecutor(max_workers=4) as pool:
+        for ordinal, (key, signature, error) in enumerate(
+                pool.map(safe_signature, pending, chunksize=4), 1):
+            if error:
+                failures.append({"key": key, "error": error})
+                record = {"key": key, "error": error}
+            else:
+                cache[key] = signature
+                record = {"key": key, "pts": signature[0].tolist(), "hashes": signature[1].tolist()}
+            stream.write(json.dumps(record, separators=(",", ":")) + "\n")
+            if ordinal % 64 == 0:
+                stream.flush()
+        stream.flush()
 
     # Exhaustively compare first-window hashes while counting the N3 duplicated
     # PTS positions only once. This is 19,560 x 4,597 source pairs.
@@ -437,6 +470,7 @@ def content_screen(out, n3, current):
     current_lengths = np.asarray([len(value) for value in current_hashes], dtype=np.int16)
     for index, value in enumerate(current_hashes):
         current_first[index, :len(value)] = value
+    first_window_hits = set()
     for qi, sample_id in enumerate(n3_ids):
         left = cache.get(f"N3/{sample_id}")
         if left is None:
@@ -462,7 +496,9 @@ def content_screen(out, n3, current):
             distances = BYTE_POPCOUNT[octets].sum(axis=-1)
             matched_frames = np.any(distances <= 8, axis=-1).sum(axis=-1).astype(np.uint8)
             best[valid_indices] = np.maximum(best[valid_indices], matched_frames)
-        candidate_pairs.update((qi, int(ci)) for ci in np.flatnonzero(best >= 3))
+        first_window_hits.update((qi, int(ci)) for ci in np.flatnonzero(best >= 3))
+    candidate_pairs.update(first_window_hits)
+    candidate_pairs.update(embedding_candidates)
 
     matches = []
     contacts = out / "contacts"
@@ -473,7 +509,7 @@ def content_screen(out, n3, current):
         if left is None or right is None:
             continue
         count, offset = ordered_offset_matches(*left, *right)
-        similarity = float(np.dot(n3_vectors[qi], current_vectors[ci]))
+        similarity = embedding_scores.get((qi, ci), float(np.dot(n3_vectors[qi], current_vectors[ci])))
         if count >= 3 or similarity >= .985 or (qi, ci) in direct:
             contact_path = contacts / f"pair-{len(matches) + 1:06d}.jpg"
             contact_sha = contact_sheet(n3_rows[qi], current_rows[ci], contact_path,
@@ -490,11 +526,16 @@ def content_screen(out, n3, current):
                 "contact_sheet": str(contact_path.relative_to(out)),
                 "contact_sheet_sha256": contact_sha,
             }
-            for label, row, key in (("n3", n3_rows[qi], f"N3/{n3_ids[qi]}"),
-                                    ("current", current_rows[ci], f"B4/{current_rows[ci]['sample_id']}")):
-                signature = get_sig(row, key)
-                evidence[f"{label}_signature_times"] = signature[0].tolist()
             matches.append(evidence)
+            if len(matches) % 50 == 0:
+                dump(out / "screen-candidates.partial.json", {
+                    "candidate_pairs_from_embedding_top50_or_direct": len(candidate_pairs),
+                    "embedding_candidates_at_cosine_ge_0_8": len(embedding_candidates),
+                    "positive_candidates": matches,
+                    "decode_failures": failures,
+                })
+            run_bytes = sum(path.stat().st_size for path in out.rglob("*") if path.is_file())
+            require(run_bytes <= (1 << 30), "B7 run exceeded its 1 GiB allowance; stop")
     negatives = []
     rng = np.random.default_rng(202612167)
     while len(negatives) < 200:
@@ -546,6 +587,7 @@ def content_screen(out, n3, current):
     negative_rate = negative_detected / len(negatives) if negatives else 1.
     screen_record = {
         "candidate_pairs_from_embedding_top50_or_direct": len(candidate_pairs),
+        "embedding_candidates_at_cosine_ge_0_8": len(embedding_candidates),
         "exhaustive_first_window_pairs_compared": len(n3_rows) * len(current_rows),
         "n3_rows": len(n3_rows), "current_rows": len(current_rows),
         "pairs_compared_multitime": len(candidate_pairs),
@@ -559,6 +601,7 @@ def content_screen(out, n3, current):
         "note": "Candidate retrieval uses frozen X-CLIP top-50 plus direct identity/metadata joins; visual negative findings are limited by retrieval recall.",
     }
     dump(out / "screen-candidates.json", screen_record)
+    (out / "screen-candidates.partial.json").unlink(missing_ok=True)
     review_path = out / "manual-review.csv"
     with review_path.open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
