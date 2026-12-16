@@ -5,12 +5,15 @@ from pathlib import Path
 import hashlib
 import json
 import sys
+import subprocess
 
 import numpy as np
 import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 RUN = ROOT / "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1"
+PUBLIC = ROOT / "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py"
+PUBLIC_SHA = "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 OLD = ROOT / "runs/r016_temporal_20261210/independent_long_seed17_v1"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
@@ -322,7 +325,14 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("input-replay", "initialization-replay"))
+    parser.add_argument("--locked", action="store_true")
     args = parser.parse_args()
+    if not args.locked:
+        if sha(PUBLIC) != PUBLIC_SHA:
+            raise ValueError("Public GPU helper SHA changed")
+        subprocess.run([sys.executable, str(PUBLIC), "gpu-exec", "--",
+                        sys.executable, __file__, args.phase, "--locked"], check=True)
+        return
     RUN.mkdir(parents=True, exist_ok=True)
     result = input_replay() if args.phase == "input-replay" else initialization_replay()
     print(json.dumps({"status": "ok", "phase": args.phase,
