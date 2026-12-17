@@ -81,9 +81,12 @@ def main():
         json.dumps(output, indent=2, sort_keys=True) + "\n")
     print(json.dumps({
         "rows": len(results),
-        "max_rgb_diff": max(item["rgb_max_abs_producer_vs_replay"] for item in results),
-        "max_producer_residual_diff": max(item["cached_residual_max_abs_producer"] for item in results),
-        "max_replay_residual_diff": max(item["cached_residual_max_abs_replay"] for item in results),
+        "max_rgb_diff": max((item["rgb_max_abs_producer_vs_replay"] for item in results), default=None),
+        "max_producer_residual_diff": max(
+            (item["cached_residual_max_abs_producer"] for item in results), default=None),
+        "max_replay_residual_diff": max(
+            (item["cached_residual_max_abs_replay"] for item in results), default=None),
+        "missing_producer_rgb": len(output["missing_producer_rgb"]),
     }))
 
 
