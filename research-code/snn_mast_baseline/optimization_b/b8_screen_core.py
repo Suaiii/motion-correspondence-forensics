@@ -1,6 +1,7 @@
 """Deterministic, model-score-blind B8 matching primitives."""
 
 import hashlib
+from fractions import Fraction
 
 import numpy as np
 
@@ -31,11 +32,23 @@ def phash64(gray):
     return pack_little_bit_order(flat > median)
 
 
-def frame_hashes(rgb):
+def resized_rgb_160_96(frame_or_rgb):
+    import av
+
+    if isinstance(frame_or_rgb, av.VideoFrame):
+        frame = frame_or_rgb
+    else:
+        frame = av.VideoFrame.from_ndarray(
+            np.ascontiguousarray(frame_or_rgb, dtype=np.uint8), format="rgb24"
+        )
+    return frame.reformat(width=160, height=96, format="rgb24").to_ndarray(format="rgb24")
+
+
+def frame_hashes(frame_or_rgb):
     from PIL import Image
 
-    image = Image.fromarray(rgb).convert("RGB").resize((160, 96), Image.Resampling.LANCZOS)
-    gray = np.asarray(image.convert("L"))
+    resized = resized_rgb_160_96(frame_or_rgb)
+    gray = np.asarray(Image.fromarray(resized).convert("L"))
     center = gray[10:86, 16:144]
     return np.asarray((dhash64(gray), phash64(gray), dhash64(center), phash64(center)),
                       dtype="<u8")
@@ -72,8 +85,10 @@ def first_window_hits(left_hashes, right_hashes, max_distance=8):
 
 
 def strict_increasing_triple(left_pts, right_pts, left_hashes, right_hashes, max_distance=8):
-    left_pts = np.asarray(left_pts, dtype=np.float64)
-    right_pts = np.asarray(right_pts, dtype=np.float64)
+    left_pts = [value if isinstance(value, Fraction) else Fraction(str(value))
+                for value in left_pts]
+    right_pts = [value if isinstance(value, Fraction) else Fraction(str(value))
+                 for value in right_pts]
     left_hashes = np.asarray(left_hashes, dtype="<u8")
     right_hashes = np.asarray(right_hashes, dtype="<u8")
     if len(left_pts) != len(left_hashes) or len(right_pts) != len(right_hashes):
@@ -94,20 +109,22 @@ def strict_increasing_triple(left_pts, right_pts, left_hashes, right_hashes, max
             i1, j1, d1, c1 = candidates[middle_index]
             if i1 <= i0 or j1 <= j0:
                 continue
-            if left_pts[i1] - left_pts[i0] > 1.5 or right_pts[j1] - right_pts[j0] > 1.5:
+            if left_pts[i1] - left_pts[i0] > Fraction(3, 2) \
+                    or right_pts[j1] - right_pts[j0] > Fraction(3, 2):
                 continue
-            if abs(d1 - d0) > .5:
+            if abs(d1 - d0) > Fraction(1, 2):
                 continue
             for i2, j2, d2, c2 in candidates[middle_index + 1:]:
                 if i2 <= i1 or j2 <= j1:
                     continue
-                if left_pts[i2] - left_pts[i0] > 1.5 or right_pts[j2] - right_pts[j0] > 1.5:
+                if left_pts[i2] - left_pts[i0] > Fraction(3, 2) \
+                        or right_pts[j2] - right_pts[j0] > Fraction(3, 2):
                     continue
-                if max(d0, d1, d2) - min(d0, d1, d2) > .5:
+                if max(d0, d1, d2) - min(d0, d1, d2) > Fraction(1, 2):
                     continue
                 return {"detected": True, "witness": {
                     "left_indices": [i0, i1, i2], "right_indices": [j0, j1, j2],
-                    "offsets": [float(d0), float(d1), float(d2)],
+                    "offsets": [str(d0), str(d1), str(d2)],
                     "channels": [c0, c1, c2],
                 }}
     return {"detected": False, "witness": None}
@@ -119,6 +136,31 @@ def stable_topk(scores, k=50):
         raise ValueError("expected one query score vector")
     rows = np.arange(len(scores), dtype=np.int64)
     return np.lexsort((rows, -scores))[:k]
+
+
+def normalize_embeddings(values):
+    values = np.asarray(values, dtype=np.float32)
+    if values.ndim != 2 or not np.isfinite(values).all():
+        raise ValueError("embeddings must be a finite matrix")
+    norms = np.linalg.norm(values, axis=1, keepdims=True)
+    if np.any(norms <= 1e-12):
+        raise ValueError("zero-norm embedding")
+    return values / norms
+
+
+def full_library_topk(query, library, row_ids, k=50):
+    query = np.asarray(query, dtype=np.float32)
+    library = np.asarray(library, dtype=np.float32)
+    row_ids = np.asarray(row_ids, dtype=np.int64)
+    if query.ndim != 1 or library.ndim != 2 or library.shape[1] != query.shape[0]:
+        raise ValueError("query and library embedding dimensions differ")
+    if len(row_ids) != len(library) or len(np.unique(row_ids)) != len(row_ids):
+        raise ValueError("library row IDs must be unique and aligned")
+    if not np.isfinite(query).all() or not np.isfinite(library).all():
+        raise ValueError("nonfinite retrieval embedding")
+    scores = library @ query
+    order = np.lexsort((row_ids, -scores))[:min(k, len(scores))]
+    return [(int(row_ids[index]), float(scores[index])) for index in order]
 
 
 def deterministic_order(key, value):
@@ -181,6 +223,10 @@ def selftest():
     tied = stable_topk(np.asarray([.5, .5, .5, .1]), 3)
     if tied.tolist() != [0, 1, 2]:
         raise AssertionError("top-k tie order is not row-stable")
+    library = np.asarray([[1., 0.], [1., 0.], [0., 1.]], dtype=np.float32)
+    retrieved = full_library_topk(np.asarray([1., 0.]), library, [7, 3, 9], 2)
+    if [row for row, _ in retrieved] != [3, 7]:
+        raise AssertionError("full-library retrieval tie order is not fixed-row stable")
     # Repeated source indices may never manufacture a strict three-frame witness.
     one_frame_pts = np.asarray([1.0])
     one_frame_hash = np.zeros((1, 2), dtype="<u8")

@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 import sys
+from fractions import Fraction
 
 import numpy as np
 
@@ -68,6 +69,15 @@ class B8ScreenCoreTests(unittest.TestCase):
         )
         too_long = np.asarray([0.0, 0.8, 1.6])
         self.assertFalse(strict_increasing_triple(too_long, too_long, hashes, hashes)["detected"])
+
+    def test_multitime_preserves_rational_offset_boundaries(self):
+        left = ["0", "3/4", "3/2"]
+        right = ["0", "1/4", "1"]
+        hashes = np.zeros((3, 2), dtype=np.uint64)
+        result = strict_increasing_triple(left, right, hashes, hashes)
+        self.assertTrue(result["detected"])
+        self.assertEqual(result["witness"]["offsets"], ["0", "1/2", "1/2"])
+        self.assertEqual(Fraction(result["witness"]["offsets"][1]), Fraction(1, 2))
 
     def test_topk_breaks_ties_by_fixed_row(self):
         np.testing.assert_array_equal(stable_topk(np.asarray([0.8, 0.8, 0.5]), 2), [0, 1])

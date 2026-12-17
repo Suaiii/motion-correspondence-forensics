@@ -1,9 +1,9 @@
 {
   "run_id": "b8_screen_replay_v1/attempt-01",
   "date": "2026-12-17",
-  "status": "draft_blocked_before_registration",
+  "status": "preregistered_pre_run",
   "execution_status": "not_started",
-  "blocker": "Candidate-generation implementation is incomplete; do not run or interpret pilot outputs.",
+  "pre_run_requirement": "Commit and push this configuration, protocol, scripts, and tests before cloud execution.",
   "branch": "snn/optimization-b",
   "required_ancestor": "3492384d6cbb0828e5cacf4519fc5551c388d44b",
   "control_commit": "fa45debd807b9cd7d53b7694fcde6def6739fc73",
@@ -21,7 +21,9 @@
     "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
     "b4_config_sha256": "131140ff005b8bb8a7f1f6893de21e992f2aba83a8d6a30a81022d19a5957089",
     "n3_producer_features_sha256": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
-    "b4_producer_views_sha256": "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e"
+    "b4_producer_features_sha256": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
+    "b4_producer_views_sha256": "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e",
+    "xclip_weights_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
   },
   "denominators": {
     "n3_train_ancestors": 19560,
@@ -42,7 +44,7 @@
       "genvideo-pika-asset:Pika_9179",
       "genvideo-pika-asset:Pika_1149"
     ],
-    "positive_sample_sort": "sha256('B8-positive-v1|' + sample_id), within each N3 training source",
+    "positive_sample_sort": "sha256('B8-positive-v1|' + sample_id), within each N3 training source; keep first row per ancestor, no replacement",
     "positive_pairs_per_source": 12,
     "positive_pairs_by_stratum_per_source": 4,
     "positive_strata": {
@@ -60,13 +62,17 @@
     "new_negative_pairs": 200,
     "old_b7_negative_pairs_excluded": true,
     "hard_negative_review_pairs": 200,
-    "variants_and_labels_separated_from_candidate_input": "intended, not yet independently validated"
+    "pilot_candidate_library": "96 frozen current distractors plus constructed controls as opaque target rows",
+    "synthetic_control_candidate_rows_start": 4597,
+    "truth_map_written_after_candidate_and_independent_rebuild": true,
+    "variants_and_labels_separated_from_candidate_input": "candidate process receives only the blind candidate-input file; private truth map is written after candidate and independent route verification"
   },
   "screen": {
     "first_window_distinct_pts": 4,
     "first_window_max_hamming": 8,
     "first_window_min_distinct_frame_pairs": 3,
     "first_window_shifts": [-1, 0, 1],
+    "first_window_resize": "PyAV VideoFrame.reformat RGB24 160x96, then grayscale, matching B1",
     "first_window_xclip_min_cosine": 0.985,
     "embedding_top_k": 50,
     "embedding_cutoff": null,
@@ -78,8 +84,8 @@
     "negative_flag_rate_max": 0.01,
     "full_library_signature_rebuild_requires_pilot_pass": true,
     "pilot_only_run_first": true,
-    "synthetic_control_embeddings_integrated": false,
-    "candidate_route_and_union_denominators_independently_validated": false
+    "synthetic_control_embeddings_integrated": "implemented; not yet data-run",
+    "candidate_route_and_union_denominators_independently_validated": "separate CPU candidate process plus independent route rebuild; not yet data-run"
   },
   "input_replay": {
     "selection": "B7-input-v1 exact 6 N3 + 9 B4 rows",

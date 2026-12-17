@@ -1,6 +1,6 @@
 """B8 fixed-row production-path replay. Never invokes detector scoring/training."""
 
-from collections import defaultdict
+import importlib.util
 from pathlib import Path
 from fractions import Fraction
 import hashlib
@@ -17,16 +17,31 @@ PUBLIC = ROOT / "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py"
 PUBLIC_SHA = "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 N3_PRODUCER = ROOT / "runs/r016_training_20261201/code"
+N3_FEATURES = N3_PRODUCER / "features.py"
+B4_FEATURES = ROOT / "research-code/snn_mast_baseline/features.py"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
 QUALIFICATION = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/qualification.jsonl"
 B4 = ROOT / "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1"
+B7_SUPPORT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1/replay-v2"
 TRAINER = B4 / "frozen-trainer"
 EXTRACTOR = B4 / "frozen-extractor"
 SCALE_WEIGHT = ROOT / "runs/r016_temporal_20261210/independent_long_seed17_v1/scaled/scaled.pt"
+XCLIP = ROOT / "cache/xclip-base-patch16-d6184e3"
+XCLIP_SHA = "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+FEATURES_SHA = "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641"
+B4_VIEWS = B4 / "research-code/snn_mast_baseline/optimization_b/b4_views.py"
+B4_VIEWS_SHA = "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e"
+B4_CONFIG = B4 / "research/records/2026-12-04-snn-propagation/optimization-b/B4_CONFIG.json"
+B4_CONFIG_SHA = "131140ff005b8bb8a7f1f6893de21e992f2aba83a8d6a30a81022d19a5957089"
+N3_MANIFEST = N3 / "manifest.jsonl"
+N3_MANIFEST_SHA = "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838"
+N3_CACHE_SHA = "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9"
+CURRENT_CACHE_SHA = "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7"
+QUALIFICATION_SHA = "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622"
+sys.path.insert(0, str(B7_SUPPORT))
 sys.path.insert(0, str(ROOT / "research-code/snn_mast_baseline"))
 sys.path.insert(0, str(N3_PRODUCER))
 sys.path.insert(0, str(B4 / "research-code/snn_mast_baseline/optimization_b"))
-sys.path.insert(0, str(RUN / "support"))
 
 
 def file_sha(path):
@@ -37,7 +52,28 @@ def tensor_sha(value):
     return hashlib.sha256(value.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
+def load_feature_module(path, module_name):
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load producer module: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def compare(reference, replay):
+    reference_meta = {
+        "shape": list(reference.shape),
+        "dtype": str(reference.dtype),
+        "device": str(reference.device),
+        "stride": list(reference.stride()),
+    }
+    replay_meta = {
+        "shape": list(replay.shape),
+        "dtype": str(replay.dtype),
+        "device": str(replay.device),
+        "stride": list(replay.stride()),
+    }
     ref = reference.detach().cpu().double().numpy()
     got = replay.detach().cpu().double().numpy()
     delta = np.abs(ref - got)
@@ -49,7 +85,9 @@ def compare(reference, replay):
     numerator = np.sum(left * right, axis=1)
     cosine = np.divide(numerator, denominator, out=np.ones_like(numerator), where=denominator > 1e-30)
     return {"max_abs": float(delta.max()), "min_cosine": float(cosine.min()),
-            "per_row_max_abs": per_row_max.tolist()}
+            "per_row_max_abs": per_row_max.tolist(),
+            "reference_tensor": reference_meta,
+            "replay_tensor": replay_meta}
 
 
 def deterministic_rows():
@@ -106,18 +144,45 @@ def run_cuda():
 def replay():
     from audit_native_windows import audit
     from cache_native_pairs import normalize
-    from features import decode as n3_decode, encode, load_backbone, pixel_residual
 
     if file_sha(PUBLIC) != PUBLIC_SHA:
         raise ValueError("Public GPU helper SHA mismatch")
+    frozen_sources = {
+        "N3_manifest": (N3_MANIFEST, N3_MANIFEST_SHA),
+        "N3_cache": (N3 / "features.pt", N3_CACHE_SHA),
+        "B4_cache": (CURRENT, CURRENT_CACHE_SHA),
+        "B4_qualification": (QUALIFICATION, QUALIFICATION_SHA),
+        "B4_config": (B4_CONFIG, B4_CONFIG_SHA),
+        "N3_features": (N3_FEATURES, FEATURES_SHA),
+        "B4_features": (B4_FEATURES, FEATURES_SHA),
+        "B4_views": (B4_VIEWS, B4_VIEWS_SHA),
+        "XCLIP_weights": (XCLIP / "model.safetensors", XCLIP_SHA),
+    }
+    for name, (path, expected) in frozen_sources.items():
+        actual = file_sha(path)
+        if actual != expected:
+            raise ValueError(f"{name} frozen source SHA mismatch: {actual}")
     torch.set_num_threads(2)
+    n3_features = load_feature_module(N3_FEATURES, "b8_n3_producer_features")
+    b4_features = load_feature_module(B4_FEATURES, "b8_b4_producer_features")
     n3_rows, n3, b4_rows, b4 = deterministic_rows()
+    if n3["source"].get("weight_sha256") != XCLIP_SHA:
+        raise ValueError("N3 cache X-CLIP weights differ from the frozen source")
+    if b4["source"].get("xclip_weight_sha256") != XCLIP_SHA:
+        raise ValueError("B4 cache X-CLIP weights differ from the frozen source")
     n3_manifest = {row["sample_id"]: row for row in
                    (json.loads(line) for line in (N3 / "manifest.jsonl").open())}
     for row in n3_rows:
         manifest_row = n3_manifest[row["sample_id"]]
-        for key in ("ancestor_id", "split", "label", "expected_sha256"):
-            if manifest_row[key] != row[key]:
+        cache_row = n3["rows"][row["cache_index"]]
+        identity_fields = (
+            "sample_id", "ancestor_id", "split", "label", "expected_sha256",
+            "real_source", "generator",
+        )
+        for key in identity_fields:
+            manifest_value = manifest_row.get(key)
+            cache_value = cache_row.get(key)
+            if manifest_value != cache_value:
                 raise ValueError(f"N3 manifest/cache identity mismatch: {row['sample_id']} {key}")
     qualification = {
         row["sample_id"]: row for row in
@@ -132,12 +197,19 @@ def replay():
     for row in n3_rows:
         if file_sha(row["path"]) != row["expected_sha256"]:
             raise ValueError(f"N3 media SHA changed: {row['sample_id']}")
-        rgb, pts = n3_decode(row["path"], match_three_fps=True)
+        rgb, pts = n3_features.decode(row["path"], match_three_fps=True)
         if pts != n3["rows"][row["cache_index"]]["pts_seconds"] or len(set(pts)) != 4:
             raise ValueError(f"N3 PTS/repeat map mismatch: {row['sample_id']}")
+        seen_pts = set()
+        repeat_positions = []
+        for position, point in enumerate(pts):
+            if point in seen_pts:
+                repeat_positions.append(position)
+            seen_pts.add(point)
         rgb_values[row["sample_id"]] = rgb
         evidence[row["sample_id"]] = {"pool": "N3", "cache_index": row["cache_index"],
-                                      "role": row["real_source"] or row["generator"], "pts": pts}
+                                      "role": row["real_source"] or row["generator"], "pts": pts,
+                                      "repeat_positions": repeat_positions}
 
     for row in b4_rows:
         sid = row["sample_id"]
@@ -150,6 +222,9 @@ def replay():
                 or record["native_pts"] != row["dense_pts"] or qualified["dense_pts"] != row["dense_pts"]
                 or record["split"] != row["split"] or record["label"] != row["label"]):
             raise ValueError(f"B4 prepared/cache join mismatch: {sid}")
+        for field in ("dense_ordinals", "sparse_repeat_map", "window_start_pts"):
+            if qualified[field] != row[field]:
+                raise ValueError(f"B4 PTS/repeat mapping mismatch: {sid} {field}")
         if chunk_number == 0:
             producer_rgb_path = B4 / "chunks/0000/rgb.pt"
             if not producer_rgb_path.is_file():
@@ -178,31 +253,44 @@ def replay():
                          "role": row.get("archive_role") or row.get("generator") or "real",
                          "prepared_chunk": chunk_number, "prepared_group_position": position,
                          "rgb_sha_matches_prepared": True,
+                         "dense_ordinals": row["dense_ordinals"],
+                         "sparse_repeat_map": row["sparse_repeat_map"],
                          "pts": [str(Fraction(value) * Fraction(qualified["stream"]["time_base"]))
                                  for value in row["dense_pts"]]}
 
     n3_items = list(n3_rows)
     n3_original_indices = [row["cache_index"] for row in n3_items]
     n3_rgb = torch.stack([rgb_values[row["sample_id"]] for row in n3_items])
-    n3_cpu_pixels = pixel_residual(n3_rgb)
+    n3_cpu_pixels = n3_features.pixel_residual(n3_rgb)
 
-    current_lookup = {row["sample_id"]: index for index, row in enumerate(b4["rows"])}
-    n3_index_lookup = {row["sample_id"]: row["cache_index"] for row in n3_rows}
-    current_selected_indices = [current_lookup[row["sample_id"]] for row in b4_rows]
     b4_rgb = [rgb_values[row["sample_id"]] for row in b4_rows]
-    b4_cpu_pixels = [pixel_residual(value.unsqueeze(0))[0] for value in b4_rgb]
+    b4_cpu_pixels = [b4_features.pixel_residual(value.unsqueeze(0))[0] for value in b4_rgb]
 
-    backbone = load_backbone(ROOT / "cache/xclip-base-patch16-d6184e3", "cuda")
+    backbone = n3_features.load_backbone(XCLIP, "cuda")
     torch.cuda.reset_peak_memory_stats()
     n3_results = []
-    for row, rgb in zip(n3_items, n3_rgb, strict=True):
+    n3_batch_contracts = []
+    for index, row in enumerate(n3_items):
         idx = row["cache_index"]
-        frames = rgb.unsqueeze(0).cuda()
+        cpu_batch = n3_rgb[index:index + 1]
+        n3_batch_contracts.append({
+            "sample_id": row["sample_id"],
+            "shape": list(cpu_batch.shape),
+            "dtype": str(cpu_batch.dtype),
+            "stride": list(cpu_batch.stride()),
+            "contiguous": cpu_batch.is_contiguous(),
+            "channels_last": cpu_batch.is_contiguous(memory_format=torch.channels_last),
+        })
+        frames = cpu_batch.cuda()
         with torch.inference_mode():
-            got = encode(backbone, frames)
+            got = n3_features.encode(backbone, frames)
         n3_results.append((idx, got))
+    del backbone
+    torch.cuda.empty_cache()
+    backbone = b4_features.load_backbone(XCLIP, "cuda")
 
     b4_results = {}
+    b4_batch_contracts = []
     prepared_records = {item["row"]["sample_id"]: item["row"] for item in prepared.values()}
     selected_ancestors = {row["ancestor_id"] for row in b4_rows}
     all_b4_rows = {row["sample_id"]: row for row in b4["rows"]}
@@ -226,9 +314,21 @@ def replay():
                 rgb_values[sid] = normalize(qualified, exact_grid=True)
             dense.append(rgb_values[sid])
         sparse = [frames[row["sparse_repeat_map"]] for frames, row in zip(dense, group, strict=True)]
-        batch = torch.stack([clip for pair in zip(dense, sparse, strict=True) for clip in pair]).cuda()
+        cpu_batch = torch.stack([clip for pair in zip(dense, sparse, strict=True) for clip in pair])
+        b4_batch_contracts.append({
+            "ancestor_id": ancestor,
+            "roles": [row.get("archive_role") or row.get("generator") or "real" for row in group],
+            "sample_ids": [row["sample_id"] for row in group],
+            "interleaving": [value for _ in group for value in ("dense", "sparse")],
+            "shape": list(cpu_batch.shape),
+            "dtype": str(cpu_batch.dtype),
+            "stride": list(cpu_batch.stride()),
+            "contiguous": cpu_batch.is_contiguous(),
+            "channels_last": cpu_batch.is_contiguous(memory_format=torch.channels_last),
+        })
+        batch = cpu_batch.cuda()
         with torch.inference_mode():
-            output = encode(backbone, batch)
+            output = b4_features.encode(backbone, batch)
         for key, value in output.items():
             output[key] = value.cpu()[::2].contiguous()
         for position, row in enumerate(group):
@@ -297,16 +397,43 @@ def replay():
                               for row, _, diff in n3_cpu_rows],
         "b4_cpu_pixel_rows": [{"sample_id": row["sample_id"], **diff}
                               for row, _, diff in b4_cpu_rows],
+        "rgb_identity": {
+            "B4": {
+                "rows_checked": len(b4_rows),
+                "rows_matching_prepared_rgb_sha256": sum(
+                    evidence[row["sample_id"]]["rgb_sha_matches_prepared"]
+                    for row in b4_rows
+                ),
+                "max_abs_when_hash_matches": 0.0 if all(
+                    evidence[row["sample_id"]]["rgb_sha_matches_prepared"]
+                    for row in b4_rows
+                ) else None,
+            },
+            "N3": {
+                "rows_checked": len(n3_rows),
+                "original_rgb_hash_available": False,
+                "verification": "source SHA and native PTS verified; no original RGB artifact/hash in frozen N3 cache",
+            },
+        },
         "feature_components": component_report,
+        "production_batch_contracts": {
+            "N3_cache_batch_size": 1,
+            "N3_batches": n3_batch_contracts,
+            "B4_chunk_batch_size": 6,
+            "B4_batches": b4_batch_contracts,
+            "B4_role_order": "sorted archive_role",
+            "B4_sparse_repeat_map": "row.sparse_repeat_map",
+        },
         "same_rgb_cpu_vs_cuda_pixel": same_rgb_cross_device,
         "negative_controls": {"one_row_shift_max_abs": wrong_row_shift,
                               "swap_two_channels_max_abs": swapped_channels},
         "peak_gpu_bytes": torch.cuda.max_memory_allocated(),
         "torch_version": torch.__version__,
+        "cuda_runtime_version": torch.version.cuda,
         "cuda_device": torch.cuda.get_device_name(),
         "source_hashes": {
-            "N3_features": file_sha(N3_PRODUCER / "features.py"),
-            "B4_features": file_sha(ROOT / "research-code/snn_mast_baseline/features.py"),
+            "N3_features": file_sha(N3_FEATURES),
+            "B4_features": file_sha(B4_FEATURES),
             "B4_views": file_sha(B4 / "research-code/snn_mast_baseline/optimization_b/b4_views.py"),
             "public_helper": file_sha(PUBLIC),
         },
@@ -314,7 +441,7 @@ def replay():
         "weights_updated": False,
         "training_started": False,
     }
-    thresholds = {"rgb_max_abs": 1e-6, "cpu_pixel_max_abs": 1e-6,
+    thresholds = {"b4_rgb_max_abs": 1e-6, "cpu_pixel_max_abs": 1e-6,
                   "cuda_feature_max_abs": 1e-4, "cuda_feature_min_cosine": .99999}
     cpu_maxima = {
         "N3": max(item["max_abs"] for item in result["n3_cpu_pixel_rows"]),
@@ -326,8 +453,38 @@ def replay():
     result["cpu_pixel_max_abs_by_pool"] = cpu_maxima
     result["cuda_feature_max_abs"] = max(item["max_abs"] for item in cuda_metrics)
     result["cuda_feature_min_cosine"] = min(item["min_cosine"] for item in cuda_metrics)
+    result["five_pixel_channels_cuda_identity"] = {}
+    channel_names = ("laplace", "edge", "chroma", "frame_difference", "second_difference")
+    for pool, items, cache, replay_by_id in (
+        (
+            "N3",
+            n3_items,
+            n3,
+            {row["sample_id"]: got for row, (_, got) in zip(n3_items, n3_results, strict=True)},
+        ),
+        ("B4", b4_rows, b4, b4_results),
+    ):
+        report = {"per_channel_bitwise_equal_counts": {}, "per_channel_max_abs": {}}
+        for channel, channel_name in enumerate(channel_names):
+            comparisons = []
+            for row in items:
+                idx = row["cache_index"]
+                cached = cache["residual"][idx, :, channel]
+                replayed = replay_by_id[row["sample_id"]]["residual"][0, :, channel]
+                comparisons.append({
+                    "bitwise_equal": torch.equal(cached, replayed),
+                    "max_abs": float((cached - replayed).abs().max()),
+                })
+            report["per_channel_bitwise_equal_counts"][channel_name] = sum(
+                item["bitwise_equal"] for item in comparisons
+            )
+            report["per_channel_max_abs"][channel_name] = max(
+                item["max_abs"] for item in comparisons
+            )
+        result["five_pixel_channels_cuda_identity"][pool] = report
     result["input_replay_pass"] = (
-        max(cpu_maxima.values()) <= thresholds["cpu_pixel_max_abs"]
+        result["rgb_identity"]["B4"]["rows_matching_prepared_rgb_sha256"] == len(b4_rows)
+        and max(cpu_maxima.values()) <= thresholds["cpu_pixel_max_abs"]
         and result["cuda_feature_max_abs"] <= thresholds["cuda_feature_max_abs"]
         and result["cuda_feature_min_cosine"] >= thresholds["cuda_feature_min_cosine"]
     )
