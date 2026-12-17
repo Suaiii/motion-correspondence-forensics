@@ -50,6 +50,14 @@ def write_receipt(path, data):
     temp.replace(path)
 
 
+def partition_batches(partitions, batch_size):
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    for partition in partitions:
+        for start in range(0, len(partition), batch_size):
+            yield partition[start:start + batch_size]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=int)
@@ -172,7 +180,10 @@ def main():
     gate_parts = []
     gate_stats_max_abs_difference = 0.0
     with torch.inference_mode():
-        for batch_indices in torch.tensor(cell_indices, dtype=torch.long).split(8):
+        for batch_indices in partition_batches(
+            (train_indices, cal_indices, panel_dev), batch_size=8
+        ):
+            batch_indices = torch.as_tensor(batch_indices, dtype=torch.long)
             features = data_cpu[batch_indices]
             temporal, observed = model.temporal_features(features.cuda(), diagnostics=True)
             logits = model.auxiliary_head(temporal).flatten()

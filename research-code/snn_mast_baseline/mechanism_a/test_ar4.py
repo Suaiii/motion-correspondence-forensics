@@ -8,6 +8,7 @@ from ar4_fit import fit_beta
 from ar4_gate import explicit_neighborhood, variants
 from ar4_audit import auc_rank
 from ar4_admit import panel_positions_in_sorted_rows
+from ar4_extract import partition_batches
 from ar4_queue import EXPECTED_GATE_ROWS, pilot_cells_match
 
 
@@ -133,6 +134,21 @@ class TestAdmittedRowOrder(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             panel_positions_in_sorted_rows(development, np.asarray(((3,),), dtype=np.int64))
+
+
+class TestScoringBatchBoundaries(unittest.TestCase):
+    def test_batches_never_cross_training_calibration_or_development(self):
+        partitions = (
+            list(range(0, 798)),
+            list(range(1000, 1400)),
+            list(range(2000, 4979)),
+        )
+        batches = list(partition_batches(partitions, batch_size=8))
+        self.assertEqual([len(batch) for batch in batches[:100]][-1], 6)
+        self.assertEqual([len(batch) for batch in batches[100:150]], [8] * 50)
+        self.assertEqual([len(batch) for batch in batches[150:]], [8] * 372 + [3])
+        boundaries = [set(partition) for partition in partitions]
+        self.assertTrue(all(sum(set(batch) <= part for part in boundaries) == 1 for batch in batches))
 
 
 class TestPilotResume(unittest.TestCase):

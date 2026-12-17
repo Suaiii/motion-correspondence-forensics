@@ -55,3 +55,5 @@
 修复后 4 个 seed-101 端点全部通过 pilot：原 O logit 最大差不超过 `2.39e−7`，校准与开发的 1%/5% 判决均零翻转，门图统计重建差均为零，模式和 BN 状态校验通过。结果封存在云端 `pilot-admission.json`，SHA-256 `5793954c644a4f11375c2b880f1ba9a216c05adf8d2e6dd03ed6b09a5768e983`；`pilot-exit.json` SHA-256 `9c302b525c5e55292316fe6865122c687e8bf3adaf7a2381402b13259ddf7e4b`。本地阶段回执见[AR4_PILOT_ADMISSION_20261217.json](AR4_PILOT_ADMISSION_20261217.json)。队列已按设计停在 pilot 之后；剩余 52 个 cell 尚未启动。
 
 完整队列复核并复用了四个已封签 pilot 后，仅启动 `103-H-i1d1-D`。该端点的 O replay 最大差 `1.7237663e−4` 超出 `1e−5`；队列按预注册门槛停止，阈值翻转检查未执行，未生成该 cell。剩余 51 个端点未启动。具体代码、日志哈希、锁释放及诊断停止方案见[严格 replay 停止记录](AR4_REPLAY_GATE_20261217.md)。
+
+一次只读对照发现正常诊断/非诊断前向均与参考 O 精确一致；错误来自初版 extractor 将 798 行训练块与 400 行校准块连续合批，导致跨分区 batch。该实现已修为每个分区独立切 batch。旧 pilot cell 和封签会保留在云端命名归档中；在同一固定面板下重新生成并复核四个 seed-101 cell 前，不运行任何其余端点。
