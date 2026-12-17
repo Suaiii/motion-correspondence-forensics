@@ -72,8 +72,15 @@ def main():
     require(config["cloud_run"] == str(AR4_REL), "AR4 run identity")
     require(cfg["steps"] == config["steps"] == 612 and cfg["visits"] == config["visits"] == 38560,
             "B4 D training budget")
-    require(cfg["seeds"] == config["seeds"] and cfg["arms"] == config["arms"]
-            and cfg["training_direction"] == config["sources"], "B4 model matrix")
+    require(
+        cfg["seeds"] == config["seeds"]
+        and cfg["arms"] == config["arms"]
+        and cfg["train_to_test"] == [
+            ["HunyuanVideo", "Wan2.1"],
+            ["Wan2.1", "HunyuanVideo"],
+        ],
+        "B4 model matrix and cross-generator directions",
+    )
     require(cfg["primary_panel"] == config["primary_panel"] == 989
             and cfg["sensitivity_panel"] == config["sensitivity_panel"] == 993,
             "B4 panel identity")
