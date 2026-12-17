@@ -19,6 +19,7 @@ from audit_native_windows import audit
 def main():
     n3_rows, n3_cache, current_rows, current = deterministic_rows()
     results = []
+    n3_indices = [row["cache_index"] for row in n3_rows]
     for row in n3_rows:
         pixels, pts = decode(row["path"], match_three_fps=True)
         reference = n3_cache["residual"][row["cache_index"], :, :5]
@@ -38,7 +39,15 @@ def main():
                         "pts_equal": live["dense_pts"] == row["dense_pts"]})
     output = {"status": "diagnostic", "results": results,
               "thresholds": {"max_abs": 1e-6, "min_cosine": 0.99999},
-              "media_sha_checked": True}
+              "media_sha_checked": True,
+              "negative_controls": {
+                  "one_row_shift_max_abs": float(torch.max(torch.abs(
+                      n3_cache["residual"][n3_indices[:-1]] -
+                      n3_cache["residual"][n3_indices[1:]]))),
+                  "swap_feature_channels_max_abs": float(torch.max(torch.abs(
+                      n3_cache["residual"][n3_indices] -
+                      n3_cache["residual"][n3_indices][:, :, [1, 0, 2, 3, 4, 5, 6]]))),
+              }}
     (ROOT / "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1/replay-v2/input-diagnostic.json").write_text(
         json.dumps(output, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"status": "ok", "rows": len(results),
