@@ -21,7 +21,8 @@ import numpy as np
 import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
-RUN = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
+B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
+RUN = B8_ROOT / "attempt-02"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
 QUALIFICATION = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/qualification.jsonl"
@@ -90,10 +91,10 @@ def write_json(path, data):
 
 
 def guard_resources():
-    usage = __import__("shutil").disk_usage(RUN)
+    usage = __import__("shutil").disk_usage(B8_ROOT)
     if usage.free < 40 * (1 << 30):
         raise RuntimeError(f"Cloud free-space stop line reached: {usage.free}")
-    total = sum(path.stat().st_size for path in RUN.rglob("*") if path.is_file())
+    total = sum(path.stat().st_size for path in B8_ROOT.rglob("*") if path.is_file())
     if total > (1 << 30):
         raise RuntimeError(f"B8 run directory exceeded 1 GiB: {total}")
     return usage.free, total
@@ -845,8 +846,8 @@ def pilot():
     ]
     query_multitime_valid_indices = [
         index for index, row in enumerate(query_records)
-        if len(row["multitime_signature"]) >= 3
-        and len(row["multitime_pts"]) == len(row["multitime_signature"])
+        if len(row["multitime_hashes"]) >= 3
+        and len(row["multitime_pts"]) == len(row["multitime_hashes"])
         and len(set(row["multitime_pts"])) == len(row["multitime_pts"])
     ]
     decoy_hashes = [np.asarray(row["signature"], dtype="<u8") if index in first_window_indices else None
@@ -1229,7 +1230,7 @@ def pilot():
     )
     report = {
         "status": "pilot_completed",
-        "run_id": "b8_screen_replay_v1/attempt-01",
+        "run_id": "b8_screen_replay_v1/attempt-02",
         "detector_scores_computed": False,
         "weights_updated": False,
         "training_started": False,

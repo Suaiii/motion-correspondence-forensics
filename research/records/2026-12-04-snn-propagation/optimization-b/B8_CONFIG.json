@@ -1,5 +1,5 @@
 {
-  "run_id": "b8_screen_replay_v1/attempt-01",
+  "run_id": "b8_screen_replay_v1/attempt-02",
   "date": "2026-12-17",
   "status": "preregistered_pre_run",
   "execution_status": "not_started",
@@ -12,7 +12,21 @@
   "b7_evidence_manifest_sha256": "ca640e908931917e888e991f1318088b187341b7ed0640f9ef5c6286b7161eec",
   "control_preflight_sha256": "142d300a7944bb32f8018b93d778dbcaf35ab4e2cde9911ddf3fbba10be6e0a8",
   "public_gpu_helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
-  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1",
+  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-02",
+  "preserved_failed_attempt": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-01",
+  "protocol_frozen_commit": "055a4bfd13cc25552bfb057d125282e4d852d2f1",
+  "attempt_history": [
+    {
+      "run_id": "attempt-01",
+      "status": "implementation_failure_before_candidate_generation_and_cuda_feature_compute",
+      "query_media_constructed": 24,
+      "current_distractors_decoded": 96,
+      "candidate_pairs_generated": false,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    }
+  ],
   "assets": {
     "n3_manifest_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
     "n3_features_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
@@ -106,7 +120,7 @@
     "negative_controls": ["one_row_shift", "swap_two_channels"]
   },
   "stop_rules": {
-    "new_run_bytes_max": 1073741824,
+    "b8_root_bytes_max": 1073741824,
     "minimum_free_bytes": 42949672960,
     "no_detector_scores": true,
     "no_weight_update": true,
