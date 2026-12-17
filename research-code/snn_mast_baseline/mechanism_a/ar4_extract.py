@@ -67,7 +67,8 @@ def main():
     require(ar4.is_dir() and not output.exists() and not receipt_path.exists(),
             f"A-R4 cell path missing or already occupied: {identity}")
 
-    sys.path.insert(0, str((ar4 / "snapshot" / "frozen-trainer").resolve()))
+    sys.path.insert(0, str((ar4 / "snapshot" / "b4-code").resolve()))
+    sys.path.insert(1, str((ar4 / "snapshot" / "frozen-trainer").resolve()))
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     import numpy as np
     import torch

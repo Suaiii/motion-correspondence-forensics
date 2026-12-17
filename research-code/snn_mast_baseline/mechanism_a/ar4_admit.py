@@ -56,7 +56,10 @@ def main():
         require(not (output / name).exists(), f"A-R4 run output already exists: {name}")
     require(sha(output / "config.json") == sha(args.config), "Cloud configuration copy differs")
 
-    sys.path.insert(0, str((b4root / "frozen-trainer").resolve()))
+    b4_code = b4root / "research-code" / "snn_mast_baseline" / "optimization_b"
+    require(b4_code.is_dir(), f"B4 frozen source directory absent: {b4_code}")
+    sys.path.insert(0, str(b4_code.resolve()))
+    sys.path.insert(1, str((b4root / "frozen-trainer").resolve()))
     import numpy as np
     import torch
     from b3_train import old_config
