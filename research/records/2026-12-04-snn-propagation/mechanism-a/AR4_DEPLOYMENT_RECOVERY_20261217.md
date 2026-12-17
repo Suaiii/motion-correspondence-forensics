@@ -57,3 +57,5 @@
 完整队列复核并复用了四个已封签 pilot 后，仅启动 `103-H-i1d1-D`。该端点的 O replay 最大差 `1.7237663e−4` 超出 `1e−5`；队列按预注册门槛停止，阈值翻转检查未执行，未生成该 cell。剩余 51 个端点未启动。具体代码、日志哈希、锁释放及诊断停止方案见[严格 replay 停止记录](AR4_REPLAY_GATE_20261217.md)。
 
 一次只读对照发现正常诊断/非诊断前向均与参考 O 精确一致；错误来自初版 extractor 将 798 行训练块与 400 行校准块连续合批，导致跨分区 batch。该实现已修为每个分区独立切 batch。旧 pilot cell 和封签会保留在云端命名归档中；在同一固定面板下重新生成并复核四个 seed-101 cell 前，不运行任何其余端点。
+
+分区独立切批版本 `12ba1e7a7bcffd49ce34e5da4289105e0b993d27` 重新生成了四个 seed-101 pilot cell；四个 O logit 最大差、双阈值翻转及门图三统计重建差均为零。新回执在 `AR4_PILOT_ADMISSION_BATCHWISE_20261217.json`，云端 `pilot-admission.json` SHA-256 为 `96d6f0f39d20519eefce54a7c023a1cda20dc0ffaae4933fae077a8795a7881e`。mixed-batch pilot 原始文件已保留在 `attempt-mixed-batch-5deed4f/`。当前只开放全量 52 cell 队列，尚未启动。
