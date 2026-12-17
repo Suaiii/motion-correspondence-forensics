@@ -14,6 +14,7 @@ SEEDS = (101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167)
 SOURCES = ("H", "W")
 ARMS = ("i1d1", "i1d0")
 VARIANTS = ("N", "S", "T", "U", "I")
+VERSIONS = ("O", *VARIANTS)
 ORDER_T = (0, 4, 1, 5, 2, 6, 3, 7)
 TOLERANCE = 1e-12
 

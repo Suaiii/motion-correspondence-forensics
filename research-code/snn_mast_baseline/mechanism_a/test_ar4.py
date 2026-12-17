@@ -6,7 +6,7 @@ import numpy as np
 
 from ar4_fit import fit_beta
 from ar4_gate import explicit_neighborhood, variants
-from ar4_audit import auc_rank
+from ar4_audit import VERSIONS, auc_rank
 from ar4_admit import panel_positions_in_sorted_rows
 from ar4_extract import partition_batches
 from ar4_queue import EXPECTED_GATE_ROWS, pilot_cells_match
@@ -117,6 +117,9 @@ class TestA4Fit(unittest.TestCase):
 
 
 class TestIndependentAudit(unittest.TestCase):
+    def test_audit_versions_include_baseline_and_all_registered_variants(self):
+        self.assertEqual(VERSIONS, ("O", "N", "S", "T", "U", "I"))
+
     def test_auc_rank_handles_order_and_ties(self):
         self.assertEqual(auc_rank(np.asarray((0.0, 1.0)), np.asarray((2.0, 3.0))), 1.0)
         self.assertEqual(auc_rank(np.asarray((2.0, 3.0)), np.asarray((0.0, 1.0))), 0.0)
