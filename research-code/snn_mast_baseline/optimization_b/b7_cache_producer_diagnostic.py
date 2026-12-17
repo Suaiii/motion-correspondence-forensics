@@ -38,8 +38,15 @@ def main():
     }
     frozen = find_rows()
     results = []
+    missing_producer_rgb = []
     for row in selected:
         producer_chunk, position, producer_row = frozen[row["sample_id"]]
+        if not (producer_chunk / "rgb.pt").is_file():
+            missing_producer_rgb.append({
+                "sample_id": row["sample_id"],
+                "chunk": str(producer_chunk.relative_to(B4)),
+            })
+            continue
         stored = torch.load(producer_chunk / "rgb.pt", map_location="cpu",
                             mmap=True, weights_only=True)
         producer_rgb = stored[0][1::2][position]
@@ -65,6 +72,7 @@ def main():
     output = {
         "status": "producer_compared",
         "rows": results,
+        "missing_producer_rgb": missing_producer_rgb,
         "producer_path": "b4_cross_render_v1/chunks/*/rgb.pt",
         "detector_scores_computed": False,
         "weights_updated": False,
