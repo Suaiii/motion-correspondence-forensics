@@ -85,8 +85,8 @@ def main():
             and cfg["sensitivity_panel"] == config["sensitivity_panel"] == 993,
             "B4 panel identity")
 
-    b4_config_path = project / "research/records/2026-12-04-snn-propagation/optimization-b/B4_CONFIG.json"
-    b4_contract_path = project / "research/records/2026-12-04-snn-propagation/optimization-b/B4_CONTRACT.json"
+    b4_config_path = b4root / "research/records/2026-12-04-snn-propagation/optimization-b/B4_CONFIG.json"
+    b4_contract_path = b4root / "research/records/2026-12-04-snn-propagation/optimization-b/B4_CONTRACT.json"
     b4_receipt_path = b4root / RECEIPT_REL
     require(sha(b4_config_path) == config["b4_config_sha256"], "B4 configuration SHA-256")
     require(sha(b4_contract_path) == config["b4_contract_sha256"], "B4 contract SHA-256")

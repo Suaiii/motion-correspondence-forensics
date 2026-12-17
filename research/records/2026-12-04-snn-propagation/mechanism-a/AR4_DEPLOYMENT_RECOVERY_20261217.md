@@ -18,9 +18,13 @@
 `ar4_extract.py` 从这两个不可变快照加载模块。原 B4 源文件和链接均只读。
 
 第二次准入发现 B4 合同将方向记录为 `train_to_test`，A-R4 首版误读为不存在的
-`training_direction` 字段，并退出 `KeyError`。两次均发生在样本准入、评分读取及 GPU
-申请前。第二次未写 `input-admission.json`、cell、分数或权重。脚本已改为检查合同中
-HunyuanVideo↔Wan2.1 两个方向的实际映射。
+`training_direction` 字段，并退出 `KeyError`。第三次检查到 B4 配置和合同只在 B4
+运行目录的 `research/records/.../optimization-b/` 中，脚本原先误指向项目根 `research/`
+并退出 `FileNotFoundError`。已修正为从只读 B4 运行目录读取。
+
+三次尝试均发生在样本准入、评分读取及 GPU 申请前，没有写 `input-admission.json`、cell、
+分数或权重。脚本现在检查合同中的 HunyuanVideo↔Wan2.1 实际映射，并从同一 B4 运行目录读取
+配置和合同。
 
 云端首版快照保留在 `snapshot/attempt-c3e0939/`；第二版保留在
 `snapshot/attempt-fd89fec/`，各自附失败回执。后续修复代码采用新提交与完整代码 SHA。
@@ -29,5 +33,5 @@ HunyuanVideo↔Wan2.1 两个方向的实际映射。
 
 ## 当前状态
 
-截至本记录，尚未通过数据准入、尚未读取模型、尚未申请 GPU。第三版修复需先完成本地静态检查、
+截至本记录，尚未通过数据准入、尚未读取模型、尚未申请 GPU。第四版修复需先完成本地静态检查、
 9 项合成测试和 GitHub 推送；之后才复核云端快照哈希及磁盘余量并重试只读准入。
