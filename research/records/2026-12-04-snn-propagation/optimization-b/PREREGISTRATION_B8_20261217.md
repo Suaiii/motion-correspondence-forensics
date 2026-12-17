@@ -1,8 +1,8 @@
 # B8 内容隔离与输入回放修复审计 · 2026-12-17
 
-**状态：attempt-03 预注册，尚未运行。** 核心筛查协议在 `055a4bfd13cc25552bfb057d125282e4d852d2f1` 冻结；attempt-03 将修复纯实现故障的代码随对应提交封签后运行。先前草稿曾因 top-50 仅覆盖抽样干扰项、合成向量未入库和缺少独立复算而阻断。当前版本把构造视图作为隔离库不透明目标与真实干扰项共同检索，候选器运行时不提供真值，路由由单独实现复算；只有二者退出后才写真值文件。
+**状态：attempt-04 预注册，尚未运行 · 2026-12-18。** 核心筛查协议在 `055a4bfd13cc25552bfb057d125282e4d852d2f1` 冻结；后续提交仅修复实现与记录失败现场。修订日志：attempt-01/02 的失败见对应复盘；attempt-03 已生成隔离候选、但独立复算未覆盖合成目标行 ID；同次 N3 replay 使用逐行 batch 而非原生产四行 batch。attempt-04 将修复两项，在新目录重跑，不覆盖前序现场。
 
-attempt-01/02 均在候选输出前因实现字段/设备错误退出，失败现场分别见 [attempt-01](REVIEW_B8_ATTEMPT01_20261217.md) 和 [attempt-02](REVIEW_B8_ATTEMPT02_20261217.md)。协议和样本抽法不变；正式运行号为 `b8_screen_replay_v1/attempt-03`，运行提交在对应回执中记录。
+失败复盘：[attempt-01](REVIEW_B8_ATTEMPT01_20261217.md)、[attempt-02](REVIEW_B8_ATTEMPT02_20261217.md)、[attempt-03](REVIEW_B8_ATTEMPT03_20261218.md)。协议、样本抽法和门槛不变；attempt-04 N3 读取原缓存行边界的 batch=4，peer 必须为 train/original；synthetic row ID 固定在完整 4,597 当前库之后。当前正式运行号为 `b8_screen_replay_v1/attempt-04`，运行提交在回执中记录。
 
 本轮还发现 `B7_EVIDENCE_20261217.sha256` 登记的 `b7_screen_controls.py` 哈希 `731407…` 与 B7 实际运行副本不同；B7 `replay-v2/b7_screen_controls.py` 和 B 分支提交 `be274eb020d890793d003ff2c85854e32651568f` 的文件 SHA 均为 `b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a`。这是清单差异，不能把它解释成 B7 实际运行了清单哈希对应的源码。实际运行目录只读，B8 尚未启动。
 

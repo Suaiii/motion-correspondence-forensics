@@ -104,6 +104,11 @@ def rebuild_candidate_union(
         [int(target["candidate_row"]) for target in synthetic_targets]
     )
     combined_ids = decoy_ids + [target["target_id"] for target in synthetic_targets]
+    if len(set(combined_row_ids)) != len(combined_row_ids):
+        raise ValueError("combined candidate target row IDs are not unique")
+    for position, target in enumerate(synthetic_targets, len(decoy_records)):
+        if combined_row_ids[position] < combined_row_ids[position - 1]:
+            raise ValueError("synthetic candidate row IDs do not follow the frozen target order")
     for query_index, query_id in enumerate(query_ids):
         for row_id, similarity, target_position in _sorted_top50(
             query_vectors[query_index], combined_vectors, combined_row_ids

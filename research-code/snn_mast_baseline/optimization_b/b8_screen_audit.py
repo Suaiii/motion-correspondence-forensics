@@ -22,7 +22,7 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN = B8_ROOT / "attempt-03"
+RUN = B8_ROOT / "attempt-04"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
 QUALIFICATION = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/qualification.jsonl"
@@ -1005,6 +1005,7 @@ def pilot():
     verifier_targets = [
         {
             "target_id": row["target_id"],
+            "candidate_row": row["candidate_row"],
             "vector": np.asarray(row["video_vector"], dtype=np.float32),
             "signature": np.asarray(row["first_window_hashes"], dtype="<u8"),
         }
@@ -1234,7 +1235,7 @@ def pilot():
     )
     report = {
         "status": "pilot_completed",
-        "run_id": "b8_screen_replay_v1/attempt-03",
+        "run_id": "b8_screen_replay_v1/attempt-04",
         "detector_scores_computed": False,
         "weights_updated": False,
         "training_started": False,

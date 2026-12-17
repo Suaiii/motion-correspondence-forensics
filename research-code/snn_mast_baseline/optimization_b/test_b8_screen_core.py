@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from b8_screen_core import (
     first_window_hits,
     hamming64,
+    n3_production_batch_starts,
     pack_little_bit_order,
     stable_topk,
     strict_increasing_triple,
@@ -17,6 +18,15 @@ from b8_screen_core import (
 
 
 class B8ScreenCoreTests(unittest.TestCase):
+    def test_n3_batches_follow_original_four_row_cache_boundaries(self):
+        self.assertEqual(
+            n3_production_batch_starts([1081, 7532, 6339, 17943, 16333, 10844]),
+            [1080, 6336, 7532, 10844, 16332, 17940],
+        )
+        self.assertEqual(n3_production_batch_starts([]), [])
+        with self.assertRaises(ValueError):
+            n3_production_batch_starts([1], 0)
+
     def test_hash_bit_packing_and_hamming(self):
         bits = np.zeros(64, dtype=np.uint8)
         bits[0] = 1

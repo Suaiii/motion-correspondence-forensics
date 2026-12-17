@@ -10,7 +10,7 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN = B8_ROOT / "attempt-03"
+RUN = B8_ROOT / "attempt-04"
 PUBLIC = ROOT / "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py"
 PUBLIC_SHA = "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
 XCLIP = ROOT / "cache/xclip-base-patch16-d6184e3"

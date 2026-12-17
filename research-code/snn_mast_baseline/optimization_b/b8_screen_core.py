@@ -163,6 +163,12 @@ def full_library_topk(query, library, row_ids, k=50):
     return [(int(row_ids[index]), float(scores[index])) for index in order]
 
 
+def n3_production_batch_starts(selected_indices, batch_size=4):
+    if batch_size < 1:
+        raise ValueError("N3 cache batch size must be positive")
+    return sorted({(int(index) // batch_size) * batch_size for index in selected_indices})
+
+
 def deterministic_order(key, value):
     return hashlib.sha256(f"{key}{value}".encode()).digest()
 

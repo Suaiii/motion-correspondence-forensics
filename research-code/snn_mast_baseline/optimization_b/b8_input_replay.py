@@ -13,7 +13,7 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN = B8_ROOT / "attempt-03"
+RUN = B8_ROOT / "attempt-04"
 PUBLIC = ROOT / "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py"
 PUBLIC_SHA = "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
 N3 = ROOT / "runs/r016_training_20261201/n3"
@@ -43,6 +43,7 @@ sys.path.insert(0, str(B7_SUPPORT))
 sys.path.insert(0, str(ROOT / "research-code/snn_mast_baseline"))
 sys.path.insert(0, str(N3_PRODUCER))
 sys.path.insert(0, str(B4 / "research-code/snn_mast_baseline/optimization_b"))
+from b8_screen_core import n3_production_batch_starts
 
 
 def file_sha(path):
@@ -273,11 +274,45 @@ def replay():
     torch.cuda.reset_peak_memory_stats()
     n3_results = []
     n3_batch_contracts = []
-    for index, row in enumerate(n3_items):
-        idx = row["cache_index"]
-        cpu_batch = n3_rgb[index:index + 1]
+    n3_selected_by_index = {row["cache_index"]: row for row in n3_items}
+    n3_selected_ids = {row["sample_id"] for row in n3_items}
+    n3_cache_rows = n3["rows"]
+    n3_batch_starts = n3_production_batch_starts(n3_selected_by_index, 4)
+    n3_rgb_by_index = {row["cache_index"]: rgb for row, rgb in zip(n3_items, n3_rgb, strict=True)}
+    n3_result_by_id = {}
+    for batch_start in n3_batch_starts:
+        batch_end = min(batch_start + 4, len(n3_cache_rows))
+        batch_rows = []
+        batch_rgb = []
+        for cache_index in range(batch_start, batch_end):
+            row = n3_cache_rows[cache_index]
+            if row["split"] != "train" or row.get("condition", "original") != "original":
+                raise ValueError(
+                    f"N3 production batch would require a non-training row: {cache_index}"
+                )
+            if cache_index in n3_selected_by_index:
+                selected_row = n3_selected_by_index[cache_index]
+                if selected_row["sample_id"] != row["sample_id"]:
+                    raise ValueError("N3 selected cache index/sample identity mismatch")
+            if cache_index not in n3_rgb_by_index:
+                if file_sha(row["path"]) != row["expected_sha256"]:
+                    raise ValueError(f"N3 batch peer media SHA changed: {row['sample_id']}")
+                peer_rgb, peer_pts = n3_features.decode(row["path"], match_three_fps=True)
+                if peer_pts != row["pts_seconds"] or len(set(peer_pts)) != 4:
+                    raise ValueError(f"N3 batch peer PTS/repeat map mismatch: {row['sample_id']}")
+                n3_rgb_by_index[cache_index] = peer_rgb
+            batch_rows.append(row)
+            batch_rgb.append(n3_rgb_by_index[cache_index])
+        cpu_batch = torch.stack(batch_rgb)
         n3_batch_contracts.append({
-            "sample_id": row["sample_id"],
+            "cache_batch_start": batch_start,
+            "cache_indices": list(range(batch_start, batch_end)),
+            "sample_ids": [row["sample_id"] for row in batch_rows],
+            "splits": [row["split"] for row in batch_rows],
+            "selected_rows": [
+                row["sample_id"] for row in batch_rows
+                if row["sample_id"] in n3_selected_ids
+            ],
             "shape": list(cpu_batch.shape),
             "dtype": str(cpu_batch.dtype),
             "stride": list(cpu_batch.stride()),
@@ -287,7 +322,15 @@ def replay():
         frames = cpu_batch.cuda()
         with torch.inference_mode():
             got = n3_features.encode(backbone, frames)
-        n3_results.append((idx, got))
+        for position, row in enumerate(batch_rows):
+            if row["cache_index"] in n3_selected_by_index:
+                n3_result_by_id[row["sample_id"]] = {
+                    key: value[position:position + 1] for key, value in got.items()
+                }
+    n3_results = [
+        (row["cache_index"], n3_result_by_id[row["sample_id"]])
+        for row in n3_items
+    ]
     del backbone
     torch.cuda.empty_cache()
     backbone = b4_features.load_backbone(XCLIP, "cuda")
@@ -420,7 +463,10 @@ def replay():
         },
         "feature_components": component_report,
         "production_batch_contracts": {
-            "N3_cache_batch_size": 1,
+            "N3_cache_batch_size": 4,
+            "N3_cache_batch_peer_policy": (
+                "replay the exact row-index batch for selected rows; all peers verified train/original only"
+            ),
             "N3_batches": n3_batch_contracts,
             "B4_chunk_batch_size": 6,
             "B4_batches": b4_batch_contracts,

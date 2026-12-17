@@ -10,6 +10,28 @@ from b8_screen_verify import rebuild_candidate_union, verify_routes
 
 
 class B8ScreenVerifierTests(unittest.TestCase):
+    def test_synthetic_rows_follow_full_frozen_current_library(self):
+        decoys = [{"sample_id": f"d{i}", "cache_index": i, "identity_fields": {}}
+                  for i in (3, 104, 4596)]
+        queries = [{"sample_id": "q", "identity_fields": {}}]
+        synthetic = [
+            {"target_id": "s0", "candidate_row": 4597,
+             "vector": np.asarray([1.0, 0.0], dtype=np.float32),
+             "signature": np.zeros((4, 4), dtype=np.uint64)},
+            {"target_id": "s1", "candidate_row": 4598,
+             "vector": np.asarray([1.0, 0.0], dtype=np.float32),
+             "signature": np.zeros((4, 4), dtype=np.uint64)},
+        ]
+        routes, _ = rebuild_candidate_union(
+            ["q"], ["d3", "d104", "d4596"], queries, decoys, [0, 1, 2],
+            np.asarray([[1.0, 0.0]], dtype=np.float32),
+            np.asarray([[0.0, 1.0]] * 3, dtype=np.float32),
+            [np.zeros((4, 4), dtype=np.uint64)],
+            [np.ones((4, 4), dtype=np.uint64)] * 3,
+            synthetic,
+        )
+        self.assertEqual(len(routes["embedding_top50"]), 5)
+
     def test_embedding_top50_keeps_targets_with_failed_hash_signatures(self):
         queries = ["q"]
         decoys = ["d0", "d1", "d2"]
