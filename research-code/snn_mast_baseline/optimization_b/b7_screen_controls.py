@@ -78,9 +78,14 @@ def main():
                     np.asarray(record["hashes"], dtype=np.uint64),
                 )
 
+    missing_n3 = [sample_id for sample_id in n3_ids if f"N3/{sample_id}" not in signatures]
+    missing_current = [row["sample_id"] for row in current_rows
+                       if f"B4/{row['sample_id']}" not in signatures]
+    available_current = [index for index, row in enumerate(current_rows)
+                         if f"B4/{row['sample_id']}" in signatures]
     first_hashes = [
-        signatures[f"B4/{row['sample_id']}"][1][:4]
-        for row in current_rows
+        signatures[f"B4/{current_rows[index]['sample_id']}"][1][:4]
+        for index in available_current
     ]
     max_times = max(map(len, first_hashes))
     packed = np.zeros((len(first_hashes), max_times, 4), dtype=np.uint64)
@@ -90,7 +95,7 @@ def main():
     first_window_hits = set()
     for query, sample_id in enumerate(n3_ids):
         left = signatures[f"N3/{sample_id}"][1][:4]
-        best = np.zeros(len(current_rows), dtype=np.uint8)
+        best = np.zeros(len(available_current), dtype=np.uint8)
         for shift in (-1, 0, 1):
             left_start, right_start = max(shift, 0), max(-shift, 0)
             length = min(len(left) - left_start, max_times - right_start)
@@ -104,7 +109,8 @@ def main():
             distances = b7_audit.BYTE_POPCOUNT[xor.view(np.uint8).reshape(len(valid), length, 4, 8)].sum(axis=-1)
             hits = np.any(distances <= 8, axis=-1).sum(axis=-1).astype(np.uint8)
             best[valid] = np.maximum(best[valid], hits)
-        first_window_hits.update((query, int(target)) for target in np.flatnonzero(best >= 3))
+        first_window_hits.update((query, available_current[int(target)])
+                                 for target in np.flatnonzero(best >= 3))
     candidate_pairs.update(first_window_hits)
 
     b1_review = json.loads((ROOT / "runs/snn_ab_20261213_v1/opt_b/b1_dev996_20261213_v2/content-candidates.json").read_text())
@@ -115,17 +121,20 @@ def main():
     for entry in b1_review["candidates"]:
         if entry["number"] not in confirmed:
             continue
-        left = signatures[f"B4/{entry['samples'][0]}"]
-        right = signatures[f"B4/{entry['samples'][1]}"]
-        matches, offset = b7_audit.ordered_offset_matches(*left, *right)
+        left = signatures.get(f"B4/{entry['samples'][0]}")
+        right = signatures.get(f"B4/{entry['samples'][1]}")
+        matches, offset = (b7_audit.ordered_offset_matches(*left, *right)
+                           if left is not None and right is not None else (None, None))
         positives.append({"candidate_number": entry["number"], "samples": entry["samples"],
                           "multitime_matches": matches, "offset_seconds": offset})
 
     negatives = []
     rng = np.random.default_rng(202612167)
-    while len(negatives) < 200:
-        query = int(rng.integers(len(n3_rows)))
-        target = int(rng.integers(len(current_rows)))
+    available_n3 = [index for index, sample_id in enumerate(n3_ids)
+                    if f"N3/{sample_id}" in signatures]
+    while len(negatives) < 200 and available_n3 and available_current:
+        query = int(available_n3[int(rng.integers(len(available_n3)))])
+        target = int(available_current[int(rng.integers(len(available_current)))])
         if (query, target) in candidate_pairs:
             continue
         left = signatures[f"N3/{n3_ids[query]}"]
@@ -141,14 +150,24 @@ def main():
         "current_rows": len(current_rows),
         "decoded_unique_videos": len(signatures),
         "decode_failures": failures,
+        "missing_n3_signatures": missing_n3,
+        "missing_current_signatures": missing_current,
         "candidate_pairs": len(candidate_pairs),
         "embedding_candidates": len(embedding_candidates),
         "first_window_hits": len(first_window_hits),
         "known_positive_controls": positives,
-        "positive_control_recall": sum(item["multitime_matches"] >= 3 for item in positives) / len(positives),
+        "positive_control_recall": (
+            sum(item["multitime_matches"] is not None and item["multitime_matches"] >= 3
+                for item in positives) / sum(item["multitime_matches"] is not None for item in positives)
+            if any(item["multitime_matches"] is not None for item in positives) else None),
         "negative_control_pairs": negatives,
         "negative_control_flagged": sum(item["multitime_matches"] >= 3 for item in negatives),
-        "negative_control_flag_rate": sum(item["multitime_matches"] >= 3 for item in negatives) / len(negatives),
+        "negative_control_flag_rate": (
+            sum(item["multitime_matches"] >= 3 for item in negatives) / len(negatives)
+            if negatives else None),
+        "controls_complete": (
+            len(positives) >= 5 and all(item["multitime_matches"] is not None for item in positives)
+            and len(negatives) == 200 and not missing_n3 and not missing_current),
         "partial_unreviewed_candidates": len(partial["positive_candidates"]),
         "partial_unreviewed_by_split": {
             split: sum(item["current_split"] == split for item in partial["positive_candidates"])
