@@ -18,6 +18,7 @@ HELPER_REL = Path("runs/snn_ab_20261213_v1/tools/snn_ab_shared.py")
 SEEDS = (101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167)
 SOURCES = ("H", "W")
 ARMS = ("i1d1", "i1d0")
+EXPECTED_GATE_ROWS = 798 + 400 + 2979
 PILOT_CELL_FIELDS = (
     "receipt_sha256",
     "gate_statistic_reconstruction_max_abs_difference",
@@ -68,7 +69,7 @@ def validate_cell(root, seed, source, arm):
         or receipt["train_rows"] != 798
         or receipt["calibration_rows"] != 400
         or receipt["development_rows"] != 2979
-        or receipt["gate_shape"] != [3777, 8, 196]
+        or receipt["gate_shape"] != [EXPECTED_GATE_ROWS, 8, 196]
         or receipt["semantic_head_loaded"] is not False
         or receipt["model_eval"] is not True
         or receipt["inference_mode"] is not True

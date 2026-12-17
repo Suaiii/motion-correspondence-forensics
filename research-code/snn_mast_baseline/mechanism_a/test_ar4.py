@@ -8,7 +8,7 @@ from ar4_fit import fit_beta
 from ar4_gate import explicit_neighborhood, variants
 from ar4_audit import auc_rank
 from ar4_admit import panel_positions_in_sorted_rows
-from ar4_queue import pilot_cells_match
+from ar4_queue import EXPECTED_GATE_ROWS, pilot_cells_match
 
 
 def point_tracks(xs, ys=None, background=0.125, amplitude=0.5):
@@ -136,6 +136,9 @@ class TestAdmittedRowOrder(unittest.TestCase):
 
 
 class TestPilotResume(unittest.TestCase):
+    def test_combined_gate_row_count_matches_three_inputs(self):
+        self.assertEqual(EXPECTED_GATE_ROWS, 4177)
+
     def test_resume_reuses_only_identical_pilot_evidence(self):
         saved = {
             "101-H-i1d1-D": {
