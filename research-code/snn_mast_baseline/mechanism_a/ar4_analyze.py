@@ -160,7 +160,10 @@ def main():
     panels = {}
     rng = np.random.default_rng(config["bootstrap"]["seed"])
     for panel_name in ("989", "993"):
-        layout = np.asarray(admission["panels"][panel_name]["layout"], dtype=np.int64)
+        layout = np.asarray(
+            admission["panels"][panel_name]["layout_positions_in_development_993"],
+            dtype=np.int64,
+        )
         n = int(panel_name)
         draws = int(config["bootstrap"]["draws"])
 

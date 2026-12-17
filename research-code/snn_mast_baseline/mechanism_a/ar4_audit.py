@@ -175,11 +175,18 @@ def main():
         raise ValueError("Analysis is not bound to the sealed training fit")
 
     rng = np.random.default_rng(202612171)
+    admission = json.loads((root / "input-admission.json").read_text())
+    admitted_development_indices = np.asarray(
+        admission["development_indices_993"], dtype=np.int64
+    )
     max_difference = 0.0
     panels = {}
     for panel_name in ("989", "993"):
         n = int(panel_name)
-        layout = np.asarray(json.loads((root / "input-admission.json").read_text())["panels"][panel_name]["layout"])
+        layout = np.asarray(
+            admission["panels"][panel_name]["layout_positions_in_development_993"],
+            dtype=np.int64,
+        )
         draws = 4000
 
         def sample(size):
@@ -208,9 +215,7 @@ def main():
                         original = data["dev_o"].astype(np.float64)
                         cal_o = data["calibration_o"].astype(np.float64)
                         cal_gates = data["calibration_gates"]
-                    if not np.array_equal(dev_indices, np.asarray(
-                        json.loads((root / "input-admission.json").read_text())["development_indices_993"]
-                    )):
+                    if not np.array_equal(dev_indices, admitted_development_indices):
                         raise ValueError(f"Independent row order mismatch: {name}")
                     scores_by_version = {"O": original}
                     calibrated_cut_draws = {}

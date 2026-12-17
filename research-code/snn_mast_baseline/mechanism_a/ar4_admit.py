@@ -8,6 +8,8 @@ from pathlib import Path
 import shutil
 import sys
 
+import numpy as np
+
 
 PROJECT = Path("/root/autodl-tmp/cvpr27")
 B4_REL = Path("runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1")
@@ -38,6 +40,18 @@ def read_json(path):
 
 def weight_list_sha256(entries):
     return hashlib.sha256("".join(entries).encode()).hexdigest()
+
+
+def panel_positions_in_sorted_rows(sorted_global_indices, global_layout):
+    rows = np.asarray(sorted_global_indices, dtype=np.int64)
+    layout = np.asarray(global_layout, dtype=np.int64)
+    require(rows.ndim == 1 and np.all(np.diff(rows) > 0), "Development rows are not sorted unique")
+    positions = np.searchsorted(rows, layout)
+    require(
+        np.all(positions < len(rows)) and np.array_equal(rows[positions], layout),
+        "Panel rows are absent from the admitted development order",
+    )
+    return positions
 
 
 def main():
@@ -132,7 +146,7 @@ def main():
             and frozen["source"]["exact_grid"], "B4 dense input contract")
     require(frozen["source"]["xclip_weight_sha256"] == cfg["xclip_sha256"],
             "B4 source/cache identity")
-    for key in ("ancestor_id", "sample_id", "expected_sha256"):
+    for key in ("ancestor_id", "sample_id"):
         split_sets = [
             {rows[i][key] for i in indices[name].tolist()}
             for name in ("train", "calibration", "development_test")
@@ -146,6 +160,9 @@ def main():
             "B4 independent real calibration rows")
 
     panel_records = {}
+    development_indices_993 = np.sort(
+        np.asarray(layouts["993"], dtype=np.int64).ravel()
+    )
     for panel_name in ("989", "993"):
         panel_cfg = config["panel_indices"][panel_name]
         path = project / "runs/snn_ab_20261213_v1/checks/b_readout_panels_20261213_v1" / panel_cfg["file"]
@@ -158,6 +175,9 @@ def main():
                 f"Panel ordered row digest: {panel_name}")
         layout = np.asarray(layouts[panel_name], dtype=np.int64)
         require(layout.shape == (3, int(panel_name)), f"Panel layout shape: {panel_name}")
+        layout_positions_993 = panel_positions_in_sorted_rows(
+            development_indices_993, layout
+        )
         for group_pos in range(layout.shape[1]):
             group_rows = [rows[int(index0)] for index0 in layout[:, group_pos]]
             require([row["archive_role"] for row in group_rows] == list(ROLES)
@@ -171,6 +191,122 @@ def main():
             "rows": int(panel_cfg["rows"]),
             "ancestors": int(panel_name),
             "layout": layout.tolist(),
+            "layout_positions_in_development_993": layout_positions_993.tolist(),
+        }
+
+    selected_dev_indices = {
+        panel_name: np.asarray(layouts[panel_name], dtype=np.int64).ravel()
+        for panel_name in ("989", "993")
+    }
+    source_hash_audit = {}
+    for field in ("expected_sha256", "original_sha256", "sha256"):
+        split_rows = {
+            "train": [rows[i] for i in indices["train"].tolist()],
+            "calibration": [rows[i] for i in cal_indices.tolist()],
+            "panel989": [rows[i] for i in selected_dev_indices["989"].tolist()],
+            "panel993": [rows[i] for i in selected_dev_indices["993"].tolist()],
+        }
+        digest_sets = {
+            name: {row[field] for row in items if row.get(field)}
+            for name, items in split_rows.items()
+        }
+        pairwise = {}
+        for left, right in (
+            ("train", "calibration"),
+            ("train", "panel989"),
+            ("train", "panel993"),
+            ("calibration", "panel989"),
+            ("calibration", "panel993"),
+        ):
+            shared = digest_sets[left] & digest_sets[right]
+            pairwise[f"{left}_vs_{right}"] = {
+                "shared_hashes": len(shared),
+                "left_rows": sum(
+                    1 for row in split_rows[left] if row.get(field) in shared
+                ),
+                "right_rows": sum(
+                    1 for row in split_rows[right] if row.get(field) in shared
+                ),
+            }
+            require(not shared, f"Input media hash crosses used split: {field}/{left}/{right}")
+
+        unselected_dev = [
+            rows[i] for i in indices["development_test"].tolist()
+            if int(i) not in set(map(int, selected_dev_indices["993"]))
+        ]
+        train_digests = digest_sets["train"]
+        unselected_digests = {
+            row[field] for row in unselected_dev if row.get(field)
+        }
+        shared_unselected = train_digests & unselected_digests
+        unselected_collisions = []
+        for digest in sorted(shared_unselected):
+            train_rows = [row for row in split_rows["train"] if row.get(field) == digest]
+            dev_rows = [row for row in unselected_dev if row.get(field) == digest]
+            all_rows = train_rows + dev_rows
+            verified = all(
+                Path(row["path"]).is_file() and sha(row["path"]) == digest
+                for row in all_rows
+            )
+            require(verified, f"Unselected development duplicate failed byte check: {field}")
+            unselected_collisions.append({
+                "sha256": digest,
+                "training_rows": len(train_rows),
+                "unselected_development_rows": len(dev_rows),
+                "training_ancestors": len({row["ancestor_id"] for row in train_rows}),
+                "unselected_development_ancestors":
+                    len({row["ancestor_id"] for row in dev_rows}),
+                "excluded_from_panel_989_and_993": all(
+                    row["ancestor_id"] not in {
+                        rows[int(index)]["ancestor_id"]
+                        for index in selected_dev_indices["993"]
+                    }
+                    for row in dev_rows
+                ),
+                "all_media_bytes_match_sha256": True,
+            })
+            require(unselected_collisions[-1]["excluded_from_panel_989_and_993"],
+                    "Training media duplicate appears in a frozen evaluation panel")
+
+        source_hash_audit[field] = {
+            "used_split_pairwise": pairwise,
+            "unselected_development_train_hash_overlap": {
+                "shared_hashes": len(shared_unselected),
+                "training_rows": sum(item["training_rows"] for item in unselected_collisions),
+                "unselected_development_rows": sum(
+                    item["unselected_development_rows"] for item in unselected_collisions
+                ),
+                "byte_verified_collisions": unselected_collisions,
+            },
+        }
+
+    source_hash_audit["used_panel_exact_byte_uniqueness"] = {}
+    for panel_name in ("989", "993"):
+        panel_rows = [rows[int(i)] for i in selected_dev_indices[panel_name].tolist()]
+        by_digest = {}
+        for row in panel_rows:
+            digest = row["expected_sha256"]
+            entry = by_digest.setdefault(digest, {"ancestors": set(), "roles": set(), "rows": 0})
+            entry["ancestors"].add(row["ancestor_id"])
+            entry["roles"].add(row["archive_role"])
+            entry["rows"] += 1
+        across_ancestors = {
+            digest: entry for digest, entry in by_digest.items()
+            if len(entry["ancestors"]) > 1
+        }
+        cross_role_within_ancestor = {
+            digest: entry for digest, entry in by_digest.items()
+            if len(entry["roles"]) > 1
+        }
+        require(not across_ancestors,
+                f"Exact media bytes recur across development ancestors: panel {panel_name}")
+        require(not cross_role_within_ancestor,
+                f"Exact media bytes recur across roles: panel {panel_name}")
+        source_hash_audit["used_panel_exact_byte_uniqueness"][panel_name] = {
+            "unique_expected_hashes": len(by_digest),
+            "rows": len(panel_rows),
+            "cross_ancestor_duplicate_hashes": len(across_ancestors),
+            "cross_role_duplicate_hashes": len(cross_role_within_ancestor),
         }
 
     seed_models = {}
@@ -307,8 +443,9 @@ def main():
         "total_train_rows_per_endpoint": 798,
         "train_role_rows": 399,
         "calibration_indices": cal_indices.tolist(),
-        "development_indices_993": np.sort(np.asarray(layouts["993"])[1:].ravel()).tolist(),
+        "development_indices_993": development_indices_993.tolist(),
         "panels": panel_records,
+        "source_hash_audit": source_hash_audit,
         "models": seed_models,
         "free_bytes_at_admission": int(free_bytes),
         "minimum_required_bytes": int(reserved_bytes),

@@ -7,6 +7,7 @@ import numpy as np
 from ar4_fit import fit_beta
 from ar4_gate import explicit_neighborhood, variants
 from ar4_audit import auc_rank
+from ar4_admit import panel_positions_in_sorted_rows
 
 
 def point_tracks(xs, ys=None, background=0.125, amplitude=0.5):
@@ -118,6 +119,19 @@ class TestIndependentAudit(unittest.TestCase):
         self.assertEqual(auc_rank(np.asarray((0.0, 1.0)), np.asarray((2.0, 3.0))), 1.0)
         self.assertEqual(auc_rank(np.asarray((2.0, 3.0)), np.asarray((0.0, 1.0))), 0.0)
         self.assertEqual(auc_rank(np.asarray((0.0, 1.0)), np.asarray((1.0, 2.0))), 0.875)
+
+
+class TestAdmittedRowOrder(unittest.TestCase):
+    def test_global_layout_maps_to_sorted_development_rows(self):
+        development = np.asarray((2, 5, 9, 14, 20), dtype=np.int64)
+        layout = np.asarray(((20, 2), (9, 14), (5, 20)), dtype=np.int64)
+        positions = panel_positions_in_sorted_rows(development, layout)
+        np.testing.assert_array_equal(
+            development[positions],
+            layout,
+        )
+        with self.assertRaises(ValueError):
+            panel_positions_in_sorted_rows(development, np.asarray(((3,),), dtype=np.int64))
 
 
 if __name__ == "__main__":
