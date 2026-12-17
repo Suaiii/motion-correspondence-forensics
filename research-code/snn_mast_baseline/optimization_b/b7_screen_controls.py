@@ -127,6 +127,16 @@ def main():
                            if left is not None and right is not None else (None, None))
         positives.append({"candidate_number": entry["number"], "samples": entry["samples"],
                           "multitime_matches": matches, "offset_seconds": offset})
+    first_window_controls = [
+        {
+            "candidate_number": entry["number"],
+            "hash_hits": entry["hash_hits"],
+            "xclip_cosine": entry["cosine"],
+            "detected": entry["hash_hits"] >= 3 or entry["cosine"] >= .985,
+        }
+        for entry in b1_review["candidates"]
+        if entry["number"] in confirmed
+    ]
 
     negatives = []
     rng = np.random.default_rng(202612167)
@@ -160,6 +170,10 @@ def main():
             sum(item["multitime_matches"] is not None and item["multitime_matches"] >= 3
                 for item in positives) / sum(item["multitime_matches"] is not None for item in positives)
             if any(item["multitime_matches"] is not None for item in positives) else None),
+        "first_window_positive_controls": first_window_controls,
+        "first_window_positive_recall": (
+            sum(item["detected"] for item in first_window_controls) /
+            len(first_window_controls) if first_window_controls else None),
         "negative_control_pairs": negatives,
         "negative_control_flagged": sum(item["multitime_matches"] >= 3 for item in negatives),
         "negative_control_flag_rate": (
