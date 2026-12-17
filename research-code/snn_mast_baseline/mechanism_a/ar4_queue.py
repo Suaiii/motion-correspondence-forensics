@@ -18,6 +18,13 @@ HELPER_REL = Path("runs/snn_ab_20261213_v1/tools/snn_ab_shared.py")
 SEEDS = (101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167)
 SOURCES = ("H", "W")
 ARMS = ("i1d1", "i1d0")
+PILOT_CELL_FIELDS = (
+    "receipt_sha256",
+    "gate_statistic_reconstruction_max_abs_difference",
+    "logit_replay_max_abs_difference",
+    "calibration_rank_flips",
+    "development_rank_flips",
+)
 
 
 def sha(path):
@@ -33,6 +40,15 @@ def atomic_json(path, value):
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n")
     temp.replace(path)
+
+
+def pilot_cells_match(saved, observed):
+    if set(saved) != set(observed):
+        return False
+    return all(
+        all(saved[name].get(field) == observed[name].get(field) for field in PILOT_CELL_FIELDS)
+        for name in saved
+    )
 
 
 def validate_cell(root, seed, source, arm):
@@ -122,6 +138,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=PROJECT)
     parser.add_argument("--code-sha", required=True)
+    parser.add_argument(
+        "--pilot-only",
+        action="store_true",
+        help="Stop after seed-101 engineering admission; require a separate full-queue launch.",
+    )
     args = parser.parse_args()
     project = args.project.resolve()
     root = project / RUN_REL
@@ -169,12 +190,53 @@ def main():
             row = results[name]
             if row["gate_statistic_reconstruction_max_abs_difference"] > 1e-6:
                 raise ValueError(f"Seed-101 pilot admission gate failed: {name}")
-        atomic_json(root / "pilot-admission.json", {
+        pilot_path = root / "pilot-admission.json"
+        pilot_data = {
             "status": "passed",
             "code_sha": args.code_sha,
             "cells": {key: results[key] for key in sorted(results)},
             "model_count": len(results),
-        })
+        }
+        if pilot_path.exists():
+            existing_pilot = json.loads(pilot_path.read_text())
+            if (
+                existing_pilot.get("status") != "passed"
+                or existing_pilot.get("code_sha") != args.code_sha
+                or not pilot_cells_match(existing_pilot.get("cells", {}), pilot_data["cells"])
+                or existing_pilot.get("model_count") != 4
+            ):
+                raise ValueError("Existing seed-101 pilot admission differs from this run")
+            pilot_data = existing_pilot
+        else:
+            atomic_json(pilot_path, pilot_data)
+
+        if args.pilot_only:
+            pilot_exit_path = root / "pilot-exit.json"
+            if pilot_exit_path.exists():
+                raise FileExistsError("Seed-101 pilot exit receipt already exists")
+            pilot_exit = {
+                "status": "passed_waiting_for_full_queue",
+                "code_sha": args.code_sha,
+                "cells": 4,
+                "pilot_admission_sha256": sha(pilot_path),
+                "free_bytes": shutil.disk_usage(project).free,
+            }
+            atomic_json(pilot_exit_path, pilot_exit)
+            atomic_json(state_path, {
+                "status": "pilot_passed_waiting_for_full_queue",
+                "code_sha": args.code_sha,
+                "completed_cells": 4,
+                "pilot_exit_sha256": sha(pilot_exit_path),
+            })
+            print(json.dumps(pilot_exit, sort_keys=True, separators=(",", ":")))
+            return
+
+        for name in results:
+            saved = pilot_data["cells"][name]
+            receipt_path = root / "cells" / f"{name}.json"
+            if sha(receipt_path) != saved["receipt_sha256"]:
+                raise ValueError(f"Pilot cell changed after seed-101 acceptance: {name}")
+            results[name] = saved
 
         for seed, source, arm in remaining:
             receipt, execution = run_cell(root, helper, script, seed, source, arm, log_dir)

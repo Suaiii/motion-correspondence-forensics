@@ -8,6 +8,7 @@ from ar4_fit import fit_beta
 from ar4_gate import explicit_neighborhood, variants
 from ar4_audit import auc_rank
 from ar4_admit import panel_positions_in_sorted_rows
+from ar4_queue import pilot_cells_match
 
 
 def point_tracks(xs, ys=None, background=0.125, amplitude=0.5):
@@ -132,6 +133,29 @@ class TestAdmittedRowOrder(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             panel_positions_in_sorted_rows(development, np.asarray(((3,),), dtype=np.int64))
+
+
+class TestPilotResume(unittest.TestCase):
+    def test_resume_reuses_only_identical_pilot_evidence(self):
+        saved = {
+            "101-H-i1d1-D": {
+                "receipt_sha256": "abc",
+                "gate_statistic_reconstruction_max_abs_difference": 0.0,
+                "logit_replay_max_abs_difference": 0.0,
+                "calibration_rank_flips": {"5_percent": 0, "1_percent": 0},
+                "development_rank_flips": {"5_percent": 0, "1_percent": 0},
+                "execution": {"status": "passed", "wall_seconds": 10.0},
+            }
+        }
+        resumed = {
+            "101-H-i1d1-D": {
+                **saved["101-H-i1d1-D"],
+                "execution": {"status": "reused", "wall_seconds": 0.0},
+            }
+        }
+        self.assertTrue(pilot_cells_match(saved, resumed))
+        resumed["101-H-i1d1-D"]["receipt_sha256"] = "changed"
+        self.assertFalse(pilot_cells_match(saved, resumed))
 
 
 if __name__ == "__main__":
