@@ -97,7 +97,10 @@ def rebuild_candidate_union(
     }
     combined_vectors = np.concatenate((
         target_vectors,
-        np.asarray([target["vector"] for target in synthetic_targets], dtype=np.float32),
+        _finite_matrix(
+            np.asarray([target["vector"] for target in synthetic_targets], dtype=np.float32),
+            "synthetic target vectors",
+        ),
     ), axis=0) if synthetic_targets else target_vectors
     combined_row_ids = (
         [int(row["cache_index"]) for row in decoy_records] +

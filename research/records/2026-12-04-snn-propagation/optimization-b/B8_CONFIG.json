@@ -1,5 +1,5 @@
 {
-  "run_id": "b8_screen_replay_v1/attempt-04",
+  "run_id": "b8_screen_replay_v1/attempt-05",
   "date": "2026-12-18",
   "status": "preregistered_pre_run",
   "execution_status": "not_started",
@@ -12,11 +12,12 @@
   "b7_evidence_manifest_sha256": "ca640e908931917e888e991f1318088b187341b7ed0640f9ef5c6286b7161eec",
   "control_preflight_sha256": "142d300a7944bb32f8018b93d778dbcaf35ab4e2cde9911ddf3fbba10be6e0a8",
   "public_gpu_helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
-  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-04",
+  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-05",
   "preserved_failed_attempts": [
     "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-01",
     "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-02",
-    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-03"
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-03",
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-04"
   ],
   "protocol_frozen_commit": "055a4bfd13cc25552bfb057d125282e4d852d2f1",
   "attempt_history": [
@@ -58,7 +59,21 @@
     },
     {
       "run_id": "attempt-04",
-      "status": "new_attempt_due_to_implementation_fixes",
+      "status": "independent_route_verification_failed_due_synthetic_vector_normalization; input replay failed on cache row join",
+      "n3_replay_batch_size": 4,
+      "n3_batch_members": "exact source cache row batches; require train/original peers",
+      "synthetic_candidate_rows": "after fixed full current library size 4597",
+      "candidate_generator_ran": true,
+      "candidate_union_verified": false,
+      "cuda_features_computed": true,
+      "input_report_written": false,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    },
+    {
+      "run_id": "attempt-05",
+      "status": "new_attempt_due_to_implementation_fix",
       "n3_replay_batch_size": 4,
       "n3_batch_members": "exact source cache row batches; require train/original peers",
       "synthetic_candidate_rows": "after fixed full current library size 4597",

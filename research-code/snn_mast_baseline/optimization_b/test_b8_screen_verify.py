@@ -16,10 +16,10 @@ class B8ScreenVerifierTests(unittest.TestCase):
         queries = [{"sample_id": "q", "identity_fields": {}}]
         synthetic = [
             {"target_id": "s0", "candidate_row": 4597,
-             "vector": np.asarray([1.0, 0.0], dtype=np.float32),
+             "vector": np.asarray([4.0, 0.0], dtype=np.float32),
              "signature": np.zeros((4, 4), dtype=np.uint64)},
             {"target_id": "s1", "candidate_row": 4598,
-             "vector": np.asarray([1.0, 0.0], dtype=np.float32),
+             "vector": np.asarray([3.0, 0.0], dtype=np.float32),
              "signature": np.zeros((4, 4), dtype=np.uint64)},
         ]
         routes, _ = rebuild_candidate_union(

@@ -275,7 +275,6 @@ def replay():
     n3_results = []
     n3_batch_contracts = []
     n3_selected_by_index = {row["cache_index"]: row for row in n3_items}
-    n3_selected_ids = {row["sample_id"] for row in n3_items}
     n3_cache_rows = n3["rows"]
     n3_batch_starts = n3_production_batch_starts(n3_selected_by_index, 4)
     n3_rgb_by_index = {row["cache_index"]: rgb for row, rgb in zip(n3_items, n3_rgb, strict=True)}
@@ -310,8 +309,9 @@ def replay():
             "sample_ids": [row["sample_id"] for row in batch_rows],
             "splits": [row["split"] for row in batch_rows],
             "selected_rows": [
-                row["sample_id"] for row in batch_rows
-                if row["sample_id"] in n3_selected_ids
+                row["sample_id"] for cache_index, row in
+                zip(range(batch_start, batch_end), batch_rows, strict=True)
+                if cache_index in n3_selected_by_index
             ],
             "shape": list(cpu_batch.shape),
             "dtype": str(cpu_batch.dtype),
@@ -323,7 +323,8 @@ def replay():
         with torch.inference_mode():
             got = n3_features.encode(backbone, frames)
         for position, row in enumerate(batch_rows):
-            if row["cache_index"] in n3_selected_by_index:
+            cache_index = batch_start + position
+            if cache_index in n3_selected_by_index:
                 n3_result_by_id[row["sample_id"]] = {
                     key: value[position:position + 1] for key, value in got.items()
                 }

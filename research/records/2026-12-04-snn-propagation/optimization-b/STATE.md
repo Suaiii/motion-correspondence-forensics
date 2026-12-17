@@ -6,13 +6,13 @@
 
 # B 线状态 · 2026-12-15
 
-## B8 · attempt-01–03 未验收；attempt-04 待运行 · 2026-12-18
+## B8 · attempt-01–04 未验收；attempt-05 待运行 · 2026-12-18
 
 **不放行 N3 `scaled` 初始化初筛。** B8 代码与预注册内容已补齐到提交前状态：试点 top-50 在 96 条真实干扰项与不透明构造目标的隔离库中共同竞争；候选器不接收真值映射，独立复算后才写真值文件。当前行的首窗候选不会因多时刻失败被删除。签名预处理已对齐 B1 的 PyAV RGB 缩放路径；固定输入回放锁定 N3/B4 特征源码、X-CLIP 权重和生产批次形状。
 
 另更正 B7 源码清单：清单登记 `b7_screen_controls.py` 为 `731407…`，但实际云端 `replay-v2` 副本与提交 `be274eb020d890793d003ff2c85854e32651568f` 均为 `b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a`。登记差异待解释；B7 实际结果和旧门槛不作追溯修改。
 
-云端分母、冻结素材 SHA 与 CPU 单测均通过。attempt-01/02/03 的完整失败现场保留：attempt-01/02 为字段或 device 实现错误；attempt-03 独立复算未纳入 synthetic row ID，且 N3 回放使用逐行而非原生产 batch=4。attempt-03 显示 B4 9/9 RGB SHA 匹配、B4 五路 CUDA 像素逐位相等，但 CPU residual 仍超 `1e-6`；N3 特征 max 差 `3.2282e-4` 超 `1e-4`。attempt-04 在新子目录补 verifier synthetic row ID，并按原 N3 四行 cache batch 重建，仅解码选中训练行的 train/original peers，再运行两项资格检查。当前无已验收候选/阴性结果、人工复核或全库扩展；无 detector scoring、训练或权重更新。[attempt-01](REVIEW_B8_ATTEMPT01_20261217.md) · [attempt-02](REVIEW_B8_ATTEMPT02_20261217.md) · [attempt-03](REVIEW_B8_ATTEMPT03_20261218.md) · [预注册](PREREGISTRATION_B8_20261217.md)
+云端分母、冻结素材 SHA 与 CPU 单测均通过。attempt-01–04 的失败现场均保留：attempt-01/02 为字段或设备错误；attempt-03 独立复算未纳入合成目标行号且 N3 回放使用逐行而非生产 batch=4；attempt-04 复算器未对合成 embedding 归一化，输入回放在 loop-global 行号 join 失败。attempt-03 的 B4 9/9 RGB SHA 与五路 CUDA pixel 逐位一致，但 CPU residual 超 `1e-6`；N3 张量最大差 `3.2282e-4` 超 `1e-4`，且该轮不代表原 N3 batch 路径。attempt-05 修复独立复算归一化和 batch 内缓存行号映射，仍按既定门槛重跑两项检查。当前无可验收候选/阴性结果、人工复核或全库扩展；无 detector scoring、训练或权重更新。[attempt-01](REVIEW_B8_ATTEMPT01_20261217.md) · [attempt-02](REVIEW_B8_ATTEMPT02_20261217.md) · [attempt-03](REVIEW_B8_ATTEMPT03_20261218.md) · [attempt-04](REVIEW_B8_ATTEMPT04_20261218.md) · [预注册](PREREGISTRATION_B8_20261217.md)
 
 ## B6 · 冻结末块跨域读出完成，池化方案停止
 
