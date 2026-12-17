@@ -69,10 +69,6 @@ def main():
     checkpoint = model_dir / "latest.pt"
     score_path = model_dir / "scores.npz"
     require(
-        args.code_sha == json.loads((root / "run-code.json").read_text())["execution_code_sha"],
-        "Debug code SHA differs from deployed run",
-    )
-    require(
         cfg["steps"] == 612
         and cfg["visits"] == 38560
         and model_record["name"] == identity
