@@ -1,0 +1,109 @@
+{
+  "status": "qualification_failed_do_not_train",
+  "date": "2026-12-17",
+  "branch": "snn/optimization-b",
+  "head": "6f56acfcc42df07d3a89e40821f504369a810eca",
+  "remote_head": "6f56acfcc42df07d3a89e40821f504369a810eca",
+  "required_ancestor": "759bb10af14acb1c51b008b946203a6a33089507",
+  "control_snapshot": "dabee390d2f02f66c5c71b28573c468b98bb3635",
+  "fetch_head": "dabee390d2f02f66c5c71b28573c468b98bb3635",
+  "screen_run_commit": "3a12362d2c20bc377e5be28c42a457dff52ea2b2",
+  "replay_code_commit": "6f56acfcc42df07d3a89e40821f504369a810eca",
+  "scope": {
+    "n3_train_ancestors": 19560,
+    "n3_sources": {
+      "kinetics400": 9780,
+      "pika": 9780
+    },
+    "current_rows": {
+      "train": 1197,
+      "calibration": 400,
+      "development_test": 3000
+    },
+    "panel_989_rows": 2967,
+    "panel_993_rows": 2979,
+    "exact_media_sha_intersection": 0,
+    "detector_scores_computed": false,
+    "weights_updated": false,
+    "training_started": false
+  },
+  "content_screen": {
+    "status": "conflict",
+    "decoded_unique_videos": 24156,
+    "expected_unique_videos": 24157,
+    "missing_current_signature": "aigvdb:NRf6lZYzxU0:NRf6lZYzxU0_22_0to196.mp4:real",
+    "candidate_pairs": 2931479,
+    "embedding_candidates_cosine_ge_0_8": 712292,
+    "first_window_hits": 2265407,
+    "partial_unreviewed_candidates": 21050,
+    "partial_unreviewed_by_split": {
+      "train": 5553,
+      "calibration": 2412,
+      "development_test": 13085
+    },
+    "known_positive_controls": 6,
+    "known_positive_detected": 2,
+    "known_positive_recall": 0.3333333333333333,
+    "required_positive_recall": 0.8,
+    "negative_controls": 200,
+    "negative_control_flagged": 6,
+    "negative_control_flag_rate": 0.03,
+    "required_negative_flag_rate_max": 0.01,
+    "manual_review_complete": false,
+    "qualification_effect": "Cannot exclude calibration or development contamination."
+  },
+  "input_replay": {
+    "status": "conflict",
+    "sampled_rows": 15,
+    "native_pts_equal": 15,
+    "residual_failed_rows": 12,
+    "residual_max_abs": 7.62939453125e-06,
+    "residual_tolerance": 1e-06,
+    "minimum_cosine": 0.9999999999999859,
+    "negative_controls": {
+      "one_row_shift_max_abs": 19.360795974731445,
+      "swap_feature_channels_max_abs": 14.099336624145508
+    },
+    "qualification_effect": "Cached residual tensors are not reproduced within the frozen tolerance."
+  },
+  "initialization_replay": {
+    "status": "passed",
+    "source": "scaled",
+    "source_weight_sha256": "6c552480dd5621f0c87ecbde5d423243dac37945dab28b5203712cbfc60649a4",
+    "target_arms": [
+      "i1d1",
+      "i1d0"
+    ],
+    "seeds": [
+      101,
+      103,
+      107
+    ],
+    "temporal_tensors": 117,
+    "random_heads_match": true,
+    "bn_buffers_loaded": true,
+    "eval_bn_update": false,
+    "finite_noncollapsed_outputs": true,
+    "detector_scores_computed": false,
+    "weights_updated": false
+  },
+  "decision": {
+    "content_qualification": "fail",
+    "input_qualification": "fail",
+    "initialization_qualification": "pass",
+    "next_pilot_released": false,
+    "minimum_repair": "Rebuild the blind content screen with the frozen B1 positive/negative control implementation and reproduce the cached input producer within tolerance.",
+    "priority": "data_coverage"
+  },
+  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1",
+  "cloud_evidence": {
+    "attempt2_fixed_assets_sha256": "f2eb162fce8450bf8c28bb8382876517e60fdeee9bf238d6deede13751d496bd",
+    "attempt2_partial_screen_sha256": "b82b7e4f608a7664537ae5a66a8cb726d5c804f9267a59a0301d17057f6019b7",
+    "attempt2_multitime_signatures_sha256": "d6cc0f6f6d3465902e4b27ddc1b5bc3e6c7ca209192328f5a506e0de181f2957",
+    "input_diagnostic_sha256": "92dd0693a62dbdf330c9d9e00569848b3a31db0962f34b96c5d162d4b3cf82b5",
+    "screen_controls_sha256": "936023cd896b6ff990ff82f5df95dbf378a60709f4a37e1ca7042cf313a18ac2",
+    "initialization_replay_sha256": "6ebaca013e4e7b09d4481218a54f39ce791153cd1cb7fc32e7a9dacc3806e67f",
+    "evidence_manifest": "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1/replay-v2/EVIDENCE.sha256",
+    "evidence_manifest_sha256": "7d4d7e03a81623a5cea76ab19ffc2142830d61d196069e26c0dffb237595c204"
+  }
+}
