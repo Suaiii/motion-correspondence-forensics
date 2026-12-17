@@ -85,7 +85,7 @@ def main():
             and admission["b4_config_sha256"] == run_key["config_sha256"],
             "A-R4 admission identity")
     require(args.seed in cfg["seeds"] and args.seed in admission["seeds"]
-            and args.source in cfg["training_direction"]
+            and args.source in SOURCES
             and args.arm in cfg["arms"], "Unregistered B4 model cell")
     cell_key = f"{args.source}/{args.arm}"
     cell = admission["models"][str(args.seed)][cell_key]
