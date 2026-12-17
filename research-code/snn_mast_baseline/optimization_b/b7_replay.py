@@ -84,8 +84,9 @@ def feature_diff(reference, replay):
     max_abs = float(np.max(np.abs(ref - got)))
     denominator = np.linalg.norm(ref.reshape(len(ref), -1), axis=1) * \
         np.linalg.norm(got.reshape(len(got), -1), axis=1)
-    cosine = np.sum(ref.reshape(len(ref), -1) * got.reshape(len(got), -1), axis=1) / \
-        np.maximum(denominator, 1e-30)
+    numerator = np.sum(ref.reshape(len(ref), -1) * got.reshape(len(got), -1), axis=1)
+    cosine = np.divide(numerator, denominator, out=np.ones_like(numerator),
+                       where=denominator > 1e-30)
     return max_abs, float(np.min(cosine))
 
 
