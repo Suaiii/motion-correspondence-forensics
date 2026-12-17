@@ -1380,5 +1380,5 @@ def pilot():
 
 
 if __name__ == "__main__":
-    RUN.mkdir(parents=True, exist_ok=False)
+    RUN.mkdir(parents=True, exist_ok=True)
     pilot()
