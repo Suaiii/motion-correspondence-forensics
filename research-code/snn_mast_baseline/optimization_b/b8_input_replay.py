@@ -222,9 +222,11 @@ def replay():
                 or record["native_pts"] != row["dense_pts"] or qualified["dense_pts"] != row["dense_pts"]
                 or record["split"] != row["split"] or record["label"] != row["label"]):
             raise ValueError(f"B4 prepared/cache join mismatch: {sid}")
-        for field in ("dense_ordinals", "sparse_repeat_map", "window_start_pts"):
+        for field in ("dense_ordinals", "sparse_repeat_map"):
             if qualified[field] != row[field]:
                 raise ValueError(f"B4 PTS/repeat mapping mismatch: {sid} {field}")
+        if qualified["window_start_pts"] != record["window_start_pts"]:
+            raise ValueError(f"B4 native window start mismatch: {sid}")
         if chunk_number == 0:
             producer_rgb_path = B4 / "chunks/0000/rgb.pt"
             if not producer_rgb_path.is_file():
