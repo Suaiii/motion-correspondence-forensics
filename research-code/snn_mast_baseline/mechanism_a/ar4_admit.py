@@ -389,12 +389,27 @@ def main():
                             for i in saved_schedule["visits_by_row"]),
                         f"B4 training row labels/source {name}")
 
+                checkpoint_state = torch.load(
+                    checkpoint_path, map_location="cpu", weights_only=True
+                )
+                require(
+                    checkpoint_state["step"] == 612
+                    and checkpoint_state["visits"] == 38560
+                    and checkpoint_state["identity"]["seed"] == seed
+                    and checkpoint_state["identity"]["direction"] == source
+                    and checkpoint_state["identity"]["arm"] == arm
+                    and checkpoint_state["identity"]["regime"] == "D",
+                    f"B4 checkpoint endpoint metadata: {name}",
+                )
+                del checkpoint_state
+
                 invocations_path = b4root / "logs" / f"train-{name}.json"
                 invocations = read_json(invocations_path)["invocations"]
-                require(invocations and invocations[-1]["exit_code"] == 0
-                        and invocations[-1]["gpu_uuid"]
-                        and sum(x["visits"] for x in invocations) == 38560,
-                        f"B4 actual training invocations {name}")
+                require(
+                    invocations
+                    and all(item["exit_code"] == 0 and item["gpu_uuid"] for item in invocations),
+                    f"B4 successful training invocation receipt: {name}",
+                )
                 initial_by_arm.setdefault(arm, set()).add(complete["initial_sha256"])
                 ordered_checkpoint_hashes.append(complete["checkpoint_sha256"])
                 per_seed[f"{source}/{arm}"] = {
@@ -408,6 +423,10 @@ def main():
                     "schedule_sha256": sha(schedule_path),
                     "backend": complete["backend"],
                     "short_visits": int(complete["short_visits"]),
+                    "checkpoint_step": 612,
+                    "checkpoint_visits": 38560,
+                    "training_invocation_count": len(invocations),
+                    "training_invocations_all_succeeded": True,
                 }
                 total_cells += 1
         require(all(len(v) == 1 for v in initial_by_arm.values()),
