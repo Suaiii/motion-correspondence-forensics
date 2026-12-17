@@ -1,0 +1,137 @@
+{
+  "analysis_sha256": "e2971440f1216fbcc3e17960e47296ac254cae41bf6e018265912f9500ec958f",
+  "description": "B6 frozen O training logits only. Zero logit is a fit diagnostic, not the calibrated detector.",
+  "groups": {
+    "i1d0/H": {
+      "average_wrong_class_probability": {
+        "max": 0.2923871287145654,
+        "mean": 0.2421477962064953,
+        "median": 0.24163868124455803,
+        "min": 0.1922366894980144
+      },
+      "error_count_at_zero": {
+        "max": 140,
+        "mean": 96.71428571428571,
+        "median": 98.0,
+        "min": 59
+      },
+      "fraction_signed_above_4_595": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_BCE": {
+        "max": 0.4195724093091305,
+        "mean": 0.34488574259019134,
+        "median": 0.35322684553714834,
+        "min": 0.2639823891310586
+      },
+      "median_signed_logit": {
+        "max": 1.9984967708587646,
+        "mean": 1.6978494099208288,
+        "median": 1.7255685925483704,
+        "min": 1.3993505239486694
+      }
+    },
+    "i1d0/W": {
+      "average_wrong_class_probability": {
+        "max": 0.253527355953673,
+        "mean": 0.2186271104967625,
+        "median": 0.21796042961011847,
+        "min": 0.19459010471981925
+      },
+      "error_count_at_zero": {
+        "max": 107,
+        "mean": 83.57142857142857,
+        "median": 83.0,
+        "min": 67
+      },
+      "fraction_signed_above_4_595": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_BCE": {
+        "max": 0.3531583994495386,
+        "mean": 0.3088910461490328,
+        "median": 0.31950707157600655,
+        "min": 0.2602512794154737
+      },
+      "median_signed_logit": {
+        "max": 2.0996347665786743,
+        "mean": 1.8140501294817244,
+        "median": 1.867233395576477,
+        "min": 1.5064608454704285
+      }
+    },
+    "i1d1/H": {
+      "average_wrong_class_probability": {
+        "max": 0.26466587208058767,
+        "mean": 0.21788064123346884,
+        "median": 0.21443102524351426,
+        "min": 0.18246928843856366
+      },
+      "error_count_at_zero": {
+        "max": 131,
+        "mean": 89.0,
+        "median": 85.0,
+        "min": 64
+      },
+      "fraction_signed_above_4_595": {
+        "max": 0.005012531328320802,
+        "mean": 0.0003580379520229144,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_BCE": {
+        "max": 0.3905532079452312,
+        "mean": 0.3114042033892015,
+        "median": 0.3070561943607163,
+        "min": 0.2595885377236997
+      },
+      "median_signed_logit": {
+        "max": 2.182856559753418,
+        "mean": 1.8857859756265367,
+        "median": 1.9709962606430054,
+        "min": 1.4572956562042236
+      }
+    },
+    "i1d1/W": {
+      "average_wrong_class_probability": {
+        "max": 0.2179209197630441,
+        "mean": 0.1794972772941668,
+        "median": 0.18069783030012782,
+        "min": 0.13463227591950563
+      },
+      "error_count_at_zero": {
+        "max": 104,
+        "mean": 68.92857142857143,
+        "median": 67.0,
+        "min": 31
+      },
+      "fraction_signed_above_4_595": {
+        "max": 0.08521303258145363,
+        "mean": 0.011725742928750447,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "mean_BCE": {
+        "max": 0.32211389263913115,
+        "mean": 0.25045304872728674,
+        "median": 0.25010173640008143,
+        "min": 0.17488290283924016
+      },
+      "median_signed_logit": {
+        "max": 2.554625153541565,
+        "mean": 2.196887199367796,
+        "median": 2.166105091571808,
+        "min": 1.770554780960083
+      }
+    }
+  },
+  "input_sha256": "33780669cb263df2de70530d04a52a1aef161420834562b03e3d46860e260c18",
+  "models": 56,
+  "rows_per_model": 798
+}

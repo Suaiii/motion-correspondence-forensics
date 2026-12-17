@@ -1,6 +1,8 @@
 # A / B 独立交接合同 · 2026-12-13
 
-**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](joint-ab/NEXT_20261216.md)。[B7 监督初始化审查](joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](joint-ab/GOAL_AR3.md)。B 使用已核验的旧训练资产做资格检查，A 只处理新增独立材料。两份任务书均由用户手动发起，不自动开新训练或评分。
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
+
+[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书待手动发起。沿用下文的分支、私有写入范围、单卡锁及封存约束。A 只回放 B4 D 的 612 步模型。B 只核查输入和检索，互不依赖。旧 918 步原序命令不适用于本轮。
 
 保留分支、写入范围、公共锁和封存约束。各自核对总控完整 SHA，正式执行前提交本轮方案与代码。禁止写对方目录或引用未完成产物。[A-R1 与 B5 复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](joint-ab/GOAL_AR2.md) · [B6 任务书](joint-ab/GOAL_B6.md) · [共同输入](joint-ab/ROUND_TRANSFER_20261215.json)。以下旧任务、分母与原序命令只供追溯。
 

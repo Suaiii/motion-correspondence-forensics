@@ -1,5 +1,9 @@
 # 实验记录索引
 
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
+
+[START · A-R4](2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](2026-12-04-snn-propagation/joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书待手动发起。
+
 **2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md) · [N3 预检](2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json) · [B7 监督初始化审查](2026-12-04-snn-propagation/joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md)。
 
 [A-R1 与 B5 复核](2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md) · [B6 任务书](2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [共同输入](2026-12-04-snn-propagation/joint-ab/ROUND_TRANSFER_20261215.json)。

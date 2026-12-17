@@ -1,12 +1,16 @@
-# 当前研究状态 · 2026-12-16
+# 当前研究状态 · 2026-12-17
 
-**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](records/2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md)。A `d202bc0`、B `759bb10`。两线 56 个冻结模型共用 B4 D 原件分数，112 个线性探针验收通过。989 主面板和嵌套 993 面板的 46,756 项复算通过，两个科学主判据均未通过。
+**A-R3 与 B7 已完成资格检查，未新增检测成绩。** [总控复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [工作点统计表](records/2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [云端复核](records/2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json)。A `417dac2`，B `3492384`。A 未找到新的独立来源。旧 989 组严格原生三方共同支持为零。[FakeParts 清单](records/2026-12-04-snn-propagation/joint-ab/FAKEPARTS_METADATA_20261217.json)中 H 和 W 也没有与真片同宽高、同帧率的条目。来源与格式混杂仍未解除。
 
-**当前优先解决跨生成器漏检。** 目标误报 5% 时，原片 SNN 同域与跨域宏召回为 42.15% 和 18.85%，差 23.30 pp。连续臂差 22.97 pp。A-R2 的 CRF 32 使 H→W 召回增加 3.37 pp、W→H 下降 1.35 pp。H 训练模型真实误报增加 0.60 pp，触发风险提示。B6 门前均值只提升 0.86 pp [−0.53, 2.28]。保留 O，结束本编码条件和池化方案。时序支路能独立判别，脉冲特有的抗传播能力尚未证实。
+**保留 B4 D 原头和 399 个训练祖先，暂停 N3 监督迁移。** 117 个主干张量两臂均能加载。检索工具的中心裁剪和时刻匹配有误。用旧签名修正时间匹配后，原阳性从 2/6 变成 6/6，不能作为独立验收。更正 B7 的输入判断，B4 九条样本的归一化 RGB 哈希可核验且全部一致。15 条中有 12 条 CPU 像素残差超出原容差，GPU 七通道仍未复验。尚无新的错行证据。
 
-**下一轮只准备了手动任务书。** [B7 监督初始化审查](records/2026-12-04-snn-propagation/joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md)。B 现有材料可先审。A 待新增来源，不重复筛旧片。[N3 预检](records/2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json)已通过 19,560 条训练媒体逐文件哈希。旧 `scaled` 和 `continuous` 实际块内尺度分别为 2 和 1，不能直接用作匹配预训练对照。近重复、特征回放和迁移收益仍待验证。未启动新训练或真实平台实验。
+**最主要的实测问题是跨生成器漏检。** [A-R2 与 B6](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) 使用同一批 56 个冻结模型。目标误报 5% 时，原片 SNN 实测误报 4.92%，同域与跨域召回分别为 42.15% 和 18.85%。等误报仍差 23.59 pp。连续臂也有相近损失。单次重编码未证实脉冲抗压缩，门前均值收益未达标。
+
+**待用户手动发起的提议。** [新计划](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md) · [START A-R4](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md) · [OPTIMIZATION B8](records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md)。A 在冻结模型上检验相邻帧局部响应是否补回漏检，B 独立修复筛查及输入回放。两者均不自动启动。独立材料仍是来源归因的前提，未放行真实平台实验。
 
 ## 上一轮开发诊断
+
+[12 月 16 日总控复算](records/2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json)覆盖 989 与嵌套 993 的 46,756 项，两条科学主判据均未通过。[N3 预检](records/2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json)核实 19,560 条训练媒体哈希，`scaled` 和 `continuous` 实际块内尺度分别为 2 和 1，不能直接作为匹配初始化。
 
 **2026-12-15 · A-R1 和 B5 已结案。** [双线复核](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [复算回执](records/2026-12-04-snn-propagation/joint-ab/AR1_B5_REPLAY_20261215.json) · [下一步](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261215.md)。A `9fb9faf`、B `6fdac2a` 在两个开发面板上的 3,164 项总控复算通过。主面板 989 个祖先，993 只作嵌套敏感性。两线保留各自分支。
 

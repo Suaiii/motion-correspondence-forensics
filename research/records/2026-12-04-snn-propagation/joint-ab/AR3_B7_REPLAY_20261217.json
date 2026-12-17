@@ -1,0 +1,195 @@
+{
+  "a_inventory_hashes_verified": 12,
+  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1",
+  "inputs": {
+    "B4": {
+      "chunk0_archived_replay": {
+        "residual": 0.0,
+        "trajectory": 0.0,
+        "video": 0.0
+      },
+      "chunk0_n": 72,
+      "cpu_max_abs": 7.62939453125e-06,
+      "cpu_over_1e_6": 9,
+      "n": 9,
+      "original_rgb_sha_matches": 9,
+      "prepared_rows": 4576,
+      "pts_checks": 9,
+      "saved_errors_reproduced": true,
+      "selected_in_chunk0": 0
+    },
+    "N3": {
+      "cpu_max_abs": 2.86102294921875e-06,
+      "cpu_over_1e_6": 3,
+      "n": 6,
+      "pts_checks": 6,
+      "saved_errors_reproduced": true
+    },
+    "gpu_features_recomputed": false,
+    "missing_signature_split": [
+      "train"
+    ],
+    "negative_controls_archived": {
+      "one_row_shift_max_abs": 19.360795974731445,
+      "swap_feature_channels_max_abs": 14.099336624145508
+    },
+    "producer_hashes": {
+      "audit_native_windows.py": "56799f5197d1e589e0d44936f2918d988848d7da67356fd0a12e2007e597d9f3",
+      "cache_native_pairs.py": "aa84b53c157ef8e4c386845992a694a5c399d07aa4c74dda888e23b0aa81bfc3",
+      "features.py": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641"
+    }
+  },
+  "interpretation": "Post-hoc diagnostics only. No eligibility or detector performance inferred.",
+  "receipts": {
+    "archived_initialization_configs": 6,
+    "entries_verified": 12,
+    "initialization_independently_forwarded": false,
+    "manifest_sha256": "efb5d22eafcb45a95f8a4a9ea47f0895f2572e0f69fbad6c1e40a9e15970d774",
+    "matching_backbone_tensors": 117,
+    "screen_controls_sha256": "b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a",
+    "weight_sha256": "6c552480dd5621f0c87ecbde5d423243dac37945dab28b5203712cbfc60649a4"
+  },
+  "screening": {
+    "controls": {
+      "known_positive_controls": {
+        "cases": [
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.9891547560691833,
+            "first4_hits": 4,
+            "legacy": true,
+            "number": 51,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          },
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.991834282875061,
+            "first4_hits": 4,
+            "legacy": false,
+            "number": 53,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          },
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.9809839725494385,
+            "first4_hits": 4,
+            "legacy": false,
+            "number": 54,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          },
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.9900729060173035,
+            "first4_hits": 4,
+            "legacy": true,
+            "number": 55,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          },
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.9844145774841309,
+            "first4_hits": 4,
+            "legacy": false,
+            "number": 56,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          },
+          {
+            "b7_first4_hash_or_cosine": true,
+            "cosine": 0.9856569170951843,
+            "first4_hits": 4,
+            "legacy": false,
+            "number": 57,
+            "ordered": true,
+            "ordered_full_frame_only": true,
+            "ordered_full_phash_only": true,
+            "ordered_no_crop_dhash": true
+          }
+        ],
+        "detected": {
+          "b7_first4_hash_or_cosine": 6,
+          "legacy": 2,
+          "ordered": 6,
+          "ordered_full_frame_only": 6,
+          "ordered_full_phash_only": 6,
+          "ordered_no_crop_dhash": 6
+        },
+        "inherited_b1_first_window_hits": 6,
+        "pairs": 6
+      },
+      "negative_control_pairs": {
+        "detected": {
+          "legacy": 6,
+          "ordered": 0,
+          "ordered_full_frame_only": 0,
+          "ordered_full_phash_only": 0,
+          "ordered_no_crop_dhash": 0
+        },
+        "pairs": 200
+      }
+    },
+    "current": 4597,
+    "direct_overlap": 0,
+    "hash_diagnostics": {
+      "B4": {
+        "crop_dhash_with_at_most_4_set_bits": 2415,
+        "first4_zero_crop_dhash": 1312,
+        "first4_zero_full_dhash": 4,
+        "frames": 18384
+      },
+      "N3": {
+        "crop_dhash_with_at_most_4_set_bits": 10463,
+        "first4_zero_crop_dhash": 5773,
+        "first4_zero_full_dhash": 86,
+        "frames": 78240
+      }
+    },
+    "n3": 19560,
+    "partial_queue": {
+      "by_split": {
+        "calibration": 2412,
+        "development_test": 13085,
+        "train": 5553
+      },
+      "current_unique": 915,
+      "diagnostics": {
+        "cosine_ge_0_985": 0,
+        "ordered": 20710,
+        "ordered_full_frame": 16,
+        "ordered_no_crop_dhash": 267,
+        "ordered_phash_both_crops": 251,
+        "original": 21050
+      },
+      "n3_unique": 78,
+      "pairs": 21050
+    },
+    "search": {
+      "additional_union_from_fifth_sample": 81995,
+      "attempt2_hash": 2349069,
+      "attempt2_union": 3013474,
+      "embedding_at_0_8": 712292,
+      "queries_with_no_eligible_embedding": 2374,
+      "replay_hash": 2265407,
+      "replay_hash_full_frame": 240,
+      "replay_hash_without_crop_dhash": 10951,
+      "replay_union": 2931479,
+      "replay_union_unfiltered_top50": 3188343,
+      "top50": 978000
+    },
+    "signatures": 24156
+  }
+}

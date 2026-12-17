@@ -1,0 +1,286 @@
+{
+  "dataset": "hi-paris/FakeParts",
+  "interpretation": "Published metadata only. No native PTS, original encoding, upstream isolation, or eligibility verified.",
+  "media_fetched": 0,
+  "methods": {
+    "extrapolation__cosmos2": {
+      "declared_formats": 1,
+      "distinct_source_paths": 3235,
+      "largest_formats": [
+        {
+          "fps": 25.0,
+          "height": 704,
+          "real_in_cell": 0,
+          "videos": 3235,
+          "width": 1280
+        }
+      ],
+      "manifest_fields": {
+        "also_fps_ge_8": 0,
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "same_size_fps_and_frames": 0,
+        "source_link_in_real": 3235,
+        "source_video": 3235
+      },
+      "pairing_status": {
+        "partial": 3235
+      },
+      "real_records_in_shared_formats": 0,
+      "records": 3235,
+      "target_records_in_shared_formats": 0
+    },
+    "inpainting__diffueraser": {
+      "declared_formats": 14,
+      "distinct_source_paths": 2243,
+      "largest_formats": [
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 4208,
+          "videos": 2109,
+          "width": 1280
+        },
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 122,
+          "videos": 74,
+          "width": 960
+        },
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 0,
+          "videos": 21,
+          "width": 400
+        }
+      ],
+      "manifest_fields": {
+        "also_fps_ge_8": 0,
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "same_size_fps_and_frames": 2192,
+        "source_link_in_real": 2243,
+        "source_video": 2243
+      },
+      "pairing_status": {
+        "unresolved": 2243
+      },
+      "real_records_in_shared_formats": 4343,
+      "records": 2243,
+      "target_records_in_shared_formats": 2200
+    },
+    "inpainting__propainter": {
+      "declared_formats": 16,
+      "distinct_source_paths": 2244,
+      "largest_formats": [
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 4208,
+          "videos": 2110,
+          "width": 1280
+        },
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 122,
+          "videos": 74,
+          "width": 960
+        },
+        {
+          "fps": 6.0,
+          "height": 720,
+          "real_in_cell": 37,
+          "videos": 21,
+          "width": 406
+        }
+      ],
+      "manifest_fields": {
+        "also_fps_ge_8": 0,
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "same_size_fps_and_frames": 2243,
+        "source_link_in_real": 2244,
+        "source_video": 2244
+      },
+      "pairing_status": {
+        "unresolved": 2244
+      },
+      "real_records_in_shared_formats": 4436,
+      "records": 2244,
+      "target_records_in_shared_formats": 2243
+    },
+    "inpainting__rovi": {
+      "declared_formats": 74,
+      "distinct_source_paths": 0,
+      "largest_formats": [
+        {
+          "fps": 5.0,
+          "height": 720,
+          "real_in_cell": 0,
+          "videos": 4171,
+          "width": 1280
+        },
+        {
+          "fps": 5.0,
+          "height": 320,
+          "real_in_cell": 2071,
+          "videos": 2780,
+          "width": 568
+        },
+        {
+          "fps": 5.0,
+          "height": 320,
+          "real_in_cell": 1341,
+          "videos": 1431,
+          "width": 426
+        }
+      ],
+      "manifest_fields": {
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "source_video": 0
+      },
+      "pairing_status": {
+        "unresolved": 9090
+      },
+      "real_records_in_shared_formats": 3777,
+      "records": 9090,
+      "target_records_in_shared_formats": 4655
+    },
+    "interpolation__framer": {
+      "declared_formats": 1,
+      "distinct_source_paths": 10000,
+      "largest_formats": [
+        {
+          "fps": 7.0,
+          "height": 320,
+          "real_in_cell": 0,
+          "videos": 10000,
+          "width": 512
+        }
+      ],
+      "manifest_fields": {
+        "also_fps_ge_8": 0,
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "same_size_fps_and_frames": 0,
+        "source_link_in_real": 10000,
+        "source_video": 10000
+      },
+      "pairing_status": {
+        "partial": 10000
+      },
+      "real_records_in_shared_formats": 0,
+      "records": 10000,
+      "target_records_in_shared_formats": 0
+    },
+    "outpainting__akira": {
+      "declared_formats": 1,
+      "distinct_source_paths": 0,
+      "largest_formats": [
+        {
+          "fps": 8.0,
+          "height": 320,
+          "real_in_cell": 0,
+          "videos": 7275,
+          "width": 576
+        }
+      ],
+      "manifest_fields": {
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 0,
+        "source_video": 0
+      },
+      "pairing_status": {
+        "unresolved": 7275
+      },
+      "real_records_in_shared_formats": 0,
+      "records": 7275,
+      "target_records_in_shared_formats": 0
+    },
+    "t2v__hunyuanvid": {
+      "declared_formats": 2,
+      "distinct_source_paths": 0,
+      "largest_formats": [
+        {
+          "fps": 15.0,
+          "height": 720,
+          "real_in_cell": 0,
+          "videos": 1328,
+          "width": 1280
+        },
+        {
+          "fps": 25.0,
+          "height": 720,
+          "real_in_cell": 0,
+          "videos": 222,
+          "width": 1280
+        }
+      ],
+      "manifest_fields": {
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 1550,
+        "source_video": 0
+      },
+      "pairing_status": {
+        "partial": 1550
+      },
+      "real_records_in_shared_formats": 0,
+      "records": 1550,
+      "target_records_in_shared_formats": 0
+    },
+    "t2v__wan21": {
+      "declared_formats": 1,
+      "distinct_source_paths": 0,
+      "largest_formats": [
+        {
+          "fps": 16.0,
+          "height": 720,
+          "real_in_cell": 0,
+          "videos": 1479,
+          "width": 1280
+        }
+      ],
+      "manifest_fields": {
+        "generation_parameters": 0,
+        "mask": 0,
+        "prompt": 1479,
+        "source_video": 0
+      },
+      "pairing_status": {
+        "partial": 1479
+      },
+      "real_records_in_shared_formats": 0,
+      "records": 1479,
+      "target_records_in_shared_formats": 0
+    }
+  },
+  "real": 18301,
+  "real_by_method": {
+    "real__tenk_youtube": 10000,
+    "real__youtube_vos_2019": 8301
+  },
+  "revision": "2ee8f98a94ef41e25cf548b6763570d125ce0f5d",
+  "rows": 85115,
+  "sources_sha256": {
+    "manifests/extrapolation__cosmos2.jsonl": "af6f0b86fcb770f3dd00fbef3951a2eeb4e2dcb44a11f64e33f9c488bd714bc8",
+    "manifests/inpainting__diffueraser.jsonl": "dfb2ee89bfa41afb3d6eea1c82e0e668e5c032b6647d5c14dda0df1783fbd961",
+    "manifests/inpainting__propainter.jsonl": "d1fd3a3769f8a0db008698f2b9f633addb3774ad262b192ef80ac43e003967d9",
+    "manifests/inpainting__rovi.jsonl": "c31b34896bb083430cb88ae499bcc3fe629bfaa061673fd5495ac77c89d3344c",
+    "manifests/interpolation__framer.jsonl": "f0482c346fed418b9c64158fcdbbe42e4a530c3cbe817be8ead1cc0cde802c52",
+    "manifests/outpainting__akira.jsonl": "5b367c850f2819053f799642c5c060fb6b71720e7d93de1ad912c7149681da14",
+    "manifests/t2v__hunyuanvid.jsonl": "9e7fbfe882fd886a6e04eb883c8dcc21bd9474255ee71c822e61b7d33ab309c5",
+    "manifests/t2v__wan21.jsonl": "afd894384cbcb748263c302ca9295fdea4274dfbca0de37fe7f27fc76bbc4835",
+    "metadata.jsonl": "1d5195ced5ef8b30eaf94c2c72c0930f93c7f200c558af17df2a082d86b0189f"
+  }
+}

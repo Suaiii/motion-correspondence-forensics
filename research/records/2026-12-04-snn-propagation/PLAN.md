@@ -1,10 +1,12 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](joint-ab/NEXT_20261216.md)。同域至跨域的原片召回损失约 23 pp。两条科学主判据均未通过，保留原头，不追加该重编码或池化变体。
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
 
-**下一轮为建议方案。** [B7 监督初始化审查](joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](joint-ab/GOAL_AR3.md)。B 可立即审查，A 有新增独立来源再做。只准备任务书，分别由用户手动发起。未开训练、未放行传播。未来训练的单变量设计和停止条件见[下一步](joint-ab/NEXT_20261216.md)。
+[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书待手动发起。
 
 ## 已执行协议与历史安排
+
+**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](joint-ab/NEXT_20261216.md)。同域至跨域的原片召回损失约 23 pp。两条科学主判据均未通过，保留原头，不追加该重编码或池化变体。
 
 [A-R1 与 B5 复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](joint-ab/GOAL_AR2.md) · [B6 任务书](joint-ab/GOAL_B6.md) · [共同输入](joint-ab/ROUND_TRANSFER_20261215.json)。
 
