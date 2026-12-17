@@ -115,7 +115,7 @@ def main():
 
     b1_review = json.loads((ROOT / "runs/snn_ab_20261213_v1/opt_b/b1_dev996_20261213_v2/content-candidates.json").read_text())
     b1_receipt = json.loads((ROOT / "runs/snn_ab_20261213_v1/opt_b/b1_dev996_20261213_v2/content-screen.json").read_text())
-    confirmed = set(b1_receipt["confirmed_calibration_development"]["candidate_numbers"])
+    confirmed = {item["number"] for item in b1_receipt["confirmed_pairs"]}
     current_by_id = {row["sample_id"]: row for row in current_rows}
     positives = []
     for entry in b1_review["candidates"]:
