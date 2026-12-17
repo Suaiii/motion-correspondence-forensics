@@ -308,8 +308,8 @@ def main():
             for variant in ("N", "S", "T", "U", "I"):
                 for source in SOURCES:
                     delta = np.stack([
-                        fixed[(seed, source, arm, variant, "real")]
-                        - fixed[(seed, source, arm, "O", "real")]
+                        fixed[(seed, source, arm, variant, "fixed5/real")]
+                        - fixed[(seed, source, arm, "O", "fixed5/real")]
                         for seed in SEEDS
                     ])
                     got = summarize(delta, sw)
