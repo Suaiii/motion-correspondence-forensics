@@ -51,3 +51,5 @@
 ## 首个 pilot 启动错误
 
 `--pilot-only` 已推送并启动。首个 H / i1d1 提取先因残留字段名 `training_direction` 退出；修复后再次前向并封签成功，但队列校验把 4,177 行首维错写成 3,777，导致仍停在同一端点。NPZ 和 receipt 均完整、原 O 回放零差、阈值零翻转、门图统计重建零差；该 cell 将安全复用。两次日志、失败回执和证据哈希见[pilot 运行回执](AR4_PILOT_RUNTIME_20261217.md)。门图维度常量已改为按训练、校准与开发行之和计算，提交推送后从首个端点恢复，随后只跑剩余三个 pilot cell。
+
+修复后 4 个 seed-101 端点全部通过 pilot：原 O logit 最大差不超过 `2.39e−7`，校准与开发的 1%/5% 判决均零翻转，门图统计重建差均为零，模式和 BN 状态校验通过。结果封存在云端 `pilot-admission.json`，SHA-256 `5793954c644a4f11375c2b880f1ba9a216c05adf8d2e6dd03ed6b09a5768e983`；`pilot-exit.json` SHA-256 `9c302b525c5e55292316fe6865122c687e8bf3adaf7a2381402b13259ddf7e4b`。本地阶段回执见[AR4_PILOT_ADMISSION_20261217.json](AR4_PILOT_ADMISSION_20261217.json)。队列已按设计停在 pilot 之后；剩余 52 个 cell 尚未启动。
