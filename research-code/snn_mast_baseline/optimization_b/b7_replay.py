@@ -14,6 +14,7 @@ ROOT = Path("/root/autodl-tmp/cvpr27")
 RUN = ROOT / "runs/snn_ab_20261213_v1/opt_b/b7_n3_init_audit_v1"
 PUBLIC = ROOT / "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py"
 PUBLIC_SHA = "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
+sys.path.insert(0, str(ROOT / "research-code/snn_mast_baseline"))
 N3 = ROOT / "runs/r016_training_20261201/n3"
 OLD = ROOT / "runs/r016_temporal_20261210/independent_long_seed17_v1"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
