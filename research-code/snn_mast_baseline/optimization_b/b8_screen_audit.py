@@ -22,7 +22,7 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN = B8_ROOT / "attempt-02"
+RUN = B8_ROOT / "attempt-03"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
 QUALIFICATION = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/qualification.jsonl"
@@ -170,16 +170,20 @@ def verify_library_denominators(n3, current):
 def select_rows(n3, current):
     n3_rows = []
     for role in ("kinetics400", "pika"):
-        group = [row for row in n3["rows"] if row["split"] == "train"
+        group = [(index, row) for index, row in enumerate(n3["rows"])
+                 if row["split"] == "train"
                  and row.get("condition", "original") == "original"
                  and row["sample_id"] not in EXCLUDED_N3
                  and (row.get("real_source") or row.get("generator")) == role]
-        group.sort(key=lambda row: hashlib.sha256(
-            f"B8-positive-v1|{row['sample_id']}".encode()).digest())
+        group.sort(key=lambda pair: hashlib.sha256(
+            f"B8-positive-v1|{pair[1]['sample_id']}".encode()).digest())
         unique_ancestors = {}
-        for row in group:
-            unique_ancestors.setdefault(row["ancestor_id"], row)
-        n3_rows.extend(list(unique_ancestors.values())[:12])
+        for index, row in group:
+            unique_ancestors.setdefault(row["ancestor_id"], (index, row))
+        n3_rows.extend(
+            dict(row, cache_index=index)
+            for index, row in list(unique_ancestors.values())[:12]
+        )
     current_roles = {}
     for role in ("real", "HunyuanVideo", "Wan2.1"):
         indices = [(index, row) for index, row in enumerate(current["rows"])
@@ -1230,7 +1234,7 @@ def pilot():
     )
     report = {
         "status": "pilot_completed",
-        "run_id": "b8_screen_replay_v1/attempt-02",
+        "run_id": "b8_screen_replay_v1/attempt-03",
         "detector_scores_computed": False,
         "weights_updated": False,
         "training_started": False,
