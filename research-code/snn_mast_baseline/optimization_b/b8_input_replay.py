@@ -472,8 +472,8 @@ def replay():
             comparisons = []
             for row in items:
                 idx = row["cache_index"]
-                cached = cache["residual"][idx, :, channel]
-                replayed = replay_by_id[row["sample_id"]]["residual"][0, :, channel]
+                cached = cache["residual"][idx, :, channel].detach().cpu()
+                replayed = replay_by_id[row["sample_id"]]["residual"][0, :, channel].detach().cpu()
                 comparisons.append({
                     "bitwise_equal": torch.equal(cached, replayed),
                     "max_abs": float((cached - replayed).abs().max()),
