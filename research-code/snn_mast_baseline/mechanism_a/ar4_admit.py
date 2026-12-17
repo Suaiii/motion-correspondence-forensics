@@ -104,16 +104,17 @@ def main():
         digest, name = line.split(maxsplit=1)
         dependency_entries[name.lstrip("*")] = digest
     trainer = b4root / "frozen-trainer"
-    trainer_files = sorted(
-        name.removeprefix("frozen-trainer/")
-        for name in dependency_entries
-        if name.startswith("frozen-trainer/")
-    )
+    trainer_entries = {
+        name.split("/frozen-trainer/", 1)[1]: digest
+        for name, digest in dependency_entries.items()
+        if "/frozen-trainer/" in name
+    }
+    trainer_files = sorted(trainer_entries)
     require(trainer_files, "B4 frozen trainer files absent from dependency manifest")
     trainer_hashes = {}
     for name in trainer_files:
         path = trainer / name
-        require(path.is_file() and sha(path) == dependency_entries[f"frozen-trainer/{name}"],
+        require(path.is_file() and sha(path) == trainer_entries[name],
                 f"B4 trainer source mismatch: {name}")
         trainer_hashes[name] = sha(path)
 
