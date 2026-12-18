@@ -13,11 +13,11 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN_NAME = "full-screen-02"
+RUN_NAME = "full-screen-03"
 RUN_ID = f"b8_screen_replay_v1/{RUN_NAME}"
 STAGE_ROOT = B8_ROOT / RUN_NAME
 RUN = STAGE_ROOT / "results"
-CONFIG = STAGE_ROOT / "B8_FULL_SCREEN_CONFIG_02.json"
+CONFIG = STAGE_ROOT / "B8_FULL_SCREEN_CONFIG_03.json"
 PILOT_RECEIPT = B8_ROOT / "attempt-06/pilot-audit.json"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"

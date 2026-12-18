@@ -7,10 +7,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np
 
-from b8_full_screen_verify import rebuild_full_routes, select_negative_pairs
+from b8_full_screen_verify import (
+    _unit_rows,
+    rebuild_full_routes,
+    select_negative_pairs,
+)
+from b8_screen_core import normalize_embeddings
 
 
 class B8FullScreenVerifierTests(unittest.TestCase):
+    def test_independent_vector_normalization_preserves_float32_cosine_order(self):
+        rng = np.random.default_rng(918)
+        query = rng.normal(size=(37, 32)).astype(np.float32)
+        library = rng.normal(size=(83, 32)).astype(np.float32)
+        np.testing.assert_array_equal(_unit_rows(query), normalize_embeddings(query))
+        np.testing.assert_array_equal(_unit_rows(library), normalize_embeddings(library))
+        for query_row in range(len(query)):
+            production_scores = normalize_embeddings(library) @ normalize_embeddings(
+                query[query_row:query_row + 1]
+            )[0]
+            verifier_scores = _unit_rows(library) @ _unit_rows(
+                query[query_row:query_row + 1]
+            )[0]
+            np.testing.assert_array_equal(
+                np.lexsort((np.arange(len(library)), -production_scores)),
+                np.lexsort((np.arange(len(library)), -verifier_scores)),
+            )
+
     def test_independent_route_rebuild_derives_lineage_from_identity_fields(self):
         hashes = np.zeros((4, 4), dtype="<u8").tolist()
         queries = [{

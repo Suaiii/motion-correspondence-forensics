@@ -15,10 +15,10 @@ def _unit_rows(values):
     values = np.asarray(values, dtype=np.float32)
     if values.ndim != 2 or not np.isfinite(values).all():
         raise ValueError("invalid full-screen embedding matrix")
-    norms = np.sqrt(np.sum(values * values, axis=1, dtype=np.float64))
+    norms = np.linalg.norm(values, axis=1, keepdims=True)
     if np.any(norms <= 1e-12):
         raise ValueError("zero-norm full-screen embedding")
-    return values / norms[:, None]
+    return values / norms
 
 
 def _direct_pairs(queries, current):

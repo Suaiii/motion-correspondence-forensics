@@ -6,13 +6,13 @@
 
 # B 线状态 · 2026-12-15
 
-## B8 · attempt-06 通过；full-screen-01 复算失败；02 修订待运行 · 2026-12-18
+## B8 · attempt-06 通过；full-screen-01/02 失败；03 修订待运行 · 2026-12-18
 
 **不放行 N3 `scaled` 初始化初筛。** B8 代码与预注册内容已补齐到提交前状态：试点 top-50 在 96 条真实干扰项与不透明构造目标的隔离库中共同竞争；候选器不接收真值映射，独立复算后才写真值文件。当前行的首窗候选不会因多时刻失败被删除。签名预处理已对齐 B1 的 PyAV RGB 缩放路径；固定输入回放锁定 N3/B4 特征源码、X-CLIP 权重和生产批次形状。
 
 另更正 B7 源码清单：清单登记 `b7_screen_controls.py` 为 `731407…`，但实际云端 `replay-v2` 副本与提交 `be274eb020d890793d003ff2c85854e32651568f` 均为 `b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a`。登记差异待解释；B7 实际结果和旧门槛不作追溯修改。
 
-attempt-01–05 的失败现场均保留：attempt-01/02 为字段或设备错误；attempt-03 独立复算缺合成目标行号且 N3 回放用逐行 batch；attempt-04 合成向量归一化和 N3 loop-global 行号 join 错误；attempt-05 启动脚本仍指向 attempt-04，GPU 报告落在旧目录，不作为正式结果。attempt-06 完成 24 祖先、96 干扰项、48 不透明构造目标试点；候选并集 1,201、top-50 1,200，独立复算通过。构造首窗/1⁄3 秒均为 8/8、1 秒 7/8；外部阴性 200/200 可评、多时刻误标 0。云端回执 `pilot_pass=true`，SHA-256 `81d98d27ba0fb9c2bd40d96fee6f5de27176c907d94e4ed5ac9c1eb377ddb88d`。候选内 200 难负例仍待盲核，但不在冻结 pilot 程序门内。full-screen-01 重新生成全库签名并完成主路由后，独立 verifier 因错误读取 `lineage_tokens` 字段退出码 1；无独立并集、无科学结果。完整失败现场在云端 `.../full-screen-01/` 保留，不覆写。修正独立 token 派生后，18 项 B8 单测通过；新的 full-screen-02 预注册及配置将固定新的代码 SHA 和运行目录后重跑。attempt-01 复盘见 [此处](REVIEW_B8_FULL_SCREEN_ATTEMPT01_20261218.md)。云端停止前 B8 约 84.2 MB、余量约 74.1 GB，均满足停止线。固定输入的 N3/B4 CUDA 与缓存最大差为 0，B4 原 RGB SHA 9/9 匹配；CPU residual 最大差 N3 `2.861e-6`、B4 `7.629e-6`，超过 B7 `1e-6`，N3 原 RGB SHA 未验。无 detector scoring、训练或权重更新；输入门仍未过，初始化资格继续不放行。当前协议见 [full-screen-02 预注册](B8_FULL_SCREEN_PREREG_02_20261218.md) 与 [运行配置](B8_FULL_SCREEN_CONFIG_02.json)。
+attempt-01–05 的失败现场均保留：attempt-01/02 为字段或设备错误；attempt-03 独立复算缺合成目标行号且 N3 回放用逐行 batch；attempt-04 合成向量归一化和 N3 loop-global 行号 join 错误；attempt-05 启动脚本仍指向 attempt-04，GPU 报告落在旧目录，不作为正式结果。attempt-06 试点通过：候选并集 1,201、top-50 1,200；24 个构造祖先各压力层达到门槛，200/200 外部阴性可评且多时刻误标 0，回执 SHA `81d98d27ba0fb9c2bd40d96fee6f5de27176c907d94e4ed5ac9c1eb377ddb88d`、`pilot_pass=true`。候选内 200 难负例仍待盲核，不属于 pilot 程序放行条件。full-screen-01 生成全库签名并完成主路由，但独立 verifier 读取不存在的 token 字段，退出码 1。修复后 full-screen-02 又生成全部签名、主 top-50 计数为 978,000，但独立 float64 cosine 排序的 pair set 不匹配，按严格复算门退出码 1；两次失败现场均只读保留，不复用任何部分签名或候选。原因是 primary float32 与 verifier float64 归一化/分数精度差异，不是 top-50 分母差异。改 verifier 为独立 float32 实现并加入排序一致测试后，全套 19 项 B8 单测通过；full-screen-03 配置和新运行目录待冻结/运行。详见 [01 复盘](REVIEW_B8_FULL_SCREEN_ATTEMPT01_20261218.md)、[02 复盘](REVIEW_B8_FULL_SCREEN_ATTEMPT02_20261218.md) 与 [03 预注册](B8_FULL_SCREEN_PREREG_03_20261218.md)。02 停止前 B8 约 128.7 MB、余量 74.0 GB，未触发停止线。固定输入 N3/B4 CUDA 与缓存最大差为 0，B4 原 RGB SHA 9/9 匹配；CPU residual 最大差 N3 `2.861e-6`、B4 `7.629e-6`，超过 B7 `1e-6`，N3 原 RGB SHA 未验。无 detector scoring、训练或权重更新；输入门仍未过，初始化资格继续不放行。
 
 ## B6 · 冻结末块跨域读出完成，池化方案停止
 
