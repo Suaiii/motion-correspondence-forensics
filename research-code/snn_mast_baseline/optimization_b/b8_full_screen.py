@@ -13,7 +13,10 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-RUN = B8_ROOT / "full-screen-01"
+STAGE_ROOT = B8_ROOT / "full-screen-01"
+RUN = STAGE_ROOT / "results"
+CONFIG = STAGE_ROOT / "B8_FULL_SCREEN_CONFIG.json"
+PILOT_RECEIPT = B8_ROOT / "attempt-06/pilot-audit.json"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
 QUALIFICATION = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/qualification.jsonl"
@@ -76,6 +79,44 @@ def _encode_jsonl(path, records):
     with Path(path).open("x") as stream:
         for record in records:
             stream.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+
+
+def _preflight():
+    config = json.loads(CONFIG.read_text())
+    if config["run_id"] != "b8_screen_replay_v1/full-screen-01":
+        raise ValueError("full-screen run ID differs from frozen config")
+    if config["pilot_gate"]["receipt_sha256"] != sha(PILOT_RECEIPT):
+        raise ValueError("attempt-06 pilot receipt SHA differs from frozen config")
+    pilot = json.loads(PILOT_RECEIPT.read_text())
+    if pilot.get("pilot_pass") is not True:
+        raise ValueError("attempt-06 pilot gate did not pass")
+    commit = (STAGE_ROOT / "commit").read_text().strip()
+    if commit != config["source_commit"]:
+        raise ValueError("staged source commit differs from frozen config")
+    prereg = STAGE_ROOT / Path(config["preregistration"]).name
+    if sha(prereg) != config["preregistration_sha256"]:
+        raise ValueError("staged pre-registration SHA differs from frozen config")
+    source_hashes = config["source_sha256"]
+    for name, expected in source_hashes.items():
+        actual = sha(STAGE_ROOT / name)
+        if actual != expected:
+            raise ValueError(f"staged source SHA mismatch for {name}: {actual}")
+    assets = verify_frozen_assets()
+    free_bytes, root_bytes = guard_resources()
+    if RUN.exists():
+        raise FileExistsError(f"full-screen output directory already exists: {RUN}")
+    return {
+        "run_id": config["run_id"],
+        "source_commit": commit,
+        "config_sha256": sha(CONFIG),
+        "source_sha256": source_hashes,
+        "pilot_receipt_sha256": sha(PILOT_RECEIPT),
+        "pilot_pass": True,
+        "frozen_asset_sha256": assets,
+        "cloud_free_bytes_before": free_bytes,
+        "b8_root_bytes_before": root_bytes,
+        "output_directory_was_absent": True,
+    }
 
 
 def _full_records(n3, current, qualifications):
@@ -258,6 +299,7 @@ def _contact_sheet(query, target, destination, number):
 def full_screen():
     started = time.monotonic()
     free_before, root_bytes_before = guard_resources()
+    pre_run = json.loads((RUN / "pre-run.json").read_text())
     asset_hashes = verify_frozen_assets()
     n3 = torch.load(N3 / "features.pt", map_location="cpu", weights_only=True, mmap=True)
     current = torch.load(CURRENT, map_location="cpu", weights_only=True, mmap=True)
@@ -566,7 +608,9 @@ def full_screen():
     regression = b7_regression_audit(n3, current, qualifications, old_b7)
     result = {
         "run_id": "b8_screen_replay_v1/full-screen-01",
-        "commit": (B8_ROOT / "full-screen-01/commit").read_text().strip(),
+        "commit": (STAGE_ROOT / "commit").read_text().strip(),
+        "config_sha256": pre_run["config_sha256"],
+        "pre_run_sha256": sha(RUN / "pre-run.json"),
         "status": "full_library_rebuilt_and_replayed",
         "started_unix_seconds": started,
         "elapsed_seconds": time.monotonic() - started,
@@ -662,5 +706,7 @@ def full_screen():
 
 
 if __name__ == "__main__":
+    pre_run = _preflight()
     RUN.mkdir(parents=True, exist_ok=False)
+    write_json(RUN / "pre-run.json", pre_run)
     full_screen()
