@@ -5,10 +5,55 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from b8_full_screen_verify import select_negative_pairs
+import numpy as np
+
+from b8_full_screen_verify import rebuild_full_routes, select_negative_pairs
 
 
 class B8FullScreenVerifierTests(unittest.TestCase):
+    def test_independent_route_rebuild_derives_lineage_from_identity_fields(self):
+        hashes = np.zeros((4, 4), dtype="<u8").tolist()
+        queries = [{
+            "sample_id": "query-a",
+            "cache_index": 17,
+            "identity_fields": {
+                "sample_id": "query-a",
+                "ancestor_id": "ancestor-a",
+                "expected_sha256": "media-sha-a",
+            },
+            "first_window_hashes": hashes,
+        }]
+        targets = [
+            {
+                "sample_id": "target-a",
+                "cache_index": 0,
+                "identity_fields": {
+                    "sample_id": "target-a",
+                    "ancestor_id": "ancestor-a",
+                    "expected_sha256": "media-sha-a",
+                },
+                "first_window_hashes": hashes,
+            },
+            {
+                "sample_id": "target-b",
+                "cache_index": 1,
+                "identity_fields": {"sample_id": "target-b"},
+                "first_window_hashes": np.full((4, 4), 2**64 - 1, dtype=np.uint64).tolist(),
+            },
+        ]
+        routes = rebuild_full_routes(
+            queries,
+            targets,
+            np.asarray([[1.0, 0.0]], dtype=np.float32),
+            np.asarray([[1.0, 0.0], [0.0, 1.0]], dtype=np.float32),
+            top_k=50,
+        )
+        self.assertEqual(routes["direct_lineage"], {0})
+        self.assertEqual(routes["direct_media_sha"], {0})
+        self.assertEqual(routes["embedding_top50"], {0, 1})
+        self.assertEqual(routes["first_window_embedding"], {0})
+        self.assertEqual(routes["first_window_hash"], {0})
+
     def test_negative_samples_follow_hash_order_and_exclusions(self):
         query_ids = ["q0", "q1"]
         target_ids = ["t0", "t1", "t2"]

@@ -3,6 +3,8 @@
 from collections import defaultdict
 import hashlib
 import heapq
+import re
+from pathlib import Path
 
 import numpy as np
 
@@ -23,7 +25,7 @@ def _direct_pairs(queries, current):
     by_token = defaultdict(set)
     by_sha = defaultdict(set)
     for current_index, row in enumerate(current):
-        for token in row["lineage_tokens"]:
+        for token in _normalized_tokens(row["identity_fields"]):
             by_token[token].add(current_index)
         for field in ("expected_sha256", "original_sha256", "source_sha256"):
             if row["identity_fields"].get(field):
@@ -32,7 +34,7 @@ def _direct_pairs(queries, current):
     media_pairs = set()
     for query_index, row in enumerate(queries):
         candidates = set()
-        for token in row["lineage_tokens"]:
+        for token in _normalized_tokens(row["identity_fields"]):
             candidates.update(by_token.get(token, ()))
         lineage_pairs.update(query_index * len(current) + index for index in candidates)
         exact = set()
@@ -42,6 +44,28 @@ def _direct_pairs(queries, current):
                 exact.update(by_sha.get((field, value), ()))
         media_pairs.update(query_index * len(current) + index for index in exact)
     return lineage_pairs, media_pairs
+
+
+def _normalized_tokens(fields):
+    tokens = set()
+    for key in (
+        "sample_id", "ancestor_id", "source_video_id", "video_id",
+        "dataset_member", "official_member", "path",
+    ):
+        value = fields.get(key)
+        if not value:
+            continue
+        text = Path(str(value)).name if key == "path" else str(value)
+        tokens.add(text)
+        tokens.add(text.rsplit(".", 1)[0])
+        tokens.update(re.findall(
+            r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{11}(?![A-Za-z0-9_-])", text
+        ))
+    return {
+        token.removeprefix("youtube:")
+        for token in tokens
+        if token
+    }
 
 
 def _hash_flags(query_hashes, current_hashes):

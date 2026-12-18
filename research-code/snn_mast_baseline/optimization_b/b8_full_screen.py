@@ -13,9 +13,11 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 B8_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1"
-STAGE_ROOT = B8_ROOT / "full-screen-01"
+RUN_NAME = "full-screen-02"
+RUN_ID = f"b8_screen_replay_v1/{RUN_NAME}"
+STAGE_ROOT = B8_ROOT / RUN_NAME
 RUN = STAGE_ROOT / "results"
-CONFIG = STAGE_ROOT / "B8_FULL_SCREEN_CONFIG.json"
+CONFIG = STAGE_ROOT / "B8_FULL_SCREEN_CONFIG_02.json"
 PILOT_RECEIPT = B8_ROOT / "attempt-06/pilot-audit.json"
 N3 = ROOT / "runs/r016_training_20261201/n3"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
@@ -83,7 +85,7 @@ def _encode_jsonl(path, records):
 
 def _preflight():
     config = json.loads(CONFIG.read_text())
-    if config["run_id"] != "b8_screen_replay_v1/full-screen-01":
+    if config["run_id"] != RUN_ID:
         raise ValueError("full-screen run ID differs from frozen config")
     if config["pilot_gate"]["receipt_sha256"] != sha(PILOT_RECEIPT):
         raise ValueError("attempt-06 pilot receipt SHA differs from frozen config")
@@ -607,7 +609,7 @@ def full_screen():
     old_b7 = json.loads((B7 / "replay-v2/screen-controls.json").read_text())
     regression = b7_regression_audit(n3, current, qualifications, old_b7)
     result = {
-        "run_id": "b8_screen_replay_v1/full-screen-01",
+        "run_id": RUN_ID,
         "commit": (STAGE_ROOT / "commit").read_text().strip(),
         "config_sha256": pre_run["config_sha256"],
         "pre_run_sha256": sha(RUN / "pre-run.json"),
