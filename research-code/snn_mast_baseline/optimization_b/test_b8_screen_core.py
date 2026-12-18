@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from b8_screen_core import (
     first_window_hits,
+    first_window_hit_mask,
     hamming64,
     n3_production_batch_starts,
     pack_little_bit_order,
@@ -54,6 +55,22 @@ class B8ScreenCoreTests(unittest.TestCase):
             result = first_window_hits(left, right)
             self.assertTrue(result["detected"])
             self.assertEqual(result["shift"], shift)
+
+    def test_vectorized_first_window_matches_scalar_exhaustive_results(self):
+        rng = np.random.default_rng(4109)
+        queries = rng.integers(0, 2**64, size=(12, 4, 4), dtype=np.uint64)
+        targets = rng.integers(0, 2**64, size=(27, 4, 4), dtype=np.uint64)
+        targets[0] = queries[2]
+        targets[1, 1:] = queries[3, :3]
+        targets[2, :3] = queries[4, 1:]
+        targets[3] = 0
+        for query in queries:
+            expected = np.asarray([
+                first_window_hits(query, target)["detected"] for target in targets
+            ])
+            np.testing.assert_array_equal(
+                first_window_hit_mask(query, targets), expected
+            )
 
     def test_multitime_requires_distinct_monotone_physical_pts(self):
         pts = np.asarray([0.0, 0.5, 1.0, 2.0])

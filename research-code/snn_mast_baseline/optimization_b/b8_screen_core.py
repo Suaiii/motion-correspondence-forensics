@@ -84,6 +84,25 @@ def first_window_hits(left_hashes, right_hashes, max_distance=8):
             "detected": best >= 3}
 
 
+def first_window_hit_mask(left_hashes, right_hashes, max_distance=8, min_frames=3):
+    left = np.asarray(left_hashes, dtype="<u8")
+    right = np.asarray(right_hashes, dtype="<u8")
+    if left.shape != (4, 4) or right.ndim != 3 or right.shape[1:] != (4, 4):
+        raise ValueError("expected one [4,4] query and [N,4,4] targets")
+    best = np.zeros(len(right), dtype=np.uint8)
+    for shift in (-1, 0, 1):
+        left_start, right_start = max(shift, 0), max(-shift, 0)
+        length = 4 - abs(shift)
+        xor = left[left_start:left_start + length][None, :, :] ^ \
+            right[:, right_start:right_start + length, :]
+        distances = POPCOUNT[
+            xor.view(np.uint8).reshape(len(right), length, 4, 8)
+        ].sum(axis=-1)
+        hits = np.any(distances <= max_distance, axis=-1).sum(axis=-1).astype(np.uint8)
+        best = np.maximum(best, hits)
+    return best >= min_frames
+
+
 def strict_increasing_triple(left_pts, right_pts, left_hashes, right_hashes, max_distance=8):
     left_pts = [value if isinstance(value, Fraction) else Fraction(str(value))
                 for value in left_pts]
