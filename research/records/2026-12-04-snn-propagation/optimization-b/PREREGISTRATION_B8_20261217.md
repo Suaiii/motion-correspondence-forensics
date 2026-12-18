@@ -1,8 +1,8 @@
 # B8 内容隔离与输入回放修复审计 · 2026-12-17
 
-**状态：attempt-05 预注册，尚未运行 · 2026-12-18。** 核心筛查协议在 `055a4bfd13cc25552bfb057d125282e4d852d2f1` 冻结；后续提交仅修复实现与记录失败现场。修订日志：attempt-01/02 的失败见对应复盘；attempt-03 独立复算未覆盖合成目标行 ID，N3 replay 也未使用生产四行 batch；attempt-04 独立复算未对合成目标向量归一化，N3 batch replay 在 loop-local/cache-global row join 出错。attempt-05 用统一行号映射、合成向量归一化和生产 batch=4 重跑，不覆盖前序现场。
+**状态：attempt-06 预注册，尚未运行 · 2026-12-18。** 核心筛查协议在 `055a4bfd13cc25552bfb057d125282e4d852d2f1` 冻结；后续提交仅修复实现与记录失败现场。attempt-01–04 问题各见对应复盘；attempt-05 启动器误用了仍指向 attempt-04 的脚本路径，CPU 审计在旧 `pilot-media` 的保护检查处退出，GPU 输入报告写到了 attempt-04 路径，只作开发诊断。attempt-06 修复 RUN 路径隔离，并在启动前核对脚本 SHA。
 
-失败复盘：[attempt-01](REVIEW_B8_ATTEMPT01_20261217.md)、[attempt-02](REVIEW_B8_ATTEMPT02_20261217.md)、[attempt-03](REVIEW_B8_ATTEMPT03_20261218.md)、[attempt-04](REVIEW_B8_ATTEMPT04_20261218.md)。协议、样本抽法和门槛不变；N3 读取原缓存全局行边界的 batch=4，peer 必须为 train/original；synthetic row ID 固定在完整 4,597 当前库之后。当前正式运行号为 `b8_screen_replay_v1/attempt-05`，运行提交在回执中记录。
+失败复盘：[attempt-01](REVIEW_B8_ATTEMPT01_20261217.md)、[attempt-02](REVIEW_B8_ATTEMPT02_20261217.md)、[attempt-03](REVIEW_B8_ATTEMPT03_20261218.md)、[attempt-04](REVIEW_B8_ATTEMPT04_20261218.md)、[attempt-05](REVIEW_B8_ATTEMPT05_20261218.md)。协议、样本抽法和门槛不变；N3 读取原缓存全局行边界的 batch=4，peer 必须为 train/original；synthetic row ID 固定在完整 4,597 当前库之后。当前正式运行号为 `b8_screen_replay_v1/attempt-06`。
 
 本轮还发现 `B7_EVIDENCE_20261217.sha256` 登记的 `b7_screen_controls.py` 哈希 `731407…` 与 B7 实际运行副本不同；B7 `replay-v2/b7_screen_controls.py` 和 B 分支提交 `be274eb020d890793d003ff2c85854e32651568f` 的文件 SHA 均为 `b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a`。这是清单差异，不能把它解释成 B7 实际运行了清单哈希对应的源码。实际运行目录只读，B8 尚未启动。
 
