@@ -26,9 +26,12 @@ QUALIFICATION_SHA = "2a40889a8dddc9283363992466d2786a9b41ead723f8251833570837190
 MAX_B8_BYTES = 1 << 30
 MIN_FREE_BYTES = 40 * (1 << 30)
 CONFIG = STAGE_ROOT / "B8_CPU_RESIDUAL_CONFIG.json"
-sys.path.insert(0, str(N3_PRODUCER))
-sys.path.insert(0, str(ROOT / "research-code/snn_mast_baseline"))
-sys.path.insert(0, str(B4 / "research-code/snn_mast_baseline/optimization_b"))
+sys.path[:0] = [
+    str(N3_PRODUCER),
+    str(STAGE_ROOT),
+    str(ROOT / "research-code/snn_mast_baseline"),
+    str(B4 / "research-code/snn_mast_baseline/optimization_b"),
+]
 from audit_native_windows import audit, read_jsonl
 from cache_native_pairs import normalize
 from features import decode, pixel_residual
@@ -73,6 +76,9 @@ def _preflight():
     ):
         if _sha(path) != expected:
             raise ValueError(f"frozen input or source SHA mismatch: {path}")
+    for name, expected in config["helper_sha256"].items():
+        if _sha(STAGE_ROOT / name) != expected:
+            raise ValueError(f"staged helper SHA mismatch: {name}")
     root_bytes, free_bytes = _resource_guard()
     if RUN.exists():
         raise FileExistsError(f"diagnostic result directory exists: {RUN}")
@@ -84,6 +90,7 @@ def _preflight():
         "preregistration_sha256": _sha(
             STAGE_ROOT / "B8_CPU_RESIDUAL_DIAGNOSTIC_20261219.md"
         ),
+        "helper_sha256": config["helper_sha256"],
         "frozen_asset_sha256": {
             str(path): _sha(path) for path, _ in (
                 (N3 / "manifest.jsonl", N3_MANIFEST_SHA),

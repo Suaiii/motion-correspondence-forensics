@@ -18,3 +18,5 @@
 - 当前 CUDA 同设备路径相对缓存逐位一致、CPU 同 RGB 与 CUDA 的差异逐行复现；历史 N3 缓存完整运行时封签未找到。此诊断只补充 CPU 数值敏感性证据。
 
 实现：[b8_cpu_residual_diagnostic.py](../../../../research-code/snn_mast_baseline/optimization_b/b8_cpu_residual_diagnostic.py)。
+
+运行目录另暂存 `audit_native_windows.py` 与 `cache_native_pairs.py` 两个只读 helper，逐 SHA 封签；N3 `features.py` 仍从冻结 N3 producer 路径加载。它们只用于选行输入身份/PTS 和 B4 RGB 重建，不改变或覆盖来源代码。
