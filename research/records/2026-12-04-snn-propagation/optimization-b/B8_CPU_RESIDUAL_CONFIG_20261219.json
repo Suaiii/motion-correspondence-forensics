@@ -1,11 +1,11 @@
 {
   "run_id": "b8_screen_replay_v1/attempt-07-cpu-diagnostic",
   "status": "frozen_pending_cloud_preflight",
-  "source_commit": "3a7d46e5af46f2b1f1f6902ae4dec2fc40ef2af3",
+  "source_commit": "9ac6dc383d15b3357c2031f655d966c68c824958",
   "script": "research-code/snn_mast_baseline/optimization_b/b8_cpu_residual_diagnostic.py",
-  "script_sha256": "6065e5944f4338b443567ece63eb37923ee60cfa473167945f00903fe2cebeff",
+  "script_sha256": "c021e0819c9df1d0648837ddf361656fd9370f84bc33d0851aa768e5b9df07ab",
   "preregistration": "research/records/2026-12-04-snn-propagation/optimization-b/B8_CPU_RESIDUAL_DIAGNOSTIC_20261219.md",
-  "preregistration_sha256": "e97ec744ef4177fcee1bc9eb09f47ddbd3c103d4200c450adac74cedd23e5547",
+  "preregistration_sha256": "2e069430d5780fd518ceee3ef46907c8f1082441529072b790bd02f802952059",
   "cloud_stage_dir": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-07-cpu-diagnostic",
   "result_file": "results/cpu-residual-diagnostic.json",
   "sample_contract": {
@@ -23,6 +23,10 @@
     "current_qualification": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
     "N3_features_source": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
     "B4_features_source": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641"
+  },
+  "helper_sha256": {
+    "audit_native_windows.py": "56799f5197d1e589e0d44936f2918d988848d7da67356fd0a12e2007e597d9f3",
+    "cache_native_pairs.py": "aa84b53c157ef8e4c386845992a694a5c399d07aa4c74dda888e23b0aa81bfc3"
   },
   "cpu_settings": {
     "threads": [1, 2, 4],
