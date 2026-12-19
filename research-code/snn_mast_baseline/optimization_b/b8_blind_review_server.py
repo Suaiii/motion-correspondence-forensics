@@ -18,11 +18,11 @@ RUN = Path(
 RESULTS = RUN / "results"
 PUBLIC_CANDIDATES = RESULTS / "full-blind-review/blind-review.csv"
 PUBLIC_NEGATIVES = RESULTS / "full-blind-review/negative-controls.csv"
-CANDIDATE_ANSWER = RUN / "truth-private/full-review-answer-key.json"
-NEGATIVE_ANSWER = RUN / "truth-private/negative-answer-key.json"
+CANDIDATE_ANSWER = RESULTS / "truth-private/full-review-answer-key.json"
+NEGATIVE_ANSWER = RESULTS / "truth-private/negative-answer-key.json"
 N3_SIGNATURES = RESULTS / "n3-signatures.jsonl"
 CURRENT_SIGNATURES = RESULTS / "current-signatures.jsonl"
-DECISIONS = RUN / "full-blind-review/manual-decisions.csv"
+DECISIONS = RESULTS / "full-blind-review/manual-decisions.csv"
 ALLOWED_DECISIONS = {"same_source", "different", "uncertain"}
 
 _lock = threading.Lock()
