@@ -12,6 +12,7 @@ import torch
 
 ROOT = Path("/root/autodl-tmp/cvpr27")
 STAGE_ROOT = ROOT / "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-07-cpu-diagnostic"
+B8_ROOT = STAGE_ROOT.parent
 N3 = ROOT / "runs/r016_training_20261201/n3"
 N3_PRODUCER = ROOT / "runs/r016_training_20261201/code"
 CURRENT = ROOT / "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt"
