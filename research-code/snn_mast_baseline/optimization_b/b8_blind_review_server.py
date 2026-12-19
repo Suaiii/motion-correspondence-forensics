@@ -141,7 +141,7 @@ def _motion_strip(pair_id):
     import numpy as np
     from PIL import Image, ImageDraw
 
-    window_start, window_end = 2.0, 4.0
+    window_start, window_end = 1.0, 3.0
     decoded_rows = []
     for source_path in paths:
         frames, timestamps = [], []
@@ -172,7 +172,7 @@ def _motion_strip(pair_id):
 
     canvas = Image.new("RGB", (640, 214), "black")
     draw = ImageDraw.Draw(canvas)
-    draw.text((4, 2), "Adjacent motion window · native PTS 2–4 seconds", fill="white")
+    draw.text((4, 2), "Adjacent motion window · native PTS 1–3 seconds", fill="white")
     for row_index, selected in enumerate(decoded_rows):
         for column, (array, stamp) in enumerate(selected):
             tile = Image.fromarray(array).convert("RGB").resize(
@@ -202,6 +202,21 @@ def _first_strip(pair_id):
     draw.text((4, 2), "Blind source pair · first window", fill="white")
     output = io.BytesIO()
     image.save(output, format="JPEG", quality=88, optimize=True)
+    return output.getvalue()
+
+
+def _motion_unavailable():
+    from PIL import Image, ImageDraw
+
+    image = Image.new("RGB", (640, 100), "#222222")
+    draw = ImageDraw.Draw(image)
+    draw.text(
+        (12, 32),
+        "Adjacent native frames unavailable; assess the first window and note limits.",
+        fill="white",
+    )
+    output = io.BytesIO()
+    image.save(output, format="JPEG", quality=86, optimize=True)
     return output.getvalue()
 
 
@@ -282,7 +297,10 @@ class Handler(BaseHTTPRequestHandler):
             view = parse_qs(parsed.query).get("view", ["first"])[0]
             try:
                 if view == "motion":
-                    payload = _motion_strip(pair_id)
+                    try:
+                        payload = _motion_strip(pair_id)
+                    except Exception:
+                        payload = _motion_unavailable()
                 else:
                     payload = _first_strip(pair_id)
                 if not payload:
