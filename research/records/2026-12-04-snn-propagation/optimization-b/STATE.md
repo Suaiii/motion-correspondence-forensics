@@ -6,13 +6,13 @@
 
 # B 线状态 · 2026-12-15
 
-## B8 · attempt-06 通过；full-screen-01/02 失败；03 已冻结待运行 · 2026-12-18
+## B8 · full-screen-03 完成独立复核；输入门仍失败 · 2026-12-19
 
 **不放行 N3 `scaled` 初始化初筛。** B8 代码与预注册内容已补齐到提交前状态：试点 top-50 在 96 条真实干扰项与不透明构造目标的隔离库中共同竞争；候选器不接收真值映射，独立复算后才写真值文件。当前行的首窗候选不会因多时刻失败被删除。签名预处理已对齐 B1 的 PyAV RGB 缩放路径；固定输入回放锁定 N3/B4 特征源码、X-CLIP 权重和生产批次形状。
 
 另更正 B7 源码清单：清单登记 `b7_screen_controls.py` 为 `731407…`，但实际云端 `replay-v2` 副本与提交 `be274eb020d890793d003ff2c85854e32651568f` 均为 `b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a`。登记差异待解释；B7 实际结果和旧门槛不作追溯修改。
 
-attempt-01–05 的失败现场均保留：attempt-01/02 为字段或设备错误；attempt-03 独立复算缺合成目标行号且 N3 回放用逐行 batch；attempt-04 合成向量归一化和 N3 loop-global 行号 join 错误；attempt-05 启动脚本仍指向 attempt-04，GPU 报告落在旧目录，不作为正式结果。attempt-06 试点通过：候选并集 1,201、top-50 1,200；24 个构造祖先各压力层达到门槛，200/200 外部阴性可评且多时刻误标 0，回执 SHA `81d98d27ba0fb9c2bd40d96fee6f5de27176c907d94e4ed5ac9c1eb377ddb88d`、`pilot_pass=true`。候选内 200 难负例仍待盲核，不属于 pilot 程序放行条件。full-screen-01 生成全库签名并完成主路由，但独立 verifier 读取不存在的 token 字段，退出码 1。修复后 full-screen-02 又生成全部签名、主 top-50 计数为 978,000，但独立 float64 cosine 排序的 pair set 不匹配，按严格复算门退出码 1；两次失败现场均只读保留，不复用任何部分签名或候选。原因是 primary float32 与 verifier float64 归一化/分数精度差异，不是 top-50 分母差异。改 verifier 为独立 float32 实现并加入排序一致测试后，全套 19 项 B8 单测通过。full-screen-03 的新代码和预注册已在提交 `545cc15c720cb1893183d7b31a0499f7c150119c` 冻结；配置固定同一 SHA 与 19 项测试门，云端新目录待预检。详见 [01 复盘](REVIEW_B8_FULL_SCREEN_ATTEMPT01_20261218.md)、[02 复盘](REVIEW_B8_FULL_SCREEN_ATTEMPT02_20261218.md)、[03 预注册](B8_FULL_SCREEN_PREREG_03_20261218.md) 和 [03 配置](B8_FULL_SCREEN_CONFIG_03.json)。02 停止前 B8 约 128.7 MB、余量约 74.0 GB。固定输入 N3/B4 CUDA 与缓存最大差为 0，B4 原 RGB SHA 9/9 匹配；CPU residual 最大差 N3 `2.861e-6`、B4 `7.629e-6`，超过 B7 `1e-6`，N3 原 RGB SHA 未验。无 detector scoring、训练或权重更新；输入门仍未过，初始化资格继续不放行。
+attempt-01–05 的失败现场均保留；attempt-06 试点通过，回执 `pilot_pass=true`，且 200/200 外部阴性可评、多时刻误标 0。候选内 200 难负例仍待盲核，但不属于 pilot 程序放行条件。full-screen-01 因 verifier schema 失败，full-screen-02 因 float64/float32 top-50 set 差异失败；两目录只读保留。full-screen-03（提交 `545cc15c720cb1893183d7b31a0499f7c150119c`）于 2026-12-19 完成：19,560 N3 queries、4,597 当前目标、978,000 top-50 对、978,338 候选并集，独立 verifier 逐路由和逐候选复核退出码均为 0。直接 lineage/SHA/cosine 路由为 0，首窗哈希 359，严格多时刻命中 0；当前一条多时刻解码失败，候选并集内 125 对不可评，均保留原因。旧 21,050 候选携带 881 对，新候选 977,457 对；347 个新实质候选、400 个新阴性共 747 张盲审图渲染成功，但人工判定仍为空，不能宣称真实召回或误标率。独立阴性样本复核确认内/外各 200、旧对排除和私有答案键一致。full-screen receipt SHA `e247e2651b3b2edeba2d4df1539c2b4c46db9980d547736d54e26d11e4c25ac8`，机器复核见 [全库复盘](REVIEW_B8_FULL_SCREEN_20261219.md) 和 [紧凑回执](B8_FULL_SCREEN_RECEIPT_20261219.json)。资源停止线未触发：B8 根 512,863,724 bytes、云盘余量 73,624,604,672 bytes。固定输入 CUDA 最大差 0、B4 RGB SHA 9/9，但 CPU residual N3 `2.861e-6`、B4 `7.629e-6` 仍超过 `1e-6`，输入门失败；无 detector scoring、训练或权重更新。N3 `scaled` 仍不具备进入后续单变量初筛资格。下一项优先验证 CPU residual 的生产者与设备差异。
 
 ## B6 · 冻结末块跨域读出完成，池化方案停止
 

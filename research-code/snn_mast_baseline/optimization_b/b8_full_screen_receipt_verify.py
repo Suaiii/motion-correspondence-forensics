@@ -5,6 +5,7 @@ from pathlib import Path
 import csv
 import hashlib
 import json
+import os
 import sys
 
 import numpy as np
@@ -238,7 +239,9 @@ def verify():
 
 if __name__ == "__main__":
     result = verify()
-    output = RUN / "independent-receipt-verification.json"
+    output = RUN / os.environ.get(
+        "B8_VERIFY_OUTPUT", "independent-receipt-verification.json"
+    )
     with output.open("x") as stream:
         json.dump(result, stream, sort_keys=True, indent=2)
         stream.write("\n")

@@ -4,6 +4,8 @@
 
 full-screen-01 随后实际运行并在独立复算入口以退出码 1 失败：主路由完成，但 verifier 对记录 schema 假设错误。不能引用其签名或主路由为全库结果；现场保存在 `.../full-screen-01/`。修复并新增从 `identity_fields` 重建 lineage tokens 的回归测试后，阶段改为全新 `full-screen-02` 运行；详见 [attempt-01 复盘](REVIEW_B8_FULL_SCREEN_ATTEMPT01_20261218.md) 与 [full-screen-02 预注册](B8_FULL_SCREEN_PREREG_02_20261218.md)。
 
+后续 `full-screen-02` 因独立 verifier 的 float64/float32 top-50 set 差异以退出码 1 失败；`full-screen-03` 已按修订协议运行成功并通过独立复核。当前有效工程结果见 [full-screen-03 复盘](REVIEW_B8_FULL_SCREEN_20261219.md)。
+
 # B8 全库筛查实现审阅 · 2026-12-18
 
 **原结论后被更正：** 静态审查确实发现结果序列化和缺少全库阴性抽样的问题，修复后的实现还在 full-screen-01 中暴露出独立 verifier 的 schema 缺陷。full-screen-01 已运行但未产生可验收结果。
