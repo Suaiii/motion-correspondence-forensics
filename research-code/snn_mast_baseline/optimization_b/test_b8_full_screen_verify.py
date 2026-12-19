@@ -115,6 +115,44 @@ class B8FullScreenVerifierTests(unittest.TestCase):
         self.assertFalse(set(external) & excluded)
         self.assertEqual(len(external), 2)
 
+    def test_negative_sampling_membership_survives_blinded_manifest_shuffle(self):
+        query_ids = ["q0", "q1"]
+        target_ids = ["t0", "t1", "t2", "t3"]
+        candidates = {(0, 0), (0, 1), (1, 0), (1, 2)}
+        excluded = {(0, 0), (1, 1)}
+        hard = select_negative_pairs(
+            query_ids, target_ids, candidates, excluded, count=2,
+            prefix="B8-hard-negative-v1", inside_candidates=True,
+        )
+        external = select_negative_pairs(
+            query_ids, target_ids, candidates, excluded, count=2,
+            prefix="B8-negative-v1", inside_candidates=False,
+        )
+        mixed = [
+            ("candidate_union_hard_negative", query_ids[i], target_ids[j])
+            for i, j in hard
+        ] + [
+            ("candidate_union_external_negative", query_ids[i], target_ids[j])
+            for i, j in external
+        ]
+        mixed.reverse()
+        hard_after_shuffle = {
+            (left, right) for kind, left, right in mixed
+            if kind == "candidate_union_hard_negative"
+        }
+        external_after_shuffle = {
+            (left, right) for kind, left, right in mixed
+            if kind == "candidate_union_external_negative"
+        }
+        self.assertEqual(
+            hard_after_shuffle,
+            {(query_ids[i], target_ids[j]) for i, j in hard},
+        )
+        self.assertEqual(
+            external_after_shuffle,
+            {(query_ids[i], target_ids[j]) for i, j in external},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
