@@ -1,0 +1,14 @@
+{
+  "run": "transfer_real_residual_20261220_v1",
+  "source": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1",
+  "inputs_sha256": "33780669cb263df2de70530d04a52a1aef161420834562b03e3d46860e260c18",
+  "analysis_sha256": "e2971440f1216fbcc3e17960e47296ac254cae41bf6e018265912f9500ec958f",
+  "seeds": [101,103,107,109,113,127,131,137,139,149,151,157,163,167],
+  "ridge": 0.1,
+  "weight": 0.5,
+  "floor": 0.000001,
+  "rank": 21,
+  "panel": "989",
+  "draws": 4000,
+  "random_seed": 20261220
+}
