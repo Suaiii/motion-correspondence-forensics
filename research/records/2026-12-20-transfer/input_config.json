@@ -1,0 +1,14 @@
+{
+  "run": "transfer_event_lag_20261220_v1",
+  "cache": "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "paired": "runs/snn_ab_20261213_v1/mech_a/ar2_transfer_codec_v1",
+  "manifest_sha256": "7f80f53114dcb71711a4bc90539fa5918088a0f311cfbc7f0582a4f8b86a66b9",
+  "views": ["original", "crf23", "crf32"],
+  "ridge": 0.1,
+  "threshold": 0.5,
+  "permutation": [0,3,1,5,2,4],
+  "rank": 21,
+  "draws": 4000,
+  "random_seed": 20261220
+}
