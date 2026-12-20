@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "transfer_head_b",
+  "date": "2026-12-20",
+  "status": "discussion_draft",
+  "adopted": false,
+  "executed": false,
+  "runner": null,
+  "protocol_revision": null,
+  "sources": {
+    "path_base": "execution_project_root",
+    "dense": {
+      "path": "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt",
+      "sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "format": "torch_dictionary",
+      "load": {"map_location": "cpu", "weights_only": true, "mmap": true},
+      "keys": ["rows", "residual"],
+      "residual_shape": [4597, 8, 7, 14, 14],
+      "residual_dtype": "float32"
+    },
+    "b6": {
+      "root": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1",
+      "inputs_file": "inputs.json",
+      "inputs_sha256": "33780669cb263df2de70530d04a52a1aef161420834562b03e3d46860e260c18",
+      "analysis_sha256": "e2971440f1216fbcc3e17960e47296ac254cae41bf6e018265912f9500ec958f",
+      "cell_template": "models/{seed}-{train_generator}-{arm}-D",
+      "require_stage_receipts": ["train.json", "heldout.json"],
+      "require_matching_stage_fields": ["cell", "input_sha256", "data_sha256", "checkpoint_sha256"],
+      "allow_pickle": false,
+      "train": {"file": "train.npz", "keys": ["indices", "P", "Z", "O"], "rows": 798},
+      "heldout": {
+        "file": "heldout.npz",
+        "keys": ["cal_indices", "dev_indices", "P_cal", "Z_cal", "O_cal", "P_dev", "Z_dev", "O_dev"],
+        "cal_rows": 400,
+        "dev_rows": 2979
+      },
+      "activation_widths": {"P": 256, "Z": 256, "O": 1},
+      "activation_dtype": "float32",
+      "z_readout": {
+        "code": "research-code/snn_mast_baseline/model.py",
+        "function": "read_gate_statistics",
+        "mode": "ema",
+        "input_shape_per_video": [8, 3],
+        "input_statistics": ["mean", "max", "std_population"],
+        "map_class": "affine_at_fixed_checkpoint",
+        "centered_rank_upper_bound": 24
+      },
+      "reference_scores": {"calibration": "O_cal", "development": "O_dev"}
+    },
+    "ar2_optional_replay": {
+      "root": "runs/snn_ab_20261213_v1/mech_a/ar2_transfer_codec_v1",
+      "manifest": "inputs.json",
+      "manifest_sha256": "7f80f53114dcb71711a4bc90539fa5918088a0f311cfbc7f0582a4f8b86a66b9",
+      "array": "paired.npy",
+      "array_sha256_manifest_field": "paired_sha256",
+      "shape": [3, 2979, 8, 7, 14, 14],
+      "dtype": "float32",
+      "views": ["original", "crf23", "crf32"],
+      "require_original_equal_dense_dev": true,
+      "required_for_primary": false
+    },
+    "real_residual": {
+      "source": "b6",
+      "code": "research-code/snn_mast_baseline/real_residual.py",
+      "checked_functions": ["load_cell", "measure"],
+      "report": "research/records/2026-12-20-transfer/result.json",
+      "separate_feature_cache": false
+    }
+  },
+  "population": {
+    "view": "original",
+    "arms": ["i1d1", "i1d0"],
+    "primary_reference_arm": "i1d1",
+    "matched_continuous_arm": "i1d0",
+    "regime": "D",
+    "directions": [
+      {"train": "H", "seen": "HunyuanVideo", "unseen": "Wan2.1"},
+      {"train": "W", "seen": "Wan2.1", "unseen": "HunyuanVideo"}
+    ],
+    "role_order": ["real", "HunyuanVideo", "Wan2.1"],
+    "preflight_seed": 101,
+    "preflight_cross_directions_and_arms": true,
+    "seeds": [101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167],
+    "train_ancestors_per_direction": 399,
+    "train_videos_per_ancestor": 2,
+    "calibration_real_count": 400,
+    "primary_dev_layout": "989",
+    "nested_sensitivity_layout": "993",
+    "sealed_reserve_ancestors": 187,
+    "join": {
+      "key": "global_dense_row_index",
+      "verify_against_manifests": ["sample_id", "ancestor_id", "archive_role", "label", "split", "expected_sha256"],
+      "cross_split_disjoint": ["ancestor_id", "expected_sha256"],
+      "require_same_train_rows_across_seeds_and_arms_within_direction": true,
+      "require_matched_arm_fields": ["seed", "direction", "regime", "dense_cache", "training_schedule", "training_steps", "training_visits", "readout"],
+      "require_nonempty_unique_sample_ids": true,
+      "require_balanced_training_labels": true,
+      "require_finite_arrays": true
+    }
+  },
+  "design": {
+    "primary_candidate": "Ak_pair_true",
+    "primary_cells_per_arm": ["Ak_point", "Ak_pair_true", "Zk_point", "Zk_pair_true"],
+    "native_width_sensitivity_cells_per_arm": ["A56_point", "A56_pair_true", "Z256_point", "Z256_pair_true"],
+    "representations": {
+      "A56": {
+        "source": "dense.residual",
+        "code": "research-code/snn_mast_baseline/event_lag.py",
+        "operation": "describe.amplitude",
+        "discard_first_steps": 2,
+        "spatial_moments": ["mean", "std_population", "standardized_third", "standardized_fourth"],
+        "temporal_summaries": ["mean", "std_population"],
+        "width": 56,
+        "operation_after_feature_extraction": "train_center_and_global_scale_without_truncation",
+        "storage_dtype": "float64",
+        "fit_once_per_direction": true
+      },
+      "Z256": {
+        "source": "b6.Z",
+        "operation": "train_center_and_global_scale_without_truncation",
+        "width": 256,
+        "storage_dtype": "float32"
+      },
+      "Ak": {"source": "A56_raw", "operation": "train_center_project_top_k_and_global_scale", "width": "k_by_direction"},
+      "Zk": {"source": "b6.Z", "operation": "train_center_project_top_k_and_global_scale", "width": "k_by_direction"}
+    },
+    "preprocessing": {
+      "fit_split": "train",
+      "svd_dtype": "float64",
+      "svd_input": "raw_representation_minus_train_column_mean",
+      "fit_rank_on_pair_differences": false,
+      "rank_rule": "count_singular_values_strictly_above_tau",
+      "tau_formula": "max(absolute_rms_floor*sqrt(n), relative_floor*sigma1, roundoff_multiplier*eps_storage*sqrt(n*p)*max_abs_raw_train)",
+      "absolute_rms_floor": 1e-8,
+      "relative_floor": 1e-5,
+      "roundoff_multiplier": 32,
+      "epsilon_dtype_source": "original_feature_storage_dtype",
+      "z_sigma_25_above_tau_action": "stop_and_verify_readout_cache_identity_and_numerics",
+      "common_k_upper_bound": 24,
+      "common_k_formula": "min(24, rank_A56, min_over_all_seeds_and_arms(rank_Z256))",
+      "common_k_scope": "per_training_direction_shared_across_representations_seeds_arms_objectives_and_pair_maps",
+      "common_k_freeze_before": ["calibration", "development"],
+      "zero_common_k_action": "stop_direction_and_block_bidirectional_advancement",
+      "projection": "top_k_right_singular_vectors_of_each_train_representation",
+      "global_scale_formula": "sigma1/sqrt(n)",
+      "whiten_or_scale_small_components_individually": false,
+      "rank_threshold_sensitivity_multiplier": 2.0,
+      "report": ["singular_spectrum", "tau", "effective_rank", "common_k", "explained_variance"]
+    },
+    "head": {
+      "score": "dot(w,x)",
+      "intercept": false,
+      "fit_dtype": "float64",
+      "solver": "full_batch_damped_newton",
+      "blas_threads": 1,
+      "initial_weights": "zeros",
+      "gradient_inf_tolerance": 1e-9,
+      "max_iterations": 100,
+      "reduction": "mean",
+      "penalty": "coefficient_times_squared_l2_norm",
+      "penalty_coefficient": 0.005,
+      "penalty_sensitivity_coefficients": [0.001, 0.02],
+      "point_margin": "(2*y-1)*dot(w,x)",
+      "pair_margin": "dot(w,x_fake-x_real)",
+      "logistic_loss_from_margin": "softplus(-margin)",
+      "hard_negative_mining": false
+    },
+    "historical_bridges": {
+      "A56_event_lag_pair_ridge": {"function": "event_lag.paired_fit", "ridge_alpha": 0.1},
+      "A56_matched_penalty_pair_ridge": {
+        "feature_scaling": "same_as_native_A56_pair_logistic",
+        "objective": "0.5*mean((1-pair_margin)**2)+0.005*squared_l2_norm",
+        "ridge_alpha": 0.01
+      },
+      "Z256_b6_point": {"intercept": "unpenalized", "source": "b6_historical_fit"},
+      "included_in_primary_matrix": false
+    },
+    "pseudo_pair": {
+      "representations": ["Ak", "Zk"],
+      "split": "train",
+      "method": "seeded_permutation_then_nonzero_cyclic_shift",
+      "rng": "numpy_default_rng",
+      "seeds": [202612201, 202612202, 202612203, 202612204, 202612205],
+      "within_joint_real_original_fake_strata": ["source", "native_width", "native_height", "native_fps", "encoding_history"],
+      "metadata_field_mapping": null,
+      "canonical_sort": ["stratum_key", "ancestor_id"],
+      "missing_field_policy": "retain_true_pair_and_report",
+      "singleton_policy": "retain_true_pair_and_report",
+      "minimum_deranged_fraction_each_direction": 0.8,
+      "below_minimum": "report_global_derangement_as_diagnostic_and_mark_conditioned_effect_unresolved",
+      "preserve_each_video_once": true,
+      "share_maps_across_representations_endpoints_and_arms": true,
+      "aggregate": "equal_mean_over_fixed_permutations"
+    }
+  },
+  "evaluation": {
+    "primary_metric": "unseen_recall_at_frozen_calibration_cut",
+    "threshold": {"rank_descending": 21, "target_fpr": 0.05, "rule": "score_strictly_greater_than_cut"},
+    "direction_weighting": "equal_after_seed_average",
+    "within_arm_reference": "same_arm_same_direction_same_seed_O",
+    "comparisons": {
+      "candidate_vs_original": "Ak_pair_true-O",
+      "representation_point": "Ak_point-Zk_point",
+      "representation_pair": "Ak_pair_true-Zk_pair_true",
+      "objective_Ak": "Ak_pair_true-Ak_point",
+      "objective_Zk": "Zk_pair_true-Zk_point",
+      "interaction": "(Ak_pair_true-Ak_point)-(Zk_pair_true-Zk_point)",
+      "ancestor_Ak": "Ak_pair_true-mean(Ak_pair_pseudo)",
+      "ancestor_Zk": "Zk_pair_true-mean(Zk_pair_pseudo)",
+      "matched_arm_Zk_point": "Zk_point[i1d1]-Zk_point[i1d0]",
+      "matched_arm_Zk_pair": "Zk_pair_true[i1d1]-Zk_pair_true[i1d0]",
+      "matched_arm_Zk_pairing_interaction": "(Zk_pair_true-Zk_point)[i1d1]-(Zk_pair_true-Zk_point)[i1d0]"
+    },
+    "report": ["actual_fpr", "seen_recall", "unseen_recall", "false_positive_exchange", "unseen_miss_exchange", "equal_fpr_0.05_unseen_recall", "unseen_auroc", "calibration_cut_and_ties", "nested_993_sensitivity"],
+    "equal_fpr_ties": "fractional_boundary_mass",
+    "bootstrap": {
+      "draws": 4000,
+      "rng_seed": 20261220,
+      "confidence": 0.95,
+      "interval": "percentile",
+      "units": ["dev_ancestor_triplet", "paired_endpoint_seed"],
+      "threshold_sensitivity_add_unit": "calibration_real",
+      "share_resamples_across_heads_directions_and_arms": true,
+      "refit_heads": false
+    }
+  },
+  "stops": {
+    "preflight": ["artifact_unavailable_or_seal_mismatch", "row_or_label_mismatch", "matched_arm_contract_mismatch", "split_leakage", "nonfinite", "zero_common_rank_in_direction", "z_sigma_25_above_tau", "nonconvergence"],
+    "candidate_vs_original_required": {
+      "arm": "i1d1",
+      "macro_unseen_gain_min_pp": 2.0,
+      "macro_unseen_ci_lower_exclusive_pp": 0.0,
+      "unseen_gain_each_direction_exclusive_pp": 0.0,
+      "fpr_increase_each_direction_max_pp": 0.5,
+      "seen_recall_loss_each_direction_max_pp": 2.0,
+      "positive_macro_sensitivities": ["equal_fpr", "resampled_calibration", "nested_993"]
+    },
+    "representation_pair_required": {
+      "apply_within_each_arm": true,
+      "macro_unseen_ci_lower_exclusive_pp": 0.0,
+      "unseen_gain_each_direction_exclusive_pp": 0.0,
+      "fpr_increase_each_direction_max_pp": 0.5,
+      "positive_macro_sensitivities": ["equal_fpr", "native_A56_vs_Z256", "twice_rank_threshold", "both_alternative_penalty_coefficients"]
+    },
+    "ancestor_pairing_required": {
+      "comparisons": ["objective_Ak", "ancestor_Ak"],
+      "macro_unseen_ci_lower_exclusive_pp": 0.0,
+      "unseen_gain_each_direction_exclusive_pp": 0.0,
+      "equal_fpr_macro_unseen_gain_exclusive_pp": 0.0,
+      "require_conditioned_pseudo_pair_coverage": true
+    },
+    "interaction_required": {
+      "macro_ci_lower_exclusive_pp": 0.0,
+      "point_estimate_each_direction_exclusive_pp": 0.0
+    },
+    "failed_or_missing_evidence_action": "retain_B4_D_and_stop_corresponding_claim_or_advancement",
+    "requires_independent_source_and_native_format_controlled_development_before_scientific_advancement": true
+  },
+  "interpretation": {
+    "within_arm": "readout_comparison_conditional_on_fixed_representations_and_matched_linear_heads",
+    "across_arms": "matched_frozen_endpoint_comparison",
+    "a_source": "fixed_input_statistics",
+    "z_source": "supervised_backbone_trained_on_same_training_ancestors",
+    "permits_isolated_discrete_encoding_attribution": false
+  },
+  "missing": {
+    "live_cache_bytes_and_stage_seals_verified": false,
+    "measured_train_spectra_and_common_k_by_direction": null,
+    "verified_training_strata_metadata": null,
+    "conditioned_pseudo_pair_coverage": null,
+    "independent_matched_development_manifest": null,
+    "paired_symmetric_training_views_manifest": null,
+    "implementation_revision": null
+  }
+}

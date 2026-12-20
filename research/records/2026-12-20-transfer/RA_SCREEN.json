@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-20",
+  "source": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/main/metadata/ra_bench_lastmile.csv",
+  "sha256": "5aa4b6e6c073062241b5bacb0de97d9ef80219eef594174880031a9de4d37951",
+  "fields": [
+    "item_id",
+    "condition",
+    "norm_clip_id",
+    "source_key",
+    "source_name",
+    "source_family",
+    "benchmark_role",
+    "label",
+    "release_mode",
+    "media_path",
+    "source_url"
+  ],
+  "manifest_rows": 9900,
+  "all_norm_clip_ids": 150,
+  "filter": "benchmark_role=RA-Bench, distinct norm_clip_id with real and source_key at both T0 and T1; release_mode media or canonical_reference, nonempty media_path in all four rows",
+  "public_T0_T1_by_generator": {
+    "hailuo_2_3_fast": 110,
+    "happy_horse": 110,
+    "kling_v3": 110,
+    "ltx_seed0": 110,
+    "omniweaving_seed0": 110,
+    "runway": 110,
+    "seedance2": 110,
+    "wan22_dynamic_seed0": 110,
+    "wan22_lightning_seed0": 110
+  },
+  "distinct_eligible_norm_clip_ids": 110,
+  "public_pair_comparisons": 990,
+  "verification": "manifest only; count of distinct scene keys does not establish independent parent videos, native formats, file availability or data acceptance"
+}
