@@ -1,0 +1,42 @@
+{
+  "status": "read_only_input_admission_passed",
+  "run_id": "ar4_gate_neighborhood_v1",
+  "branch": "snn/mechanism-a",
+  "code_commit": "979cce5ab665baec034589f903a094cee1a31fec",
+  "remote_branch_sha_at_admission": "979cce5ab665baec034589f903a094cee1a31fec",
+  "configuration": "AR4_CONFIG_20261217.json",
+  "cloud_run": "runs/snn_ab_20261213_v1/mech_a/ar4_gate_neighborhood_v1/",
+  "cloud_admission_receipt": "input-admission.json",
+  "cloud_admission_sha256": "e28c9c54a3162f1657672c5f1fad1a0766ddd42807c8eacaf363c18ed3e835e6",
+  "data": {
+    "dense_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+    "ordered_b4_d_weights_sha256": "370db2221ff78274cabc94f86386496dc1d4487a6cec5d40266728be6ea471b9",
+    "models": 56,
+    "regime": "D",
+    "steps": 612,
+    "visits_per_endpoint": 38560,
+    "training_rows_per_endpoint": 798,
+    "calibration_rows": 400,
+    "main_panel": {
+      "ancestors": 989,
+      "rows": 2967
+    },
+    "sensitivity_panel": {
+      "ancestors": 993,
+      "rows": 2979
+    }
+  },
+  "snapshot_verification": {
+    "a_code_files": 13,
+    "a_code_sha_mismatches": 0,
+    "b4_code_files": 28,
+    "b4_code_exact_match": true,
+    "frozen_trainer_files": 103,
+    "frozen_trainer_exact_match": true
+  },
+  "data_qualification": "AR4_DATA_QUALIFICATION_20261217.json",
+  "free_bytes_after_admission": 75318046720,
+  "gpu_requested": false,
+  "cell_outputs_created": false,
+  "pilot_status": "not_started"
+}

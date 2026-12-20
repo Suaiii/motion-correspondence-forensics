@@ -1,0 +1,83 @@
+{
+  "seed": 101,
+  "code_commit": "e05ab81d7272eda012d8928c0cf3fa90e19fc34b",
+  "config_sha256": "74a58be6d81d456ba7dd12a76a148c81e905c2694a0a6e43c42684ea1d6543e2",
+  "summary_sha256": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "permutation_sha256": "d5acb9c84eedf40a8c279d95635791d4b81ca14aedbc993422d274accf4ceb1f",
+  "ordered_sample_sha256": "42148614efbaa3e7db4c65252e67513a8857f5239a5b6d7b1c580a9e60320a91",
+  "n": 3000,
+  "arms": {
+    "i1d1": {
+      "shared_sha256": "fb9db1720e292c37f80160d1183342c85de48a898e2e683185d0c49e53671945",
+      "checkpoint_sha256": "96e94258415562593b822b331a012bac0f5e2f4cc925c66bc3ca0e38c0e1f40a",
+      "original_scores_sha256": "d27d448d563d09827d85cf818b0063a3b53fbce1e78a0c30b9db11e1591e1b2e",
+      "comparison_max": 0.0,
+      "shared_max": 0.0,
+      "zero_frozen_decision_changes": true,
+      "thresholds": {
+        "0.01": 3.6591525077819824,
+        "0.05": 2.7353322505950928
+      },
+      "controls": [
+        {
+          "identity_score": 0.0,
+          "identity_gate": 0.0,
+          "stateless_gate": 0.0,
+          "stateless_score": 0.0,
+          "identity_rows": 8
+        },
+        {
+          "identity_score": 0.0,
+          "identity_gate": 0.0,
+          "stateless_gate": 0.0,
+          "stateless_score": 0.0,
+          "identity_rows": 8
+        }
+      ],
+      "gpu_seconds": 38.66998639330268,
+      "peak_allocated_bytes": 231361536
+    },
+    "i1d0": {
+      "shared_sha256": "c2b9ecfb3165217da686fe857f1c56238f8d0ecd8a5e41fcd9ea04e0691f4864",
+      "checkpoint_sha256": "442f03d97e9dc1126c109b4fdabf7f35be8e90b6f1f21e36fa0d7d10d66fe26b",
+      "original_scores_sha256": "5578313f36600e378802b6067e7d86c3e9dcacccd4b4132246c25397ae586de7",
+      "comparison_max": 0.0,
+      "shared_max": 0.0,
+      "zero_frozen_decision_changes": true,
+      "thresholds": {
+        "0.01": 3.5056662559509277,
+        "0.05": 2.7582156658172607
+      },
+      "controls": [
+        {
+          "identity_score": 0.0,
+          "identity_gate": 0.0,
+          "stateless_gate": 0.0,
+          "stateless_score": 0.0,
+          "identity_rows": 8
+        },
+        {
+          "identity_score": 0.0,
+          "identity_gate": 0.0,
+          "stateless_gate": 0.0,
+          "stateless_score": 0.0,
+          "identity_rows": 8
+        }
+      ],
+      "gpu_seconds": 32.40007561445236,
+      "peak_allocated_bytes": 231361536
+    }
+  },
+  "paths": [
+    "O",
+    "R",
+    "H",
+    "J"
+  ],
+  "uuid": "GPU-847652f0-a6bf-a18a-f1c7-7542a2c8c21e",
+  "scores_sha256": "e6d3146a63b03c8387583fd4345f18899f91e1a40a7bda5bf1bbc722b1ce0544",
+  "io_setup_seconds": 4.746813081204891,
+  "elapsed_seconds": 75.98939086869359,
+  "free_bytes": 99012624384
+}

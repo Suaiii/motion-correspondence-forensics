@@ -1,0 +1,152 @@
+{
+  "run_id": "ar4_gate_neighborhood_v1",
+  "cloud_run": "runs/snn_ab_20261213_v1/mech_a/ar4_gate_neighborhood_v1",
+  "branch": "snn/mechanism-a",
+  "control_sha": "fa45debd807b9cd7d53b7694fcde6def6739fc73",
+  "b4_training_commit": "0a20298a17680266670761209fa9b74624494adb",
+  "b4_run": "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1",
+  "b4_config_sha256": "131140ff005b8bb8a7f1f6893de21e992f2aba83a8d6a30a81022d19a5957089",
+  "b4_contract_sha256": "2ca1196fc5fd99aac262efe2cc261ba0b26394b3af65a29780eb2a5b0474b1aa",
+  "b4_receipt_sha256": "6ce03ffaae3597427b3e8058f3a0b6880165b8b6e0e85c0db239659348e9a8d5",
+  "ordered_b4_d_weights_sha256": "370db2221ff78274cabc94f86386496dc1d4487a6cec5d40266728be6ea471b9",
+  "dense_path": "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt",
+  "dense_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "shared_helper_path": "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py",
+  "shared_helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "panel_path": "runs/snn_ab_20261213_v1/checks/b_readout_panels_20261213_v1",
+  "panel_indices": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "little_endian_i64_sha256": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "little_endian_i64_sha256": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  },
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "sources": [
+    "H",
+    "W"
+  ],
+  "source_target_roles": {
+    "H": "HunyuanVideo",
+    "W": "Wan2.1"
+  },
+  "arms": [
+    "i1d1",
+    "i1d0"
+  ],
+  "regime": "D",
+  "steps": 612,
+  "visits": 38560,
+  "visits_per_role": 19280,
+  "training_groups_per_role": 399,
+  "calibration_rows": 400,
+  "threshold_strict_ranks": {
+    "5_percent": 21,
+    "1_percent": 5
+  },
+  "original_replay_max_abs_tolerance": 1e-05,
+  "allowed_threshold_flips": 0,
+  "primary_panel": 989,
+  "sensitivity_panel": 993,
+  "diagnostic_variants": [
+    "N",
+    "S",
+    "T",
+    "U",
+    "I"
+  ],
+  "variant_definition": {
+    "N": "center each frame by subtracting its spatial mean, clamp negatives to zero, normalize spatial mass (sum <= 1e-12 becomes all zero), zero-boundary inclusive 3x3 overlap for seven adjacent frame pairs, then average pairs.",
+    "S": "same centered quality maps as N, but circularly roll each previous-frame map +7 columns before the zero-boundary inclusive 3x3 overlap.",
+    "T": "same N formula after gate frame reorder 1,5,2,6,3,7,4,8; original O remains in original temporal order.",
+    "U": "same neighborhood formula without per-frame mean subtraction or negative clipping; normalize raw gate maps.",
+    "I": "same centered normalized maps as N, but calculate same-cell overlap only."
+  },
+  "score_rule": "O + beta * ((z - training_mean) / training_population_sd); O coefficient fixed at 1, no intercept; beta fitted per model and scalar on its 798 unique training rows only.",
+  "fit": {
+    "loss": "mean binary cross entropy with logits + 0.005 * beta^2",
+    "beta_l2": 0.005,
+    "constant_sd_floor": 1e-12,
+    "constant_sd_beta": 0,
+    "solver": "bracketed bisection on the strictly convex scalar derivative",
+    "gradient_tolerance": 1e-09,
+    "variants_times_models": 280
+  },
+  "primary": {
+    "metric": "989 panel, fixed original 5-percent calibration cut, SNN i1d1 held-generator macro recall(N) minus O",
+    "minimum_point_gain": 0.02,
+    "paired_ci95_lower_gt": 0,
+    "both_directions_point_gt": 0,
+    "max_actual_fpr_increase_each_training_source": 0.005,
+    "minimum_same_domain_macro_change": -0.02,
+    "equal_measured_fpr_point_gt": 0,
+    "recalibrated_5_percent_point_gt": 0,
+    "sensitivity_993_point_gt": 0,
+    "minimum_net_cross_domain_recoveries": 554,
+    "maximum_net_false_positive_increase_per_training_source": 69
+  },
+  "attribution_gates": {
+    "local_adjacency": "After primary passes, N-S and N-T cross-domain gains each have both directional point estimates >0 and paired 95% lower bounds >0.",
+    "neighborhood_tolerance": "N-I cross-domain gain has both directional point estimates >0 and paired 95% lower bound >0.",
+    "centering_and_clipping": "N-U is reported as the combined effect of subtracting the frame mean and clipping negative deviations; it is not decomposed further.",
+    "discrete_increment": "(N-O for i1d1) minus (N-O for i1d0) has positive point estimates in both directions and paired 95% lower bound >0 in both directions."
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "seed": 202612171,
+    "generator": "numpy.random.default_rng single stream",
+    "panel_order": [
+      "989",
+      "993"
+    ],
+    "draw_order_per_panel": [
+      "whole ancestor triplets",
+      "400 real calibration rows",
+      "14 paired seed blocks"
+    ],
+    "common_weights_across": [
+      "H and W directions",
+      "i1d1 and i1d0",
+      "O,N,S,T,U,I variants"
+    ],
+    "primary_cut": "original per-model calibration threshold held fixed for every ancestor/seed bootstrap draw",
+    "recalibrated_sensitivity": "recompute each model and variant's threshold from the shared calibration bootstrap weights"
+  },
+  "motion_diagnostic": {
+    "definition": "For each model cell, per-clip mean absolute residual over frames 2-8, five pixel channels and all 14x14 positions; quartile cut points determined only from that cell's 798 unique training rows, then applied to development rows.",
+    "purpose": "Diagnostic only; cannot choose variants, alter inclusion, or redefine the primary endpoint."
+  },
+  "readout_diagnostics": [
+    "outer one-cell border mass share in centered normalized gate maps",
+    "fraction of frames with centered excess mass <= 1e-12",
+    "same-cell overlap I",
+    "per-row raw scalar variance, beta-zero data gradient, fitted beta and standardized correction quantiles",
+    "training original-logit saturation and classwise BCE"
+  ],
+  "prohibited": [
+    "training, fine-tuning, threshold adaptation, semantic classifier, backbone changes",
+    "N3 migration, alternate window/layer/regularizer, compression, 187 reserve ancestors, independent LIF confirmation, sealed test, E1b, CRF38, platform upload"
+  ]
+}

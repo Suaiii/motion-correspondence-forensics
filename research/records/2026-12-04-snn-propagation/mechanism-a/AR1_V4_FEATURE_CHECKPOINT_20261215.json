@@ -1,0 +1,28 @@
+{
+  "observed_at": "2026-12-15T01:17:40.404832+08:00",
+  "execution_commit": "7275270f1e8d0dbf1d607a7116058c163ed622d8",
+  "run": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v4",
+  "digest_order": "Artifact seal SHA-256 strings concatenated in ascending numeric shard order",
+  "rgb": {
+    "total": 993,
+    "reused": 719,
+    "ordered_artifact_sha256": "335c6a69c8a6222b7e53ff878a2f6ec8897e79d8c86080978b1924d41b5b2caf"
+  },
+  "features": {
+    "total": 993,
+    "reused": 12,
+    "ordered_artifact_sha256": "02fe371313faea7e8c35ae02b17b797c129b08bcb730cceb4934590003c7bcd5",
+    "clean_cache_max_difference": 0.0
+  },
+  "native_transcodes": 5958,
+  "native_full_wall_s": 14224.150969211012,
+  "feature_full_service_s": 455.73616966605186,
+  "feature_full_wall_s": 667.1741822063923,
+  "first_full_seed_endpoints": [
+    {"seed":101,"arm":"i0d0","rows":2979,"max_clean_replay":0.0,"max_hook_replay":0.0,"zero_threshold_flips":true,"gpu_service_s":105.31520192325115,"artifact_sha256":"185bffa6ede66a3ede29e92195b20b8130ffd39d6d5f6fb578aefde0c9fdaf74"},
+    {"seed":101,"arm":"i0d1","rows":2979,"max_clean_replay":0.0,"max_hook_replay":0.0,"zero_threshold_flips":true,"gpu_service_s":158.95866749063134,"artifact_sha256":"538dff9b41917dfa4b0a01ad617b078689cbfd165f625c163074e5b7e065b499"},
+    {"seed":101,"arm":"i1d0","rows":2979,"max_clean_replay":0.0,"max_hook_replay":0.0,"zero_threshold_flips":true,"gpu_service_s":108.26289192959666,"artifact_sha256":"d0f6c2524139b68852914801c96caf52ac0108f036e8ac4fac0a320100078c84"},
+    {"seed":101,"arm":"i1d1","rows":2979,"max_clean_replay":0.0,"max_hook_replay":0.0,"zero_threshold_flips":true,"gpu_service_s":160.39358078315854,"artifact_sha256":"70cd6c283ec6ec71cf77a42468bfa909b4dc98d42afc00f921a443c4dae74a2b"}
+  ],
+  "remaining_disk_bytes": 77304172544
+}

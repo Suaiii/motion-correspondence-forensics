@@ -1,0 +1,99 @@
+{
+  "status": "seed101_batchwise_engineering_pilot_passed",
+  "run_id": "ar4_gate_neighborhood_v1",
+  "branch": "snn/mechanism-a",
+  "execution_code_sha": "12ba1e7a7bcffd49ce34e5da4289105e0b993d27",
+  "admission_sha256": "e28c9c54a3162f1657672c5f1fad1a0766ddd42807c8eacaf363c18ed3e835e6",
+  "cloud_run": "runs/snn_ab_20261213_v1/mech_a/ar4_gate_neighborhood_v1/",
+  "batching": "training, calibration, and development partitions independently split into batches of 8",
+  "pilot_admission_sha256": "96d6f0f39d20519eefce54a7c023a1cda20dc0ffaae4933fae077a8795a7881e",
+  "pilot_exit_sha256": "6eaab990d62e52c2482a8767631b14bd0381375b4dd0a02955c430f991500989",
+  "archived_prior_pilot": "attempt-mixed-batch-5deed4f/",
+  "models": [
+    {
+      "id": "101-H-i1d0-D",
+      "artifact_sha256": "a5546ea0d707ddebf0bc87db52ad922f29bde1136ab4729d9d11197836db6387",
+      "receipt_sha256": "40876307335fc45e9d20de8c86fbc8df9ee53fd026052a91727b7b6160b4fb4f",
+      "original_logit_max_abs_difference": 0.0,
+      "calibration_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "development_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "gate_statistic_reconstruction_max_abs_difference": 0.0,
+      "wall_seconds": 19.86023811623454,
+      "gpu_wait_seconds": 0.08
+    },
+    {
+      "id": "101-H-i1d1-D",
+      "artifact_sha256": "4fab60f110b0e164f6c8f18548d343eaff498dc92505a8cb7268d8cae2950390",
+      "receipt_sha256": "1771961b1b40fb4c91bce0cbd29ae47ca84396e408010f4ee87b485c12875c09",
+      "original_logit_max_abs_difference": 0.0,
+      "calibration_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "development_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "gate_statistic_reconstruction_max_abs_difference": 0.0,
+      "wall_seconds": 22.053830910474062,
+      "gpu_wait_seconds": 0.08
+    },
+    {
+      "id": "101-W-i1d0-D",
+      "artifact_sha256": "ddb32220766a9242bf4c5c017103003a9564035d20651f1f3afa36a0e7ca5274",
+      "receipt_sha256": "e8b614c4c46554f05e94b9f5fbf0899005d284136855c4e81bfda58c3edbffdf",
+      "original_logit_max_abs_difference": 0.0,
+      "calibration_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "development_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "gate_statistic_reconstruction_max_abs_difference": 0.0,
+      "wall_seconds": 19.995112113654613,
+      "gpu_wait_seconds": 0.08
+    },
+    {
+      "id": "101-W-i1d1-D",
+      "artifact_sha256": "9ae3e8e87c3dedadb7a7cce32dcfec77ab9b0ad89b462f1cacad44bbce409557",
+      "receipt_sha256": "84b449e66b89ced68dc0b514505c8f971c16f6c08b7bd48965d8f0aacebeb50e",
+      "original_logit_max_abs_difference": 0.0,
+      "calibration_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "development_threshold_flips": {
+        "1_percent": 0,
+        "5_percent": 0
+      },
+      "gate_statistic_reconstruction_max_abs_difference": 0.0,
+      "wall_seconds": 21.97000500932336,
+      "gpu_wait_seconds": 0.08
+    }
+  ],
+  "common_checks": {
+    "training_rows": 798,
+    "calibration_rows": 400,
+    "development_rows": 2979,
+    "visits": 38560,
+    "gate_shape": [
+      4177,
+      8,
+      196
+    ],
+    "eval_mode": true,
+    "inference_mode": true,
+    "buffers_unchanged": true,
+    "semantic_head_loaded": false
+  },
+  "decision": "pilot passed after batch-boundary correction; remaining 52 cells are not yet started",
+  "free_bytes_after_pilot": 75139649536
+}

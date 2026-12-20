@@ -1,0 +1,108 @@
+{
+  "status": "selected_panel_data_qualified_with_out_of_panel_duplicates_disclosed",
+  "run_id": "ar4_gate_neighborhood_v1",
+  "inspection_code_commit": "628da19653c130843847ae33aee2fe87e943d221",
+  "scope": {
+    "training_rows": 1197,
+    "training_ancestors": 399,
+    "calibration_rows": 400,
+    "main_panel_989_rows": 2967,
+    "main_panel_989_ancestors": 989,
+    "sensitivity_panel_993_rows": 2979,
+    "sensitivity_panel_993_ancestors": 993
+  },
+  "ancestor_and_sample_id_split_intersections": {
+    "ancestor_id_train_calibration": 0,
+    "ancestor_id_train_development_test": 0,
+    "ancestor_id_calibration_development_test": 0,
+    "sample_id_train_calibration": 0,
+    "sample_id_train_development_test": 0,
+    "sample_id_calibration_development_test": 0
+  },
+  "source_hash_intersections": {
+    "train_calibration": {
+      "expected_sha256": 0,
+      "original_sha256": 0,
+      "sha256": 0
+    },
+    "train_panel_989": {
+      "expected_sha256": 0,
+      "original_sha256": 0,
+      "sha256": 0
+    },
+    "train_panel_993": {
+      "expected_sha256": 0,
+      "original_sha256": 0,
+      "sha256": 0
+    },
+    "calibration_panel_989": {
+      "expected_sha256": 0,
+      "original_sha256": 0,
+      "sha256": 0
+    },
+    "calibration_panel_993": {
+      "expected_sha256": 0,
+      "original_sha256": 0,
+      "sha256": 0
+    }
+  },
+  "panel_exact_byte_uniqueness": {
+    "989": {
+      "rows": 2967,
+      "unique_expected_sha256": 2967,
+      "cross_ancestor_duplicates": 0,
+      "cross_role_duplicates": 0
+    },
+    "993": {
+      "rows": 2979,
+      "unique_expected_sha256": 2979,
+      "cross_ancestor_duplicates": 0,
+      "cross_role_duplicates": 0
+    }
+  },
+  "within_split_expected_sha256_duplicates": {
+    "training": {
+      "rows": 1197,
+      "unique_hashes": 1195,
+      "duplicate_hashes": 2,
+      "extra_rows": 2,
+      "duplicate_hashes_across_ancestors": 2
+    },
+    "calibration": {
+      "rows": 400,
+      "unique_hashes": 400,
+      "duplicate_hashes": 0
+    },
+    "panel_989": {
+      "rows": 2967,
+      "unique_hashes": 2967,
+      "duplicate_hashes": 0
+    },
+    "panel_993": {
+      "rows": 2979,
+      "unique_hashes": 2979,
+      "duplicate_hashes": 0
+    }
+  },
+  "unselected_development_exact_byte_duplicates": {
+    "distinct_hashes_shared_with_training": 4,
+    "training_rows": 6,
+    "training_ancestors": 3,
+    "unselected_development_rows": 6,
+    "unselected_development_ancestors": 4,
+    "media_files_rehashed": 12,
+    "media_hash_matches": 12,
+    "unselected_development_ancestors_in_panel_989": 0,
+    "unselected_development_ancestors_in_panel_993": 0,
+    "sha256": [
+      "1bffef8ea8205dcaa15bb60acf826accd845bb9cd8c911c994b93be0ee3f0cc5",
+      "3a711239d3d1d2b1ca2621d4a9ce271e364602ea9bb614fbc80fda26adcb88f9",
+      "cee9d430656521a06b978628e896c1e64f8d921c2907724a2bcdd150969f2c5a",
+      "f73ebb615527bc309b4f590345bea88316fe6f7e8322b1f6544736868230293a"
+    ]
+  },
+  "decision": "Keep the frozen 989/993 panels. Check source-hash separation against the rows actually admitted for this diagnostic; retain the four exact byte matches as an explicit out-of-panel data-quality finding. Do not drop rows or modify any split.",
+  "gpu_requested": false,
+  "model_scoring_started": false,
+  "cell_outputs_created": false
+}

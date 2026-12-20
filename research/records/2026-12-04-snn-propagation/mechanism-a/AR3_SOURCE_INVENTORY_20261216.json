@@ -1,0 +1,408 @@
+{
+  "task": "A-R3 new development-source qualification inventory",
+  "as_of_beijing": "2026-12-16",
+  "result": "no_new_independent_development_source",
+  "control_commit": "dabee390d2f02f66c5c71b28573c468b98bb3635",
+  "branch_base": "d202bc06ae68c67cabaa58d988ad0baf98779132",
+  "cloud_project": "/root/autodl-tmp/cvpr27",
+  "cloud_scope": {
+    "mechanism_a_parent": "runs/snn_ab_20261213_v1/mech_a/",
+    "approved_development_roots_checked": [
+      "data/dev_test/aigvdbench/",
+      "data/comgenvid_20/",
+      "data/video_evidence_v1/operational_20261008/",
+      "data/video_evidence_expansion_20261008/range_subset_v1/operational/",
+      "data/genvideo_n3_20261201/development_v2/",
+      "data/genvideo_n3_20261201/development_full/",
+      "data/cogvideo_cached_recovery_v1/",
+      "data/hdvg_prefix100_v1/",
+      "data/hdvg_prefix100_v2/"
+    ],
+    "latest_source_catalog_mtime_beijing": "2026-12-01T08:39:21+08:00",
+    "inventory_delta_since_2026-12-13_source_review": {
+      "new_source_versions": 0,
+      "new_upstream_ids_or_ledgers": 0,
+      "new_approved_development_manifests": 0,
+      "new_valid_source_bindings": 0,
+      "new_qualified_ancestors": 0
+    },
+    "actions": {
+      "directory_and_metadata_listing": true,
+      "existing_manifest_hashes_checked": true,
+      "previous_aggregate_qualification_receipts_read": true,
+      "candidate_media_opened": 0,
+      "model_scores_or_predictions_read": false,
+      "weights_read": false,
+      "training_started": false,
+      "recoding_started": false,
+      "downloads_started": false
+    },
+    "free_disk_bytes_at_inventory": 76069023744,
+    "capacity_expansion_required": false
+  },
+  "verified_cloud_metadata": [
+    {
+      "path": "data/comgenvid_20/manifest.jsonl",
+      "version_scope": "ComGenVid 2.0 inventory",
+      "mtime_beijing": "2026-09-14T18:27:18+08:00",
+      "bytes": 10468,
+      "sha256": "66b270757c988123a4388d4615e0e8c307f2c4cf236ef17d41a22e02738a61a0"
+    },
+    {
+      "path": "data/dev_test/aigvdbench/RECEIPT.json",
+      "version_scope": "AIGVDBench fixed revision bf48acaa, previously exposed development panel",
+      "mtime_beijing": "2026-11-25T02:26:54+08:00",
+      "bytes": 566497,
+      "sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed"
+    },
+    {
+      "path": "data/video_evidence_v1/operational_20261008/catalog.jsonl",
+      "version_scope": "VideoEvidence operational catalog",
+      "mtime_beijing": "2026-10-08T22:46:17+08:00",
+      "bytes": 10712020,
+      "sha256": "520a67417817434fb92694e8ea9a928c917f8feac62808b9242f5e6eb4507321"
+    },
+    {
+      "path": "data/video_evidence_v1/operational_20261008/receipt.json",
+      "version_scope": "VideoEvidence operational catalog receipt",
+      "mtime_beijing": "2026-10-08T22:46:18+08:00",
+      "bytes": 12824,
+      "sha256": "c1bd1e041e2b5392adb7a1facfd1227778429011837228c680a38801130d6b97"
+    },
+    {
+      "path": "data/video_evidence_expansion_20261008/range_subset_v1/operational/catalog.jsonl",
+      "version_scope": "Luma/Pika/Vidu expansion catalog",
+      "mtime_beijing": "2026-10-08T23:41:35+08:00",
+      "bytes": 2288866,
+      "sha256": "cf324c47bb82013658a990204f8a34d9a973c04ad867d944e96766b6dae85273"
+    },
+    {
+      "path": "data/video_evidence_expansion_20261008/range_subset_v1/operational/receipt.json",
+      "version_scope": "Luma/Pika/Vidu expansion acquisition receipt",
+      "mtime_beijing": "2026-10-08T23:41:35+08:00",
+      "bytes": 2537,
+      "sha256": "ea12aca12e602a38d4240d877155cac9ef33d7cd285674119439e1ff6029b26d"
+    },
+    {
+      "path": "data/video_evidence_expansion_20261008/range_subset_v1/operational/upstream_origin_audit.json",
+      "version_scope": "Luma/Pika/Vidu upstream origin audit",
+      "mtime_beijing": "2026-10-08T23:41:35+08:00",
+      "bytes": 535,
+      "sha256": "6fe15960d30708b03bf864e22b6c2ad65e3c4508c68cbc79d00dceb0e9dcfb19"
+    },
+    {
+      "path": "data/genvideo_n3_20261201/development_v2/manifest.jsonl",
+      "version_scope": "GenVideo-N3 development v2",
+      "mtime_beijing": "2026-12-01T07:15:18+08:00",
+      "bytes": 2193765,
+      "sha256": "53d139f6d14abdd3e6b81eb6adfce3bbed6f5b7557948f5c3f86e7be5240d99d"
+    },
+    {
+      "path": "data/genvideo_n3_20261201/development_v2/manifest_matched_3fps.jsonl",
+      "version_scope": "GenVideo-N3 development v2, 3-fps matched view",
+      "mtime_beijing": "2026-12-01T07:22:25+08:00",
+      "bytes": 2186077,
+      "sha256": "82a2c908d63130209ff2699514c985f5169c712145f956af32e79630197e192b"
+    },
+    {
+      "path": "data/genvideo_n3_20261201/development_v2/receipt.json",
+      "version_scope": "GenVideo-N3 development v2 receipt",
+      "mtime_beijing": "2026-12-01T07:15:18+08:00",
+      "bytes": 933,
+      "sha256": "97306caf2e83953ae5d6873efced5b3b6239513f592ca30fbeff932da995441c"
+    },
+    {
+      "path": "data/genvideo_n3_20261201/development_full/manifest_matched_3fps_9780_per_label.jsonl",
+      "version_scope": "GenVideo-N3 full development manifest, 9780 entries per label",
+      "mtime_beijing": "2026-12-01T08:39:21+08:00",
+      "bytes": 22142696,
+      "sha256": "632fd85da74ba1c36cdb85992481bb776d626d654c355c7311561f12864b2767"
+    },
+    {
+      "path": "data/genvideo_n3_20261201/development_full/receipt.json",
+      "version_scope": "GenVideo-N3 full development receipt",
+      "mtime_beijing": "2026-12-01T08:39:21+08:00",
+      "bytes": 1017,
+      "sha256": "7b350c9331649645b5aadcb3cf407d89a9ae2fa04a184ea5e246d56b60ad6bb6"
+    }
+  ],
+  "historical_audits": [
+    {
+      "path": "research/records/2026-12-04-snn-propagation/E2_SUPPORT_AUDIT_RESULTS_20261212.json",
+      "sha256": "71fb52ea53958adc01b4b4022b46b36aeaf130029cb9adcbe373e73384315331",
+      "qualification": "Previously exposed AIGVDBench panel; no strict common native three-role layer."
+    },
+    {
+      "path": "research/records/2026-12-04-snn-propagation/PROPAGATION_MATERIAL_RESULTS_20261212.json",
+      "sha256": "56c11a1083789648e71f3c2052b77c929dddf87b3432fdf4aeb1f7b49fbe126d",
+      "qualification": "Historical inventories: zero admitted strict pairs; source mapping and export history missing."
+    },
+    {
+      "path": "research/records/2026-12-04-snn-propagation/PROPAGATION_EXPORT_LINKS_RESULTS_20261212.json",
+      "sha256": "f5b372b393a7d59ffb206f45b607ecaf9b0773a99936dc857e4e2526d21914d7",
+      "qualification": "1500 real candidates and 500 each Luma/Pika/Vidu; no generated source IDs or strict pairs."
+    },
+    {
+      "path": "research/records/2026-12-04-snn-propagation/OVERNIGHT_HUNYUAN_LINEAGE_20261213.json",
+      "sha256": "9a4b458e0826683bcdaba94fbaa01c95da6010b9ceb22bd12c6af6727c2f1a15",
+      "qualification": "One previously exposed Hunyuan candidate rejected; source video link, job receipt and first export receipt absent."
+    },
+    {
+      "path": "research/records/2026-12-04-snn-propagation/mechanism-a/AR1_NATIVE_SUPPORT_20261214.json",
+      "sha256": "d78090ca66266b2ef5b1b846583483845408754a50294fc9030d99ad5e42a23f",
+      "qualification": "989 and nested 993 panels have no pairwise shared full native-format layer."
+    },
+    {
+      "path": "research/records/2026-12-04-snn-propagation/mechanism-a/SOURCE_ADMISSION_20261213.json",
+      "sha256": "d4ac0abec0a225ae164313e34081683ff4aa0997528f655f4def71515b335d02",
+      "qualification": "No newly checked real-source candidate and zero qualified real/first-export pairs."
+    }
+  ],
+  "aigvdbench_exposed_panel": {
+    "archive_revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+    "historical_lineage_index_keys": [
+      "Video_Prompts",
+      "Video_id"
+    ],
+    "historical_same_selected_pts_candidates": 23,
+    "historical_candidates_physically_examined": 1,
+    "qualification_status": "previously_exposed_development_only",
+    "main_panel_989_ancestors": 989,
+    "sensitivity_panel_993_ancestors": 993,
+    "panel_role_counts": {
+      "real": 989,
+      "HunyuanVideo": 989,
+      "Wan2.1": 989
+    },
+    "native_role_format_layers_main_panel": [
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1920x1080, 24/1 fps, H.264",
+        "ancestor_groups": 23,
+        "videos": 23
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1920x1080, 25/1 fps, H.264",
+        "ancestor_groups": 262,
+        "videos": 262
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1920x1080, 2997/100 fps, H.264",
+        "ancestor_groups": 399,
+        "videos": 399
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1920x1080, 2997/125 fps, H.264",
+        "ancestor_groups": 238,
+        "videos": 238
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1920x1080, 30/1 fps, H.264",
+        "ancestor_groups": 65,
+        "videos": 65
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1080x1080, 2997/125 fps, H.264",
+        "ancestor_groups": 1,
+        "videos": 1
+      },
+      {
+        "role": "real",
+        "source_label": "AIGVDBench_real_test_only_unseen",
+        "native_layer": "1080x1080, 30/1 fps, H.264",
+        "ancestor_groups": 1,
+        "videos": 1
+      },
+      {
+        "role": "HunyuanVideo",
+        "source_label": "AIGVDBench HunyuanVideo T2V archive",
+        "native_layer": "960x544, 24/1 fps, H.264, yuv420p",
+        "ancestor_groups": 989,
+        "videos": 989
+      },
+      {
+        "role": "Wan2.1",
+        "source_label": "AIGVDBench Wan2.1 archive",
+        "native_layer": "832x480, 16/1 fps, H.264, yuv420p",
+        "ancestor_groups": 989,
+        "videos": 989
+      }
+    ],
+    "native_format_common_support": {
+      "real_hunyuan_same_fps_and_eight_selected_relative_pts": {
+        "numerator": 23,
+        "denominator": 1000,
+        "support_outside_fraction": 0.977,
+        "after_native_geometry_requirement": {
+          "numerator": 0,
+          "denominator": 1000
+        }
+      },
+      "real_wan_same_fps_and_selected_pts": {
+        "numerator": 0,
+        "denominator": 1000
+      },
+      "hunyuan_wan_same_fps": {
+        "numerator": 0,
+        "denominator": 1000
+      },
+      "hunyuan_wan_same_eight_selected_relative_pts_but_different_native_fps": {
+        "numerator": 1000,
+        "denominator": 1000,
+        "native_fps": {
+          "HunyuanVideo": "24/1",
+          "Wan2.1": "16/1"
+        }
+      },
+      "real_hunyuan_wan_shared_full_native_format_989_panel": {
+        "numerator": 0,
+        "denominator": 989,
+        "support_outside_fraction_by_role": 1.0
+      }
+    },
+    "timebase_counts_historical_1000_group_audit": {
+      "real": {
+        "1/11988": 644,
+        "1/12288": 23,
+        "1/12800": 265,
+        "1/15360": 68
+      },
+      "HunyuanVideo": {
+        "1/12288": 1000
+      },
+      "Wan2.1": {
+        "1/16384": 1000
+      }
+    },
+    "metadata_limitations": [
+      "Historical support audit verifies one-second availability and eight selected native PTS positions, not complete frame-by-frame interpolation brackets.",
+      "Codec family does not establish the full encoding/export history.",
+      "SAR/rotation are missing or unknown for generated-role support summaries; motion strata are not matched.",
+      "The role-to-source origin is effectively one archive/source label per role in this exposed panel."
+    ],
+    "historical_candidate_exclusion": "The 23 real/Hunyuan candidates with matching fps and selected relative PTS are already exposed; geometry differs (1920x1080 versus 960x544), and the examined Hunyuan item came from the OpenSource/T2V/HunyuanVideo.zip archive with prompt and Video_id records, but was not bound to a submitted real video."
+  },
+  "other_historical_candidate_pools": [
+    {
+      "pool": "ComGenVid 2.0",
+      "source_version_sha256": "66b270757c988123a4388d4615e0e8c307f2c4cf236ef17d41a22e02738a61a0",
+      "listed_video_counts": {
+        "real": 7,
+        "Sora": 7,
+        "VEO3": 7
+      },
+      "verified_source_links": 0,
+      "strict_pairs": 0,
+      "exclusion": "No real/generation reference-key overlap; generation lineage and paired native format not established."
+    },
+    {
+      "pool": "VideoEvidence development train/val",
+      "listed_video_counts": {
+        "real_development_status": 3600,
+        "OpenSora": 1778,
+        "T2V-Zero": 1808,
+        "OpenAI-Sora": 14
+      },
+      "verified_source_links": 0,
+      "strict_pairs": 0,
+      "exclusion": "Pairs are random_pair or unverified; ancestry/content isolation and native encoding record incomplete. Non-development splits excluded."
+    },
+    {
+      "pool": "GenVideo-N3 development",
+      "listed_video_counts": {
+        "MSR-VTT_real_development": 9900,
+        "MSR-VTT_real_calibration": 100,
+        "Kinetics400_training_only": 9780,
+        "Pika_training_only": 9780
+      },
+      "verified_real_fake_source_links": 0,
+      "strict_pairs": 0,
+      "exclusion": "Kinetics400/Pika entries are training-only; MSR-VTT is real development/calibration, but generator assets have no real-source binding. Historical MSR-VTT native audit found 0/24 with eight distinct PTS positions."
+    },
+    {
+      "pool": "VideoEvidence expansion",
+      "listed_video_counts": {
+        "real_candidates": 1500,
+        "real_qc_pass": 1499,
+        "Luma_qc_pass": 500,
+        "Pika_qc_pass": 500,
+        "Vidu_qc_pass": 500
+      },
+      "verified_generated_source_ids": {
+        "Luma": 0,
+        "Pika": 0,
+        "Vidu": 0
+      },
+      "strict_pairs": 0,
+      "possible_upstream_id_overlap": {
+        "train": 202,
+        "validation": 56
+      },
+      "exclusion": "QC-passing media lack generated-side source IDs and real matches; upstream split overlap is unresolved, and no complete native/encoding provenance cross-tab exists."
+    },
+    {
+      "pool": "CogVideo / HDVG / historical profiles",
+      "listed_video_counts": {
+        "CogVideo_fake": 100,
+        "HDVG_fake": 100,
+        "CC0_real": 30,
+        "historical_MS_profiles": 100
+      },
+      "verified_independent_ancestors": 0,
+      "strict_pairs": 0,
+      "exclusion": "Ancestors unverified or no real-to-generation mapping; the 24 VAE/partial-denoise anchors are workflow controls, not independent source-crossed generative videos."
+    }
+  ],
+  "eligibility": {
+    "ordinary_source_control": {
+      "qualified": false,
+      "reason": "No new development source; existing role/source labels are not crossed within a shared full native-format layer."
+    },
+    "same_mother_mechanism": {
+      "qualified": false,
+      "reason": "No verified real submitted-media bytes + generation job + unreencoded first-export chain."
+    },
+    "real_platform_propagation": {
+      "qualified": false,
+      "reason": "No authorized platform upload and retrieval receipt; platform work remains closed."
+    }
+  },
+  "minimum_supplement": {
+    "first_target_recommendation": "Qualify HunyuanVideo as a single-target descriptive source/format control first; it has the only historical fps-and-selected-PTS overlap, but the old candidates are exposed and fail geometry/lineage.",
+    "required_design": [
+      "Acquire a new, permissioned development cohort with at least two independent provenance/source strata and an actual crossing of source stratum, role, and native-format layer; no role may uniquely determine a native format or source.",
+      "For HunyuanVideo and Wan2.1 separately, each target requires new real and target-generator videos in the same native format cells. For a joint macro estimate, both targets must share a prespecified common format/source support distribution across real, HunyuanVideo, and Wan2.1.",
+      "Record upstream source version and IDs, ancestor IDs, usage/split ledger, media SHA-256, acquisition/capture history, native rational FPS/time_base/full PTS, physical window and interpolation bracket, width/height/SAR/rotation/pixel format/codec and full encode/export history, plus motion measurement and stratum.",
+      "Screen exact and near duplicates against training, calibration, prior exposed development, and upstream train/validation identities before freezing an index. Keep any overlap excluded; do not use old 989 ancestors as the new paired denominator.",
+      "Set sample size after eligible independent-ancestor counts and a prospective precision/power calculation; no post-hoc resizing or transcoding to fill cells."
+    ],
+    "same_mother_extra_evidence": [
+      "Actual submitted real-source bytes and hash.",
+      "Task-level generation receipt binding submitted-video SHA, generator/model version, seed and task ID.",
+      "Unreencoded ordinal-1 first-export bytes/hash and native metadata."
+    ],
+    "later_analysis_if_qualified": [
+      "Same new target clips scored by frozen detectors trained on each generator source; report seen-target and held-target ability and fixed-threshold FPR/recall.",
+      "Report raw new-pool weights and prespecified common-support standardization weights, both frozen from blind metadata before scores.",
+      "Use joint resampling of whole new ancestors and paired detector seeds; report equal-FPR as secondary.",
+      "Require same-domain capability retention and absolute cross-domain recall gain alongside any standardized gap reduction.",
+      "Interpret standardization as test-distribution explanation only; it does not identify a causal training-source effect."
+    ]
+  },
+  "cloud_write": {
+    "new_run_created": false,
+    "reason": "No new candidate media or source evidence existed to screen; inventory used read-only metadata and hashes.",
+    "new_media_or_scores": 0
+  }
+}

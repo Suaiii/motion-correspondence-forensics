@@ -1,0 +1,23 @@
+{
+  "run_id": "ma_20261213_v1",
+  "seeds": [101,103,107,109,113,127,131,137,139,149,151,157,163,167],
+  "arms": ["i1d1", "i1d0"],
+  "step": 918,
+  "split": "development_test",
+  "ancestors": 1000,
+  "batch": 8,
+  "control_batches": 2,
+  "permutations": 4,
+  "permutation_salt": "r016-mechanism-a-20261213-v1",
+  "score_atol": 0.00001,
+  "gate_atol": 0.00001,
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 632491,
+  "helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "summary_sha256": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "frozen_commit": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "model_sha256": "9ced3fefb69084ed5edc58469c443ae20a84acb3cb4377a65521f1340f415d9a",
+  "train_temporal_sha256": "8b6162e8be12fc1d3bf91bec086fe5883f7f3a03479730f734b5d78513c1dd60",
+  "source_protocol": {"version": 1, "only_explicit_new_chain": true, "window_targets_hz": 8, "minimum_targets": 8, "minimum_motion_strata": 1, "one_candidate": true}
+}

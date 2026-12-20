@@ -1,0 +1,28 @@
+{
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v3",
+  "execution_commit": "be9a28e002ec0120ee1a87d3f02cddb17999fa05",
+  "analysis_commit": "05854af9ce15011bc319bca895e777e23f7f7a82",
+  "independent_operating_commit": "433a01bd1c4eade42f1353f4e95851c3c3284c0b",
+  "live_pids": {
+    "full": 905714,
+    "analysis": 907169,
+    "independent_operating": 912210
+  },
+  "metrics": {
+    "checked_at": "2026-12-14T00:06:15.951347+08:00",
+    "total_ancestor_groups": 48,
+    "new_groups": 36,
+    "aligned_variant_checks": 288,
+    "effective_cpu_wall_s": 2148.471638441086,
+    "median_seconds_between_seals": 36.03175234794617,
+    "estimated_remaining_encoding_hours": 15.67,
+    "persistent_rgb_gib": 0.485,
+    "projected_total_rgb_gib": 10.024,
+    "max_conservative_concurrent_scratch_mib": 32.51,
+    "encode_worker_service_s": 2703.23,
+    "media_hash_io_s": 3.64,
+    "free_gib": 88.505
+  },
+  "estimate_scope": "native encoding only, based on elapsed full-queue wall time and newly sealed groups",
+  "scratch_scope": "upper bound from summed per-clip maxima for each concurrent triplet"
+}

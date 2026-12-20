@@ -1,0 +1,141 @@
+{
+  "status": "proposal_manual_start_only",
+  "date": "2026-12-15",
+  "evidence": {
+    "control_base": "f093101d8e1a44b7adab95617431916589a4bc14",
+    "mechanism_a": "9fb9faf7803e1e7ff24adc687e1c953e46948939",
+    "optimization_b": "6fdac2a3c109e5d18f7692bbf93d59d3ed7b9cdd",
+    "b4": "61e526308de9b50d917def11f9ef1aaa99cb348d",
+    "review_receipt_sha256": "347eaf1d8b71b84c7d6e440fce07ffefc1c6b592abf73370e9d0b9999ee453c7"
+  },
+  "project": "/root/autodl-tmp/cvpr27",
+  "root": "runs/snn_ab_20261213_v1",
+  "paths_relative_to_project": true,
+  "read_only": {
+    "input_run": "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1",
+    "b4_archive": "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1/export-5b63131/evidence/B4_RECEIPT.json",
+    "b4_receipt_sha256": "6ce03ffaae3597427b3e8058f3a0b6880165b8b6e0e85c0db239659348e9a8d5",
+    "b4_config_sha256": "131140ff005b8bb8a7f1f6893de21e992f2aba83a8d6a30a81022d19a5957089",
+    "weights_sha256_of_concatenated_hex": "370db2221ff78274cabc94f86386496dc1d4487a6cec5d40266728be6ea471b9",
+    "weight_order": [
+      "seeds in listed order",
+      "H then W",
+      "i1d1 then i1d0",
+      "D only"
+    ],
+    "dense": "runs/r016_cache_fix_20261212_exact_grid_v2/cache/dense.pt",
+    "dense_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+    "panel_path": "runs/snn_ab_20261213_v1/checks/b_readout_panels_20261213_v1",
+    "source_index": {
+      "989": {
+        "file": "dev989_indices.npy",
+        "rows": 2967,
+        "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+        "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+      },
+      "993": {
+        "file": "dev993_indices.npy",
+        "rows": 2979,
+        "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+        "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+      }
+    },
+    "helper": "runs/snn_ab_20261213_v1/tools/snn_ab_shared.py",
+    "helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db"
+  },
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "arms": [
+    "i1d1",
+    "i1d0"
+  ],
+  "training_direction": [
+    "H",
+    "W"
+  ],
+  "target": {
+    "H": "HunyuanVideo",
+    "W": "Wan2.1"
+  },
+  "primary_regime": "D",
+  "primary_panel": 989,
+  "sensitivity_panel": 993,
+  "calibration": 400,
+  "strict_greater_ranks": {
+    "0.05": 21,
+    "0.01": 5
+  },
+  "gpu_frozen_endpoints": 56,
+  "replay_seed": 101,
+  "replay_logit_max_abs_diff": 0.00001,
+  "threshold_flips_allowed": 0,
+  "bootstrap_draws": 4000,
+  "step": 612,
+  "visits": 38560,
+  "real_training_groups": 399,
+  "source_fake_training_groups": 399,
+  "fit_target_generator_allowed": false,
+  "backbone_training": false,
+  "primary_alpha": 0.05,
+  "bootstrap_generator": "numpy.random.default_rng, single stream per task, consecutive multinomial draws of joint ancestors, calibration, seed blocks, panel 989 then 993",
+  "units": "fraction",
+  "AR2": {
+    "output_run": "runs/snn_ab_20261213_v1/mech_a/ar2_transfer_codec_v1",
+    "input_features": "runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v4/features",
+    "config_sha256": "8312eaa753948a48c4d7123f6a17794bd9cc396bc502429e546b2c16ec67547f",
+    "features_sha256_of_concatenated_hex_ascending_numeric_stem": "02fe371313faea7e8c35ae02b17b797c129b08bcb730cceb4934590003c7bcd5",
+    "views": [
+      "original",
+      "crf23",
+      "crf32"
+    ],
+    "primary_treatment": "crf32",
+    "primary": "i1d1 macro J = (clean - crf32) held recall minus (clean - crf32) seen recall",
+    "joint_minima": {
+      "J": 0.02,
+      "held_recall_loss": 0.02
+    },
+    "fpr_warning_increase": 0.005,
+    "bootstrap_seed": 202612151,
+    "decision": "GOAL_AR2.md"
+  },
+  "B6": {
+    "output_run": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1",
+    "view": "original",
+    "heads": [
+      "O_original",
+      "P_mean_of_last_tokens_before_gate",
+      "Z_temporal_before_auxiliary_head"
+    ],
+    "probe_dim": 256,
+    "fit_rows_per_probe": 798,
+    "cpu_probes": 112,
+    "l2": 0.01,
+    "constant_scale_floor": 1e-12,
+    "gradient_tolerance": 1e-9,
+    "max_newton_steps": 80,
+    "max_backtracks": 40,
+    "armijo": 0.0001,
+    "primary": "i1d1 P minus O macro held recall",
+    "readout_control": "P minus Z",
+    "min_primary": 0.02,
+    "max_each_fpr_increase": 0.005,
+    "max_seen_macro_recall_loss": 0.02,
+    "bootstrap_seed": 202612152,
+    "decision": "GOAL_B6.md"
+  }
+}

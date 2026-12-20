@@ -1,0 +1,74 @@
+{
+  "control_commit": "662c75e88791a1fbcb1da5379aca56204b23bb63",
+  "base_commit": "3fb6b85be94c9edeea12cb014f29ab602f2a2e23",
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar1_codec_pair_v1",
+  "reference": "checks/b_readout_panels_20261213_v1/reference.json",
+  "reference_sha256": "662eee6f7ab9180986e0a5c1fbace143e94271bd3ecd56e49bb9ad43bfd14bb0",
+  "joint": "checks/joint_ab_20261213_v1/result.json",
+  "joint_sha256": "4a538b7ffb1f3d176d83d902a63253431f09026c68d1afed41dfea01812b6ccd",
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+  "helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "overnight_summary_sha256": "26be2d7c44035962b31fcc7492e901812915dbb3eb64ad586aa25f12c38e76ab",
+  "a3_summary_sha256": "a8a6da3319f79c0c951f15729efb9de62ee47a4a2ce5bab02c056ba35caf5356",
+  "xclip": "cache/xclip-base-patch16-d6184e3",
+  "xclip_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+  "source_manifest": {
+    "features.py": "cb62e8737948ff5a1c786e50a3496059d14b9412459387c946b0441dcaca802d",
+    "cache_native_pairs.py": "aa84b53c157ef8e4c386845992a694a5c399d07aa4c74dda888e23b0aa81bfc3",
+    "model.py": "9ced3fefb69084ed5edc58469c443ae20a84acb3cb4377a65521f1340f415d9a",
+    "train_temporal.py": "8b6162e8be12fc1d3bf91bec086fe5883f7f3a03479730f734b5d78513c1dd60",
+    "p08_learning.py": "248ea8d84c3c69981bfaa16926304dc688a602f1861ec13807b0250191a520d6",
+    "run.py": "b271ce74409c76ebb02a4bff32037f6504c37aa55583e847e7d6f08854b0cc69"
+  },
+  "panels": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  },
+  "selection_salt": "ar1-codec-pilot-20261213-v1",
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "diagnostic_seeds": [
+    101,
+    103,
+    107
+  ],
+  "codec": {
+    "preset": "medium",
+    "gop": 48,
+    "crf": [
+      23,
+      32
+    ]
+  },
+  "feature_replay_tolerance": 0.00001,
+  "replay_tolerance": 0.00001,
+  "cpu_workers": 3,
+  "minimum_free_bytes": 17179869184,
+  "bootstrap_seed": 742913,
+  "bootstrap_draws": 4000
+}
