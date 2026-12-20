@@ -1,0 +1,198 @@
+{
+  "run_id": "b8_screen_replay_v1/attempt-06",
+  "date": "2026-12-18",
+  "status": "preregistered_pre_run",
+  "execution_status": "not_started",
+  "pre_run_requirement": "Commit and push this configuration, protocol, scripts, and tests before cloud execution.",
+  "branch": "snn/optimization-b",
+  "required_ancestor": "3492384d6cbb0828e5cacf4519fc5551c388d44b",
+  "control_commit": "fa45debd807b9cd7d53b7694fcde6def6739fc73",
+  "fetch_head": "fa45debd807b9cd7d53b7694fcde6def6739fc73",
+  "b7_screen_controls_sha256": "b73d564ca0acd6853879e9306a091179632885cc5ac78b18dffce9493f879d7a",
+  "b7_evidence_manifest_sha256": "ca640e908931917e888e991f1318088b187341b7ed0640f9ef5c6286b7161eec",
+  "control_preflight_sha256": "142d300a7944bb32f8018b93d778dbcaf35ab4e2cde9911ddf3fbba10be6e0a8",
+  "public_gpu_helper_sha256": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "cloud_run": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-06",
+  "preserved_failed_attempts": [
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-01",
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-02",
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-03",
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-04",
+    "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-05"
+  ],
+  "protocol_frozen_commit": "055a4bfd13cc25552bfb057d125282e4d852d2f1",
+  "attempt_history": [
+    {
+      "run_id": "attempt-01",
+      "status": "implementation_failure_before_candidate_generation_and_cuda_feature_compute",
+      "query_media_constructed": 24,
+      "current_distractors_decoded": 96,
+      "candidate_pairs_generated": false,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    },
+    {
+      "run_id": "attempt-02",
+      "status": "implementation_failure_after_feature_replay_before_report_and_before_candidate_generation",
+      "query_rows_prepared": 24,
+      "current_distractors_decoded": 96,
+      "candidate_pairs_generated": false,
+      "cuda_features_computed": true,
+      "input_report_written": false,
+      "weights_updated": false,
+      "training_started": false,
+      "detector_scores_computed": false
+    },
+    {
+      "run_id": "attempt-03",
+      "status": "candidate_generation_completed_but_independent_rebuild_and_input_batch_contract_failed",
+      "candidate_pairs_generated": true,
+      "candidate_union_verified": false,
+      "input_cuda_features_computed": true,
+      "input_report_written": true,
+      "input_replay_pass": false,
+      "n3_replay_batch_size": 1,
+      "n3_production_batch_size": 4,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    },
+    {
+      "run_id": "attempt-04",
+      "status": "independent_route_verification_failed_due_synthetic_vector_normalization; input replay failed on cache row join",
+      "n3_replay_batch_size": 4,
+      "n3_batch_members": "exact source cache row batches; require train/original peers",
+      "synthetic_candidate_rows": "after fixed full current library size 4597",
+      "candidate_generator_ran": true,
+      "candidate_union_verified": false,
+      "cuda_features_computed": true,
+      "input_report_written": false,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    },
+    {
+      "run_id": "attempt-05",
+      "status": "launcher_used_support_scripts_still_pointing_to_attempt-04; cpu_audit_refused_existing_pilot_media",
+      "candidate_generator_started": false,
+      "candidate_pairs_generated_by_attempt05": false,
+      "input_replay_started": true,
+      "input_report_written_under_attempt04": true,
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    },
+    {
+      "run_id": "attempt-06",
+      "status": "new_attempt_due_to_run_path_isolation_fix",
+      "n3_replay_batch_size": 4,
+      "n3_batch_members": "exact source cache row batches; require train/original peers",
+      "synthetic_candidate_rows": "after fixed full current library size 4597",
+      "detector_scores_computed": false,
+      "weights_updated": false,
+      "training_started": false
+    }
+  ],
+  "assets": {
+    "n3_manifest_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "n3_features_sha256": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+    "scaled_weight_sha256": "6c552480dd5621f0c87ecbde5d423243dac37945dab28b5203712cbfc60649a4",
+    "current_cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+    "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+    "b4_config_sha256": "131140ff005b8bb8a7f1f6893de21e992f2aba83a8d6a30a81022d19a5957089",
+    "n3_producer_features_sha256": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
+    "b4_producer_features_sha256": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
+    "b4_producer_views_sha256": "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e",
+    "xclip_weights_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  },
+  "denominators": {
+    "n3_train_ancestors": 19560,
+    "n3_kinetics400": 9780,
+    "n3_pika": 9780,
+    "current_train_rows": 1197,
+    "calibration_real_rows": 400,
+    "development_rows": 3000,
+    "current_rows_all": 4597,
+    "expected_full_top50_pairs": 978000
+  },
+  "pilot_sampling": {
+    "excluded_n3_sample_ids": [
+      "youtube:75SB1Y31Gb8",
+      "youtube:rXizuvr09GI",
+      "youtube:8Av_GKMjC1c",
+      "genvideo-pika-asset:Pika_9081",
+      "genvideo-pika-asset:Pika_9179",
+      "genvideo-pika-asset:Pika_1149"
+    ],
+    "positive_sample_sort": "sha256('B8-positive-v1|' + sample_id), within each N3 training source; keep first row per ancestor, no replacement",
+    "positive_pairs_per_source": 12,
+    "positive_pairs_by_stratum_per_source": 4,
+    "positive_strata": {
+      "first_window_reencode": "ffmpeg libx264 CRF 30, offset 0 seconds",
+      "offset_1_3s_reencode": "ffmpeg libx264 CRF 30, offset 1/3 second",
+      "offset_1s_reencode": "ffmpeg libx264 CRF 36, offset 1 second"
+    },
+    "current_decoy_sort": "sha256('B8-pilot-decoy-v1|' + sample_id)",
+    "current_decoys_by_split": {
+      "train": 32,
+      "calibration": 32,
+      "development_test": 32
+    },
+    "new_negative_sort": "sha256('B8-negative-v1|' + left_id + '|' + right_id)",
+    "new_negative_pairs": 200,
+    "old_b7_negative_pairs_excluded": true,
+    "hard_negative_review_pairs": 200,
+    "pilot_candidate_library": "96 frozen current distractors plus constructed controls as opaque target rows",
+    "synthetic_control_candidate_rows_start": 4597,
+    "truth_map_written_after_candidate_and_independent_rebuild": true,
+    "variants_and_labels_separated_from_candidate_input": "candidate process receives only the blind candidate-input file; private truth map is written after candidate and independent route verification"
+  },
+  "screen": {
+    "first_window_distinct_pts": 4,
+    "first_window_max_hamming": 8,
+    "first_window_min_distinct_frame_pairs": 3,
+    "first_window_shifts": [-1, 0, 1],
+    "first_window_resize": "PyAV VideoFrame.reformat RGB24 160x96, then grayscale, matching B1",
+    "first_window_xclip_min_cosine": 0.985,
+    "embedding_top_k": 50,
+    "embedding_cutoff": null,
+    "multitime_hashes": ["full_dct_phash64", "center_dct_phash64"],
+    "multitime_min_strictly_increasing_pairs": 3,
+    "multitime_each_clip_span_seconds_max": 1.5,
+    "multitime_offset_range_seconds_max": 0.5,
+    "positive_recall_min": 0.8,
+    "negative_flag_rate_max": 0.01,
+    "full_library_signature_rebuild_requires_pilot_pass": true,
+    "pilot_only_run_first": true,
+    "synthetic_control_embeddings_integrated": "implemented; not yet data-run",
+    "candidate_route_and_union_denominators_independently_validated": "separate CPU candidate process plus independent route rebuild; not yet data-run"
+  },
+  "input_replay": {
+    "selection": "B7-input-v1 exact 6 N3 + 9 B4 rows",
+    "n3_gpu_batch_size": 4,
+    "n3_batch_members": "original N3 cache row groups of four; decode peers only when split=train and condition=original",
+    "b4_gpu_batch_size": 6,
+    "b4_batch_order": "ancestor triplet, sorted role order, dense/sparse interleaved",
+    "rgb_and_cpu_pixel_max_abs": 1e-6,
+    "gpu_derived_feature_max_abs": 1e-4,
+    "gpu_derived_feature_min_cosine": 0.99999,
+    "compare_components": [
+      "rgb",
+      "five_pixel_channels_cpu",
+      "five_pixel_channels_cuda",
+      "two_local_trajectory_maps",
+      "video_embedding",
+      "trajectory_summary"
+    ],
+    "negative_controls": ["one_row_shift", "swap_two_channels"]
+  },
+  "stop_rules": {
+    "b8_root_bytes_max": 1073741824,
+    "minimum_free_bytes": 42949672960,
+    "no_detector_scores": true,
+    "no_weight_update": true,
+    "no_training": true,
+    "no_automatic_full_scan": true
+  }
+}

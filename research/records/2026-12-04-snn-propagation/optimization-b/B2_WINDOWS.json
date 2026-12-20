@@ -1,0 +1,83 @@
+{
+  "container_timing": {
+    "train": {
+      "ancestors": 399,
+      "common": {
+        "all_roles_second_window_by_container": 95,
+        "incomplete_or_unverified": 304
+      },
+      "by_role": {
+        "real": {
+          "at_least_two": 399
+        },
+        "HunyuanVideo": {
+          "at_least_two": 95,
+          "short": 304
+        },
+        "Wan2.1": {
+          "at_least_two": 399
+        }
+      }
+    },
+    "calibration": {
+      "ancestors": 400,
+      "common": {
+        "all_roles_second_window_by_container": 400
+      },
+      "by_role": {
+        "real": {
+          "at_least_two": 400
+        }
+      }
+    },
+    "development_test": {
+      "ancestors": 1000,
+      "common": {
+        "all_roles_second_window_by_container": 283,
+        "incomplete_or_unverified": 717
+      },
+      "by_role": {
+        "real": {
+          "at_least_two": 1000
+        },
+        "HunyuanVideo": {
+          "at_least_two": 283,
+          "short": 717
+        },
+        "Wan2.1": {
+          "at_least_two": 1000
+        }
+      }
+    }
+  },
+  "verified_second_window": {
+    "train": {
+      "ancestors_sampled": 8,
+      "pass_by_role": {
+        "real": 8,
+        "HunyuanVideo": 8,
+        "Wan2.1": 8
+      },
+      "failures": {},
+      "selected_ids_sha256": "ddc3c18774260a6889576dd1b48d80af8067a0d2095c41b3679f42bbb97716a5"
+    },
+    "calibration": {
+      "ancestors_sampled": 8,
+      "pass_by_role": {
+        "real": 8
+      },
+      "failures": {},
+      "selected_ids_sha256": "c10ead8df14ceb0ce36c8621580607455ef6b2cc08cfd0578bd7a16f73eac883"
+    },
+    "development_test": {
+      "ancestors_sampled": 8,
+      "pass_by_role": {
+        "real": 8,
+        "HunyuanVideo": 8,
+        "Wan2.1": 8
+      },
+      "failures": {},
+      "selected_ids_sha256": "ce4805497109836fad135d3ef06854a151e4c837e607cd33626b905439984a2a"
+    }
+  }
+}

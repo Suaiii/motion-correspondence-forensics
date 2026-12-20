@@ -1,0 +1,42 @@
+{
+  "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "ancestor_counts": {
+    "train": 3,
+    "development_test": 4
+  },
+  "media_verified": 12,
+  "matches": [
+    {
+      "media_sha256": "1bffef8ea8205dcaa15bb60acf826accd845bb9cd8c911c994b93be0ee3f0cc5",
+      "role": "Wan2.1",
+      "train_rows": 1,
+      "dev_rows": 2,
+      "cross_fold_row_pairs": 2,
+      "bitwise_equal_residual_pairs": 2
+    },
+    {
+      "media_sha256": "3a711239d3d1d2b1ca2621d4a9ce271e364602ea9bb614fbc80fda26adcb88f9",
+      "role": "HunyuanVideo",
+      "train_rows": 2,
+      "dev_rows": 1,
+      "cross_fold_row_pairs": 2,
+      "bitwise_equal_residual_pairs": 2
+    },
+    {
+      "media_sha256": "cee9d430656521a06b978628e896c1e64f8d921c2907724a2bcdd150969f2c5a",
+      "role": "Wan2.1",
+      "train_rows": 2,
+      "dev_rows": 2,
+      "cross_fold_row_pairs": 4,
+      "bitwise_equal_residual_pairs": 4
+    },
+    {
+      "media_sha256": "f73ebb615527bc309b4f590345bea88316fe6f7e8322b1f6544736868230293a",
+      "role": "HunyuanVideo",
+      "train_rows": 1,
+      "dev_rows": 1,
+      "cross_fold_row_pairs": 1,
+      "bitwise_equal_residual_pairs": 1
+    }
+  ]
+}

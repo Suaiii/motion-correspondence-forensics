@@ -1,0 +1,64 @@
+{
+  "audit_date": "2026-12-17",
+  "branch": "snn/optimization-b",
+  "verified_remote_sha": "ae2b339609f55dc8895a49b31aa20aa30518a679",
+  "requirements": [
+    {
+      "requirement": "Required ancestor is present",
+      "status": "pass",
+      "evidence": "git merge-base --is-ancestor 759bb10af14acb1c51b008b946203a6a33089507 HEAD"
+    },
+    {
+      "requirement": "Control branch fetch recorded",
+      "status": "pass",
+      "evidence": "FETCH_HEAD=dabee390d2f02f66c5c71b28573c468b98bb3635"
+    },
+    {
+      "requirement": "N3 and current frozen denominators verified",
+      "status": "pass",
+      "evidence": "19,560 N3 train ancestors; current train/calibration/development rows 1,197/400/3,000; frozen panels 989/993"
+    },
+    {
+      "requirement": "Fixed assets and weight identity verified",
+      "status": "pass",
+      "evidence": "attempt-2/fixed-assets.json and B7_CONFIG preflight hashes"
+    },
+    {
+      "requirement": "Content screen has adequate controls",
+      "status": "fail",
+      "evidence": "first-window positive recall 6/6; multitime recall 2/6; random-negative flag rate 6/200"
+    },
+    {
+      "requirement": "Calibration/development contamination can be excluded",
+      "status": "fail",
+      "evidence": "21,050 unresolved candidates; one missing signature; control screen failed"
+    },
+    {
+      "requirement": "Input producer is reproduced within tolerance",
+      "status": "insufficient",
+      "evidence": "12/15 residual checks exceed 1e-6; all 9 selected B4 producer rgb.pt files are absent"
+    },
+    {
+      "requirement": "Initialization is fair and noncollapsed",
+      "status": "pass",
+      "evidence": "initialization-replay.json: 6 combinations, 117 tensors, matching random heads, unchanged BN eval buffers"
+    },
+    {
+      "requirement": "No training, detector scoring, or weight update",
+      "status": "pass",
+      "evidence": "RUN_STATUS.json and replay receipts"
+    },
+    {
+      "requirement": "Resource stop line respected",
+      "status": "pass",
+      "evidence": "Cloud free space approximately 71 GiB; no expansion or second GPU"
+    },
+    {
+      "requirement": "Required B7 records and cloud evidence delivered",
+      "status": "pass",
+      "evidence": "STATE.md, REVIEW_B7_20261217.md, B7_RECEIPT_20261217.json, B7_EVIDENCE_20261217.sha256, replay-v2/EVIDENCE.sha256"
+    }
+  ],
+  "decision": "B7 qualification is not released; repair data coverage and producer provenance before any initialization training.",
+  "next_priority": "data_coverage"
+}

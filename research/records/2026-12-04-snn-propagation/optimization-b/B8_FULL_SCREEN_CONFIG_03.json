@@ -1,0 +1,85 @@
+{
+  "run_id": "b8_screen_replay_v1/full-screen-03",
+  "status": "frozen_pending_remote_preflight",
+  "cloud_stage_dir": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/full-screen-03",
+  "cloud_output_dir": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/full-screen-03/results",
+  "preregistration": "research/records/2026-12-04-snn-propagation/optimization-b/B8_FULL_SCREEN_PREREG_03_20261218.md",
+  "pilot_gate": {
+    "run_id": "b8_screen_replay_v1/attempt-06",
+    "receipt": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-06/pilot-audit.json",
+    "receipt_sha256": "81d98d27ba0fb9c2bd40d96fee6f5de27176c907d94e4ed5ac9c1eb377ddb88d",
+    "pilot_pass": true,
+    "external_negative_attempted": 200,
+    "external_negative_evaluable": 200,
+    "external_negative_multitime_flags": 0,
+    "hard_negative_manual_review_pending": 200
+  },
+  "libraries": {
+    "n3_queries": 19560,
+    "n3_unique_ancestors": 19560,
+    "current_targets": 4597,
+    "current_by_split": {
+      "train": 1197,
+      "calibration": 400,
+      "development_test": 3000
+    }
+  },
+  "retrieval": {
+    "embedding_top_k": 50,
+    "embedding_cutoff": null,
+    "stable_tie_break": "current frozen cache row ascending",
+    "expected_embedding_top50_pairs": 978000,
+    "cosine_dtype": "float32",
+    "routes": [
+      "direct_lineage",
+      "direct_media_sha",
+      "embedding_top50",
+      "first_window_embedding_cosine_ge_0.985",
+      "first_window_hash_hamming_le_8"
+    ],
+    "multitime": {
+      "implementation": "strict_increasing_triple",
+      "minimum_distinct_pairs": 3,
+      "per_clip_span_seconds_max": 1.5,
+      "offset_range_seconds_max": 0.5
+    }
+  },
+  "negative_sampling": {
+    "hard_negative_count": 200,
+    "hard_negative_sort": "sha256('B8-hard-negative-v1|' + query_id + '|' + target_id)",
+    "external_negative_count": 200,
+    "external_negative_sort": "sha256('B8-negative-v1|' + query_id + '|' + target_id)",
+    "exclude_legacy_candidate_pairs": true,
+    "exclude_legacy_negative_pairs": true,
+    "shuffle_public_manifest": "sha256('B8-full-review-order-v1|' + query_id + '|' + target_id)",
+    "answer_key_private": true
+  },
+  "execution": {
+    "device": "CPU",
+    "gpu_requested": false,
+    "detector_scores": false,
+    "training": false,
+    "weights_updated": false,
+    "full_screen_run_dir_must_be_absent": true,
+    "run_results_subdir": "results"
+  },
+  "stop_rules": {
+    "b8_root_bytes_max": 1073741824,
+    "minimum_free_bytes": 42949672960,
+    "on_stop": "preserve failure artifacts, do not expand storage, do not overwrite any prior run"
+  },
+  "source_commit": "545cc15c720cb1893183d7b31a0499f7c150119c",
+  "source_sha256": {
+    "b8_full_screen.py": "f5112bd8c22c81f4d004066acc5f4137b3345c16ca3510c128616910721603c1",
+    "b8_full_screen_verify.py": "153d7e2f66cc990b3f3e0f9b40f8a328398a93e32d3461323b110b628c49e9fe",
+    "b8_screen_audit.py": "ffe88336faf0d7fc9daa4c086400a74966b7bd7dec612cb2b1d92a3a2720338c",
+    "b8_screen_core.py": "f59298b4beaf10b26a19b6dca516b465340b110611faf71c51d116aa600d08ee",
+    "b8_screen_verify.py": "8d48c379b92e27d3347d51653b353fde669018c5b1686d378660ebbde365313f"
+  },
+  "preregistration_sha256": "3fd25f9a860c97c9f425f19ab5aa03a7302a4091db0fdcafe2f75b575ca7bc75",
+  "validation": {
+    "test_command": "python3 -m unittest discover -s research-code/snn_mast_baseline/optimization_b -p 'test_b8_*.py'",
+    "b8_test_count": 19,
+    "b8_test_result": "passed"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "B5",
+  "status": "manual_start_only",
+  "b4_commit": "61e526308de9b50d917def11f9ef1aaa99cb348d",
+  "control_base": "ed93075d69c5e6f67876e3987772bae9897f3229",
+  "input_run": "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1",
+  "output_run": "runs/snn_ab_20261213_v1/opt_b/b5_transfer_diagnosis_v1",
+  "training": false,
+  "read_only_inputs": true,
+  "primary_panel": 989,
+  "sensitivity_panel": 993,
+  "primary_regime": "D",
+  "primary_view": "original",
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "arms": [
+    "i1d1",
+    "i1d0"
+  ],
+  "training_direction": [
+    "H",
+    "W"
+  ],
+  "target": {
+    "H": "HunyuanVideo",
+    "W": "Wan2.1"
+  },
+  "calibration": 400,
+  "strict_greater_ranks": {
+    "0.05": 21,
+    "0.01": 5
+  },
+  "source_index": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  },
+  "prior_hashes": {
+    "B4_CONTRACT.json": "2ca1196fc5fd99aac262efe2cc261ba0b26394b3af65a29780eb2a5b0474b1aa",
+    "B4_REPLAY_20261214.json": "9efcb5d50ca598369d372b9efbac74d6f1541b8eb866c31c88b7091cbb8f90ae",
+    "B4_ARCHIVE_20261214.json": "c431af5155bb68b3df63d7992a78907c502fb459372c5f5ee7bd2d6ab9151084",
+    "result.json": "914c6303673aee855bfafc2c4b152db5b02bfd1e8c49329d5bc3c9bca38afb03",
+    "B4_RECEIPT.json": "6ce03ffaae3597427b3e8058f3a0b6880165b8b6e0e85c0db239659348e9a8d5",
+    "B4_989_PER_SEED.csv": "fad3eae22bea9a72a33870a33f669494edb8382966c4d3723c80e486ec950611",
+    "B4_993_PER_SEED.csv": "02ef0c85a58fa01ac9428478911c90ab5d890447f6a22dab04d92776ad72183f",
+    "dense.pt": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+    "short.pt": "72536498aaced988f5e18528c5d6938aeee369368cd6a3c641d806c751b2c768",
+    "views.json": "dc58d085d8339ce9c277b6e96a12d0426c906e83678f446fa7659560870d4884",
+    "original-bitrate.json": "a369b5f8d8ea14ddd3a08ac5cd7dfba42eeae9a669455f6092cce6a9796b7316"
+  },
+  "cpu_endpoints": 112,
+  "gpu_frozen_endpoints": 56,
+  "replay_seed": 101,
+  "replay_logit_max_abs_diff": 1e-05,
+  "threshold_flips_allowed": 0,
+  "residual_shape": [
+    4597,
+    8,
+    7,
+    14,
+    14
+  ],
+  "channel_axis": 2,
+  "pixel_channels": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "trajectory_channels": [
+    5,
+    6
+  ],
+  "primary_estimand": "P(loss_continuous | loss_snn), per target, pooled equal-seed cell probabilities",
+  "loss": "detected_by_seen_training_and_missed_by_other_training_same_target",
+  "controls": [
+    "all_ordered_distinct_seed_pairs_within_snn",
+    "all_ordered_distinct_seed_pairs_across_arms",
+    "recalibrate_real",
+    "equal_fpr5_marginals",
+    "993_nested"
+  ],
+  "min_stratum_ancestors": 30,
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 202612145,
+  "replay_views": {
+    "00": "original",
+    "10": "short_pixel_original_trajectory",
+    "01": "original_pixel_short_trajectory",
+    "11": "short320"
+  },
+  "diagnostic_only": true,
+  "no_new_downloads": true
+}

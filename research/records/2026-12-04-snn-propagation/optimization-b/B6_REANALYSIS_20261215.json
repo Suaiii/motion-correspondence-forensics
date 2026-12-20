@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15",
+  "status": "corrected_and_independently_verified",
+  "run": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1",
+  "initial": {
+    "analysis_commit": "18a632569a68724813573f4cbc3bb9241e69364d",
+    "receipt_sha256": "9ab5110d702d845c7dad440f8351c57e44f563efb352f2cf1d604b96f6e40a13",
+    "transitions_sha256": "e16213a5b172b681e16cf81a3897a5c002512731b1bd72478575709bc8584e13",
+    "preserved_cloud_path": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1/superseded-transition-v1/"
+  },
+  "correction": {
+    "analysis_source_commit": "47c4a287fcfc1dc0e99d720ee0e1263487606e9b",
+    "independent_verifier_commit": "d8b8f011f2f7e928043c02bef6794ce66b4c7ed9",
+    "reason": "The initial transition split compared same-target scores from opposite training directions instead of same-model seen and held predictions. The corrected transition table uses one training-direction model for its same-domain O, held-domain O, and held-domain P predictions.",
+    "gpu_models_rerun": false,
+    "bootstrap_draws": 4000,
+    "panels": {
+      "989": {
+        "numeric_checks": 8654,
+        "max_abs_error": 3.2959746043559335e-17
+      },
+      "993": {
+        "numeric_checks": 8654,
+        "max_abs_error": 2.7755575615628914e-17
+      }
+    }
+  },
+  "corrected_artifacts": {
+    "B6_RECEIPT.json": "1bfa0bb9469a2b829db8c873713cf623a0f053cd7c9c052a102e6804eaf6235b",
+    "B6_OPERATING_POINTS.csv": "7964714b81e7fbba534ee7d502db0cafe73e65d08a6f894111c0bdb64eb354e1",
+    "B6_TRANSITIONS.csv": "7f4e32c412692f68bc05db7b78a0f574b49ade60e97f167789fc547015218fb0",
+    "analysis.json": "e2971440f1216fbcc3e17960e47296ac254cae41bf6e018265912f9500ec958f",
+    "verified.json": "d6fd76f840d763e7d61d147b37c16ad5687d0b46dfc2991d0370d7d7a87ffcb5"
+  },
+  "cloud_documents": {
+    "directory": "runs/snn_ab_20261213_v1/opt_b/b6_frozen_transfer_probe_v1/research/records/2026-12-04-snn-propagation/optimization-b/",
+    "REVIEW_B6_20261215.md": "050b777f188fc25978a496fbc3af3b5603684e22c99ec8fe70e301919e16e01e",
+    "STATE.md": "b36199bf5997dd9a38aae4b8b6b70373fbd9da0f587acd8a4c04e7d17f23f74b"
+  },
+  "decision": {
+    "primary_pass": false,
+    "snn_macro_p_minus_o_pp": 0.863,
+    "snn_macro_p_minus_o_ci95_pp": [-0.531, 2.282],
+    "next_validation": "Audit provenance and near-duplicates for the structurally compatible N3 transferred initialization before proposing a paired initialization pilot."
+  }
+}

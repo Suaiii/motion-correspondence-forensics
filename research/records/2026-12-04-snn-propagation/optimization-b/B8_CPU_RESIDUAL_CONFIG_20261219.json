@@ -1,0 +1,59 @@
+{
+  "run_id": "b8_screen_replay_v1/attempt-07-cpu-diagnostic",
+  "status": "frozen_pending_cloud_preflight",
+  "source_commit": "d248f2e8f5c14ee3db6416d14844f4f5d7f1d3aa",
+  "script": "research-code/snn_mast_baseline/optimization_b/b8_cpu_residual_diagnostic.py",
+  "script_sha256": "74d30e66c8b046d7a8adbcd7ab99c0b9447ff276533d4eb5f1dda900653ddbb9",
+  "preregistration": "research/records/2026-12-04-snn-propagation/optimization-b/B8_CPU_RESIDUAL_DIAGNOSTIC_20261219.md",
+  "preregistration_sha256": "2e069430d5780fd518ceee3ef46907c8f1082441529072b790bd02f802952059",
+  "cloud_stage_dir": "runs/snn_ab_20261213_v1/opt_b/b8_screen_replay_v1/attempt-07-cpu-diagnostic",
+  "result_file": "results/cpu-residual-diagnostic.json",
+  "sample_contract": {
+    "selection": "B7-input-v1",
+    "n3_rows": 6,
+    "b4_rows": 9,
+    "n3_source_sha_and_pts_rechecked": true,
+    "b4_prepared_rgb_sha_rechecked": true,
+    "frozen_residual_cache_rows": true
+  },
+  "frozen_asset_sha256": {
+    "N3_manifest": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "N3_features": "5b0998a8dacd7fde618fb72d9472c2b85dbb3aed9dd35c8c913af2c9f9ff06d9",
+    "current_dense": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+    "current_qualification": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+    "N3_features_source": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641",
+    "B4_features_source": "5feffed13ea8a1f5505fc25c71488edd74cd95d1962f11d71e62924568c0a641"
+  },
+  "helper_sha256": {
+    "audit_native_windows.py": "56799f5197d1e589e0d44936f2918d988848d7da67356fd0a12e2007e597d9f3",
+    "cache_native_pairs.py": "aa84b53c157ef8e4c386845992a694a5c399d07aa4c74dda888e23b0aa81bfc3"
+  },
+  "cpu_settings": {
+    "threads": [1, 2, 4],
+    "batch_sizes": [1, 4, 6, 15],
+    "memory_formats": ["contiguous", "channels_last_3d"],
+    "expected_setting_count": 24
+  },
+  "metrics": {
+    "compare": "five pixel residual channels against frozen cache",
+    "report_per_row_max_abs": true,
+    "reference_threshold": 1e-6,
+    "threshold_changes_allowed": false
+  },
+  "execution": {
+    "device": "CPU",
+    "gpu_requested": false,
+    "detector_scores": false,
+    "training": false,
+    "weights_updated": false,
+    "prior_run_overwrite": false
+  },
+  "stop_rules": {
+    "b8_root_bytes_max": 1073741824,
+    "minimum_free_bytes": 42949672960,
+    "on_stop": "preserve artifacts and stop without expanding storage"
+  },
+  "validation": {
+    "python_compile": "passed"
+  }
+}

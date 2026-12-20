@@ -1,0 +1,44 @@
+{
+  "run_id": "b8_screen_replay_v1/attempt-07-cpu-diagnostic",
+  "source_commit": "d248f2e8f5c14ee3db6416d14844f4f5d7f1d3aa",
+  "exit_status": 0,
+  "device": "CPU",
+  "torch_version": "2.8.0+cu128",
+  "elapsed_seconds": 35.46871489658952,
+  "samples": {
+    "N3": 6,
+    "B4": 9
+  },
+  "settings": {
+    "count": 24,
+    "threads": [1, 2, 4],
+    "batch_sizes": [1, 4, 6, 15],
+    "memory_formats": ["contiguous", "channels_last_3d"]
+  },
+  "row_values_invariant_across_settings": true,
+  "cpu_residual_max_abs": {
+    "N3": 2.86102294921875e-6,
+    "B4": 7.62939453125e-6,
+    "reference_threshold": 1e-6,
+    "settings_over_threshold": {
+      "N3": "24/24",
+      "B4": "24/24"
+    }
+  },
+  "changed_threshold": false,
+  "gpu_requested": false,
+  "detector_scores_computed": false,
+  "weights_updated": false,
+  "training_started": false,
+  "b8_root_bytes_after": 513082291,
+  "cloud_free_bytes_after": 73624305664,
+  "artifact_sha256": {
+    "result": "eb7f8bb3291db3f5fb198b21546e20f6ad36f940496d5b709a4591eeb78eb66c",
+    "pre_run": "a5c223297e1d00348def0a1ad31201dde90b8670877ffbecd2a4be2542dfc8a1",
+    "script": "74d30e66c8b046d7a8adbcd7ab99c0b9447ff276533d4eb5f1dda900653ddbb9",
+    "config": "84585cbe3f79f2f6d035d2ae801c403c5d5c9a07862bf2c5056671676a5223b1",
+    "preregistration": "2e069430d5780fd518ceee3ef46907c8f1082441529072b790bd02f802952059",
+    "helper_audit_native_windows": "56799f5197d1e589e0d44936f2918d988848d7da67356fd0a12e2007e597d9f3",
+    "helper_cache_native_pairs": "aa84b53c157ef8e4c386845992a694a5c399d07aa4c74dda888e23b0aa81bfc3"
+  }
+}

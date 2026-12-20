@@ -1,0 +1,92 @@
+{
+  "status": "manual_start_only",
+  "name": "B4",
+  "parent_b": "367e00d3504d85c9ae8a1525589048598537dc68",
+  "b3_receipt": "e49c0c598718bbfa69701120615102b4465f0ec89a43c5397b95fbf9556221a3",
+  "run": "runs/snn_ab_20261213_v1/opt_b/b4_cross_render_v1",
+  "training_ancestors": 399,
+  "training_roles": [
+    "real",
+    "one training generator"
+  ],
+  "train_to_test": [
+    [
+      "HunyuanVideo",
+      "Wan2.1"
+    ],
+    [
+      "Wan2.1",
+      "HunyuanVideo"
+    ]
+  ],
+  "seeds": [
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "arms": [
+    "i1d1",
+    "i1d0"
+  ],
+  "regimes": [
+    "D",
+    "M"
+  ],
+  "views": [
+    "original",
+    "short320"
+  ],
+  "models": 112,
+  "steps": 612,
+  "full_batches": 580,
+  "full_batch_size": 64,
+  "tail_batches": 32,
+  "tail_size": 45,
+  "micro_batch": 8,
+  "visits": 38560,
+  "visits_per_role": 19280,
+  "train_alt_fraction": {
+    "D": 0,
+    "M": 0.5
+  },
+  "primary_panel": 989,
+  "sensitivity_panel": 993,
+  "primary_view": "original",
+  "clean_calibration_real": 400,
+  "threshold_ranks": [
+    21,
+    5
+  ],
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 202612134,
+  "screen_pp": {
+    "min_cross_recall": 2.0,
+    "max_fpr_rise_per_direction": 0.5,
+    "min_seen_recall_change": -2.0
+  },
+  "source_index": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  }
+}
