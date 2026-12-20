@@ -1,5 +1,7 @@
 # Motion Correspondence Forensics
 
+[12 月 20 日整合与开发结果](research/records/2026-12-20-transfer/README.md) · [低误报训练讨论稿](research/records/2026-12-20-transfer/NEXT.md) · [缓存推理程序](research-code/snn_mast_baseline/score_frozen_grid.py)
+
 研究 SNN 能否在视频经过压缩、缩放和帧率转换后，减少 AI 生成视频检测中的误报和漏检。近期投稿目标为 IEEE ICME 2027。
 
 [12 月 4 日起的项目进程](research/records/2026-12-04-snn-propagation/README.md) · [当前状态](research/STATE.md) · [采样与传播方案](research/records/2026-12-04-snn-propagation/PLAN.md) · [基线结项与证据](research/records/R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)

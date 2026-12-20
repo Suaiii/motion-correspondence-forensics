@@ -1,8 +1,10 @@
 # SNN 视频取证｜机制与性能两条路线
 
+**2026-12-20 · 主线整合。** [A-R4 已停止](mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](../2026-12-20-transfer/README.md) · [下一项建议](../2026-12-20-transfer/NEXT.md)。原实验和任务书按当时计划保留。
+
 **2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
 
-[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书待手动发起。
+[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书执行进度见本页顶部。
 
 ## 已执行协议与历史安排
 

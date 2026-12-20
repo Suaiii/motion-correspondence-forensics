@@ -1,4 +1,21 @@
-# 当前研究状态 · 2026-12-17
+# 当前研究状态 · 2026-12-20
+
+**保留 B4 D 原时序头。下一步建议只查一个问题，统计特征找回的漏检能否在控制来源格式后转化为低误报训练信号。** 现有证据支持继续做跨生成器检测，未确认离散放电特有收益。12 月 20 日已整合总控、A、B 三分支，另做两次 CPU 开发诊断和一次事后复算。没有新主干训练。
+
+[本轮实验和推理入口](records/2026-12-20-transfer/README.md) · [方法讨论稿与停止条件](records/2026-12-20-transfer/NEXT.md) · [本地和服务器核验](archive/cloud-sync/2026-12-20/README.md) · [项目计划](../research-plan/WORK_PLAN.md)
+
+| 已核实的问题 | 当前判断 |
+|---|---|
+| [跨生成器基线](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) | 989 组原片，实测真片误报 4.92%，SNN 已见与未见召回 42.15% 和 18.85%。单次重编码未确认离散优势。 |
+| [A-R4](records/2026-12-04-snn-propagation/mechanism-a/AR4_REVIEW_20261218.md) | 邻域重合读出使跨域召回下降 1.04 个百分点，停止。 |
+| [B8 全库核验](records/2026-12-04-snn-propagation/optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) | 978,338 对机器复算完成。CUDA 回放符合抽检，CPU 差异仍在。12 月 20 日 21:16 盲审 0/747，N3 初始化暂停。 |
+| [新原型](records/2026-12-20-transfer/README.md) | 末端残差 18.60%，输入事件延迟 12.34%，均未过线。统计对照 26.09% 伴随 6.62% 误报。等误报后一个方向更差，不换主模型。 |
+
+实际缺口为匹配来源和原生格式的独立开发材料。训练期纠错损失仅完成函数与软件验证。未启动新训练、平台传播、扩容或终测。187 个备用祖先继续封存。旧的 1,000、996、993、989 面板属于不同版本，不能累加。
+
+## 历史状态 · 截至 2026-12-17
+
+以下保留原时点的判断。A-R4 和 B8 的后续进展见上表。
 
 **A-R3 与 B7 已完成资格检查，未新增检测成绩。** [总控复盘](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [工作点统计表](records/2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [云端复核](records/2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json)。A `417dac2`，B `3492384`。A 未找到新的独立来源。旧 989 组严格原生三方共同支持为零。[FakeParts 清单](records/2026-12-04-snn-propagation/joint-ab/FAKEPARTS_METADATA_20261217.json)中 H 和 W 也没有与真片同宽高、同帧率的条目。来源与格式混杂仍未解除。
 
@@ -6,7 +23,7 @@
 
 **最主要的实测问题是跨生成器漏检。** [A-R2 与 B6](records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) 使用同一批 56 个冻结模型。目标误报 5% 时，原片 SNN 实测误报 4.92%，同域与跨域召回分别为 42.15% 和 18.85%。等误报仍差 23.59 pp。连续臂也有相近损失。单次重编码未证实脉冲抗压缩，门前均值收益未达标。
 
-**待用户手动发起的提议。** [新计划](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md) · [START A-R4](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md) · [OPTIMIZATION B8](records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md)。A 在冻结模型上检验相邻帧局部响应是否补回漏检，B 独立修复筛查及输入回放。两者均不自动启动。独立材料仍是来源归因的前提，未放行真实平台实验。
+**12 月 17 日的任务提案，后续已执行。** [新计划](records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md) · [START A-R4](records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md) · [OPTIMIZATION B8](records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md)。A 在冻结模型上检验相邻帧局部响应是否补回漏检，B 独立修复筛查及输入回放。独立材料仍是来源归因的前提，未放行真实平台实验。
 
 ## 上一轮开发诊断
 
