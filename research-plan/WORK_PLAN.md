@@ -4,9 +4,9 @@
 
 [12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](../research/records/2026-12-04-snn-propagation/PLAN.md)
 
-## 12 月 21 日 · 已采用的行动
+## 12 月 21 日 · 已执行的行动
 
-[冻结表示与拟合目标对照](../research/records/2026-12-21-transfer-controls/PLAN.md)先行。同步查外部来源资格、做 A 合成回放。是否进行真实逐层实验由 B 的双向信号和材料资格决定。
+完成[冻结表示与拟合目标对照、独立复算、来源资格审查和合成回放](../research/records/2026-12-21-transfer-controls/README.md)。按[预注册停止条件](../research/records/2026-12-21-transfer-controls/PLAN.md)保留 B4 D 和匹配连续臂。停止推进 A18 配对候选，保留旧 A56 作为指定配方下的比较项。没有放行统计教师训练、真实逐层机制实验或新增实验队列。
 
 ## 12 月 20 日 · 已执行的整合与取舍
 

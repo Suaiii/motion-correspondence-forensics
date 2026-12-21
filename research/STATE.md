@@ -1,6 +1,8 @@
 # 当前研究状态 · 2026-12-21
 
-**已启动[冻结表示对照批次](records/2026-12-21-transfer-controls/README.md)。** B 线先比表示与学习目标，C 线审查公开来源，A 线做合成工程核对。保留 B4 D；新读出以[预注册](records/2026-12-21-transfer-controls/PLAN.md)为准。下列为此前判断。
+**[冻结表示对照已结项](records/2026-12-21-transfer-controls/REVIEW.md)，保留 B4 D 原时序头和匹配连续臂。** `b7b72cd` 在服务器上完成 56 个冻结端点的 CPU 对照。[独立复算](records/2026-12-21-transfer-controls/INDEPENDENT.md)主判决分歧 0。统一读出规则后，输入统计候选未见召回 7.94%，原 SNN 18.85%，差 −10.91 个百分点 [−12.94, −8.88]。同一 SNN 末端改配对目标仅 +0.02 [−0.25, +0.29]。两方向均不支持统计表示优于末端的解释。
+
+历史 26.09% 可复现，但同时改缩放和岭强度就降到 10.21%。[两项因素的区分方案](records/2026-12-21-transfer-controls/SCALE_PROPOSAL.md)仅讨论，未追加运行。[A 的回放](records/2026-12-21-transfer-controls/PROBE_CHECK.md)仅合成验收；[C 的来源审查](records/2026-12-21-transfer-controls/source/README.md)仍未找到严格合格的独立来源。不据此启动真实逐层归因、统计教师训练或平台传播。187 个备用祖先继续封存。[批次回执和脚本](records/2026-12-21-transfer-controls/README.md)
 
 ## 2026-12-20
 

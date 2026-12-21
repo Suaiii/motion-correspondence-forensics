@@ -1,0 +1,1661 @@
+{
+  "evidence": {
+    "dvids_parent": {
+      "PUBLIC DOMAIN": [
+        "ocation: PLAZA HOUSING, OKINAWA, JP Video Analytics Downloads: 10 High-Res. Downloads: 10 PUBLIC DOMAIN &nbsp; This work, Damage to Plaza Housing from Typhoon Khanun , by Sgt Martha Linares , identified by DVIDS , must"
+      ],
+      "VIRIN:": [
+        "FO Date Taken: 08.04.2023 Date Posted: 08.04.2023 08:58 Category: B-Roll Video ID: 892606 VIRIN: 230804-M-VR996-1001 Filename: DOD_109807062 Length: 00:02:43 Location: PLAZA HOUSING, OKINAWA, JP Video Analytics "
+      ],
+      "Video ID:": [
+        "Linares) VIDEO INFO Date Taken: 08.04.2023 Date Posted: 08.04.2023 08:58 Category: B-Roll Video ID: 892606 VIRIN: 230804-M-VR996-1001 Filename: DOD_109807062 Length: 00:02:43 Location: PLAZA HOUSING, OKINAWA, JP Vi"
+      ],
+      "release_candidate_hrefs": []
+    },
+    "ra_code": [
+      {
+        "line": 122,
+        "text": "release_mode = row.get(\"release_mode\", \"\")"
+      },
+      {
+        "line": 123,
+        "text": "return bool(row.get(\"media_path\")) and not release_mode.startswith(\"url_only\")"
+      },
+      {
+        "line": 145,
+        "text": "row[\"norm_clip_id\"]: row for row in rows if row[\"label\"] == \"real\""
+      },
+      {
+        "line": 151,
+        "text": "real = real_by_norm.get(row[\"norm_clip_id\"])"
+      },
+      {
+        "line": 168,
+        "text": "if coverage == \"public-media\" and row[\"paired_real_release_mode\"] != \"media\":"
+      },
+      {
+        "line": 173,
+        "text": "f\"real::{row['norm_clip_id']}\","
+      },
+      {
+        "line": 189,
+        "text": "(row[\"condition\"], row[\"norm_clip_id\"]): row"
+      },
+      {
+        "line": 198,
+        "text": "role = row[\"benchmark_role\"]"
+      },
+      {
+        "line": 201,
+        "text": "real = real_by_key.get((row[\"condition\"], row[\"norm_clip_id\"]))"
+      },
+      {
+        "line": 213,
+        "text": "benchmark_role=role,"
+      },
+      {
+        "line": 391,
+        "text": "\"benchmark_role\": roles[key],"
+      },
+      {
+        "line": 401,
+        "text": "if key not in {\"source_key\", \"benchmark_role\"}"
+      },
+      {
+        "line": 404,
+        "text": "if row[\"benchmark_role\"] == \"RA-Bench\""
+      }
+    ],
+    "ra_eval": [
+      {
+        "line": 23,
+        "text": "For RA-Bench-LastMile, use the condition-prefixed IDs in `ra_bench_lastmile.csv`, such as `T3::real::<norm_clip_id>` and `T3::<source_key>::<norm_clip_id>`."
+      },
+      {
+        "line": 46,
+        "text": "For each generation source, every generated clip is paired with the real anchor sharing its `norm_clip_id`. Metrics are computed on that source's generated clips and their matched real anchors. The RA-Bench result is the arithmetic mean of the nine source-level metrics."
+      },
+      {
+        "line": 72,
+        "text": "| `T0` | Original standardized clips. |"
+      },
+      {
+        "line": 73,
+        "text": "| `T1` | VP9 encoding followed by H.264 transcoding. |"
+      },
+      {
+        "line": 74,
+        "text": "| `T2` | 0.5x spatial downsampling plus T1. |"
+      },
+      {
+        "line": 75,
+        "text": "| `T3` | Conversion to 8 fps plus T1. |"
+      },
+      {
+        "line": 76,
+        "text": "| `T4` | AP-style news badge plus T1. |"
+      },
+      {
+        "line": 77,
+        "text": "| `T5` | Full chain combining spatial downsampling, 8-fps conversion, the news badge, and T1. |"
+      }
+    ],
+    "ra_paper": {
+      "T1 encodes each": [
+        "to a generated video and its matched real anchor. Table 30 summarizes the six conditions. T1 encodes each video with VP9 (CRF 36, -b:v 0 ) and then H.264 (CRF 28, medium preset). The spatial, temporal, and presentation o"
+      ],
+      "apply the same operations": [],
+      "encoding standardization.": [
+        "criteria and actions. Round 2 adjudication. A.5 Postprocessing Details Duration bounding. Encoding standardization. Homogeneity pruning. Rights review. Count reconciliation. A.6 Generation Details Two-stage caption and prompt cons",
+        "ncated. This step removes one clip and truncates 444, leaving 2,425 length-bounded clips. Encoding standardization. We re-encode the video stream of every retained clip with H.264 using libx264 , preset slow , and CRF 17 17 . The "
+      ],
+      "first frame": [
+        "s used to generate subsequent events, we condition image-to-video (I2V) generators on the first frame of each anchor. Given the same first frame and text prompt, four open-source and five closed-source generators pro",
+        "ndition image-to-video (I2V) generators on the first frame of each anchor. Given the same first frame and text prompt, four open-source and five closed-source generators produce 16,056 generated clips, resulting in a",
+        "erators (Appendix A.6 ). We then condition each generator on the obtained caption and the first frame of the real clip. This design yields visually plausible generated clips, increases benchmark difficulty, and refle",
+        "resented by six uniformly sampled frames ( f0 \u2013 f5 ). The red dashed box marks the shared first frame used to condition the generator. The generated video continues from this frame, preserving much of the scene layou"
+      ],
+      "native resolution": [
+        "generated clip using the same H.264 codec as the real clips. We preserve each generator\u2019s native resolution and frame rate, and remove audio from all clips. We generate clips with four open-source and five closed-source ge"
+      ],
+      "release_candidate_hrefs": [
+        "https://github.com/arXiv/html_feedback/issues",
+        "https://github.com/brucemiller/LaTeXML/issues",
+        "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+      ]
+    },
+    "ra_public_code_paths": [
+      "scripts/download_dataset.py",
+      "scripts/evaluate_predictions.py",
+      "scripts/verify_dataset.py"
+    ],
+    "ra_readme": [
+      {
+        "line": 49,
+        "text": "| **RA-Bench-HumanProof** | 633 generated videos judged `Real` by all five assigned reviewers. Media are reused from RA-Bench. | `metadata/ra_bench_humanproof.*` |"
+      },
+      {
+        "line": 52,
+        "text": "The Hugging Face release contains 25,575 public media files totaling 93,772,561,883 bytes. Of the 1,830 real anchors, 1,319 are redistributed as media and 511 are represented by source URLs after record-level rights review. Generated media are released in full."
+      },
+      {
+        "line": 102,
+        "text": "--track humanproof \\"
+      },
+      {
+        "line": 104,
+        "text": "--predictions predictions_humanproof.csv \\"
+      },
+      {
+        "line": 105,
+        "text": "--output results_humanproof.json"
+      },
+      {
+        "line": 129,
+        "text": "|   |-- ra_bench_humanproof.csv"
+      },
+      {
+        "line": 131,
+        "text": "|   |-- real_rights_release.csv"
+      },
+      {
+        "line": 143,
+        "text": "## Rights and Responsible Use"
+      },
+      {
+        "line": 145,
+        "text": "Release mode, source URL, rights basis, and attribution requirements for every real anchor are recorded in `metadata/real_rights_release.csv`. URL-only records are intentionally not redistributed. Users must preserve source attribution and comply with the terms attached"
+      }
+    ],
+    "synth_code": [
+      {
+        "line": 192,
+        "text": "def save_video(tensor, save_path: str, fps: int = 16):"
+      },
+      {
+        "line": 219,
+        "text": "source_image: str, resolution: str, res_cfg: dict,"
+      },
+      {
+        "line": 233,
+        "text": "\"source_image\": source_image,"
+      },
+      {
+        "line": 412,
+        "text": "img = Image.open(str(image_path)).convert(\"RGB\")"
+      },
+      {
+        "line": 430,
+        "text": "save_video(video, str(mp4_path), fps=FRAME_RATE)"
+      },
+      {
+        "line": 444,
+        "text": "json_path.write_text(json.dumps(metadata, indent=2))"
+      }
+    ],
+    "synth_compress": [
+      {
+        "line": 2,
+        "text": "Build the Canonical, CRF23 and CRF40 versions of a folder of Raw videos, as in SynthForensics."
+      },
+      {
+        "line": 4,
+        "text": "- Canonical: each Raw video re-encoded with H.264 (libx264) at CRF 0, YUV420p, BT.709 color tags,"
+      },
+      {
+        "line": 6,
+        "text": "- CRF23 and CRF40: each Canonical video re-encoded with the same parameters at CRF 23 and CRF 40."
+      },
+      {
+        "line": 8,
+        "text": "Output layout: <output_dir>/{canonical,crf23,crf40}/<same relative path as in input_dir>"
+      },
+      {
+        "line": 10,
+        "text": "The released versions were produced with this command and x264 core 164 r3095, using FFmpeg 6.0.1 for"
+      },
+      {
+        "line": 11,
+        "text": "all I2V videos and for the T2V videos of LTX-2.3, Helios and daVinci-MagiHuman, and FFmpeg 8.0 for the"
+      },
+      {
+        "line": 15,
+        "text": "The FFmpeg version matters because the Raw videos have no color tags: when BT.709 tags are requested,"
+      },
+      {
+        "line": 16,
+        "text": "FFmpeg 8.0 converts the colors, while FFmpeg 6.0.1 keeps the pixel values. A different FFmpeg or x264"
+      },
+      {
+        "line": 30,
+        "text": "CANONICAL_CRF = 0"
+      },
+      {
+        "line": 31,
+        "text": "COMPRESSED = {'crf23': 23, 'crf40': 40}  # encoded from the Canonical version"
+      },
+      {
+        "line": 34,
+        "text": "def encode(ffmpeg, src, dst, crf):"
+      },
+      {
+        "line": 39,
+        "text": "ffmpeg, '-y', '-i', str(src),"
+      },
+      {
+        "line": 40,
+        "text": "'-c:v', 'libx264', '-crf', str(crf),"
+      },
+      {
+        "line": 41,
+        "text": "'-pix_fmt', 'yuv420p',"
+      },
+      {
+        "line": 47,
+        "text": "raise RuntimeError(f\"ffmpeg failed on {src}:\\n{r.stderr[-2000:]}\")"
+      },
+      {
+        "line": 51,
+        "text": "def process(ffmpeg, raw, rel, output_dir):"
+      },
+      {
+        "line": 52,
+        "text": "\"\"\"Raw -> Canonical -> CRF23 / CRF40 for one video; versions that already exist are skipped.\"\"\""
+      },
+      {
+        "line": 53,
+        "text": "canonical = output_dir / 'canonical' / rel"
+      },
+      {
+        "line": 54,
+        "text": "if not canonical.exists():"
+      },
+      {
+        "line": 55,
+        "text": "encode(ffmpeg, raw, canonical, CANONICAL_CRF)"
+      },
+      {
+        "line": 56,
+        "text": "for name, crf in COMPRESSED.items():"
+      },
+      {
+        "line": 59,
+        "text": "encode(ffmpeg, canonical, dst, crf)"
+      },
+      {
+        "line": 65,
+        "text": "p.add_argument('--output_dir', required=True, type=Path, help='Output folder for canonical/, crf23/ and crf40/')"
+      },
+      {
+        "line": 66,
+        "text": "p.add_argument('--ffmpeg', default='ffmpeg', help='FFmpeg executable (default: ffmpeg)')"
+      },
+      {
+        "line": 70,
+        "text": "version = subprocess.run([args.ffmpeg, '-version'], capture_output=True, text=True, check=True).stdout.splitlines()[0]"
+      },
+      {
+        "line": 79,
+        "text": "futures = {ex.submit(process, args.ffmpeg, raw, raw.relative_to(args.input_dir), args.output_dir): raw"
+      }
+    ],
+    "synth_wan": [
+      {
+        "line": 21,
+        "text": "| Wan2.1 I2V 14B 480P | Wan-AI/Wan2.1-I2V-14B-480P | [`6b73f84`](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/tree/6b73f84e66371cdfe870c72acd6826e1d61cf279) |"
+      },
+      {
+        "line": 27,
+        "text": "hf download Wan-AI/Wan2.1-I2V-14B-480P \\"
+      },
+      {
+        "line": 29,
+        "text": "--local-dir models/Wan2.1-I2V-14B-480P"
+      },
+      {
+        "line": 37,
+        "text": "\u2514\u2500\u2500 Wan2.1-I2V-14B-480P/"
+      },
+      {
+        "line": 42,
+        "text": "## Inputs"
+      },
+      {
+        "line": 47,
+        "text": "- `I2V/i2v_frames/{id}.png`: reference frame (I2V only)"
+      },
+      {
+        "line": 60,
+        "text": "python generate_i2v.py --dataset-root /path/to/SynthForensics --resolution 480p --gpu 0"
+      },
+      {
+        "line": 65,
+        "text": "In I2V the orientation follows the reference frame, and the videos use `--resolution 480p` (Wan2.1-I2V-14B-480P). The prompt, seed and orientation of each released video are recorded in its JSON sidecar."
+      },
+      {
+        "line": 72,
+        "text": "| Resolution | 832 x 480 (landscape) or 480 x 832 (portrait) | 480p |"
+      },
+      {
+        "line": 73,
+        "text": "| Frames | 81 at 16 fps (about 5 s) | 81 at 16 fps (about 5 s) |"
+      },
+      {
+        "line": 82,
+        "text": "Videos are written to `outputs/wan21_t2v_raw/` and `outputs/wan21_i2v_480p_raw/` (override with `--output-dir`), with the same file names as in the released dataset (`_i2v` for I2V):"
+      }
+    ],
+    "unic_readme": [
+      {
+        "line": 14,
+        "text": "- **original.avi**: The original reference video."
+      },
+      {
+        "line": 15,
+        "text": "- **propagation.png**: The edited first frame."
+      },
+      {
+        "line": 21,
+        "text": "- **anyv2v.mp4**: The result of the AnyV2V method, based on the caption, original video, and edited first frame."
+      },
+      {
+        "line": 30,
+        "text": "- **original.avi**: The original reference video."
+      },
+      {
+        "line": 46,
+        "text": "- **original.avi**: The original reference video."
+      },
+      {
+        "line": 47,
+        "text": "- **propagation.png**: The edited first frame."
+      },
+      {
+        "line": 53,
+        "text": "- **anyv2v.mp4**: The result of the AnyV2V method, based on the caption, original video, and edited first frame."
+      },
+      {
+        "line": 78,
+        "text": "- **original.avi**: The reference video before any processing, serving as the baseline for comparison."
+      },
+      {
+        "line": 79,
+        "text": "- **propagation.png**: The edited first frame."
+      },
+      {
+        "line": 87,
+        "text": "- **anyv2v.mp4**: The result of the AnyV2V method, based on the caption, original video, and edited first frame."
+      },
+      {
+        "line": 98,
+        "text": "- **propagation.png**: The edited first frame."
+      },
+      {
+        "line": 104,
+        "text": "- **anyv2v.mp4**: The result of the AnyV2V method, based on the caption, original video, and edited first frame."
+      },
+      {
+        "line": 108,
+        "text": "## License"
+      },
+      {
+        "line": 109,
+        "text": "Please refer to the dataset's license information on the Hugging Face repository for details on usage and distribution."
+      }
+    ],
+    "v2v_paper": {
+      "41 / 41": [
+        " Pass Rate Main Failure Mode Grok 0 / 41 0.0% Frame: 192 \u2192 185 192\\rightarrow 185 Veo-3.1 41 / 41 100.0% None Open-Sora-2 0 / 41 0.0% Frame: 192 \u2192 129 192\\rightarrow 129 4.2.2 Benchmark Results Table 2 : Three-mo"
+      ],
+      "81 curated source videos": [
+        "ormation requirements. Figure 1 : Overview of the V2V-Bench framework. V2V-Bench includes 81 curated source videos that span diverse scenes, motions, and visual content. Each video is paired with carefully designed editing tasks,"
+      ],
+      "data availability": [],
+      "input video": [
+        "prerequisite for faithful V2V evaluation and for preserving the temporal structure of the input video. Table 1 : Compliance check results for the three evaluated V2V models. Model Pass Pass Rate Main Failure Mode Gro"
+      ],
+      "release_candidate_hrefs": [
+        "https://github.com/arXiv/html_feedback/issues",
+        "https://github.com/brucemiller/LaTeXML/issues",
+        "https://github.com/brucemiller/LaTeXML/wiki/Porting-LaTeX-packages-for-LaTeXML"
+      ]
+    }
+  },
+  "media_downloaded": 0,
+  "network": {
+    "dvids_parent": {
+      "bytes": 73801,
+      "next": null,
+      "sha256": "24fa6f8752b9e6561274fe307274aa06464425e59c3edda6bcf1b76568442fb3",
+      "status": 200,
+      "url": "https://www.dvidshub.net/video/892606/damage-plaza-housing-typhoon-khanun"
+    },
+    "ff_train": {
+      "bytes": 10802,
+      "next": null,
+      "sha256": "e59386911255e6fb0a79a7808ec2210536b8c0474268342694c4bca766d1b347",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/ondyari/FaceForensics/master/dataset/splits/train.json"
+    },
+    "ff_val": {
+      "bytes": 2102,
+      "next": null,
+      "sha256": "b48cc511f66938e05356aaa9c67e150b1e3638c355db3d745225b0022884b36e",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/ondyari/FaceForensics/master/dataset/splits/val.json"
+    },
+    "ra_code": {
+      "bytes": 16440,
+      "next": null,
+      "sha256": "0371b96df52f33fc7dcfa64ad9dfb17ec89b9cfdca62f57167b4587e4f4da1de",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/scripts/evaluate_predictions.py"
+    },
+    "ra_eval": {
+      "bytes": 5323,
+      "next": null,
+      "sha256": "88688b95fea53ec8787035c04701f55e341fabce6b703db985dc7165e8b6a79f",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/EVALUATION.md"
+    },
+    "ra_human": {
+      "bytes": 189233,
+      "next": null,
+      "sha256": "ff42aba4543f070185160ef887c7c3b83a9a631b81733cb89644236c26ec24bb",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/metadata/ra_bench_humanproof.csv"
+    },
+    "ra_index": {
+      "T1": [
+        {
+          "bytes": 338648,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Flastmile%2FT1?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5c1lYTjBiV2xzWlM5VU1TOXlkVzUzWVhrdlRERXRNRGhmVERJdE1EaGhYekF3TUROZlgzTmpaVzVsWHpFeE5DNXRjRFFpTENKMGNtVmxYMjlwWkNJNklqaGtOR1kxTURRMllqZ3paalV3TkdVeE9UZzFNV00zTjJWbE4yRmhPREpoWlRabU56azRNV0VpZlE9PToxMDAw>; rel=\"next\"",
+          "sha256": "187d973c79a621c6cce60ae0840b12e5ae36727cd081f8113be39d3668ef82f5",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media/lastmile/T1?recursive=true&limit=1000"
+        },
+        {
+          "bytes": 215131,
+          "next": null,
+          "sha256": "43c8e9cfae01419cfca0c5fa69dd092f053cc12ea78232f0aef7d1bb93b1c148",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Flastmile%2FT1?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5c1lYTjBiV2xzWlM5VU1TOXlkVzUzWVhrdlRERXRNRGhmVERJdE1EaGhYekF3TUROZlgzTmpaVzVsWHpFeE5DNXRjRFFpTENKMGNtVmxYMjlwWkNJNklqaGtOR1kxTURRMllqZ3paalV3TkdVeE9UZzFNV00zTjJWbE4yRmhPREpoWlRabU56azRNV0VpZlE9PToxMDAw"
+        }
+      ],
+      "main": [
+        {
+          "bytes": 345315,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVdsc2RXOWZNbDh6WDJaaGMzUXZUREV0TURSZlRESXRNRFJrWHpBd01URmZYM05qWlc1bFh6QXhNUzV0Y0RRaUxDSjBjbVZsWDI5cFpDSTZJbUl3WkdRMVltUTROMlE0WmpNNFlUQTBZalZrTjJaa05qWXpZV1kxWVdFMVpUVXpNalk0TW1ZaWZRPT06MTAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "99a6224a746799def2554b52f065c1534a1900f5e0cabc165cf9c29a2867cf03",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media/main?recursive=true&limit=1000"
+        },
+        {
+          "bytes": 348671,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVhCd2VWOW9iM0p6WlM5TU1TMHdNVjlNTWkwd01XTmZNREF4T1Y5ZmMyTmxibVZmTURFekxtMXdOQ0lzSW5SeVpXVmZiMmxrSWpvaVlqQmtaRFZpWkRnM1pEaG1NemhoTURSaU5XUTNabVEyTmpOaFpqVmhZVFZsTlRNeU5qZ3laaUo5OjIwMDA%3D>; rel=\"next\"",
+          "sha256": "869d2e794008778df254fb3b5a452ae04957fb7212bddb89a935583726058dab",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVdsc2RXOWZNbDh6WDJaaGMzUXZUREV0TURSZlRESXRNRFJrWHpBd01URmZYM05qWlc1bFh6QXhNUzV0Y0RRaUxDSjBjbVZsWDI5cFpDSTZJbUl3WkdRMVltUTROMlE0WmpNNFlUQTBZalZrTjJaa05qWXpZV1kxWVdFMVpUVXpNalk0TW1ZaWZRPT06MTAwMA%3D%3D"
+        },
+        {
+          "bytes": 346013,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVhCd2VWOW9iM0p6WlM5TU1TMHdObDlNTWkwd05tRmZNREF3T0Y5ZmMyTmxibVZmTURBekxtMXdOQ0lzSW5SeVpXVmZiMmxrSWpvaVlqQmtaRFZpWkRnM1pEaG1NemhoTURSaU5XUTNabVEyTmpOaFpqVmhZVFZsTlRNeU5qZ3laaUo5OjMwMDA%3D>; rel=\"next\"",
+          "sha256": "9e8e366ddb4440ec7efeaaff24111aa4a472a8d3144da5fd270bad067e1690b2",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVhCd2VWOW9iM0p6WlM5TU1TMHdNVjlNTWkwd01XTmZNREF4T1Y5ZmMyTmxibVZmTURFekxtMXdOQ0lzSW5SeVpXVmZiMmxrSWpvaVlqQmtaRFZpWkRnM1pEaG1NemhoTURSaU5XUTNabVEyTmpOaFpqVmhZVFZsTlRNeU5qZ3laaUo5OjIwMDA%3D"
+        },
+        {
+          "bytes": 344940,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlyYkdsdVoxOTJNeTlNTVMwd01sOU1NaTB3TW1KZk1EQXdPRjlmYzJObGJtVmZNREEwTG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6NDAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "1cdcf65cc3ef3228a9d1e030d429fb5cd6d4ca421e093f356531fb6e46e03616",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlvWVhCd2VWOW9iM0p6WlM5TU1TMHdObDlNTWkwd05tRmZNREF3T0Y5ZmMyTmxibVZmTURBekxtMXdOQ0lzSW5SeVpXVmZiMmxrSWpvaVlqQmtaRFZpWkRnM1pEaG1NemhoTURSaU5XUTNabVEyTmpOaFpqVmhZVFZsTlRNeU5qZ3laaUo5OjMwMDA%3D"
+        },
+        {
+          "bytes": 343071,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlyYkdsdVoxOTJNeTlNTVMwd04xOU1NaTB3TjJKZk1EQXdOMTlmYzJObGJtVmZNREE0TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6NTAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "dee634cea1864b1e4220b0026ac6439e8336fb33c7c198860b2b53a83531e4f0",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlyYkdsdVoxOTJNeTlNTVMwd01sOU1NaTB3TW1KZk1EQXdPRjlmYzJObGJtVmZNREEwTG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6NDAwMA%3D%3D"
+        },
+        {
+          "bytes": 343704,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlzZEhoZmMyVmxaREF2VERFdE1ESmZUREl0TURKa1h6QXdNVFJmWDNOalpXNWxYekF4T1M1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjYwMDA%3D>; rel=\"next\"",
+          "sha256": "20036e235c2a7bf469d9b6698538530544d23f890723890c4e0bf8f0e7596bb8",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlyYkdsdVoxOTJNeTlNTVMwd04xOU1NaTB3TjJKZk1EQXdOMTlmYzJObGJtVmZNREE0TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6NTAwMA%3D%3D"
+        },
+        {
+          "bytes": 343817,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlzZEhoZmMyVmxaREF2VERFdE1EaGZUREl0TURoaFh6QXdNREpmWDNOalpXNWxYekV6TlM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjcwMDA%3D>; rel=\"next\"",
+          "sha256": "0dae99b578e1bf45650f8a1e0669fa8caa0d5ccbe8a0121e990d5907fc68ad98",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlzZEhoZmMyVmxaREF2VERFdE1ESmZUREl0TURKa1h6QXdNVFJmWDNOalpXNWxYekF4T1M1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjYwMDA%3D"
+        },
+        {
+          "bytes": 348633,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl2Ylc1cGQyVmhkbWx1WjE5elpXVmtNQzlNTVMwd05GOU1NaTB3TkdGZk1EQXdOVjlmYzJObGJtVmZNREF4TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6ODAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "4798f2490943f0484f4772d215f9f54c706c8bdf87a25a37e7b0a1e14fad58f1",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzlzZEhoZmMyVmxaREF2VERFdE1EaGZUREl0TURoaFh6QXdNREpmWDNOalpXNWxYekV6TlM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjcwMDA%3D"
+        },
+        {
+          "bytes": 350175,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl2Ylc1cGQyVmhkbWx1WjE5elpXVmtNQzlNTVMwd09WOU1NaTB3T1dGZk1EQXdOMTlmYzJObGJtVmZNREF4TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6OTAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "103edee348e4e88aa619fc19027f2092372a5b6ec211248e9de838778faffc4c",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl2Ylc1cGQyVmhkbWx1WjE5elpXVmtNQzlNTVMwd05GOU1NaTB3TkdGZk1EQXdOVjlmYzJObGJtVmZNREF4TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6ODAwMA%3D%3D"
+        },
+        {
+          "bytes": 341840,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl5ZFc1M1lYa3ZUREV0TURSZlRESXRNRFJrWHpBd01ERmZYM05qWlc1bFh6QXdNaTV0Y0RRaUxDSjBjbVZsWDI5cFpDSTZJbUl3WkdRMVltUTROMlE0WmpNNFlUQTBZalZrTjJaa05qWXpZV1kxWVdFMVpUVXpNalk0TW1ZaWZRPT06MTAwMDA%3D>; rel=\"next\"",
+          "sha256": "d686ccad7c463dc4f912b308dae501ff53b71c2c60d0b45a62d50e6535b4be86",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl2Ylc1cGQyVmhkbWx1WjE5elpXVmtNQzlNTVMwd09WOU1NaTB3T1dGZk1EQXdOMTlmYzJObGJtVmZNREF4TG0xd05DSXNJblJ5WldWZmIybGtJam9pWWpCa1pEVmlaRGczWkRobU16aGhNRFJpTldRM1ptUTJOak5oWmpWaFlUVmxOVE15TmpneVppSjk6OTAwMA%3D%3D"
+        },
+        {
+          "bytes": 341201,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl6WldWa1lXNWpaVEl2VERFdE1ERmZUREl0TURGaVh6QXdNRGxmWDNOalpXNWxYekF4TWk1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjExMDAw>; rel=\"next\"",
+          "sha256": "e4b3e2364a214ac9f9c18f2a5ce956a7aa348ae7cd6bac25f21ec1a2a6ddf3b1",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl5ZFc1M1lYa3ZUREV0TURSZlRESXRNRFJrWHpBd01ERmZYM05qWlc1bFh6QXdNaTV0Y0RRaUxDSjBjbVZsWDI5cFpDSTZJbUl3WkdRMVltUTROMlE0WmpNNFlUQTBZalZrTjJaa05qWXpZV1kxWVdFMVpUVXpNalk0TW1ZaWZRPT06MTAwMDA%3D"
+        },
+        {
+          "bytes": 343989,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl6WldWa1lXNWpaVEl2VERFdE1EWmZUREl0TURaa1h6QXdNRFJmWDNOalpXNWxYekF4TVM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjEyMDAw>; rel=\"next\"",
+          "sha256": "3bf822d23a93df72acd23fdd7e3c91add2347214c208b5b40c48d7ec8895faf1",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl6WldWa1lXNWpaVEl2VERFdE1ERmZUREl0TURGaVh6QXdNRGxmWDNOalpXNWxYekF4TWk1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjExMDAw"
+        },
+        {
+          "bytes": 349917,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOWtlVzVoYldsalgzTmxaV1F3TDB3eExUQXlYMHd5TFRBeVpGOHdNREUxWDE5elkyVnVaVjh3TURjdWJYQTBJaXdpZEhKbFpWOXZhV1FpT2lKaU1HUmtOV0prT0Rka09HWXpPR0V3TkdJMVpEZG1aRFkyTTJGbU5XRmhOV1UxTXpJMk9ESm1JbjA9OjEzMDAw>; rel=\"next\"",
+          "sha256": "f1e33e2ef6ea19ed7bd699628d5d2b0ea73417ecf8cc5de182275ef0832075fe",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzl6WldWa1lXNWpaVEl2VERFdE1EWmZUREl0TURaa1h6QXdNRFJmWDNOalpXNWxYekF4TVM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjEyMDAw"
+        },
+        {
+          "bytes": 354051,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOWtlVzVoYldsalgzTmxaV1F3TDB3eExUQTRYMHd5TFRBNFlWOHdNREF6WDE5elkyVnVaVjh3TlRBdWJYQTBJaXdpZEhKbFpWOXZhV1FpT2lKaU1HUmtOV0prT0Rka09HWXpPR0V3TkdJMVpEZG1aRFkyTTJGbU5XRmhOV1UxTXpJMk9ESm1JbjA9OjE0MDAw>; rel=\"next\"",
+          "sha256": "561de35da15343a6285828f7e913e1be66af1cae4ae6b3bc3c681ac6c23bbf93",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOWtlVzVoYldsalgzTmxaV1F3TDB3eExUQXlYMHd5TFRBeVpGOHdNREUxWDE5elkyVnVaVjh3TURjdWJYQTBJaXdpZEhKbFpWOXZhV1FpT2lKaU1HUmtOV0prT0Rka09HWXpPR0V3TkdJMVpEZG1aRFkyTTJGbU5XRmhOV1UxTXpJMk9ESm1JbjA9OjEzMDAw"
+        },
+        {
+          "bytes": 356245,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOXNhV2RvZEc1cGJtZGZjMlZsWkRBdlRERXRNRFJmVERJdE1EUmhYekF3TURaZlgzTmpaVzVsWHpBeE1DNXRjRFFpTENKMGNtVmxYMjlwWkNJNkltSXdaR1ExWW1RNE4yUTRaak00WVRBMFlqVmtOMlprTmpZellXWTFZV0UxWlRVek1qWTRNbVlpZlE9PToxNTAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "fab77a69fa804fb676d0d213415b4223494f2650ac679bb89a08b8e79794b2c7",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOWtlVzVoYldsalgzTmxaV1F3TDB3eExUQTRYMHd5TFRBNFlWOHdNREF6WDE5elkyVnVaVjh3TlRBdWJYQTBJaXdpZEhKbFpWOXZhV1FpT2lKaU1HUmtOV0prT0Rka09HWXpPR0V3TkdJMVpEZG1aRFkyTTJGbU5XRmhOV1UxTXpJMk9ESm1JbjA9OjE0MDAw"
+        },
+        {
+          "bytes": 356609,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOXNhV2RvZEc1cGJtZGZjMlZsWkRBdlRERXRNRGxmVERJdE1EbGlYekF3TVROZlgzTmpaVzVsWHpBd01TNXRjRFFpTENKMGNtVmxYMjlwWkNJNkltSXdaR1ExWW1RNE4yUTRaak00WVRBMFlqVmtOMlprTmpZellXWTFZV0UxWlRVek1qWTRNbVlpZlE9PToxNjAwMA%3D%3D>; rel=\"next\"",
+          "sha256": "7fe8350f539e03ca3ff0d32274a9e03401b619176906ccc88f1ed1c127a56d38",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOXNhV2RvZEc1cGJtZGZjMlZsWkRBdlRERXRNRFJmVERJdE1EUmhYekF3TURaZlgzTmpaVzVsWHpBeE1DNXRjRFFpTENKMGNtVmxYMjlwWkNJNkltSXdaR1ExWW1RNE4yUTRaak00WVRBMFlqVmtOMlprTmpZellXWTFZV0UxWlRVek1qWTRNbVlpZlE9PToxNTAwMA%3D%3D"
+        },
+        {
+          "bytes": 337547,
+          "next": "<https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMM0psWVd3dlRERXRNRFF2VERFdE1EUmZUREl0TURSa1h6QXdNVEZmWDNOalpXNWxYekF4TVM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjE3MDAw>; rel=\"next\"",
+          "sha256": "21dedcefc93ee65b86b60f7e4d108a626d19a73d76ae3b386724a90a39d6f731",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMMmRsYm1WeVlYUmxaQzkzWVc0eU1sOXNhV2RvZEc1cGJtZGZjMlZsWkRBdlRERXRNRGxmVERJdE1EbGlYekF3TVROZlgzTmpaVzVsWHpBd01TNXRjRFFpTENKMGNtVmxYMjlwWkNJNkltSXdaR1ExWW1RNE4yUTRaak00WVRBMFlqVmtOMlprTmpZellXWTFZV0UxWlRVek1qWTRNbVlpZlE9PToxNjAwMA%3D%3D"
+        },
+        {
+          "bytes": 132102,
+          "next": null,
+          "sha256": "1fb40227ebffbbf46d3229aedb91d5074e6d9138ccfffe456930e71ce3d10212",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/liangshuo0111/RA-Bench/tree/5c39eda71afe5eb7f66070f64221ea1c69dcb018/media%2Fmain?expand=false&recursive=true&limit=1000&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSnRaV1JwWVM5dFlXbHVMM0psWVd3dlRERXRNRFF2VERFdE1EUmZUREl0TURSa1h6QXdNVEZmWDNOalpXNWxYekF4TVM1dGNEUWlMQ0owY21WbFgyOXBaQ0k2SW1Jd1pHUTFZbVE0TjJRNFpqTTRZVEEwWWpWa04yWmtOall6WVdZMVlXRTFaVFV6TWpZNE1tWWlmUT09OjE3MDAw"
+        }
+      ]
+    },
+    "ra_last": {
+      "bytes": 2126373,
+      "next": null,
+      "sha256": "5aa4b6e6c073062241b5bacb0de97d9ef80219eef594174880031a9de4d37951",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/metadata/ra_bench_lastmile.csv"
+    },
+    "ra_main": {
+      "bytes": 4314027,
+      "next": null,
+      "sha256": "3a3f74c0495cf15c5c1aa0b71ab1df80b9621f7e7c32202970c044233a721c73",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/metadata/ra_bench_main.csv"
+    },
+    "ra_paper": {
+      "bytes": 1559061,
+      "next": "<https://arxiv.org/html/2608.14391>; rel='canonical'",
+      "sha256": "3d9fe7fbf5577259c3e90d7c22bc278dece4ad8527b1d0fcfaa728856adaa265",
+      "status": 200,
+      "url": "https://arxiv.org/html/2608.14391v1"
+    },
+    "ra_readme": {
+      "bytes": 6533,
+      "next": null,
+      "sha256": "9e5611868077904be5cf4e19888f630c772e35ab8ea6513c4d2a5382667bdef2",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/README.md"
+    },
+    "ra_rights": {
+      "bytes": 365502,
+      "next": null,
+      "sha256": "24a9693305e76256cb1d228a70d6b932640d815aadf2aaebe0ff7dacad2e8c4f",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/Shuo-Liang-0111/RA-Bench/a979505a2703a8304fd69358b71b6988732db850/metadata/real_rights_release.csv"
+    },
+    "ra_tree": {
+      "bytes": 4926,
+      "next": null,
+      "sha256": "858b34ba73641daf862a76268aaafa591e0d2e43ff9cd00de22c768b38fb790d",
+      "status": 200,
+      "url": "https://api.github.com/repos/Shuo-Liang-0111/RA-Bench/git/trees/a979505a2703a8304fd69358b71b6988732db850?recursive=1"
+    },
+    "synth_code": {
+      "bytes": 19831,
+      "next": null,
+      "sha256": "19f485ca199d9907d0388ec670fe02dcc570741f65e02cccc33803b138c29ba7",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/src/generators/Wan2.1/generate_i2v.py"
+    },
+    "synth_compress": {
+      "bytes": 4305,
+      "next": null,
+      "sha256": "63617b9247fabf16119a23b0708903c1ffc7fd37e48d432c0cb765e924dcbbdf",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/src/generators/utils/make_compression_versions.py"
+    },
+    "synth_index_image": {
+      "bytes": 3017,
+      "next": "<https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V%2Fi2v_frames?expand=false&recursive=false&limit=10&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSkpNbFl2YVRKMlgyWnlZVzFsY3k4d01Ea3VjRzVuSWl3aWRISmxaVjl2YVdRaU9pSXlNR1UwWkRkaVpEbGpOMkprWkdKaE1XRTRNVGhsWVdWaFpEazVOekk1Tnpjek5XVTROR1k1SW4wPToxMA%3D%3D>; rel=\"next\"",
+      "sha256": "95255dffbcf0c60bb8f08082012a620be7962d866b8230987836c10438b7c9fd",
+      "status": 200,
+      "url": "https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V/i2v_frames?limit=10"
+    },
+    "synth_index_raw": {
+      "bytes": 3211,
+      "next": "<https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V%2Fvideos%2Fraw%2Fwan2-1?expand=false&recursive=false&limit=10&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSkpNbFl2ZG1sa1pXOXpMM0poZHk5M1lXNHlMVEV2TURBNVgzZGhiakl0TVY5cE1uWXViWEEwSWl3aWRISmxaVjl2YVdRaU9pSmtNemcyT0RBeFltSmlZelpoTmpSaU0yWXhNamd5WW1NMk16azFOekkxWm1Rd05XVTBOek0wSW4wPToxMA%3D%3D>; rel=\"next\"",
+      "sha256": "63d60ebd7ce003ab95d64138c9809915711e1fef4d77702c0cc2c7569d17d5e8",
+      "status": 200,
+      "url": "https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V/videos/raw/wan2-1?limit=10"
+    },
+    "synth_index_sidecar": {
+      "bytes": 1261,
+      "next": "<https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V%2Fmetadata%2Fwan2-1?expand=false&recursive=false&limit=10&cursor=ZXlKbWFXeGxYMjVoYldVaU9pSkpNbFl2YldWMFlXUmhkR0V2ZDJGdU1pMHhMekF3T1Y5M1lXNHlMVEZmYVRKMkxtcHpiMjRpTENKMGNtVmxYMjlwWkNJNklqQTVOekV5TVRGaVpHWmlNV0U0WkRVeE9EZ3haREpqTVRrMU5qVXlZVFV5TnpsaFl6VTVNRE1pZlE9PToxMA%3D%3D>; rel=\"next\"",
+      "sha256": "8e3530d92dfbc6be7a8b89b9a34575f42d760ac67b289c1a10d04335ca01fa03",
+      "status": 200,
+      "url": "https://huggingface.co/api/datasets/SynthForensics/SynthForensics/tree/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V/metadata/wan2-1?limit=10"
+    },
+    "synth_readme": {
+      "bytes": 23801,
+      "next": null,
+      "sha256": "f27a7a739a505117239e2556dd3c1c496b3f6e248cb1bd0249e509ebdda3a4d2",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/README.md"
+    },
+    "synth_revision": {
+      "bytes": 135,
+      "next": null,
+      "sha256": "d84660e537075bd296f8b520dba90ec4e937e440516ae76cb95371793df02f5c",
+      "status": 200,
+      "url": "https://huggingface.co/api/datasets/SynthForensics/SynthForensics/revision/main?expand%5B%5D=sha&expand%5B%5D=gated"
+    },
+    "synth_sidecar_probe": {
+      "error": "HTTP Error 401: Unauthorized",
+      "status": 401,
+      "url": "https://huggingface.co/datasets/SynthForensics/SynthForensics/resolve/6272df32301e58fb4cab0ff0f2e3d511be2a6a28/I2V/metadata/wan2-1/001_wan2-1_i2v.json"
+    },
+    "synth_train": {
+      "bytes": 6482,
+      "next": null,
+      "sha256": "eff8a5538a4e26354b94506149c29c7bbee33f341311dbc82200e7e1d526dba5",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/splits/train.json"
+    },
+    "synth_val": {
+      "bytes": 1262,
+      "next": null,
+      "sha256": "03640ff68b819e30bdf4f3f5e4aa7728c61325c8b0a5b1aadcc23052bdeb2c20",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/splits/val.json"
+    },
+    "synth_wan": {
+      "bytes": 3558,
+      "next": null,
+      "sha256": "2c3e8d02e6dbc7da997a005571450d585f12eaec4df08f7aa86c3b28fdbcd58d",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/rorobertostring/SynthForensics/610aac8253cc6e5f829aeea099136c648191c29e/src/generators/Wan2.1/GENERATION.md"
+    },
+    "unic_index": {
+      "Propagation": [
+        {
+          "bytes": 99161,
+          "next": null,
+          "sha256": "59ee67dfbce8edae73c787b442839ccfc54d8cc5e2a69eb48238d084c2b8f306",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/KlingTeam/UNICBench/tree/bc436358e552eccc2654280467753f5bf81ec2dc/Propagation?recursive=true&limit=1000"
+        }
+      ],
+      "Stylization": [
+        {
+          "bytes": 102676,
+          "next": null,
+          "sha256": "47fef0b23a34a44fa38219d73a09b913eae6693597f26904b8f8f659d8f703b7",
+          "status": 200,
+          "url": "https://huggingface.co/api/datasets/KlingTeam/UNICBench/tree/bc436358e552eccc2654280467753f5bf81ec2dc/Stylization?recursive=true&limit=1000"
+        }
+      ]
+    },
+    "unic_readme": {
+      "bytes": 5280,
+      "next": null,
+      "sha256": "09cc40be24d2f7f785fce7f2ee1fad602bef26ac4bf5ae9a276a17ae6a0cbf30",
+      "status": 200,
+      "url": "https://huggingface.co/datasets/KlingTeam/UNICBench/raw/bc436358e552eccc2654280467753f5bf81ec2dc/README.md"
+    },
+    "v2v_paper": {
+      "bytes": 206403,
+      "next": "<https://arxiv.org/html/2606.05665>; rel='canonical'",
+      "sha256": "8c1cfe6d9da5e02d199d8209731bbaf36c1c1c1167621673f457380216a99102",
+      "status": 200,
+      "url": "https://arxiv.org/html/2606.05665v1"
+    }
+  },
+  "protocol_sha256_at_freeze": "8caf383c526ac398286e77b6ca1ba8d7878e5525b0791589463c155194224d8e",
+  "ra": {
+    "duplicate_keys": {
+      "human_item": 0,
+      "last_item": 0,
+      "last_role_key": 0,
+      "main_item": 0,
+      "main_role_key": 0,
+      "rights_clip": 0
+    },
+    "parents": {
+      "lastmile_full_definition": {
+        "cluster_size_histogram": {
+          "1": 84,
+          "2": 22,
+          "3": 3,
+          "4": 2,
+          "5": 1
+        },
+        "largest_clusters": [
+          {
+            "parent": "youtube:ztl25aRlnWE",
+            "scenes": [
+              "L1-08_L2-08d_0015__scene_039",
+              "L1-08_L2-08d_0015__scene_052",
+              "L1-08_L2-08d_0015__scene_162",
+              "L1-08_L2-08d_0015__scene_221",
+              "L1-08_L2-08d_0015__scene_242"
+            ]
+          },
+          {
+            "parent": "dvids:27956",
+            "scenes": [
+              "L1-02_L2-02a_0005__scene_008",
+              "L1-02_L2-02a_0005__scene_009",
+              "L1-02_L2-02a_0005__scene_011",
+              "L1-02_L2-02a_0005__scene_013"
+            ]
+          },
+          {
+            "parent": "dvids:966247",
+            "scenes": [
+              "L1-02_L2-02d_0009__scene_010",
+              "L1-02_L2-02d_0009__scene_013",
+              "L1-02_L2-02d_0009__scene_014",
+              "L1-02_L2-02d_0009__scene_016"
+            ]
+          },
+          {
+            "parent": "dvids:781567",
+            "scenes": [
+              "L1-04_L2-04a_0011__scene_001",
+              "L1-04_L2-04a_0011__scene_008",
+              "L1-04_L2-04a_0011__scene_009"
+            ]
+          },
+          {
+            "parent": "dvids:951064",
+            "scenes": [
+              "L1-01_L2-01b_0005__scene_018",
+              "L1-01_L2-01b_0005__scene_025",
+              "L1-01_L2-01b_0005__scene_030"
+            ]
+          }
+        ],
+        "parent_keys": 112,
+        "parent_namespaces": {
+          "aboutamazon.com": 1,
+          "dvids": 66,
+          "multimedia.europarl.europa.eu": 2,
+          "oceanexplorer.noaa.gov": 1,
+          "pexels.com": 5,
+          "svs.gsfc.nasa.gov": 3,
+          "usgs.gov": 1,
+          "whitehouse.gov": 4,
+          "youtube": 29
+        },
+        "resolved_scenes": 150,
+        "scenes": 150,
+        "source_types_by_scene": {
+          "APArchive_YouTube": 4,
+          "AP_YouTube": 2,
+          "AWS/Amazon Official": 1,
+          "DVIDS": 94,
+          "EP MMC": 3,
+          "NASA": 1,
+          "NASA_SVS": 2,
+          "NOAA": 1,
+          "NTSB_YouTube": 10,
+          "OfficialYouTube": 1,
+          "Pexels": 5,
+          "USGS": 1,
+          "WhiteHouse": 4,
+          "YouTube": 21
+        },
+        "unknown_scenes": 0
+      },
+      "main_full_definition": {
+        "cluster_size_histogram": {
+          "1": 106,
+          "2": 42,
+          "3": 30,
+          "4": 18,
+          "5": 13,
+          "6": 17,
+          "7": 9,
+          "8": 15,
+          "9": 22,
+          "10": 18,
+          "11": 3,
+          "12": 14,
+          "13": 5,
+          "14": 3,
+          "16": 6,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 4,
+          "21": 3,
+          "23": 1,
+          "24": 1,
+          "25": 2,
+          "52": 1
+        },
+        "largest_clusters": [
+          {
+            "parent": "youtube:ztl25aRlnWE",
+            "scenes": [
+              "L1-08_L2-08d_0015__scene_004",
+              "L1-08_L2-08d_0015__scene_006",
+              "L1-08_L2-08d_0015__scene_008",
+              "L1-08_L2-08d_0015__scene_011",
+              "L1-08_L2-08d_0015__scene_028",
+              "L1-08_L2-08d_0015__scene_031",
+              "L1-08_L2-08d_0015__scene_037",
+              "L1-08_L2-08d_0015__scene_039",
+              "L1-08_L2-08d_0015__scene_043",
+              "L1-08_L2-08d_0015__scene_044",
+              "L1-08_L2-08d_0015__scene_049",
+              "L1-08_L2-08d_0015__scene_052",
+              "L1-08_L2-08d_0015__scene_053",
+              "L1-08_L2-08d_0015__scene_063",
+              "L1-08_L2-08d_0015__scene_064",
+              "L1-08_L2-08d_0015__scene_070",
+              "L1-08_L2-08d_0015__scene_073",
+              "L1-08_L2-08d_0015__scene_075",
+              "L1-08_L2-08d_0015__scene_085",
+              "L1-08_L2-08d_0015__scene_086",
+              "L1-08_L2-08d_0015__scene_091",
+              "L1-08_L2-08d_0015__scene_092",
+              "L1-08_L2-08d_0015__scene_098",
+              "L1-08_L2-08d_0015__scene_116",
+              "L1-08_L2-08d_0015__scene_121",
+              "L1-08_L2-08d_0015__scene_137",
+              "L1-08_L2-08d_0015__scene_141",
+              "L1-08_L2-08d_0015__scene_146",
+              "L1-08_L2-08d_0015__scene_148",
+              "L1-08_L2-08d_0015__scene_151",
+              "L1-08_L2-08d_0015__scene_159",
+              "L1-08_L2-08d_0015__scene_161",
+              "L1-08_L2-08d_0015__scene_162",
+              "L1-08_L2-08d_0015__scene_169",
+              "L1-08_L2-08d_0015__scene_170",
+              "L1-08_L2-08d_0015__scene_176",
+              "L1-08_L2-08d_0015__scene_189",
+              "L1-08_L2-08d_0015__scene_197",
+              "L1-08_L2-08d_0015__scene_213",
+              "L1-08_L2-08d_0015__scene_218",
+              "L1-08_L2-08d_0015__scene_221",
+              "L1-08_L2-08d_0015__scene_234",
+              "L1-08_L2-08d_0015__scene_238",
+              "L1-08_L2-08d_0015__scene_242",
+              "L1-08_L2-08d_0015__scene_245",
+              "L1-08_L2-08d_0015__scene_251",
+              "L1-08_L2-08d_0015__scene_252",
+              "L1-08_L2-08d_0015__scene_272",
+              "L1-08_L2-08d_0015__scene_281",
+              "L1-08_L2-08d_0015__scene_284",
+              "L1-08_L2-08d_0015__scene_286",
+              "L1-08_L2-08d_0015__scene_290"
+            ]
+          },
+          {
+            "parent": "dvids:952285",
+            "scenes": [
+              "L1-04_L2-04d_0011__scene_002",
+              "L1-04_L2-04d_0011__scene_003",
+              "L1-04_L2-04d_0011__scene_005",
+              "L1-04_L2-04d_0011__scene_006",
+              "L1-04_L2-04d_0011__scene_010",
+              "L1-04_L2-04d_0011__scene_011",
+              "L1-04_L2-04d_0011__scene_013",
+              "L1-04_L2-04d_0011__scene_016",
+              "L1-04_L2-04d_0011__scene_018",
+              "L1-04_L2-04d_0011__scene_019",
+              "L1-04_L2-04d_0011__scene_022",
+              "L1-04_L2-04d_0011__scene_023",
+              "L1-04_L2-04d_0011__scene_025",
+              "L1-04_L2-04d_0011__scene_026",
+              "L1-04_L2-04d_0011__scene_029",
+              "L1-04_L2-04d_0011__scene_031",
+              "L1-04_L2-04d_0011__scene_035",
+              "L1-04_L2-04d_0011__scene_036",
+              "L1-04_L2-04d_0011__scene_038",
+              "L1-04_L2-04d_0011__scene_039",
+              "L1-04_L2-04d_0011__scene_041",
+              "L1-04_L2-04d_0011__scene_042",
+              "L1-04_L2-04d_0011__scene_044",
+              "L1-04_L2-04d_0011__scene_045",
+              "L1-04_L2-04d_0011__scene_048"
+            ]
+          },
+          {
+            "parent": "whitehouse.gov/videos/president-trump-participates-in-a-nato-family-photo",
+            "scenes": [
+              "L1-03_L2-03d_0014__scene_003",
+              "L1-03_L2-03d_0014__scene_006",
+              "L1-03_L2-03d_0014__scene_009",
+              "L1-03_L2-03d_0014__scene_012",
+              "L1-03_L2-03d_0014__scene_014",
+              "L1-03_L2-03d_0014__scene_016",
+              "L1-03_L2-03d_0014__scene_018",
+              "L1-03_L2-03d_0014__scene_020",
+              "L1-03_L2-03d_0014__scene_022",
+              "L1-03_L2-03d_0014__scene_025",
+              "L1-03_L2-03d_0014__scene_028",
+              "L1-03_L2-03d_0014__scene_032",
+              "L1-03_L2-03d_0014__scene_036",
+              "L1-03_L2-03d_0014__scene_040",
+              "L1-03_L2-03d_0014__scene_044",
+              "L1-03_L2-03d_0014__scene_049",
+              "L1-03_L2-03d_0014__scene_052",
+              "L1-03_L2-03d_0014__scene_056",
+              "L1-03_L2-03d_0014__scene_058",
+              "L1-03_L2-03d_0014__scene_061",
+              "L1-03_L2-03d_0014__scene_067",
+              "L1-03_L2-03d_0014__scene_077",
+              "L1-03_L2-03d_0014__scene_081",
+              "L1-03_L2-03d_0014__scene_084",
+              "L1-03_L2-03d_0014__scene_086"
+            ]
+          },
+          {
+            "parent": "dvids:936318",
+            "scenes": [
+              "L1-04_L2-04d_0014__scene_001",
+              "L1-04_L2-04d_0014__scene_002",
+              "L1-04_L2-04d_0014__scene_004",
+              "L1-04_L2-04d_0014__scene_005",
+              "L1-04_L2-04d_0014__scene_007",
+              "L1-04_L2-04d_0014__scene_009",
+              "L1-04_L2-04d_0014__scene_012",
+              "L1-04_L2-04d_0014__scene_014",
+              "L1-04_L2-04d_0014__scene_016",
+              "L1-04_L2-04d_0014__scene_018",
+              "L1-04_L2-04d_0014__scene_020",
+              "L1-04_L2-04d_0014__scene_023",
+              "L1-04_L2-04d_0014__scene_025",
+              "L1-04_L2-04d_0014__scene_026",
+              "L1-04_L2-04d_0014__scene_028",
+              "L1-04_L2-04d_0014__scene_030",
+              "L1-04_L2-04d_0014__scene_033",
+              "L1-04_L2-04d_0014__scene_034",
+              "L1-04_L2-04d_0014__scene_036",
+              "L1-04_L2-04d_0014__scene_041",
+              "L1-04_L2-04d_0014__scene_047",
+              "L1-04_L2-04d_0014__scene_049",
+              "L1-04_L2-04d_0014__scene_053",
+              "L1-04_L2-04d_0014__scene_056"
+            ]
+          },
+          {
+            "parent": "dvids:32368",
+            "scenes": [
+              "L1-02_L2-02a_0004__scene_002",
+              "L1-02_L2-02a_0004__scene_003",
+              "L1-02_L2-02a_0004__scene_004",
+              "L1-02_L2-02a_0004__scene_008",
+              "L1-02_L2-02a_0004__scene_010",
+              "L1-02_L2-02a_0004__scene_011",
+              "L1-02_L2-02a_0004__scene_014",
+              "L1-02_L2-02a_0004__scene_015",
+              "L1-02_L2-02a_0004__scene_016",
+              "L1-02_L2-02a_0004__scene_022",
+              "L1-02_L2-02a_0004__scene_025",
+              "L1-02_L2-02a_0004__scene_035",
+              "L1-02_L2-02a_0004__scene_037",
+              "L1-02_L2-02a_0004__scene_039",
+              "L1-02_L2-02a_0004__scene_045",
+              "L1-02_L2-02a_0004__scene_049",
+              "L1-02_L2-02a_0004__scene_050",
+              "L1-02_L2-02a_0004__scene_051",
+              "L1-02_L2-02a_0004__scene_054",
+              "L1-02_L2-02a_0004__scene_055",
+              "L1-02_L2-02a_0004__scene_056",
+              "L1-02_L2-02a_0004__scene_061",
+              "L1-02_L2-02a_0004__scene_063"
+            ]
+          }
+        ],
+        "parent_keys": 336,
+        "parent_namespaces": {
+          "aboutamazon.com": 1,
+          "commons.wikimedia.org": 1,
+          "dvids": 180,
+          "multimedia.europarl.europa.eu": 5,
+          "nexaiot.com": 1,
+          "oceanexplorer.noaa.gov": 3,
+          "pexels.com": 52,
+          "starship.xyz": 1,
+          "svs.gsfc.nasa.gov": 3,
+          "usgs.gov": 3,
+          "whitehouse.gov": 10,
+          "youtube": 76
+        },
+        "resolved_scenes": 1830,
+        "scenes": 1830,
+        "source_types_by_scene": {
+          "APArchive_YouTube": 52,
+          "AP_YouTube": 22,
+          "AWS/Amazon Official": 1,
+          "DVIDS": 1096,
+          "EP MMC": 53,
+          "NASA": 4,
+          "NASA_SVS": 4,
+          "NOAA": 11,
+          "NTSB_YouTube": 113,
+          "NexAIOT Official": 9,
+          "OfficialYouTube": 6,
+          "Pexels": 58,
+          "Reuters_YouTube": 7,
+          "Starship Official": 1,
+          "USGS": 13,
+          "WhiteHouse": 84,
+          "Wikimedia Commons": 6,
+          "YouTube": 290
+        },
+        "unknown_scenes": 0
+      },
+      "main_public": {
+        "cluster_size_histogram": {
+          "1": 89,
+          "2": 34,
+          "3": 16,
+          "4": 13,
+          "5": 10,
+          "6": 12,
+          "7": 7,
+          "8": 10,
+          "9": 18,
+          "10": 12,
+          "11": 2,
+          "12": 11,
+          "13": 4,
+          "14": 2,
+          "16": 5,
+          "18": 1,
+          "19": 1,
+          "20": 3,
+          "21": 1,
+          "23": 1,
+          "24": 1,
+          "25": 2
+        },
+        "largest_clusters": [
+          {
+            "parent": "dvids:952285",
+            "scenes": [
+              "L1-04_L2-04d_0011__scene_002",
+              "L1-04_L2-04d_0011__scene_003",
+              "L1-04_L2-04d_0011__scene_005",
+              "L1-04_L2-04d_0011__scene_006",
+              "L1-04_L2-04d_0011__scene_010",
+              "L1-04_L2-04d_0011__scene_011",
+              "L1-04_L2-04d_0011__scene_013",
+              "L1-04_L2-04d_0011__scene_016",
+              "L1-04_L2-04d_0011__scene_018",
+              "L1-04_L2-04d_0011__scene_019",
+              "L1-04_L2-04d_0011__scene_022",
+              "L1-04_L2-04d_0011__scene_023",
+              "L1-04_L2-04d_0011__scene_025",
+              "L1-04_L2-04d_0011__scene_026",
+              "L1-04_L2-04d_0011__scene_029",
+              "L1-04_L2-04d_0011__scene_031",
+              "L1-04_L2-04d_0011__scene_035",
+              "L1-04_L2-04d_0011__scene_036",
+              "L1-04_L2-04d_0011__scene_038",
+              "L1-04_L2-04d_0011__scene_039",
+              "L1-04_L2-04d_0011__scene_041",
+              "L1-04_L2-04d_0011__scene_042",
+              "L1-04_L2-04d_0011__scene_044",
+              "L1-04_L2-04d_0011__scene_045",
+              "L1-04_L2-04d_0011__scene_048"
+            ]
+          },
+          {
+            "parent": "whitehouse.gov/videos/president-trump-participates-in-a-nato-family-photo",
+            "scenes": [
+              "L1-03_L2-03d_0014__scene_003",
+              "L1-03_L2-03d_0014__scene_006",
+              "L1-03_L2-03d_0014__scene_009",
+              "L1-03_L2-03d_0014__scene_012",
+              "L1-03_L2-03d_0014__scene_014",
+              "L1-03_L2-03d_0014__scene_016",
+              "L1-03_L2-03d_0014__scene_018",
+              "L1-03_L2-03d_0014__scene_020",
+              "L1-03_L2-03d_0014__scene_022",
+              "L1-03_L2-03d_0014__scene_025",
+              "L1-03_L2-03d_0014__scene_028",
+              "L1-03_L2-03d_0014__scene_032",
+              "L1-03_L2-03d_0014__scene_036",
+              "L1-03_L2-03d_0014__scene_040",
+              "L1-03_L2-03d_0014__scene_044",
+              "L1-03_L2-03d_0014__scene_049",
+              "L1-03_L2-03d_0014__scene_052",
+              "L1-03_L2-03d_0014__scene_056",
+              "L1-03_L2-03d_0014__scene_058",
+              "L1-03_L2-03d_0014__scene_061",
+              "L1-03_L2-03d_0014__scene_067",
+              "L1-03_L2-03d_0014__scene_077",
+              "L1-03_L2-03d_0014__scene_081",
+              "L1-03_L2-03d_0014__scene_084",
+              "L1-03_L2-03d_0014__scene_086"
+            ]
+          },
+          {
+            "parent": "dvids:936318",
+            "scenes": [
+              "L1-04_L2-04d_0014__scene_001",
+              "L1-04_L2-04d_0014__scene_002",
+              "L1-04_L2-04d_0014__scene_004",
+              "L1-04_L2-04d_0014__scene_005",
+              "L1-04_L2-04d_0014__scene_007",
+              "L1-04_L2-04d_0014__scene_009",
+              "L1-04_L2-04d_0014__scene_012",
+              "L1-04_L2-04d_0014__scene_014",
+              "L1-04_L2-04d_0014__scene_016",
+              "L1-04_L2-04d_0014__scene_018",
+              "L1-04_L2-04d_0014__scene_020",
+              "L1-04_L2-04d_0014__scene_023",
+              "L1-04_L2-04d_0014__scene_025",
+              "L1-04_L2-04d_0014__scene_026",
+              "L1-04_L2-04d_0014__scene_028",
+              "L1-04_L2-04d_0014__scene_030",
+              "L1-04_L2-04d_0014__scene_033",
+              "L1-04_L2-04d_0014__scene_034",
+              "L1-04_L2-04d_0014__scene_036",
+              "L1-04_L2-04d_0014__scene_041",
+              "L1-04_L2-04d_0014__scene_047",
+              "L1-04_L2-04d_0014__scene_049",
+              "L1-04_L2-04d_0014__scene_053",
+              "L1-04_L2-04d_0014__scene_056"
+            ]
+          },
+          {
+            "parent": "dvids:32368",
+            "scenes": [
+              "L1-02_L2-02a_0004__scene_002",
+              "L1-02_L2-02a_0004__scene_003",
+              "L1-02_L2-02a_0004__scene_004",
+              "L1-02_L2-02a_0004__scene_008",
+              "L1-02_L2-02a_0004__scene_010",
+              "L1-02_L2-02a_0004__scene_011",
+              "L1-02_L2-02a_0004__scene_014",
+              "L1-02_L2-02a_0004__scene_015",
+              "L1-02_L2-02a_0004__scene_016",
+              "L1-02_L2-02a_0004__scene_022",
+              "L1-02_L2-02a_0004__scene_025",
+              "L1-02_L2-02a_0004__scene_035",
+              "L1-02_L2-02a_0004__scene_037",
+              "L1-02_L2-02a_0004__scene_039",
+              "L1-02_L2-02a_0004__scene_045",
+              "L1-02_L2-02a_0004__scene_049",
+              "L1-02_L2-02a_0004__scene_050",
+              "L1-02_L2-02a_0004__scene_051",
+              "L1-02_L2-02a_0004__scene_054",
+              "L1-02_L2-02a_0004__scene_055",
+              "L1-02_L2-02a_0004__scene_056",
+              "L1-02_L2-02a_0004__scene_061",
+              "L1-02_L2-02a_0004__scene_063"
+            ]
+          },
+          {
+            "parent": "dvids:952322",
+            "scenes": [
+              "L1-04_L2-04d_0010__scene_002",
+              "L1-04_L2-04d_0010__scene_003",
+              "L1-04_L2-04d_0010__scene_004",
+              "L1-04_L2-04d_0010__scene_006",
+              "L1-04_L2-04d_0010__scene_007",
+              "L1-04_L2-04d_0010__scene_008",
+              "L1-04_L2-04d_0010__scene_010",
+              "L1-04_L2-04d_0010__scene_011",
+              "L1-04_L2-04d_0010__scene_012",
+              "L1-04_L2-04d_0010__scene_014",
+              "L1-04_L2-04d_0010__scene_015",
+              "L1-04_L2-04d_0010__scene_016",
+              "L1-04_L2-04d_0010__scene_018",
+              "L1-04_L2-04d_0010__scene_019",
+              "L1-04_L2-04d_0010__scene_020",
+              "L1-04_L2-04d_0010__scene_022",
+              "L1-04_L2-04d_0010__scene_023",
+              "L1-04_L2-04d_0010__scene_024",
+              "L1-04_L2-04d_0010__scene_026",
+              "L1-04_L2-04d_0010__scene_027",
+              "L1-04_L2-04d_0010__scene_028"
+            ]
+          }
+        ],
+        "parent_keys": 255,
+        "parent_namespaces": {
+          "dvids": 180,
+          "multimedia.europarl.europa.eu": 5,
+          "oceanexplorer.noaa.gov": 3,
+          "pexels.com": 52,
+          "svs.gsfc.nasa.gov": 2,
+          "usgs.gov": 3,
+          "whitehouse.gov": 10
+        },
+        "resolved_scenes": 1319,
+        "scenes": 1319,
+        "source_types_by_scene": {
+          "DVIDS": 1096,
+          "EP MMC": 53,
+          "NASA_SVS": 4,
+          "NOAA": 11,
+          "Pexels": 58,
+          "USGS": 13,
+          "WhiteHouse": 84
+        },
+        "unknown_scenes": 0
+      },
+      "selected_public": {
+        "cluster_size_histogram": {
+          "1": 59,
+          "2": 17,
+          "3": 3,
+          "4": 2
+        },
+        "largest_clusters": [
+          {
+            "parent": "dvids:27956",
+            "scenes": [
+              "L1-02_L2-02a_0005__scene_008",
+              "L1-02_L2-02a_0005__scene_009",
+              "L1-02_L2-02a_0005__scene_011",
+              "L1-02_L2-02a_0005__scene_013"
+            ]
+          },
+          {
+            "parent": "dvids:966247",
+            "scenes": [
+              "L1-02_L2-02d_0009__scene_010",
+              "L1-02_L2-02d_0009__scene_013",
+              "L1-02_L2-02d_0009__scene_014",
+              "L1-02_L2-02d_0009__scene_016"
+            ]
+          },
+          {
+            "parent": "dvids:781567",
+            "scenes": [
+              "L1-04_L2-04a_0011__scene_001",
+              "L1-04_L2-04a_0011__scene_008",
+              "L1-04_L2-04a_0011__scene_009"
+            ]
+          },
+          {
+            "parent": "dvids:951064",
+            "scenes": [
+              "L1-01_L2-01b_0005__scene_018",
+              "L1-01_L2-01b_0005__scene_025",
+              "L1-01_L2-01b_0005__scene_030"
+            ]
+          },
+          {
+            "parent": "dvids:952322",
+            "scenes": [
+              "L1-04_L2-04d_0010__scene_011",
+              "L1-04_L2-04d_0010__scene_012",
+              "L1-04_L2-04d_0010__scene_016"
+            ]
+          }
+        ],
+        "parent_keys": 81,
+        "parent_namespaces": {
+          "dvids": 66,
+          "multimedia.europarl.europa.eu": 2,
+          "oceanexplorer.noaa.gov": 1,
+          "pexels.com": 5,
+          "svs.gsfc.nasa.gov": 2,
+          "usgs.gov": 1,
+          "whitehouse.gov": 4
+        },
+        "resolved_scenes": 110,
+        "scenes": 110,
+        "source_types_by_scene": {
+          "DVIDS": 94,
+          "EP MMC": 3,
+          "NASA_SVS": 2,
+          "NOAA": 1,
+          "Pexels": 5,
+          "USGS": 1,
+          "WhiteHouse": 4
+        },
+        "unknown_scenes": 0
+      }
+    },
+    "public_index": {
+      "T0": {
+        "distinct_paths": 1100,
+        "indexed": 1100,
+        "missing_examples": [],
+        "real_paths": 110,
+        "same_path_in_humanproof": 74,
+        "same_path_in_main": 1100
+      },
+      "T1": {
+        "distinct_paths": 1100,
+        "indexed": 1100,
+        "missing_examples": [],
+        "real_paths": 110,
+        "same_path_in_humanproof": 0,
+        "same_path_in_main": 0
+      }
+    },
+    "rights": {
+      "last_real_url_mismatches": 0,
+      "main_real_scenes": 1830,
+      "main_real_url_mismatches": 0,
+      "real_last_no_rights": 0,
+      "rights_rows": 1830,
+      "selected_attribution_required": {
+        "False": 103,
+        "True": 7
+      },
+      "selected_basis": {
+        "commons_free_license": 4,
+        "official_reuse_conditions": 3,
+        "pexels_license": 5,
+        "us_gov_public_domain": 98
+      },
+      "selected_status": {
+        "public_cleared": 98,
+        "public_conditional": 12
+      }
+    },
+    "rights_sample": {
+      "L1-01_L2-01a_0006__scene_010": {
+        "license_text": "Public Domain",
+        "rights_basis": "us_gov_public_domain",
+        "source_type": "DVIDS",
+        "source_url": "https://www.dvidshub.net/video/901663/jbsa-fort-sam-houston-tornado-b-roll"
+      },
+      "L1-01_L2-01a_0007__scene_006": {
+        "license_text": "Public Domain",
+        "rights_basis": "us_gov_public_domain",
+        "source_type": "DVIDS",
+        "source_url": "https://www.dvidshub.net/video/892606/damage-plaza-housing-typhoon-khanun"
+      },
+      "L1-01_L2-01a_0007__scene_011": {
+        "license_text": "Public Domain",
+        "rights_basis": "us_gov_public_domain",
+        "source_type": "DVIDS",
+        "source_url": "https://www.dvidshub.net/video/892606/damage-plaza-housing-typhoon-khanun"
+      },
+      "L1-01_L2-01a_0008__scene_002": {
+        "license_text": "Public Domain",
+        "rights_basis": "us_gov_public_domain",
+        "source_type": "DVIDS",
+        "source_url": "https://www.dvidshub.net/video/892615/cleanup-camp-foster-exchange-after-typhoon-khanun"
+      },
+      "L1-01_L2-01a_0010__scene_029": {
+        "license_text": "Public Domain",
+        "rights_basis": "us_gov_public_domain",
+        "source_type": "DVIDS",
+        "source_url": "https://www.dvidshub.net/video/766610/hurlburt-field-hurricane-sally-damage-assessment"
+      }
+    },
+    "schemas": {
+      "humanproof": [
+        "item_id",
+        "norm_clip_id",
+        "source_key",
+        "source_name",
+        "source_family",
+        "generated_media_path",
+        "paired_real_release_mode",
+        "paired_real_media_path",
+        "paired_real_source_url",
+        "stage1_assigned_reviewers",
+        "stage1_real_judgments",
+        "stage2_assigned_reviewers",
+        "stage2_real_judgments",
+        "all_five_judged_real"
+      ],
+      "lastmile": [
+        "item_id",
+        "condition",
+        "norm_clip_id",
+        "source_key",
+        "source_name",
+        "source_family",
+        "benchmark_role",
+        "label",
+        "release_mode",
+        "media_path",
+        "source_url"
+      ],
+      "main": [
+        "item_id",
+        "norm_clip_id",
+        "paired_real_id",
+        "l1_code",
+        "l2_code",
+        "source_key",
+        "source_name",
+        "source_family",
+        "label",
+        "seed",
+        "release_mode",
+        "media_path",
+        "source_url"
+      ],
+      "rights": [
+        "norm_clip_id",
+        "l1_code",
+        "l2_code",
+        "release_mode",
+        "source_url",
+        "source_type",
+        "rights_review_status",
+        "rights_basis",
+        "license_text",
+        "license_url",
+        "attribution_required",
+        "attribution_text"
+      ]
+    },
+    "self_check_RA_SCREEN": {
+      "all_rows_equal": true,
+      "csv_sha_equal": true,
+      "four_cell_comparisons": 990,
+      "prior_csv_sha256": "5aa4b6e6c073062241b5bacb0de97d9ef80219eef594174880031a9de4d37951",
+      "prior_receipt_sha256": "244066e7c5063ae726b108f104adffd1bc0b0964043eefedbade650388dcb74f",
+      "same_scene_set_all_generators": true,
+      "source_counts_equal": true
+    },
+    "task_overlap": {
+      "humanproof_path_partition": {
+        "generated_media_path": 42,
+        "paired_real_media_path": 32
+      },
+      "project_exact_overlap": null,
+      "project_overlap_limit": "Nonsealed local summaries lack complete comparable parent IDs; no sealed lookup.",
+      "public_task_id_fields": [],
+      "remaining_if_all_humanproof_parent_clusters_removed": {
+        "cluster_size_histogram": {
+          "1": 15,
+          "2": 1,
+          "3": 1
+        },
+        "largest_clusters": [
+          {
+            "parent": "dvids:952322",
+            "scenes": [
+              "L1-04_L2-04d_0010__scene_011",
+              "L1-04_L2-04d_0010__scene_012",
+              "L1-04_L2-04d_0010__scene_016"
+            ]
+          },
+          {
+            "parent": "dvids:996824",
+            "scenes": [
+              "L1-04_L2-04d_0001__scene_004",
+              "L1-04_L2-04d_0001__scene_005"
+            ]
+          },
+          {
+            "parent": "dvids:595888",
+            "scenes": [
+              "L1-02_L2-02b_0012__scene_003"
+            ]
+          },
+          {
+            "parent": "dvids:627009",
+            "scenes": [
+              "L1-01_L2-01d_0019__scene_001"
+            ]
+          },
+          {
+            "parent": "dvids:735133",
+            "scenes": [
+              "L1-01_L2-01c_0021__scene_001"
+            ]
+          }
+        ],
+        "parent_keys": 17,
+        "parent_namespaces": {
+          "dvids": 9,
+          "pexels.com": 4,
+          "svs.gsfc.nasa.gov": 2,
+          "usgs.gov": 1,
+          "whitehouse.gov": 1
+        },
+        "resolved_scenes": 20,
+        "scenes": 20,
+        "source_types_by_scene": {
+          "DVIDS": 12,
+          "NASA_SVS": 2,
+          "Pexels": 4,
+          "USGS": 1,
+          "WhiteHouse": 1
+        },
+        "unknown_scenes": 0
+      },
+      "selected_parent_keys_in_humanproof": 64,
+      "selected_scene_keys_in_humanproof": 32,
+      "selected_scene_keys_in_main_real": 110,
+      "selected_scenes_with_parent_in_humanproof": 90,
+      "t0_generated_scene_source_pairs_in_humanproof": 42,
+      "t0_main_same_role_scene_label_and_path": 1100,
+      "t0_t1_same_path": 0
+    }
+  },
+  "script_sha256": "ad7b42347bc2c6ba1412430bed353d6eed01d38d68c0b58303fa7bce46915cc7",
+  "sealed_access": false,
+  "study": "C public-metadata qualification v1",
+  "synth": {
+    "index_sample": {
+      "image": [
+        "I2V/i2v_frames/001.png"
+      ],
+      "raw": [
+        "I2V/videos/raw/wan2-1/001_wan2-1_i2v.mp4"
+      ],
+      "sidecar": [
+        "I2V/metadata/wan2-1/001_wan2-1_i2v.json"
+      ]
+    },
+    "sample_sidecar_keys": null,
+    "sample_train_source": "001",
+    "train": {
+      "FFpp_ids": 720,
+      "FFpp_only": 0,
+      "intersection": 720,
+      "synth_ids": 720,
+      "synth_only": 0
+    },
+    "val": {
+      "FFpp_ids": 140,
+      "FFpp_only": 0,
+      "intersection": 140,
+      "synth_ids": 140,
+      "synth_only": 0
+    }
+  },
+  "synth_hf_revision": {
+    "_id": "69f312593ee387580cd0694c",
+    "gated": "auto",
+    "id": "SynthForensics/SynthForensics",
+    "sha": "6272df32301e58fb4cab0ff0f2e3d511be2a6a28"
+  },
+  "unic": {
+    "Propagation": {
+      "case_directories": 50,
+      "sample_paths": [
+        "Propagation/001/VACE.mp4",
+        "Propagation/001/anyv2v.mp4",
+        "Propagation/001/caption.txt",
+        "Propagation/001/origin.mp4",
+        "Propagation/001/ours.mp4",
+        "Propagation/001/propagation.png",
+        "Propagation/001/reference.mp4"
+      ],
+      "three_index_paths": 50,
+      "with_origin_mp4": 38,
+      "with_readme_original_avi_and_png": 0
+    },
+    "Stylization": {
+      "case_directories": 50,
+      "sample_paths": [
+        "Stylization/001/anyv2v.mp4",
+        "Stylization/001/caption.txt",
+        "Stylization/001/ours.mp4",
+        "Stylization/001/propagation.jpg",
+        "Stylization/001/reference.mp4",
+        "Stylization/001/style.jpg",
+        "Stylization/001/stylemaster.mp4"
+      ],
+      "three_index_paths": 50,
+      "with_origin_mp4": 0,
+      "with_readme_original_avi_and_png": 0
+    }
+  },
+  "unic_revision": "bc436358e552eccc2654280467753f5bf81ec2dc"
+}

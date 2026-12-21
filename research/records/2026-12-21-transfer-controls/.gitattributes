@@ -1,0 +1,8 @@
+# Hashes in the receipts bind the original bytes, including Windows line endings.
+config.json text eol=lf
+result.json -text
+verify.json -text
+operating_points.csv -text
+source/receipt.json -text whitespace=cr-at-eol
+source/protocol.frozen.md -text whitespace=cr-at-eol
+source/audit_public.py -text whitespace=cr-at-eol
