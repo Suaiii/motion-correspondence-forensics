@@ -56,8 +56,17 @@ def resolve_rows(cfg, source):
     ordered = hashlib.sha256(json.dumps(sample_ids, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     require(ordered == receipt["ordered_sample_id_sha256"] and all(sample_ids)
             and len(set(sample_ids)) == len(rows), "sample order")
-    qualified = [json.loads(line) for line in q.read_text().splitlines()]
-    fields = cfg["population"]["join"]["verify_against_manifests"]
+    # The producer stores all qualification attempts in request order. Only complete
+    # ancestors enter the cache, sorted by ancestor and then by role.
+    attempts = [json.loads(line) for line in q.read_text().splitlines()]
+    require(len(attempts) == len({r["sample_id"] for r in attempts}) == 4600
+            and len({r["ancestor_id"] for r in attempts if not r["eligible"]}) == 1,
+            "qualification population")
+    qualified = sorted((r for r in attempts if r["eligible"]),
+                       key=lambda r: (r["ancestor_id"], r["archive_role"]))
+    require([r["sample_id"] for r in qualified] == sample_ids, "qualified cache order")
+    fields = cfg["population"]["join"]["verify_against_manifests"] + [
+        "dense_decoded_sha256", "dense_ordinals", "dense_pts"]
     for row, item in zip(rows, qualified, strict=True):
         require(all(row[k] == item[k] for k in fields) and item["eligible"], "media identity")
         require(len(row["expected_sha256"]) == 64 and row["ancestor_id"]
@@ -100,7 +109,9 @@ def resolve_rows(cfg, source):
     require(len(groups[0]) == 1197, "direction overlap")
     return grid, training, cal, panel, pos, dict(ordered_ids=ordered, panel=digest(panel),
         training={d: digest(ids) for d, (ids, _) in training.items()}, calibration=digest(cal),
-        missing_full_encoding_history=True, verified_rows=len(rows), dev_ancestor_count=993)
+        missing_full_encoding_history=True, verified_rows=len(rows), dev_ancestor_count=993,
+        qualification_attempts=len(attempts), ineligible=len(attempts)-len(qualified),
+        order_reconstructed=True, matched_fields=fields)
 
 
 def stage(folder, name, spec, record):
