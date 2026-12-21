@@ -1,8 +1,12 @@
-# 当前工作计划 · 2026-12-20
+# 当前工作计划 · 2026-12-21
 
 目标是提出面向社媒传播的 SNN 视频伪造检测方法，近期投稿目标为 IEEE ICME 2027。研究约束见 [BRIEF](../research/BRIEF.md)，进展与证据见 [STATE](../research/STATE.md)。
 
-[12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](../research/records/2026-12-04-snn-propagation/PLAN.md)
+[本轮证据](../research/records/2026-12-20-transfer/README.md) · [12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [原传播方案](../research/records/2026-12-04-snn-propagation/PLAN.md)
+
+## 12 月 21 日 · 总控复核已完成
+
+按 [56 个冻结模型复核及统计头配对分析](../research/records/2026-12-20-transfer/REVIEW_20261221.md)维持原头与匹配连续臂。将双向结果和等误报差并列。复用 B4 训练材料须将共享媒体的祖先放在同折。N3 资格另查旧候选覆盖，不能以 B8 机器完成替代隔离确认。[训练期纠错](../research/records/2026-12-20-transfer/NEXT.md)仍属提案，尚未运行。
 
 ## 12 月 20 日 · 已执行的整合与取舍
 
