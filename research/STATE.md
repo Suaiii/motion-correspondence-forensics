@@ -1,5 +1,7 @@
 # 当前研究状态 · 2026-12-21
 
+**[12 月 15–21 日科研复盘](records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md)。** 目前最稳定的问题是换生成器后 SNN 和匹配连续网络都少检出约 23 个百分点。撤回用旧统计头高分推断脉冲编码丢失证据的解释。低方差特征是否承载跨生成器线索仍是假设，尚无通过双方向检验的新算法。
+
 **[冻结表示对照已结项](records/2026-12-21-transfer-controls/REVIEW.md)，保留 B4 D 原时序头和匹配连续臂。** `b7b72cd` 在服务器上完成 56 个冻结端点的 CPU 对照。[独立复算](records/2026-12-21-transfer-controls/INDEPENDENT.md)主判决分歧 0。统一读出规则后，输入统计候选未见召回 7.94%，原 SNN 18.85%，差 −10.91 个百分点 [−12.94, −8.88]。同一 SNN 末端改配对目标仅 +0.02 [−0.25, +0.29]。两方向均不支持统计表示优于末端的解释。
 
 历史 26.09% 可复现，但同时改缩放和岭强度就降到 10.21%。[两项因素的区分方案](records/2026-12-21-transfer-controls/SCALE_PROPOSAL.md)仅讨论，未追加运行。[A 的回放](records/2026-12-21-transfer-controls/PROBE_CHECK.md)仅合成验收；[C 的来源审查](records/2026-12-21-transfer-controls/source/README.md)仍未找到严格合格的独立来源。不据此启动真实逐层归因、统计教师训练或平台传播。187 个备用祖先继续封存。[批次回执和脚本](records/2026-12-21-transfer-controls/README.md)
