@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 668" width="1200" height="668" role="img" aria-labelledby="title desc">
+<title id="title">A-R5 对未见生成器召回的影响</title><desc id="desc">固定阈值下两方向增益异号，等误报下 SNN 宏增益接近零。离散相对连续的增益差区间跨零。</desc>
+<rect width="1200" height="668" fill="white"/><g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="37" y="50" font-size="31" font-weight="700" fill="#132e41" text-anchor="start">A-R5 在等误报下的 SNN 未见宏召回增益接近零</text>
+<text x="37" y="87" font-size="19" font-weight="400" fill="#465c6c" text-anchor="start">989 个开发祖先  ·  三个种子  ·  对齐减同格  ·  单位为百分点</text>
+<circle cx="755" cy="79" r="7" fill="#006b68"/>
+<text x="773" y="86" font-size="19" font-weight="700" fill="#006b68" text-anchor="start">冻结阈值</text>
+<rect x="923" y="73" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="948" y="86" font-size="19" font-weight="700" fill="#ac4622" text-anchor="start">等 5% 误报</text>
+<line x1="36" x2="1164" y1="112" y2="112" stroke="#bbc8cf" stroke-width="1" stroke-linecap="round"/>
+<text x="37" y="146" font-size="18" font-weight="700" fill="#465c6c" text-anchor="start">模型与方向</text>
+<text x="903" y="146" font-size="18" font-weight="700" fill="#465c6c" text-anchor="start">增益和配对 95% 区间</text>
+<rect x="26" y="336" width="1148" height="86" fill="#eef6f5"/>
+<line x1="254" x2="254" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="254" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">−6</text>
+<line x1="354" x2="354" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="354" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">−4</text>
+<line x1="454" x2="454" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="454" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">−2</text>
+<line x1="554" x2="554" y1="165" y2="594" stroke="#8496a0" stroke-width="2" stroke-linecap="round"/>
+<text x="554" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">0</text>
+<line x1="654" x2="654" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="654" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">+2</text>
+<line x1="754" x2="754" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="754" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">+4</text>
+<line x1="854" x2="854" y1="165" y2="594" stroke="#d8e0e4" stroke-width="1" stroke-linecap="round"/>
+<text x="854" y="146" font-size="17" font-weight="400" fill="#465c6c" text-anchor="middle">+6</text>
+<text x="37" y="214" font-size="19" font-weight="400" fill="#132e41" text-anchor="start">SNN    H → W</text>
+<line x1="250.66" x2="675.33" y1="192" y2="192" stroke="#006b68" stroke-width="3" stroke-linecap="round"/>
+<circle cx="488.28" cy="192" r="7" fill="#006b68"/>
+<text x="903" y="198" font-size="19" font-weight="400" fill="#006b68" text-anchor="start">−1.31   [−6.07, +2.43]</text>
+<line x1="336.61" x2="724.25" y1="222" y2="222" stroke="#ac4622" stroke-width="3" stroke-linecap="round"/>
+<rect x="521.04" y="216" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="903" y="228" font-size="19" font-weight="400" fill="#ac4622" text-anchor="start">−0.54   [−4.35, +3.40]</text>
+<text x="37" y="300" font-size="19" font-weight="400" fill="#132e41" text-anchor="start">SNN    W → H</text>
+<line x1="619.72" x2="803.41" y1="278" y2="278" stroke="#006b68" stroke-width="3" stroke-linecap="round"/>
+<circle cx="709.04" cy="278" r="7" fill="#006b68"/>
+<text x="903" y="284" font-size="19" font-weight="400" fill="#006b68" text-anchor="start">+3.10   [+1.31, +4.99]</text>
+<line x1="388.85" x2="762.97" y1="308" y2="308" stroke="#ac4622" stroke-width="3" stroke-linecap="round"/>
+<rect x="568.22" y="302" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="903" y="314" font-size="19" font-weight="400" fill="#ac4622" text-anchor="start">+0.40   [−3.30, +4.18]</text>
+<text x="37" y="386" font-size="19" font-weight="700" fill="#132e41" text-anchor="start">SNN    双向平均</text>
+<line x1="489.1" x2="694.74" y1="364" y2="364" stroke="#006b68" stroke-width="3" stroke-linecap="round"/>
+<circle cx="598.66" cy="364" r="7" fill="#006b68"/>
+<text x="903" y="370" font-size="19" font-weight="700" fill="#006b68" text-anchor="start">+0.89   [−1.30, +2.81]</text>
+<line x1="430.14" x2="672.83" y1="394" y2="394" stroke="#ac4622" stroke-width="3" stroke-linecap="round"/>
+<rect x="544.63" y="388" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="903" y="400" font-size="19" font-weight="700" fill="#ac4622" text-anchor="start">−0.07   [−2.48, +2.38]</text>
+<text x="37" y="472" font-size="19" font-weight="400" fill="#132e41" text-anchor="start">连续    双向平均</text>
+<line x1="461.31" x2="700.61" y1="450" y2="450" stroke="#006b68" stroke-width="3" stroke-linecap="round"/>
+<circle cx="570.01" cy="450" r="7" fill="#006b68"/>
+<text x="903" y="456" font-size="19" font-weight="400" fill="#006b68" text-anchor="start">+0.32   [−1.85, +2.93]</text>
+<line x1="369.47" x2="623.94" y1="480" y2="480" stroke="#ac4622" stroke-width="3" stroke-linecap="round"/>
+<rect x="491.55" y="474" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="903" y="486" font-size="19" font-weight="400" fill="#ac4622" text-anchor="start">−1.13   [−3.69, +1.40]</text>
+<text x="37" y="558" font-size="19" font-weight="400" fill="#132e41" text-anchor="start">离散增益减连续增益</text>
+<line x1="359.3" x2="769.73" y1="536" y2="536" stroke="#006b68" stroke-width="3" stroke-linecap="round"/>
+<circle cx="582.65" cy="536" r="7" fill="#006b68"/>
+<text x="903" y="542" font-size="19" font-weight="400" fill="#006b68" text-anchor="start">+0.57   [−3.89, +4.31]</text>
+<line x1="422.55" x2="791.63" y1="566" y2="566" stroke="#ac4622" stroke-width="3" stroke-linecap="round"/>
+<rect x="601.08" y="560" width="12" height="12" fill="white" stroke="#ac4622" stroke-width="3"/>
+<text x="903" y="572" font-size="19" font-weight="400" fill="#ac4622" text-anchor="start">+1.06   [−2.63, +4.75]</text>
+<line x1="36" x2="1164" y1="602" y2="602" stroke="#bbc8cf" stroke-width="1" stroke-linecap="round"/>
+<text x="37" y="641" font-size="18" font-weight="400" fill="#465c6c" text-anchor="start">H 为 HunyuanVideo，W 为 Wan2.1。箭头从训练源指向未见源。等误报结果仅作开发诊断。</text>
+</g></svg>
