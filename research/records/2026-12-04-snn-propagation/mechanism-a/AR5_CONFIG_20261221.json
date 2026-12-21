@@ -1,0 +1,28 @@
+{
+  "approved_commit": "319a9cd04e3a79a6f79eb8e691519cf80aa1794c",
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar5_transport_v1",
+  "round_sha256": "3e987510281ac18d2b8d4bd7d2bb48a53511d63ed7ef067e197cfc5e9b6e1937",
+  "handoff_sha256": "74d18a156f5e6caa85e9dc4b0280a06169aab73a775c69c6d0b959524a8e98b1",
+  "b4_views_source_sha256": "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e",
+  "min_free_bytes": 59055800320,
+  "cpu_workers": 4,
+  "cpu_shard_rows": 24,
+  "matcher": {
+    "radius": 2,
+    "max_mae_levels": 24,
+    "texture_min_levels": 4,
+    "gap_min_levels": 1,
+    "ratio_max": 0.8,
+    "sham_salt": "ar5-transport-sham-v1"
+  },
+  "motion_stratification": {
+    "features": ["raw_mae", "mean_displacement"],
+    "threshold_reference": "pooled 1197 training clips",
+    "quantiles": [0.3333333333333333, 0.6666666666666666],
+    "quantile_method": "linear",
+    "bin_endpoint": "upper boundary included in lower bin"
+  },
+  "model_roundtrip_step": 4,
+  "checkpoint_every": 100,
+  "b4_replay_tolerance": 0.00001
+}
