@@ -1,5 +1,7 @@
 # 实验记录索引
 
+**本轮已采用，待用户分别手动启动。** [共同计划](2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。
+
 **2026-12-21 · 保留 B4 D。** [跨生成器漏检复盘](2026-12-21-transfer-controls/SYNTHESIS_20261221.md) · [冻结表示对照批次](2026-12-21-transfer-controls/README.md) · [统计候选双向未通过](2026-12-21-transfer-controls/REVIEW.md) · [独立复核](2026-12-21-transfer-controls/INDEPENDENT.md) · [来源资格](2026-12-21-transfer-controls/source/README.md) · [合成回放](2026-12-21-transfer-controls/PROBE_CHECK.md)
 
 **2026-12-20 · 主线整合。** [A-R4 已停止](2026-12-04-snn-propagation/mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](2026-12-04-snn-propagation/optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](2026-12-20-transfer/README.md) · [文献查重和任务分工](2026-12-20-transfer/PRIOR_ART.md)。原实验和任务书按当时计划保留。

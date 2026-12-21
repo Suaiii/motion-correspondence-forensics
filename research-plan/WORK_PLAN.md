@@ -1,8 +1,10 @@
 # 当前工作计划 · 2026-12-21
 
+**本轮已采用，待用户分别手动启动。** [共同计划](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。 本轮各自从 B4 同一初值训练，不混合两种干预。先做双方向 989 组低误报开发筛查，下一阶段是否独立复验与评测同片退化由总控根据结果决定。下文旧任务仅供追溯。
+
 目标是提出面向社媒传播的 SNN 视频伪造检测方法，近期投稿目标为 IEEE ICME 2027。研究约束见 [BRIEF](../research/BRIEF.md)，进展与证据见 [STATE](../research/STATE.md)。
 
-[12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [下一项实验的方案](../research/records/2026-12-04-snn-propagation/PLAN.md)
+[12 月 4 日起的项目进程](../research/records/2026-12-04-snn-propagation/README.md) · [历次方案与当前入口](../research/records/2026-12-04-snn-propagation/PLAN.md)
 
 ## 12 月 21 日 · 已执行的行动
 
@@ -20,7 +22,7 @@
 
 **并行工程任务：训练加速。** E2 起分段记录整轮耗时；另用 GPU 空档定位反向热点并短测一个优化。已通过[同机吞吐和数值复验](../research/records/2026-12-04-snn-propagation/TRAIN_SPEED_20261212.md)。[常规入口](../research/records/2026-12-04-snn-propagation/TRAIN_ENTRY_20261212.md)已通过 8 步等价复验，可显式启用候选和切回原版；默认仍是原版，本轮不启动长训。详见[计划中的训练加速验收](../research/records/2026-12-04-snn-propagation/PLAN.md#工程任务缩短实验周转与训练时间)。
 
-[完整方案与停止条件](../research/records/2026-12-04-snn-propagation/PLAN.md)是开跑依据。保留 SNN 方法主线；本轮不启动监督迁移。旧排期与讨论稿不触发训练。
+[完整方案与停止条件](../research/records/2026-12-04-snn-propagation/PLAN.md)为当时的开跑依据。保留 SNN 方法主线；本轮不启动监督迁移。旧排期与讨论稿不触发训练。
 
 2026-12-12 执行决定：[输入管线结项](../research/records/2026-12-04-snn-propagation/E2_FOLLOWUP_CLOSEOUT_20261212.md)已验收零相位修复，但独立共同网格物理偏移与等剂量均未放行。不在现有材料上启动 E1b 或扩大 E2，优先补可核验的匹配开发配对。
 

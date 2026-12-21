@@ -1,5 +1,7 @@
 # 当前研究状态 · 2026-12-21
 
+**本轮已采用，待用户分别手动启动。** [共同计划](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。 12 个 B4 D 旧端点的 36 个文件、72 个工作点值复核通过。101、103、107 的 SNN 未见召回基准为 18.01%，14 种子的 18.85% 保留为历史结果。结构验证只使用合成数据。未运行 A-R5 或 B9，未放行 N3、统计教师或终测。
+
 **[12 月 15–21 日科研复盘](records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md)。** 目前最稳定的问题是换生成器后 SNN 和匹配连续网络都少检出约 23 个百分点。撤回用旧统计头高分推断脉冲编码丢失证据的解释。低方差特征是否承载跨生成器线索仍是假设，尚无通过双方向检验的新算法。
 
 **[冻结表示对照已结项](records/2026-12-21-transfer-controls/REVIEW.md)，保留 B4 D 原时序头和匹配连续臂。** `b7b72cd` 在服务器上完成 56 个冻结端点的 CPU 对照。[独立复算](records/2026-12-21-transfer-controls/INDEPENDENT.md)主判决分歧 0。统一读出规则后，输入统计候选未见召回 7.94%，原 SNN 18.85%，差 −10.91 个百分点 [−12.94, −8.88]。同一 SNN 末端改配对目标仅 +0.02 [−0.25, +0.29]。两方向均不支持统计表示优于末端的解释。
