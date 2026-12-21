@@ -89,7 +89,7 @@ def execute(root, seed, direction, arm, method, stage):
     compute = train_service = checkpoint_io = 0.
     resume_step = None
     if progress.exists():
-        state = reload_checkpoint(progress,identity,batches,None,lrs,model,optimizer,scheduler)
+        state = reload_checkpoint(progress,identity,batches,(),lrs,model,optimizer,scheduler)
         step, visits = state['step'],state['visits']
         compute, checkpoint_io, train_service = (state[k] for k in ('compute','checkpoint_io','train_service'))
         require(state['next_selection'] == (tensor_sha(table[step]) if step<len(table) else None), 'Random table resume')
@@ -143,7 +143,7 @@ def execute(root, seed, direction, arm, method, stage):
     require(seed != contract['seeds'][0] or resume_step == cfg['restart_step'], 'Missing seed 101 continuation')
     t = perf_counter()
     pred = scored(arm,model,original,cal,dev)
-    reload_checkpoint(progress,identity,batches,None,lrs,model,optimizer,scheduler)
+    reload_checkpoint(progress,identity,batches,(),lrs,model,optimizer,scheduler)
     replay = compare(scored(arm,model,original,cal,dev),pred,settings['replay_max_abs'])
     atomic(output,lambda file: np.savez_compressed(file,cal_indices=cal,dev_indices=dev,
                                                     calibration=pred[0],original=pred[1]))
