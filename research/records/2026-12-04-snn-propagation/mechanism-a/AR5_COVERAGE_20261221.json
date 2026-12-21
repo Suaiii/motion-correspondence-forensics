@@ -1,0 +1,69 @@
+{
+  "status": "pass_training_material_coverage",
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar5_transport_v2",
+  "commit": "819368f635f40631651e28441e9afe6faa809752",
+  "config_sha256": "f3d600d86c6686094761a305756a2dd9886ae76684cd1a303725209f7bcacea4",
+  "b4_views_sha256": "dc58d085d8339ce9c277b6e96a12d0426c906e83678f446fa7659560870d4884",
+  "source_module_sha256": {
+    "b4_views.py": "1c0242f1b12ccbb7dff8cbfa04b94526de36692991f2f7c422ec46e3bcad262e",
+    "audit_native_windows.py": "56799f5197d1e589e0d44936f2918d988848d7da67356fd0a12e2007e597d9f3",
+    "cache_native_pairs.py": "70570cf14a6f67aafe5a82d82a9d3096ada385e10e8d5f23e02e86b1e2c0df00"
+  },
+  "selected_rows": {
+    "train": {
+      "real": 399,
+      "HunyuanVideo": 399,
+      "Wan2.1": 399
+    },
+    "calibration_real": 400,
+    "development_each_role_993_panel": 993
+  },
+  "denominator_per_training_role": 469224,
+  "reliable_nonzero_position_coverage": {
+    "real": {
+      "positions": 5149,
+      "fraction": 0.010973436993845157,
+      "raw_luma_mae": 0.04074269697130809,
+      "raw_rgb_mae": 0.042316879264842296,
+      "mean_grid_displacement": 0.013970046416541758,
+      "match_luma_mae": 0.027078590420002404,
+      "static_suspect": 0,
+      "round_trip_mismatch": 9120,
+      "sham_changed": 5136,
+      "sham_success": 0.9974752379102738
+    },
+    "HunyuanVideo": {
+      "positions": 4820,
+      "fraction": 0.010272279337800283,
+      "raw_luma_mae": 0.03050290831693805,
+      "raw_rgb_mae": 0.03240232324381744,
+      "mean_grid_displacement": 0.01370810721546235,
+      "match_luma_mae": 0.020656587333093984,
+      "static_suspect": 0,
+      "round_trip_mismatch": 7646,
+      "sham_changed": 4815,
+      "sham_success": 0.9989626556016598
+    },
+    "Wan2.1": {
+      "positions": 7085,
+      "fraction": 0.015099398155252075,
+      "raw_luma_mae": 0.03719355108305102,
+      "raw_rgb_mae": 0.039322678915885534,
+      "mean_grid_displacement": 0.02006074918139742,
+      "match_luma_mae": 0.022149491582513975,
+      "static_suspect": 0,
+      "round_trip_mismatch": 9765,
+      "sham_changed": 7076,
+      "sham_success": 0.9987297106563162
+    }
+  },
+  "training_field_archive_sha256": "e5c55adac3152b531d63afa044c282ac58c56d2f3bfbcbdd601b342d6fa69a87",
+  "training_receipt_sha256": "341af7ac4d3f3cb3d6182d578cb83e0b7931127da26a7c8f12406cad0ca84a5e",
+  "per_row_cloud_sha256": "26cb6cb73aebbf4ed223847e81ffa4bed3f11b43cbcb45f9ca49891fa42b0752",
+  "matching_cpu_seconds": 27.722007673233747,
+  "source_cpu_seconds": 1467.004834279418,
+  "wall_seconds": 425.2991411164403,
+  "free_bytes_after_phase": 73280618496,
+  "passes_coverage_gate": true,
+  "gpu_training_status_at_receipt": "seed_101_pilot_waiting_for_public_gpu_lock_held_by_B9"
+}
