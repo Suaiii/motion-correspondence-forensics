@@ -92,12 +92,11 @@ def inventory(shared, cfg):
         require(hashlib.sha256(indices.astype("<i8").tobytes()).hexdigest() == contract["le_i64"],
                 f"B4 panel row digest {size}")
     require(set(layouts["989"].ravel()) <= set(layouts["993"].ravel()), "Panels are not nested")
-    identities = [set() for _ in range(4)]
+    identities = {key: set() for key in ("sample_id", "ancestor_id", "expected_sha256")}
     counts = {}
     for split, indices in selected.items():
         split_rows = [rows[i] for i in indices]
-        for previous, key in zip(identities, ("sample_id", "ancestor_id", "expected_sha256", "original_sha256"),
-                                 strict=True):
+        for key, previous in identities.items():
             values = {row[key] for row in split_rows}
             require(not (values & previous), f"Cross-split {key}: {split}")
             previous.update(values)
@@ -105,7 +104,8 @@ def inventory(shared, cfg):
         n = len(indices) if split == "calibration" else len(indices) // 3
         require(counts[split] == {role: n for role in (ROLES[:1] if split == "calibration" else ROLES)},
                 f"Role/row count drift {split}")
-    require(len(identities[0]) == 4576 and len(identities[1]) == 1792, "Ancestor/sample cardinality")
+    require(len(identities["sample_id"]) == 4576 and len(identities["ancestor_id"]) == 1792,
+            "Ancestor/sample cardinality")
     for i in sorted(union):
         row, view = rows[i], views[i]
         audited = qualification[row["sample_id"]]
@@ -113,7 +113,7 @@ def inventory(shared, cfg):
         expected = dict(sample_id=row["sample_id"], ancestor_id=row["ancestor_id"], split=row["split"],
                         role=row["archive_role"], label=int(row["archive_role"] != "real"),
                         media_sha256=row["expected_sha256"], native_pts=row["dense_pts"],
-                        window_start_pts=row["window_start_pts"], time_base=row["stream"]["time_base"])
+                        window_start_pts=audited["window_start_pts"], time_base=audited["stream"]["time_base"])
         require(row["label"] == expected["label"] and all(view[k] == v for k, v in expected.items()),
                 f"B4 view identity row {i}")
     return frozen, selected, layouts, qualification, views, counts

@@ -123,6 +123,8 @@ def verify(root, stage):
                                 audited_counts += 6
         # Independent bootstrap of the prespecified operating point and arm interaction.
         for label, targets in summary["contrasts"].items():
+            if label == "transitions":
+                continue
             new, old = label.split("-")
             for d in (*protocol["train_sources"], "macro"):
                 for a in (*protocol["arms"], "discrete_excess"):

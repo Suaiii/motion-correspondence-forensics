@@ -1,0 +1,23 @@
+{
+  "run": "runs/snn_ab_20261213_v1/mech_a/ar5_transport_v1",
+  "commit": "1152c51d998afa0bd585cadf6ffb78aa223412c8",
+  "snapshot_sha256": "b5554410142137c24c8c57e351d6e64ecdc166a4ad9bbde1253500edf5ee5008",
+  "phase": "prepare-train",
+  "exit_code": 1,
+  "exception": "KeyError: original_sha256",
+  "qualification_rows": 4597,
+  "required_media_byte_hash_field_in_both_sources": "expected_sha256",
+  "window_start_pts_and_stream_source": "qualification.jsonl",
+  "reference": {
+    "endpoints": 12,
+    "endpoint_files": 36,
+    "fixed_rate_matches": 72,
+    "dependency_files": 144,
+    "b4_snapshot": "0a20298a17680266670761209fa9b74624494adb",
+    "reference_sha256": "07980546a8b8d686af03c25f118ca42e2b5f018bb72bdc82288cc37323b3f97e"
+  },
+  "completed_training_endpoints": 0,
+  "gpu_acquired": false,
+  "recovery_run": "runs/snn_ab_20261213_v1/mech_a/ar5_transport_v2",
+  "science_protocol_changed": false
+}
