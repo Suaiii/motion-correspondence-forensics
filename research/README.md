@@ -1,5 +1,7 @@
 # 研究导航
 
+[12 月 21 日 · 冻结表示与拟合规则对照](records/2026-12-21-transfer-controls/README.md)
+
 [12 月 20 日整合与开发结果](records/2026-12-20-transfer/README.md) · [低误报训练讨论稿](records/2026-12-20-transfer/NEXT.md) · [缓存推理程序](../research-code/snn_mast_baseline/score_frozen_grid.py)
 
 先读[研究约定](BRIEF.md)与[当前状态](STATE.md)。已采用的行动见[工作计划](../research-plan/WORK_PLAN.md)。

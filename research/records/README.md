@@ -1,5 +1,7 @@
 # 实验记录索引
 
+**2026-12-21** · [冻结表示与学习目标、外部来源核查](2026-12-21-transfer-controls/README.md)
+
 **2026-12-20 · 主线整合。** [A-R4 已停止](2026-12-04-snn-propagation/mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](2026-12-04-snn-propagation/optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](2026-12-20-transfer/README.md) · [文献查重和任务分工](2026-12-20-transfer/PRIOR_ART.md)。原实验和任务书按当时计划保留。
 
 **2026-12-17 · A-R3 与 B7 已结项。** [复盘](2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
