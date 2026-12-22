@@ -1,6 +1,8 @@
 # SNN 视频取证｜机制与性能两条路线
 
-**本轮已采用，待用户分别手动启动。** [共同计划](joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](joint-ab/ar5-b9/README.md)。 本轮以该计划和 ROUND.json 为准。保留下面的历史决定。
+**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](joint-ab/ar6-b10/GOAL_B.md) · [共同协议](joint-ab/ar6-b10/PLAN.md) · [路线图](NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+
+[A-R5 与 B9](joint-ab/ar5-b9/PLAN.md) 已结束。 下文为历史记录。
 
 **2026-12-20 · 主线整合。** [A-R4 已停止](mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](../2026-12-20-transfer/README.md) · [下一项建议](../2026-12-20-transfer/NEXT.md)。原实验和任务书按当时计划保留。
 

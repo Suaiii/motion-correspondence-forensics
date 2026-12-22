@@ -1,6 +1,8 @@
-# 当前研究状态 · 2026-12-21
+# 当前研究状态 · 2026-12-22
 
-**本轮已采用，待用户分别手动启动。** [共同计划](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。 12 个 B4 D 旧端点的 36 个文件、72 个工作点值复核通过。101、103、107 的 SNN 未见召回基准为 18.01%，14 种子的 18.85% 保留为历史结果。结构验证只使用合成数据。未运行 A-R5 或 B9，未放行 N3、统计教师或终测。
+**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_B.md) · [共同协议](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+
+[A-R5 与 B9](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 A `22270f1`：同格改对齐后等误报未见召回 −0.067 pp，未训练错配。B `f9b885b`：hard−D 固定阈值 +4.213 pp，W 方向误报 +1.079 pp。两者均未过原筛查，保留 D；本轮要区分记忆和时间位置、困难选择和通用排序。 下文为历史记录。
 
 **[12 月 15–21 日科研复盘](records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md)。** 目前最稳定的问题是换生成器后 SNN 和匹配连续网络都少检出约 23 个百分点。撤回用旧统计头高分推断脉冲编码丢失证据的解释。低方差特征是否承载跨生成器线索仍是假设，尚无通过双方向检验的新算法。
 

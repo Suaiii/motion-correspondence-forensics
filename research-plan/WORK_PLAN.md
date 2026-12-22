@@ -1,6 +1,8 @@
-# 当前工作计划 · 2026-12-21
+# 当前工作计划 · 2026-12-22
 
-**本轮已采用，待用户分别手动启动。** [共同计划](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。 本轮各自从 B4 同一初值训练，不混合两种干预。先做双方向 989 组低误报开发筛查，下一阶段是否独立复验与评测同片退化由总控根据结果决定。下文旧任务仅供追溯。
+**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_B.md) · [共同协议](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](../research/records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+
+[A-R5 与 B9](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 下文为历史记录。
 
 目标是提出面向社媒传播的 SNN 视频伪造检测方法，近期投稿目标为 IEEE ICME 2027。研究约束见 [BRIEF](../research/BRIEF.md)，进展与证据见 [STATE](../research/STATE.md)。
 

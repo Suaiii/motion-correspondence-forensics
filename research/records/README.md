@@ -1,6 +1,8 @@
 # 实验记录索引
 
-**本轮已采用，待用户分别手动启动。** [共同计划](2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) · [START 执行 A-R5 运动记忆](2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_A.md) · [OPTIMIZATION 执行 B9 困难真片排序](2026-12-04-snn-propagation/joint-ab/ar5-b9/GOAL_B.md) · [三种子对账](2026-12-04-snn-propagation/joint-ab/ar5-b9/README.md)。
+**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_B.md) · [共同协议](2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+
+[A-R5 与 B9](2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 下文为历史记录。
 
 **2026-12-21 · 保留 B4 D。** [跨生成器漏检复盘](2026-12-21-transfer-controls/SYNTHESIS_20261221.md) · [冻结表示对照批次](2026-12-21-transfer-controls/README.md) · [统计候选双向未通过](2026-12-21-transfer-controls/REVIEW.md) · [独立复核](2026-12-21-transfer-controls/INDEPENDENT.md) · [来源资格](2026-12-21-transfer-controls/source/README.md) · [合成回放](2026-12-21-transfer-controls/PROBE_CHECK.md)
 

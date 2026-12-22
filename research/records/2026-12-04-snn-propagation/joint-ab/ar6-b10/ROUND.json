@@ -1,0 +1,62 @@
+{
+  "round": "ar6-b10",
+  "date": "2026-12-22",
+  "status": "adopted_manual_start_only",
+  "control_parent": "319a9cd04e3a79a6f79eb8e691519cf80aa1794c",
+  "project": "/root/autodl-tmp/cvpr27",
+  "run_root": "runs/snn_ab_20261213_v1",
+  "training_allowed": false,
+  "inputs": {
+    "read_only": "../ROUND_TRANSFER_20261215.json",
+    "read_only_sha256": "74d18a156f5e6caa85e9dc4b0280a06169aab73a775c69c6d0b959524a8e98b1",
+    "reference": "../ar5-b9/B4_D_REFERENCE.json",
+    "reference_sha256": "07980546a8b8d686af03c25f118ca42e2b5f018bb72bdc82288cc37323b3f97e"
+  },
+  "seeds": [101, 103, 107],
+  "source_to_held": {"H": "W", "W": "H"},
+  "arms": ["i1d1", "i1d0"],
+  "primary_arm": "i1d1",
+  "panels_in_order": [989, 993],
+  "calibration_real": 400,
+  "strict_greater_descending_ranks": {"0.05": 21, "0.01": 5},
+  "bootstrap": {"draws": 4000, "seed": 5107103, "paired_draw_order": ["ancestor", "calibration_real", "seed"]},
+  "A": {
+    "branch": "snn/mechanism-a",
+    "base": "22270f12f7aa78da510dd8fc15e5e2709aea3395",
+    "receipt": "mechanism-a/AR5_RECEIPT_20261222.json",
+    "receipt_sha256": "42a970e44a403f448ded6118128bc636a5cc676d691c1a9ed245db8441cb4dae",
+    "input": "mech_a/ar5_transport_v2",
+    "output": "mech_a/ar6_state_v1",
+    "gpu": "locked_frozen_inference_only",
+    "frozen_weights": "B4-D",
+    "time_index": [0, 3, 6, 2, 5, 1, 7, 4],
+    "coverage_moved_cells_inclusive": [[0, 0], [1, 11], [12, 1176]],
+    "conditions": ["T0", "T2", "T1", "T1_restore", "T1_head", "T3", "aligned", "sham"],
+    "primary": "T0-T2",
+    "threshold_source": "T0",
+    "primary_screen_pp": {
+      "held_macro_min": 2,
+      "held_both_directions_strict_min": 0,
+      "positive_seed_macros_min": 2,
+      "each_direction_fpr_max": 0.5,
+      "seen_macro_min": -2,
+      "equal5_held_macro_strict_min": 0,
+      "nested993_held_macro_strict_min": 0
+    }
+  },
+  "B": {
+    "branch": "snn/optimization-b",
+    "base": "f9b885bc733487b865458210fd11ad51d8d6fe68",
+    "receipt": "optimization-b/B9_RECEIPT_20261221.json",
+    "receipt_sha256": "973db685dbad4459e76d580c8bdfe1cc64c77abf344d1889dedb43c257052ce2",
+    "input": "opt_b/b9_tail_v2",
+    "output": "opt_b/b10_tail_audit_v1",
+    "gpu": "forbidden",
+    "train_O": "opt_b/b6_frozen_transfer_probe_v1",
+    "train_O_analysis_sha256": "e2971440f1216fbcc3e17960e47296ac254cae41bf6e018265912f9500ec958f",
+    "selection_per_endpoint": 1224,
+    "comparisons": ["hard-random", "hard-D", "random-D"],
+    "primary_diagnostic": "hard-random held recall at equal empirical 5% FPR",
+    "threshold_source": "own_archived_calibration"
+  }
+}
