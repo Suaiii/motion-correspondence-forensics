@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 834" width="1240" height="834" role="img" aria-labelledby="title desc">
+<title id="title">冻结 B4 D 的未见召回变化</title>
+<desc id="desc">按预注册顺序分别列出 SNN 与连续臂固定阈值及等误报下的双方向宏差和配对区间。</desc>
+<rect width="1240" height="834" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#132E3C">
+<text x="32" y="38" font-size="15" font-weight="600" text-anchor="start" fill="#526B78">A-R6     /     B4 D     /     989 组开发祖先</text>
+<text x="30" y="81" font-size="31" font-weight="700" text-anchor="start" fill="#132E3C">冻结权重下，未见生成器召回改变了多少？</text>
+<circle cx="962.00" cy="69" r="5" fill="#006D70"/>
+<text x="977" y="75" font-size="17" font-weight="600" text-anchor="start" fill="#006D70">SNN</text>
+<rect x="1060.50" y="64.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1080" y="75" font-size="17" font-weight="600" text-anchor="start" fill="#AC4E20">匹配连续</text>
+<text x="32" y="115" font-size="17" font-weight="400" text-anchor="start" fill="#526B78">左项减右项，单位为百分点。点为双方向三种子宏差，线为 4,000 次配对重抽的 95% 区间。</text>
+<line x1="32.00" y1="136" x2="1208.00" y2="136" stroke="#B6C7CF" stroke-width="1"/>
+<text x="32" y="171" font-size="19" font-weight="600" text-anchor="start" fill="#132E3C">干预比较</text>
+<text x="32" y="197" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">首行为唯一主项</text>
+<rect x="20" y="211" width="1200" height="76" rx="8" fill="#EAF5F3"/>
+<text x="32" y="245" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">T0 − T2</text>
+<text x="32" y="268" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">保留输入历史</text>
+<line x1="32.00" y1="287" x2="1208.00" y2="287" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="321" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">T0 − T1_restore</text>
+<text x="32" y="344" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">恢复时间位置后</text>
+<line x1="32.00" y1="363" x2="1208.00" y2="363" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="397" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">T0 − T3</text>
+<text x="32" y="420" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">相邻与延迟</text>
+<line x1="32.00" y1="439" x2="1208.00" y2="439" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="473" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">T0 − T1</text>
+<text x="32" y="496" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">整体置换</text>
+<line x1="32.00" y1="515" x2="1208.00" y2="515" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="549" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">T0 − T1_head</text>
+<text x="32" y="572" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">仅置换读出</text>
+<line x1="32.00" y1="591" x2="1208.00" y2="591" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="625" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">aligned − T0</text>
+<text x="32" y="648" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">对齐与同格</text>
+<line x1="32.00" y1="667" x2="1208.00" y2="667" stroke="#DCE5E9" stroke-width="1"/>
+<text x="32" y="701" font-size="18" font-weight="600" text-anchor="start" fill="#132E3C">aligned − sham</text>
+<text x="32" y="724" font-size="14" font-weight="400" text-anchor="start" fill="#526B78">对齐与错配</text>
+<text x="245" y="171" font-size="19" font-weight="600" text-anchor="start" fill="#132E3C">固定 T0 阈值</text>
+<text x="510" y="171" font-size="15" font-weight="500" text-anchor="start" fill="#526B78">宏差  [95% 区间]</text>
+<line x1="245.00" y1="211" x2="245.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="245.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">-100</text>
+<line x1="302.00" y1="211" x2="302.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="302.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">-50</text>
+<line x1="359.00" y1="211" x2="359.00" y2="743" stroke="#839AA6" stroke-width="1.5"/>
+<text x="359.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">0</text>
+<line x1="416.00" y1="211" x2="416.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="416.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">50</text>
+<line x1="473.00" y1="211" x2="473.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="473.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">100</text>
+<line x1="266.09" y1="236" x2="377.56" y2="236" stroke="#006D70" stroke-width="2"/>
+<line x1="266.09" y1="232" x2="266.09" y2="240" stroke="#006D70" stroke-width="1.5"/>
+<line x1="377.56" y1="232" x2="377.56" y2="240" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="321.50" cy="236" r="5" fill="#006D70"/>
+<text x="510" y="241" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">−32.90  [−81.50, +16.28]</text>
+<line x1="262.06" y1="262" x2="374.45" y2="262" stroke="#AC4E20" stroke-width="2"/>
+<line x1="262.06" y1="258" x2="262.06" y2="266" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="374.45" y1="258" x2="374.45" y2="266" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="312.33" y="257.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="267" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−36.99  [−85.04, +13.55]</text>
+<line x1="358.77" y1="312" x2="372.26" y2="312" stroke="#006D70" stroke-width="2"/>
+<line x1="358.77" y1="308" x2="358.77" y2="316" stroke="#006D70" stroke-width="1.5"/>
+<line x1="372.26" y1="308" x2="372.26" y2="316" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="364.30" cy="312" r="5" fill="#006D70"/>
+<text x="510" y="317" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+4.65  [−0.20, +11.63]</text>
+<line x1="360.10" y1="338" x2="363.88" y2="338" stroke="#AC4E20" stroke-width="2"/>
+<line x1="360.10" y1="334" x2="360.10" y2="342" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="363.88" y1="334" x2="363.88" y2="342" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="357.50" y="333.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="343" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+2.63  [+0.96, +4.28]</text>
+<line x1="358.94" y1="388" x2="367.42" y2="388" stroke="#006D70" stroke-width="2"/>
+<line x1="358.94" y1="384" x2="358.94" y2="392" stroke="#006D70" stroke-width="1.5"/>
+<line x1="367.42" y1="384" x2="367.42" y2="392" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="363.25" cy="388" r="5" fill="#006D70"/>
+<text x="510" y="393" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+3.72  [−0.05, +7.38]</text>
+<line x1="356.81" y1="414" x2="366.80" y2="414" stroke="#AC4E20" stroke-width="2"/>
+<line x1="356.81" y1="410" x2="356.81" y2="418" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="366.80" y1="410" x2="366.80" y2="418" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="358.28" y="409.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="419" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+3.32  [−1.92, +6.84]</text>
+<line x1="358.79" y1="464" x2="364.48" y2="464" stroke="#006D70" stroke-width="2"/>
+<line x1="358.79" y1="460" x2="358.79" y2="468" stroke="#006D70" stroke-width="1.5"/>
+<line x1="364.48" y1="460" x2="364.48" y2="468" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="361.38" cy="464" r="5" fill="#006D70"/>
+<text x="510" y="469" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+2.09  [−0.19, +4.80]</text>
+<line x1="360.79" y1="490" x2="374.45" y2="490" stroke="#AC4E20" stroke-width="2"/>
+<line x1="360.79" y1="486" x2="360.79" y2="494" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="374.45" y1="486" x2="374.45" y2="494" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="361.67" y="485.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="495" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+6.29  [+1.57, +13.55]</text>
+<line x1="359.06" y1="540" x2="379.81" y2="540" stroke="#006D70" stroke-width="2"/>
+<line x1="359.06" y1="536" x2="359.06" y2="544" stroke="#006D70" stroke-width="1.5"/>
+<line x1="379.81" y1="536" x2="379.81" y2="544" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="367.53" cy="540" r="5" fill="#006D70"/>
+<text x="510" y="545" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+7.48  [+0.05, +18.25]</text>
+<line x1="358.94" y1="566" x2="374.45" y2="566" stroke="#AC4E20" stroke-width="2"/>
+<line x1="358.94" y1="562" x2="358.94" y2="570" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="374.45" y1="562" x2="374.45" y2="570" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="360.57" y="561.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="571" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+5.33  [−0.05, +13.55]</text>
+<line x1="358.38" y1="616" x2="359.33" y2="616" stroke="#006D70" stroke-width="2"/>
+<line x1="358.38" y1="612" x2="358.38" y2="620" stroke="#006D70" stroke-width="1.5"/>
+<line x1="359.33" y1="612" x2="359.33" y2="620" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="358.87" cy="616" r="5" fill="#006D70"/>
+<text x="510" y="621" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">−0.12  [−0.54, +0.29]</text>
+<line x1="358.77" y1="642" x2="359.12" y2="642" stroke="#AC4E20" stroke-width="2"/>
+<line x1="358.77" y1="638" x2="358.77" y2="646" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="359.12" y1="638" x2="359.12" y2="646" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="354.44" y="637.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="647" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−0.05  [−0.20, +0.10]</text>
+<line x1="358.60" y1="692" x2="359.29" y2="692" stroke="#006D70" stroke-width="2"/>
+<line x1="358.60" y1="688" x2="358.60" y2="696" stroke="#006D70" stroke-width="1.5"/>
+<line x1="359.29" y1="688" x2="359.29" y2="696" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="358.94" cy="692" r="5" fill="#006D70"/>
+<text x="510" y="697" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">−0.05  [−0.35, +0.25]</text>
+<line x1="358.73" y1="718" x2="359.10" y2="718" stroke="#AC4E20" stroke-width="2"/>
+<line x1="358.73" y1="714" x2="358.73" y2="722" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="359.10" y1="714" x2="359.10" y2="722" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="354.42" y="713.5" width="9" height="9" fill="#AC4E20"/>
+<text x="510" y="723" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−0.07  [−0.24, +0.08]</text>
+<text x="742" y="171" font-size="19" font-weight="600" text-anchor="start" fill="#132E3C">等实测 5% 误报</text>
+<text x="1007" y="171" font-size="15" font-weight="500" text-anchor="start" fill="#526B78">宏差  [95% 区间]</text>
+<line x1="742.00" y1="211" x2="742.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="742.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">-20</text>
+<line x1="799.00" y1="211" x2="799.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="799.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">-10</text>
+<line x1="856.00" y1="211" x2="856.00" y2="743" stroke="#839AA6" stroke-width="1.5"/>
+<text x="856.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">0</text>
+<line x1="913.00" y1="211" x2="913.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="913.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">10</text>
+<line x1="970.00" y1="211" x2="970.00" y2="743" stroke="#DCE5E9" stroke-width="1"/>
+<text x="970.0" y="198" font-size="14" font-weight="400" text-anchor="middle" fill="#526B78">20</text>
+<line x1="892.89" y1="236" x2="948.50" y2="236" stroke="#006D70" stroke-width="2"/>
+<line x1="892.89" y1="232" x2="892.89" y2="240" stroke="#006D70" stroke-width="1.5"/>
+<line x1="948.50" y1="232" x2="948.50" y2="240" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="924.39" cy="236" r="5" fill="#006D70"/>
+<text x="1007" y="241" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+12.00  [+6.47, +16.23]</text>
+<line x1="883.96" y1="262" x2="924.97" y2="262" stroke="#AC4E20" stroke-width="2"/>
+<line x1="883.96" y1="258" x2="883.96" y2="266" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="924.97" y1="258" x2="924.97" y2="266" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="901.23" y="257.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="267" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+8.73  [+4.90, +12.10]</text>
+<line x1="849.76" y1="312" x2="915.65" y2="312" stroke="#006D70" stroke-width="2"/>
+<line x1="849.76" y1="308" x2="849.76" y2="316" stroke="#006D70" stroke-width="1.5"/>
+<line x1="915.65" y1="308" x2="915.65" y2="316" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="879.53" cy="312" r="5" fill="#006D70"/>
+<text x="1007" y="317" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+4.13  [−1.10, +10.47]</text>
+<line x1="854.65" y1="338" x2="882.51" y2="338" stroke="#AC4E20" stroke-width="2"/>
+<line x1="854.65" y1="334" x2="854.65" y2="342" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="882.51" y1="334" x2="882.51" y2="342" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="865.81" y="333.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="343" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+2.51  [−0.24, +4.65]</text>
+<line x1="846.78" y1="388" x2="879.73" y2="388" stroke="#006D70" stroke-width="2"/>
+<line x1="846.78" y1="384" x2="846.78" y2="392" stroke="#006D70" stroke-width="1.5"/>
+<line x1="879.73" y1="384" x2="879.73" y2="392" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="864.16" cy="388" r="5" fill="#006D70"/>
+<text x="1007" y="393" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+1.43  [−1.62, +4.16]</text>
+<line x1="834.39" y1="414" x2="861.76" y2="414" stroke="#AC4E20" stroke-width="2"/>
+<line x1="834.39" y1="410" x2="834.39" y2="418" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="861.76" y1="410" x2="861.76" y2="418" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="842.47" y="409.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="419" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−1.58  [−3.79, +1.01]</text>
+<line x1="852.45" y1="464" x2="904.80" y2="464" stroke="#006D70" stroke-width="2"/>
+<line x1="852.45" y1="460" x2="852.45" y2="468" stroke="#006D70" stroke-width="1.5"/>
+<line x1="904.80" y1="460" x2="904.80" y2="468" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="876.75" cy="464" r="5" fill="#006D70"/>
+<text x="1007" y="469" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+3.64  [−0.62, +8.56]</text>
+<line x1="854.66" y1="490" x2="896.34" y2="490" stroke="#AC4E20" stroke-width="2"/>
+<line x1="854.66" y1="486" x2="854.66" y2="494" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="896.34" y1="486" x2="896.34" y2="494" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="873.69" y="485.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="495" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+3.89  [−0.24, +7.08]</text>
+<line x1="852.92" y1="540" x2="932.08" y2="540" stroke="#006D70" stroke-width="2"/>
+<line x1="852.92" y1="536" x2="852.92" y2="544" stroke="#006D70" stroke-width="1.5"/>
+<line x1="932.08" y1="536" x2="932.08" y2="544" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="885.78" cy="540" r="5" fill="#006D70"/>
+<text x="1007" y="545" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">+5.22  [−0.54, +13.35]</text>
+<line x1="844.57" y1="566" x2="867.43" y2="566" stroke="#AC4E20" stroke-width="2"/>
+<line x1="844.57" y1="562" x2="844.57" y2="570" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="867.43" y1="562" x2="867.43" y2="570" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="851.88" y="561.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="571" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">+0.07  [−2.01, +2.01]</text>
+<line x1="851.29" y1="616" x2="862.15" y2="616" stroke="#006D70" stroke-width="2"/>
+<line x1="851.29" y1="612" x2="851.29" y2="620" stroke="#006D70" stroke-width="1.5"/>
+<line x1="862.15" y1="612" x2="862.15" y2="620" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="855.71" cy="616" r="5" fill="#006D70"/>
+<text x="1007" y="621" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">−0.05  [−0.83, +1.08]</text>
+<line x1="852.83" y1="642" x2="859.27" y2="642" stroke="#AC4E20" stroke-width="2"/>
+<line x1="852.83" y1="638" x2="852.83" y2="646" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="859.27" y1="638" x2="859.27" y2="646" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="850.44" y="637.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="647" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−0.19  [−0.56, +0.57]</text>
+<line x1="849.66" y1="692" x2="859.55" y2="692" stroke="#006D70" stroke-width="2"/>
+<line x1="849.66" y1="688" x2="849.66" y2="696" stroke="#006D70" stroke-width="1.5"/>
+<line x1="859.55" y1="688" x2="859.55" y2="696" stroke="#006D70" stroke-width="1.5"/>
+<circle cx="854.27" cy="692" r="5" fill="#006D70"/>
+<text x="1007" y="697" font-size="15" font-weight="600" text-anchor="start" fill="#006D70">−0.30  [−1.11, +0.62]</text>
+<line x1="853.60" y1="718" x2="859.75" y2="718" stroke="#AC4E20" stroke-width="2"/>
+<line x1="853.60" y1="714" x2="853.60" y2="722" stroke="#AC4E20" stroke-width="1.5"/>
+<line x1="859.75" y1="714" x2="859.75" y2="722" stroke="#AC4E20" stroke-width="1.5"/>
+<rect x="851.31" y="713.5" width="9" height="9" fill="#AC4E20"/>
+<text x="1007" y="723" font-size="15" font-weight="600" text-anchor="start" fill="#AC4E20">−0.03  [−0.42, +0.66]</text>
+<line x1="32.00" y1="744" x2="1208.00" y2="744" stroke="#B6C7CF" stroke-width="1"/>
+<text x="32" y="779" font-size="16" font-weight="400" text-anchor="start" fill="#526B78">固定阈值取各端点 T0 校准真片第 21 大分数。等误报按开发真片同分组插值，仅用于诊断。</text>
+<text x="32" y="806" font-size="16" font-weight="400" text-anchor="start" fill="#526B78">横轴按列标注。区间描述开发不确定性，单看召回无法判定误报代价。</text>
+</g></svg>
