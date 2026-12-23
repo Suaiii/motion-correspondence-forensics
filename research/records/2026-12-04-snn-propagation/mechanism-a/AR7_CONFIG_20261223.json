@@ -1,0 +1,180 @@
+{
+  "release": "151cd322c7edc9abed5c95cf570160facaccfff6",
+  "control_sha256": {
+    "ar7-b11/ROUND.json": "eb2189471f7f7bf7a0e908062ae80d6762bbd555037e6abdd393edf2f96c8975",
+    "ar7-b11/PLAN.md": "64ba54a8699293ad0b050c984ff5d26a779a7f984f400c33eb48b848b6c3f41e",
+    "ar7-b11/GOAL_A.md": "2c830c655b66a7ac41a8b93039c11675bb3cae43a7c8450dc360c968a5047739",
+    "ar6-b10/PLAN.md": "742cdc6c322e8e29a2fe34bed8a1b51bf2d4ad0d7bada6b1b832046812aac336",
+    "ar6-b10/ROUND.json": "569d8901ee3b837afccdc79353f8b06ee7febd25d371d89999fa829d9a0bc4dd",
+    "ar6-b10/REVIEW_20261223.md": "86f8226238947cd2a9dd213e65c9484a96a9021f616797fb8e6ea4a23970bf06",
+    "ROUND_TRANSFER_20261215.json": "74d18a156f5e6caa85e9dc4b0280a06169aab73a775c69c6d0b959524a8e98b1",
+    "ar5-b9/B4_D_REFERENCE.json": "07980546a8b8d686af03c25f118ca42e2b5f018bb72bdc82288cc37323b3f97e"
+  },
+  "contract": {
+    "round": "ar7-b11",
+    "date": "2026-12-23",
+    "status": "manual_start_only",
+    "control_parent": "e6f7dc5744b6fd3fb5f30ad05caa3dc9717aa85c",
+    "previous_release": "916fd3791df84fb1eb3bc66b6c392f1ad0b9bfe7",
+    "project": "/root/autodl-tmp/cvpr27",
+    "run_root": "runs/snn_ab_20261213_v1",
+    "training_allowed": false,
+    "independent_panel_allowed": false,
+    "inputs": {
+      "previous": "../ar6-b10/ROUND.json",
+      "previous_sha256": "569d8901ee3b837afccdc79353f8b06ee7febd25d371d89999fa829d9a0bc4dd",
+      "read_only": "../ROUND_TRANSFER_20261215.json",
+      "read_only_sha256": "74d18a156f5e6caa85e9dc4b0280a06169aab73a775c69c6d0b959524a8e98b1",
+      "reference": "../ar5-b9/B4_D_REFERENCE.json",
+      "reference_sha256": "07980546a8b8d686af03c25f118ca42e2b5f018bb72bdc82288cc37323b3f97e"
+    },
+    "seeds": [
+      101,
+      103,
+      107
+    ],
+    "source_to_held": {
+      "H": "W",
+      "W": "H"
+    },
+    "arms": [
+      "i1d1",
+      "i1d0"
+    ],
+    "primary_arm": "i1d1",
+    "A": {
+      "branch": "snn/mechanism-a",
+      "base": "3f28d309ba725f9f45c61d3a8f8a1224bef4c7b4",
+      "receipt": "mechanism-a/ar6/receipt.json",
+      "receipt_sha256": "d1cf122b3647a2a502a72defe6fbf195eb495d149f20982adeb2bf77364cebf1",
+      "input": "mech_a/ar6_state_v1/ba110a59c777e023e2394aa3d7ffff40310341b4",
+      "output": "mech_a/ar7_prefix_v1",
+      "gpu": "locked_frozen_inference_only",
+      "weights": "B4-D",
+      "microbatch": 8,
+      "conditions": [
+        "T0",
+        "N",
+        "Nlate",
+        "F"
+      ],
+      "swaps": {
+        "N": {
+          "targets": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "offsets": [
+            -2,
+            -1
+          ]
+        },
+        "Nlate": {
+          "targets": [
+            5,
+            6,
+            7
+          ],
+          "offsets": [
+            -2,
+            -1
+          ]
+        },
+        "F": {
+          "targets": [
+            5,
+            6,
+            7
+          ],
+          "offsets": [
+            -4,
+            -3
+          ]
+        }
+      },
+      "primary": "T0-N",
+      "secondary_age": "F-Nlate",
+      "threshold_source": "T0",
+      "calibration_real": 400,
+      "strict_greater_descending_ranks": {
+        "0.05": 21,
+        "0.01": 5
+      },
+      "panels_in_order": [
+        989,
+        993
+      ],
+      "bootstrap": {
+        "draws": 4000,
+        "seed": 5107103,
+        "paired_draw_order": [
+          "ancestor",
+          "calibration_real",
+          "seed"
+        ]
+      },
+      "range_guard": {
+        "gate_extremes": [
+          0.01,
+          0.99
+        ],
+        "each_extreme_max_abs_change_pp": 5,
+        "rms_sd_ratio": [
+          0.75,
+          1.3333333333333333
+        ],
+        "sd_floor": 1e-06,
+        "per_cell_min_changed_activation_clip_fraction": 0.1
+      },
+      "screen_pp": {
+        "matched5_macro_min": 2,
+        "matched5_each_direction_strict_min": 0,
+        "matched5_each_omission_strict_min": 0,
+        "matched5_nested_macro_strict_min": 0,
+        "fixed5_held_macro_strict_min": 0,
+        "fixed5_each_direction_fpr_max": 0.5,
+        "fixed5_seen_macro_min": -2
+      }
+    }
+  },
+  "version": 1,
+  "views": "original",
+  "chunk_batches": 16,
+  "t0_tolerance": 1e-05,
+  "head_tolerance": 1e-05,
+  "bootstrap_tolerance": 1e-12,
+  "activation_abs_gt": 1e-06,
+  "engine": "2.8.0+cu128",
+  "source_digests": {
+    "model.py": "9ced3fefb69084ed5edc58469c443ae20a84acb3cb4377a65521f1340f415d9a",
+    "p08_learning.py": "248ea8d84c3c69981bfaa16926304dc688a602f1861ec13807b0250191a520d6"
+  },
+  "comparisons": [
+    "T0-N",
+    "F-Nlate",
+    "T0-Nlate",
+    "T0-F"
+  ],
+  "conditional_ci": "For per-seed and omission summaries only: hold retained seeds fixed, use all shared ancestor/calibration draws.",
+  "signal_groups": [
+    "cal",
+    "989-real",
+    "989-seen",
+    "989-held",
+    "993-real",
+    "993-seen",
+    "993-held"
+  ],
+  "required_groups": [
+    "cal",
+    "989-real",
+    "989-held"
+  ],
+  "steps": 8,
+  "channels": 7,
+  "channels_per_group": 20,
+  "positions": 196
+}
