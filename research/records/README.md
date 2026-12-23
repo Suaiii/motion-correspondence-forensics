@@ -1,5 +1,7 @@
 # 实验记录索引
 
+**12 月 23 日 · 待手动启动。** [START / A-R7：只交换过去两个事件](2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_A.md) · [OPTIMIZATION / B11：复选对照与真片约束](2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_B.md) · [本批协议](2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md) · [配置](2026-12-04-snn-propagation/joint-ab/ar7-b11/ROUND.json)。A 冻结推理，B 仅训练侧 CPU 预演，两线互不等待。本批不含重训和独立评测。
+
 **12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。
 
 [A-R5 与 B9](2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 下文为历史记录。

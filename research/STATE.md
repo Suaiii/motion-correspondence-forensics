@@ -1,5 +1,7 @@
 # 当前研究状态 · 2026-12-23
 
+**12 月 23 日 · 待手动启动。** [START / A-R7：只交换过去两个事件](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_A.md) · [OPTIMIZATION / B11：复选对照与真片约束](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_B.md) · [本批协议](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md) · [配置](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/ROUND.json)。A 冻结推理，B 仅训练侧 CPU 预演，两线互不等待。本批不含重训和独立评测。
+
 **12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。
 
 A `3f28d30`：清空输入历史使部分门图饱和；等 5% 误报未见召回从 18.57% 降至 6.57%，正常时序的独立贡献仍未确认。B `7e4221f`：同误报下 hard−D 为 H→W +4.25、W→H +0.10 pp，后者固定阈值误报增加 1.08 pp。hard−random 宏差 +3.32 pp，区间跨零。仅为开发证据。
