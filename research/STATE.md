@@ -1,8 +1,10 @@
-# 当前研究状态 · 2026-12-22
+# 当前研究状态 · 2026-12-23
 
-**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_B.md) · [共同协议](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+**12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。
 
-[A-R5 与 B9](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 A `22270f1`：同格改对齐后等误报未见召回 −0.067 pp，未训练错配。B `f9b885b`：hard−D 固定阈值 +4.213 pp，W 方向误报 +1.079 pp。两者均未过原筛查，保留 D；本轮要区分记忆和时间位置、困难选择和通用排序。 下文为历史记录。
+A `3f28d30`：清空输入历史使部分门图饱和；等 5% 误报未见召回从 18.57% 降至 6.57%，正常时序的独立贡献仍未确认。B `7e4221f`：同误报下 hard−D 为 H→W +4.25、W→H +0.10 pp，后者固定阈值误报增加 1.08 pp。hard−random 宏差 +3.32 pp，区间跨零。仅为开发证据。
+
+[A-R5 与 B9](records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 A `22270f1`：同格改对齐后等误报未见召回 −0.067 pp，未训练错配。B `f9b885b`：hard−D 固定阈值 +4.213 pp，W 方向误报 +1.079 pp。两者均未过原筛查，保留 D；后续诊断区分记忆和时间位置、困难选择和通用排序。 下文为历史记录。
 
 **[12 月 15–21 日科研复盘](records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md)。** 目前最稳定的问题是换生成器后 SNN 和匹配连续网络都少检出约 23 个百分点。撤回用旧统计头高分推断脉冲编码丢失证据的解释。低方差特征是否承载跨生成器线索仍是假设，尚无通过双方向检验的新算法。
 

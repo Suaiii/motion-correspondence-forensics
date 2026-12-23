@@ -1,6 +1,6 @@
-# 当前工作计划 · 2026-12-22
+# 当前工作计划 · 2026-12-23
 
-**12 月 22 日 · 待用户手动启动。** [A-R6：冻结输入历史与读出位置](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_A.md) · [B10：困难真片选择与误报](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/GOAL_B.md) · [共同协议](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](../research/records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。A 先审计再冻结推理，B 只做 CPU 复算。本轮无新训练。
+**12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](../research/records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。
 
 [A-R5 与 B9](../research/records/2026-12-04-snn-propagation/joint-ab/ar5-b9/PLAN.md) 已结束。 下文为历史记录。
 

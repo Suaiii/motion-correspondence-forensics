@@ -2,7 +2,7 @@
 
 日期：2026-12-22
 依据：A-R5 与 B9 的原始端点、逐种子表、回执和训练实现
-状态：阶段 0A、1 和 0B 已采用，待用户手动启动 [A-R6](joint-ab/ar6-b10/GOAL_A.md) 与 [B10](joint-ab/ar6-b10/GOAL_B.md)。执行按[本轮协议](joint-ab/ar6-b10/PLAN.md)和[配置](joint-ab/ar6-b10/ROUND.json)。其余阶段仅讨论，不自动启动。
+状态：2026-12-23 阶段 0A、1 和 0B [已执行并复核](joint-ab/ar6-b10/REVIEW_20261223.md)。执行按[本轮协议](joint-ab/ar6-b10/PLAN.md)和[配置](joint-ab/ar6-b10/ROUND.json)。保留原方案供追溯，2A 未放行，2B 仅进入设计讨论。
 
 ## 决策摘要
 
