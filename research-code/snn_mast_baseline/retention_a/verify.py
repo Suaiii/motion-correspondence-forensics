@@ -3,9 +3,10 @@ import os
 os.environ['CUDA_VISIBLE_DEVICES'] = ''
 import json
 from math import hypot
+from pathlib import Path
 from time import perf_counter
 import numpy as np
-from contract import (A2,B4,CELLS,CFG,OUT,REF,ROLES,RUN,S,check,label,read,same,sealed,sha,validate_snapshot)
+from contract import (A2,B4,CELLS,REF,ROLES,RUN,S,check,label,read,same,sealed,sha,validate_snapshot)
 from recount import records,totals
 
 
@@ -70,7 +71,7 @@ def check_counts(scores,cal,tag,n,rows,counts):
         for ix,k in enumerate('UPC'):
             r = counts[n,tag,mode,k]
             check([int(r[m]) for m in ('fp','seen_hit','held_hit')]==list(map(len,positive[ix])) and
-                  float(r['threshold'])==float(cut),'absolute decisions')
+                  np.float32(r['threshold'])==cut,'absolute decisions')
         for b,a in [('U','P'),('C','P'),('U','C')]:
             base,new = (positive['UPC'.index(c)] for c in (b,a))
             row = rows[n,tag,mode,b,a]
@@ -140,22 +141,23 @@ def key(r):
     return '-'.join(r[k] for k in ('seed','train','arm'))
 
 
-def main():
+def main(source=RUN):
     started = perf_counter()
+    out = source/'export'
     validate_snapshot()
-    stats = read(RUN/'stats.json')
-    audit = sealed(RUN/'admitted12.json',stats['admitted_sha256'])
+    stats = read(source/'stats.json')
+    audit = sealed(source/'admitted12.json',stats['admitted_sha256'])
     for name,z in stats['tables'].items():
-        sha(OUT/(name+'.csv'),z['sha256'])
-        check(len(records(OUT,name))==z['rows'],'table size')
-    _,gate = totals(OUT)
+        sha(out/(name+'.csv'),z['sha256'])
+        check(len(records(out,name))==z['rows'],'table size')
+    _,gate = totals(out)
     check(gate==stats['gate'],'screen')
-    matches = {(key(r),int(r['group'])):r for r in records(OUT,'matches')}
-    dose = {(int(r['panel']),key(r),r['role'],r['condition'],int(r['group'])):r for r in records(OUT,'dose')}
-    changes = {(int(r['panel']),key(r),r['mode'],r['before'],r['after']):r for r in records(OUT,'exchanges')}
-    counts = {(int(r['panel']),key(r),r['mode'],r['condition']):r for r in records(OUT,'endpoints')}
+    matches = {(key(r),int(r['group'])):r for r in records(out,'matches')}
+    dose = {(int(r['panel']),key(r),r['role'],r['condition'],int(r['group'])):r for r in records(out,'dose')}
+    changes = {(int(r['panel']),key(r),r['mode'],r['before'],r['after']):r for r in records(out,'exchanges')}
+    counts = {(int(r['panel']),key(r),r['mode'],r['condition']):r for r in records(out,'endpoints')}
     check([len(x) for x in (matches,dose,changes,counts)]==[84,1008,144,216],'unique keys')
-    ref = sealed(B4/'views.json',read(RUN/'inputs.json')['inputs']['views_sha256'])
+    ref = sealed(B4/'views.json',read(source/'inputs.json')['inputs']['views_sha256'])
     views = {v['row']:v for v in ref['rows']}
     dev = sorted(i for i,r in views.items() if r['split']=='development_test')
     cal = sorted(i for i,r in views.items() if r['split']=='calibration')
@@ -171,13 +173,13 @@ def main():
         for cell in CELLS:
             seed,d,arm = cell
             tag = label(cell)
-            path = RUN/'models'/tag
+            path = source/'models'/tag
             seal = sealed(path/'complete.json',audit['models'][tag])
             sha(path/'paired.npz',seal['sha256'])
             b = B4/'models'/(tag+'-D')/'scores.npz'
             sha(b,REF[tag+'-D']['scores_sha256'])
             ar = A2/'models'/(tag+'-D.npz')
-            sha(ar,read(RUN/'inputs.json')['models'][tag]['ar2_sha256'])
+            sha(ar,read(source/'inputs.json')['models'][tag]['ar2_sha256'])
             roles = ROLES if d=='H' else (ROLES[0],ROLES[2],ROLES[1])
             ix = np.asarray([[local[i] for i in by_role[r]] for r in roles])
             with np.load(path/'paired.npz') as a,np.load(b) as clean,np.load(ar) as codec:
@@ -195,13 +197,13 @@ def main():
                 scores = np.moveaxis(a['scores'][ix],-1,0)
                 check_counts(scores,a['calibration'],tag,n,changes,counts)
                 raw[cell] = audit_logits(scores,a['calibration'],w,cw)
-        delta,num = audit_intervals([x for x in records(OUT,'intervals') if int(x['panel'])==n],raw,sw)
+        delta,num = audit_intervals([x for x in records(out,'intervals') if int(x['panel'])==n],raw,sw)
         err,compared = max(delta,err),num+compared
         print('audited',n,num,delta,flush=True)
-    print(json.dumps(dict(status='pass',commit=RUN.name,gate=gate,stats_sha256=sha(RUN/'stats.json'),
+    return dict(status='pass',commit=source.name,gate=gate,stats_sha256=sha(source/'stats.json'),
           pairs=len(matches),dose_rows=len(dose),exchanges=len(changes),values=compared,max_error=err,
-          seconds=perf_counter()-started),allow_nan=False))
+          seconds=perf_counter()-started)
 
 
 if __name__=='__main__':
-    main()
+    print(json.dumps(main(),allow_nan=False))

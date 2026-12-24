@@ -52,6 +52,22 @@ class Test(unittest.TestCase):
         self.assertLess(gap,1e-10)
         self.assertEqual(num,18900)
 
+    def test_fp32_csv_and_strict_ties(self):
+        import verify
+        cal = np.full(400,np.float32(1.1746728420257568))
+        s = np.full((3,3,5),cal[0])
+        self.assertNotEqual(float(str(cal[0])),float(cal[0]))
+        rows,counts = {},{}
+        for mode in ['fixed5','fixed1']:
+            for c in 'UPC':
+                counts[5,'test',mode,c] = dict(fp=0,seen_hit=0,held_hit=0,threshold=str(cal[0]))
+            for i,j in [('U','P'),('C','P'),('U','C')]:
+                rows[5,'test',mode,i,j] = dict(fp_added=0,fp_corrected=0,seen_found=0,seen_lost=0,held_found=0,held_lost=0)
+        verify.check_counts(s,cal,'test',5,rows,counts)
+        counts[5,'test','fixed5','U']['threshold'] = str(np.nextafter(cal[0],np.float32(2)))
+        with self.assertRaises(ValueError):
+            verify.check_counts(s,cal,'test',5,rows,counts)
+
     def test_null_and_gate(self):
         cal = np.arange(400)/400
         w = np.ones((3,15),dtype=np.int32)
