@@ -1,0 +1,42 @@
+{
+  "release": "151cd322c7edc9abed5c95cf570160facaccfff6",
+  "base": "7e4221fe35758d5617afbfcc57a4d88cc93062f9",
+  "branch": "snn/optimization-b",
+  "round_path": "research/records/2026-12-04-snn-propagation/joint-ab/ar7-b11",
+  "release_sha256": {
+    "GOAL_B.md": "b35a4587c15f70d8f6f4c8764c5779a614e8957d534dcbef3814fb24f8e9dc77",
+    "PLAN.md": "64ba54a8699293ad0b050c984ff5d26a779a7f984f400c33eb48b848b6c3f41e",
+    "ROUND.json": "eb2189471f7f7bf7a0e908062ae80d6762bbd555037e6abdd393edf2f96c8975",
+    "REVIEW_20261223.md": "86f8226238947cd2a9dd213e65c9484a96a9021f616797fb8e6ea4a23970bf06",
+    "NEXT_RESEARCH_PLAN_20261222.md": "2b3b9139c86f4154de4bfa8738b5b9f134dc016669f3e0b584432de98ad06bac",
+    "SOURCE_REVIEW.md": "2e20c57c98c0b9c2fea91d1e8a059f1910ca71300761c7d53c2aa15141e0bd93"
+  },
+  "base_sha256": {
+    "B6_RECEIPT.json": "1bfa0bb9469a2b829db8c873713cf623a0f053cd7c9c052a102e6804eaf6235b",
+    "B9_RECEIPT_20261221.json": "973db685dbad4459e76d580c8bdfe1cc64c77abf344d1889dedb43c257052ce2",
+    "b9_loss.py": "cf24969e40485adfb82ac41c103a4d0d9733ed8d60e335c2f455b2623db87137",
+    "b10_selection.py": "9799ff47e01aaff70080686d869052007e5b891163de761c531e4e042b8e7179",
+    "b10_stats.py": "381e2e4abaec9dc4f2d3a192de1fde9a1c0466be6c0a7010020b260984e8b888"
+  },
+  "gpu": false,
+  "training_allowed": false,
+  "read_new_panels": false,
+  "run": "runs/snn_ab_20261213_v1/opt_b/b11_control_dryrun_v1",
+  "minimum_free_bytes": 10737418240,
+  "output_allowance_bytes": 268435456,
+  "seed_order": [101, 103, 107],
+  "training_sources": ["H", "W"],
+  "arms": ["i1d1", "i1d0"],
+  "namespace": "b11-v1",
+  "solver": "Dinic; ascending row, then step and original slot; BFS and iterative DFS in insertion order",
+  "microbatch": 8,
+  "rank_weight": 0.25,
+  "guard_weight": 0.25,
+  "margin": 0,
+  "gradient_atol": 1e-10,
+  "top_decile_count": 40,
+  "top_counts": 10,
+  "temporal_window_steps": 19,
+  "replay": ["hard@D", "random", "M"],
+  "static_guard": "all real slots; no calibration or development scores"
+}
