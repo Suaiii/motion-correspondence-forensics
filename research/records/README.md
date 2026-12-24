@@ -1,5 +1,7 @@
 # 实验记录索引
 
+**2026-12-24 · 第一阶段已合并。** [H1 至 A-R7 / B11 全线复盘](2026-12-04-snn-propagation/phase1/README.md) · [数值核对](2026-12-04-snn-propagation/phase1/results.json) · [下一阶段讨论稿，未执行](2026-12-04-snn-propagation/phase1/NEXT.md)
+
 **12 月 24 日 · A-R7 与 B11 已结项。** [总控复核](2026-12-04-snn-propagation/joint-ab/ar7-b11/REVIEW_20261224.md) · [逐片与逐批复算](2026-12-04-snn-propagation/joint-ab/ar7-b11/AUDIT_20261224.json) · [原协议](2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md)。保留 B4 D 和匹配连续臂。结束本轮顺序扰动；B 的复选对照可用，独立复验尚缺材料和对照。未启动 2A、2B 或传播。
 
 **12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。

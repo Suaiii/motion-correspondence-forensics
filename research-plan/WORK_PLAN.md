@@ -1,5 +1,7 @@
 # 当前工作计划 · 2026-12-24
 
+**第一阶段已完成[结果核对、工作树合并及验收](../research/records/2026-12-04-snn-propagation/phase1/README.md)。** 沿用 B4 D 与连续参照。下一阶段待讨论，未授权启动新队列。以下为此前决策。
+
 **12 月 24 日 · A-R7 与 B11 已结项。** [总控复核](../research/records/2026-12-04-snn-propagation/joint-ab/ar7-b11/REVIEW_20261224.md) · [逐片与逐批复算](../research/records/2026-12-04-snn-propagation/joint-ab/ar7-b11/AUDIT_20261224.json) · [原协议](../research/records/2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md)。保留 B4 D 和匹配连续臂。结束本轮顺序扰动；B 的复选对照可用，独立复验尚缺材料和对照。未启动 2A、2B 或传播。
 
 **12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](../research/records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](../research/records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。

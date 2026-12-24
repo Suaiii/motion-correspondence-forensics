@@ -2,6 +2,8 @@
 
 研究 SNN 能否在视频经过压缩、缩放和帧率转换后，减少 AI 生成视频检测中的误报和漏检。近期投稿目标为 IEEE ICME 2027。
 
+[12 月 24 日第一阶段结项与复算](research/records/2026-12-04-snn-propagation/phase1/README.md) · [下一阶段讨论稿](research/records/2026-12-04-snn-propagation/phase1/NEXT.md)
+
 [12 月 15–21 日科研复盘：跨生成器漏检](research/records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md) · [冻结模型实验和回执](research/records/2026-12-21-transfer-controls/README.md) · [独立复核](research/records/2026-12-21-transfer-controls/INDEPENDENT.md)
 
 [12 月 20 日整合与开发结果](research/records/2026-12-20-transfer/README.md) · [低误报训练讨论稿](research/records/2026-12-20-transfer/NEXT.md) · [缓存推理程序](research-code/snn_mast_baseline/score_frozen_grid.py)

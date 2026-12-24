@@ -1,5 +1,7 @@
 # 研究导航
 
+[第一阶段结项与工作树整合](records/2026-12-04-snn-propagation/phase1/README.md) · [下一阶段讨论稿](records/2026-12-04-snn-propagation/phase1/NEXT.md)
+
 [12 月 15–21 日 · 跨生成器漏检复盘](records/2026-12-21-transfer-controls/SYNTHESIS_20261221.md) · [冻结表示与拟合规则对照](records/2026-12-21-transfer-controls/README.md)
 
 [12 月 20 日整合与开发结果](records/2026-12-20-transfer/README.md) · [低误报训练讨论稿](records/2026-12-20-transfer/NEXT.md) · [缓存推理程序](../research-code/snn_mast_baseline/score_frozen_grid.py)
