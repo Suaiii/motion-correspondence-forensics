@@ -26,6 +26,7 @@
 
 ## 状态与框架
 
+- [第一阶段状态](phase1-20261224/STATE.md) · [工作计划](phase1-20261224/WORK_PLAN.md) · [逐日索引](phase1-20261224/INDEX.md)：截至 2026-12-24 的 `40ca274`，相对链接按归档位置调整。仅用于追溯。
 - [截至12/09的完整旧STATE](STATE-through-20261209.md)：迁移前原文，字节不变；其中旧相对链接需按[路径映射](layout-20261210/PATH_MAP.json)定位。当前事实请读 [STATE](../STATE.md)。
 - [framework/](framework/)：上游研究合作框架、模板和多项目生成器。仅作来源参考，不是当前项目的日常入口。
 - [框架来源](framework/UPSTREAM.md)；[沟通约定原文](framework/docs/COMMUNICATION.md)。
