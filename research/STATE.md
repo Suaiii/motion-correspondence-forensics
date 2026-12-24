@@ -1,6 +1,8 @@
-# 当前研究状态 · 2026-12-23
+# 当前研究状态 · 2026-12-24
 
-**12 月 23 日 · 待手动启动。** [START / A-R7：只交换过去两个事件](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_A.md) · [OPTIMIZATION / B11：复选对照与真片约束](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/GOAL_B.md) · [本批协议](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md) · [配置](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/ROUND.json)。A 冻结推理，B 仅训练侧 CPU 预演，两线互不等待。本批不含重训和独立评测。
+**12 月 24 日 · A-R7 与 B11 已结项。** [总控复核](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/REVIEW_20261224.md) · [逐片与逐批复算](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/AUDIT_20261224.json) · [原协议](records/2026-12-04-snn-propagation/joint-ab/ar7-b11/PLAN.md)。保留 B4 D 和匹配连续臂。结束本轮顺序扰动；B 的复选对照可用，独立复验尚缺材料和对照。未启动 2A、2B 或传播。
+
+A `91d797b`：原序减近邻交换，等 5% 误报未见召回 +0.54 pp，去 103 后 −0.13 pp。事后保留 t=3 原值后范围通过 18/18，增量仅 +0.19 pp。B `a487a1f`：12/12 个 M 可行；冻结 D 训练分数上，即使匹配复选频次，困难选择的真片排序梯度量仍至少为对应 M 的 1.33 倍。无新增训练性能。
 
 **12 月 23 日 · A-R6 与 B10 已结项。** [总控复核](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/REVIEW_20261223.md) · [逐片复算汇总](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/AUDIT_20261223.json) · [本轮协议](records/2026-12-04-snn-propagation/joint-ab/ar6-b10/PLAN.md) · [路线图](records/2026-12-04-snn-propagation/NEXT_RESEARCH_PLAN_20261222.md)。保留 B4 D 与匹配连续臂。阶段 2A 不放行，2B 仅进入设计讨论，未启动新训练。
 
