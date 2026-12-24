@@ -1,0 +1,112 @@
+{
+  "analysis": {
+    "commit": "9d74c36fba3458f299ed7d81ade8c232eebc230b",
+    "files": {
+      "audit_run.py": "a896ba608f27757c9f965fa816eb27e953c52708633ecc3b04e1b43ac3e8f3a6",
+      "recheck.py": "cd964f7164188a99c098befa3b3c9a0567e04cc5841be99883320fca8ff0e419",
+      "screen.py": "d0a6bf9894a7b34e5d31bac5b2f50cc66d5c3fe1b1a73f45ed9074e3b116291a",
+      "test_screen.py": "f383adba112bfcb2a723186d1e70e9d83f60b30e62397668745733fe4ae5c988"
+    },
+    "training": "f0678ffcdd1d157044202b0a32094844af532ec5"
+  },
+  "commit": "f0678ffcdd1d157044202b0a32094844af532ec5",
+  "config_sha256": "07cc19759e8f38f68efc45e3ae883e636ba7fa289f2b9081ce9696910d12908a",
+  "manifest_sha256": "f4dedb875723864964c1a589210f1cfbeaf1c37bb14383dfc1a3a62ae68c78f9",
+  "exit": {
+    "exit_code": 0,
+    "matrix_sha256": "8e43f4376e19c8d22f6b899d2cc7b754a64dd6b846dd9668a8df3b4e8b704a15",
+    "wall_seconds": 16215.091716974974
+  },
+  "snapshot": "60364107ac02fcd9ff5bb4ed3b499ef224df18ed486bc30995238c811e7c8d1e",
+  "bootstrap": {
+    "seed": 202612242,
+    "draws": 4000,
+    "order": [
+      "ancestor",
+      "calibration",
+      "seed"
+    ]
+  },
+  "hashes": {
+    "endpoints.csv": "699e78474137fcc8e426f94229336ea456ad103f92b01a8d1962ab948db8a89e",
+    "switches.csv": "a239f8bc7bc069e7a59c254a2a6e6d7c4610761d092b4456fb86e40531c3eb11",
+    "paired.csv": "627ba42d9a5ff8a6cc73a595af7e3d69115e4eaf20425d93062462d5d48e9d12",
+    "training.csv": "4d1120609a4d3ffa0a342ce65e86495c30717d20528d9dcb596d0a90a9f66e75",
+    "cpu-test.json": "2bd30779eebfa1525a0e68e920c6754127b219fdb87b2a5bcfdc795d368d0db0",
+    "gpu-test.json": "6a6da69b8707c1aff6814f83bcfb2e3e29343833f4366da28b6c0f52b1003157",
+    "input.json": "087dccd569358401a2ed9d177c38f681bbc0b66824865fbd7daaca8262334414"
+  },
+  "totals": {
+    "prepare_seconds": 111.62081982195377,
+    "train_seconds": 14417.252489216626,
+    "checkpoint_seconds": 103.1979872956872,
+    "inference_seconds": 356.5604537539184,
+    "replay_seconds": 365.16897600889206,
+    "service_seconds": 15354.140025429428,
+    "wait_seconds": 748.45,
+    "wall_seconds": 16200.873447876424
+  },
+  "peak_bytes": 2160102912,
+  "min_free": 68659511296,
+  "synthetic": [
+    {
+      "exit_code": 0,
+      "wall_seconds": 4.3797067031264305,
+      "wait_seconds": 0.05,
+      "free": 70825754624
+    }
+  ],
+  "matrix_free": 68659507200,
+  "checks": {
+    "counts": {
+      "cal_count": 72,
+      "dev_count": 72,
+      "cal_rows": 72,
+      "dev_rows": 72,
+      "cutoff": 144,
+      "cal_fp": 144,
+      "counts": 432,
+      "point": 1152,
+      "changes": 432,
+      "seed_delta": 2592,
+      "leave_one_out": 2592,
+      "mean": 864,
+      "paired_ci": 1728,
+      "positive": 864,
+      "screen": 1,
+      "promotion": 1,
+      "increment": 1,
+      "credit": 1
+    },
+    "total": 11236,
+    "max_abs_error": 1.3877787807814457e-17
+  },
+  "decision": {
+    "primary_checks": {
+      "held_min": false,
+      "lower_positive": false,
+      "seen_min": true,
+      "positive_seeds": false,
+      "nested_nonnegative": true,
+      "H_fixed_positive": false,
+      "H_matched_positive": false,
+      "H_fpr_max": true,
+      "W_fixed_positive": true,
+      "W_matched_positive": true,
+      "W_fpr_max": true
+    },
+    "primary_pass": false,
+    "G_checks": {
+      "primary_pass": false,
+      "W_fpr_lower_than_hard": true,
+      "H_matched_gain_over_D": false
+    },
+    "G_credit": false
+  },
+  "seconds": {
+    "audit": 15.898209013044834,
+    "statistics": 28.26360583305359,
+    "crosscheck_and_export": 46.7591223269701
+  },
+  "free": 68658941952
+}
