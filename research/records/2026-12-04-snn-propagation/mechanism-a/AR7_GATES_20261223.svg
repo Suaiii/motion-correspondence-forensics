@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 810" width="1250" height="810" role="img" aria-labelledby="title desc">
+<title id="title">近邻交换对低门值比例的影响</title>
+<desc id="desc">分列六端点真片和未见假片，逐步门均值低于 0.01 的片占比变化和整片得分变化。</desc>
+<rect width="1250" height="810" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<text x="32" y="39" font-size="15" font-weight="700" text-anchor="start" fill="#536A73">START   /   A-R7     ·     989 组开发祖先     ·     SNN 六个冻结端点</text>
+<text x="30" y="88" font-size="31" font-weight="700" text-anchor="start" fill="#152F39">低门值比例的变化集中在首个交换步</text>
+<text x="32" y="124" font-size="17" font-weight="400" text-anchor="start" fill="#536A73">每格为门均值低于 0.01 的视频占比变化，N 减 T0，单位为百分点。右列为整片平均 logit 变化。</text>
+<text x="44" y="187" font-size="15" font-weight="700" text-anchor="start" fill="#152F39">训练 → 未见</text>
+<text x="240" y="187" font-size="15" font-weight="700" text-anchor="middle" fill="#152F39">种子</text>
+<text x="360" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#152F39">t = 3</text>
+<text x="518" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#152F39">t = 4</text>
+<text x="676" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#152F39">t = 5</text>
+<text x="834" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#152F39">t = 6</text>
+<text x="992" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#152F39">t = 7</text>
+<text x="1150" y="187" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">Δ logit</text>
+<text x="34" y="228" font-size="18" font-weight="700" text-anchor="start" fill="#152F39">开发真片</text>
+<text x="90" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">101</text>
+<rect x="285" y="243" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.1759"/>
+<text x="360" y="264" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">−5.97</text>
+<rect x="443" y="243" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0842"/>
+<text x="518" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.62</text>
+<rect x="601" y="243" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0906"/>
+<text x="676" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.92</text>
+<rect x="759" y="243" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0842"/>
+<text x="834" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.62</text>
+<rect x="917" y="243" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0777"/>
+<text x="992" y="264" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.31</text>
+<text x="1150" y="264" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.079</text>
+<text x="90" y="298" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="298" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">103</text>
+<rect x="285" y="277" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.5153"/>
+<text x="360" y="298" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">−22.04</text>
+<rect x="443" y="277" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0735"/>
+<text x="518" y="298" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.11</text>
+<rect x="601" y="277" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0671"/>
+<text x="676" y="298" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.81</text>
+<rect x="759" y="277" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0649"/>
+<text x="834" y="298" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.71</text>
+<rect x="917" y="277" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0649"/>
+<text x="992" y="298" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.71</text>
+<text x="1150" y="298" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.233</text>
+<text x="90" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">107</text>
+<rect x="285" y="311" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0521"/>
+<text x="360" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.10</text>
+<rect x="443" y="311" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0777"/>
+<text x="518" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+1.31</text>
+<rect x="601" y="311" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0585"/>
+<text x="676" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.40</text>
+<rect x="759" y="311" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0607"/>
+<text x="834" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.51</text>
+<rect x="917" y="311" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0713"/>
+<text x="992" y="332" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+1.01</text>
+<text x="1150" y="332" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.019</text>
+<text x="90" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">101</text>
+<rect x="285" y="345" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.6605"/>
+<text x="360" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="white">+28.92</text>
+<rect x="443" y="345" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0692"/>
+<text x="518" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.91</text>
+<rect x="601" y="345" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0820"/>
+<text x="676" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.52</text>
+<rect x="759" y="345" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0671"/>
+<text x="834" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.81</text>
+<rect x="917" y="345" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0585"/>
+<text x="992" y="366" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.40</text>
+<text x="1150" y="366" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.223</text>
+<text x="90" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="400" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">103</text>
+<rect x="285" y="379" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.8740"/>
+<text x="360" y="400" font-size="16" font-weight="700" text-anchor="middle" fill="white">+39.03</text>
+<rect x="443" y="379" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0500"/>
+<text x="518" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">0.00</text>
+<rect x="601" y="379" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0628"/>
+<text x="676" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.61</text>
+<rect x="759" y="379" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0671"/>
+<text x="834" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.81</text>
+<rect x="917" y="379" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0820"/>
+<text x="992" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.52</text>
+<text x="1150" y="400" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.437</text>
+<text x="90" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">107</text>
+<rect x="285" y="413" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.3617"/>
+<text x="360" y="434" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">−14.76</text>
+<rect x="443" y="413" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0585"/>
+<text x="518" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.40</text>
+<rect x="601" y="413" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0543"/>
+<text x="676" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.20</text>
+<rect x="759" y="413" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0585"/>
+<text x="834" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.40</text>
+<rect x="917" y="413" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0564"/>
+<text x="992" y="434" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.30</text>
+<text x="1150" y="434" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.199</text>
+<text x="34" y="490" font-size="18" font-weight="700" text-anchor="start" fill="#152F39">未见假片</text>
+<text x="90" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">101</text>
+<rect x="285" y="505" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.1567"/>
+<text x="360" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">−5.06</text>
+<rect x="443" y="505" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0756"/>
+<text x="518" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.21</text>
+<rect x="601" y="505" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0692"/>
+<text x="676" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.91</text>
+<rect x="759" y="505" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0500"/>
+<text x="834" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">0.00</text>
+<rect x="917" y="505" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0735"/>
+<text x="992" y="526" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.11</text>
+<text x="1150" y="526" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.066</text>
+<text x="90" y="560" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="560" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">103</text>
+<rect x="285" y="539" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.9935"/>
+<text x="360" y="560" font-size="16" font-weight="700" text-anchor="middle" fill="white">−44.69</text>
+<rect x="443" y="539" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0927"/>
+<text x="518" y="560" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−2.02</text>
+<rect x="601" y="539" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0585"/>
+<text x="676" y="560" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.40</text>
+<rect x="759" y="539" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0564"/>
+<text x="834" y="560" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.30</text>
+<rect x="917" y="539" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0628"/>
+<text x="992" y="560" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.61</text>
+<text x="1150" y="560" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.370</text>
+<text x="90" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">H → W</text>
+<text x="240" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">107</text>
+<rect x="285" y="573" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0585"/>
+<text x="360" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.40</text>
+<rect x="443" y="573" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0735"/>
+<text x="518" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+1.11</text>
+<rect x="601" y="573" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0521"/>
+<text x="676" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.10</text>
+<rect x="759" y="573" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0649"/>
+<text x="834" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.71</text>
+<rect x="917" y="573" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0927"/>
+<text x="992" y="594" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+2.02</text>
+<text x="1150" y="594" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">−0.026</text>
+<text x="90" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">101</text>
+<rect x="285" y="607" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.3147"/>
+<text x="360" y="628" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">+12.54</text>
+<rect x="443" y="607" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0820"/>
+<text x="518" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.52</text>
+<rect x="601" y="607" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0649"/>
+<text x="676" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.71</text>
+<rect x="759" y="607" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0585"/>
+<text x="834" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.40</text>
+<rect x="917" y="607" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0500"/>
+<text x="992" y="628" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">0.00</text>
+<text x="1150" y="628" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.109</text>
+<text x="90" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">103</text>
+<rect x="285" y="641" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.4214"/>
+<text x="360" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">+17.59</text>
+<rect x="443" y="641" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0649"/>
+<text x="518" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.71</text>
+<rect x="601" y="641" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0756"/>
+<text x="676" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.21</text>
+<rect x="759" y="641" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0799"/>
+<text x="834" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+1.42</text>
+<rect x="917" y="641" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0521"/>
+<text x="992" y="662" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.10</text>
+<text x="1150" y="662" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.226</text>
+<text x="90" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">W → H</text>
+<text x="240" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#152F39">107</text>
+<rect x="285" y="675" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.5516"/>
+<text x="360" y="696" font-size="16" font-weight="700" text-anchor="middle" fill="#102A36">−23.76</text>
+<rect x="443" y="675" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0756"/>
+<text x="518" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.21</text>
+<rect x="601" y="675" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0692"/>
+<text x="676" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−0.91</text>
+<rect x="759" y="675" width="150" height="32" rx="4" fill="#235D93" fill-opacity="0.0820"/>
+<text x="834" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">−1.52</text>
+<rect x="917" y="675" width="150" height="32" rx="4" fill="#96401F" fill-opacity="0.0671"/>
+<text x="992" y="696" font-size="16" font-weight="400" text-anchor="middle" fill="#102A36">+0.81</text>
+<text x="1150" y="696" font-size="16" font-weight="700" text-anchor="middle" fill="#152F39">+0.275</text>
+<text x="32" y="741" font-size="16" font-weight="400" text-anchor="start" fill="#536A73">蓝色表示低门值比例下降，棕色表示上升。色深按绝对变化计，0 至 45 个百分点。每格 989 片。</text>
+<text x="32" y="774" font-size="16" font-weight="400" text-anchor="start" fill="#536A73">步号从 0 开始。范围判据另按全部目标步合计，兼查高门值和三项动态范围。这里的方向与主召回差相反。</text>
+</g></svg>
