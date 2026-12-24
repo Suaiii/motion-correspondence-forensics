@@ -83,7 +83,7 @@ def main(mode):
     listing = ''.join(json.dumps(row, sort_keys=True)+'\n' for row in clean).encode()
     report.update(commit=HERE.name.removeprefix('quarantine-'), source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                   materials_sha256=SUMMARY, blocks_sha256=BLOCKS, private_jsonl_sha256=sha256(listing).hexdigest())
-    payload = (json.dumps(report, indent=2)+'\n').encode()
+    payload = (json.dumps(report, indent=2, sort_keys=True)+'\n').encode()
     target = HERE/'metadata-only.jsonl.gz'
     receipt = HERE/'quarantine.json'
     if mode == '--export':
