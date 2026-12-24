@@ -52,7 +52,7 @@ class Directory(BytesIO):
         return self.start + super().seek(offset - self.start if whence == 0 else offset, whence)
 
 
-def read_directory(name, expected, test, test_sha, wanted):
+def read_directory(name, expected, test, test_sha, wanted, blocked):
     size, start = BOUNDS[name]
     official = BASE_URL + '/' + ARCHIVES[name]
     url = official.replace('huggingface.co', MIRROR)
@@ -91,6 +91,7 @@ def read_directory(name, expected, test, test_sha, wanted):
                      official_test_split_sha256=test_sha, members=matches)
     digest = sha256((json.dumps(reference, separators=(',', ':')) + '\n').encode()).hexdigest()
     require(digest == expected and len(matches) == len(test), name + ': historical index mismatch')
+    blocked.update((item['file_size'], item['crc32']) for item in matches)
     return entries, dict(bytes=size, directory_start=start, read_bytes=len(directory), directory_entries=count,
                          directory_and_tail_sha256=sha256(directory).hexdigest(), prior_catalog_sha256=digest,
                          train_val_matches=len(entries))
@@ -122,7 +123,7 @@ def external():
     return dict(receipts=receipts, groups=groups, keys=candidates, name_hashes=names_by_family)
 
 
-def collect():
+def collect(blocked):
     plan = json.loads(PLAN.read_text())
     require(plan['official_revision'] == REVISION, 'AIGVDBench version')
     members, splits = {}, {}
@@ -138,7 +139,7 @@ def collect():
     records, archives = {}, {}
     for role in ARCHIVES:
         records[role], archives[role] = read_directory(role, plan['archive_catalog_sha256'][role], members['test'],
-                                                       splits['test']['sha256'], eligible)
+                                                       splits['test']['sha256'], eligible, blocked)
     vript_digest = sha256(VRIPT.read_bytes()).hexdigest()
     require(vript_digest == 'a7914060a98db2dddb80dbf337576e30af2041ec779a8a489a03e5bac6612cf9', 'Vript table')
     with VRIPT.open() as source:
@@ -148,5 +149,13 @@ def collect():
 
 
 if __name__ == '__main__':
-    result = collect()
-    sys.stdout.buffer.write(gzip.compress(json.dumps(result, sort_keys=True, separators=(',', ':')).encode(), mtime=0))
+    require(sys.argv[1:] in ([], ['--block-test']), 'Expected no argument or --block-test')
+    excluded = set()
+    result = collect(excluded)
+    encoded = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
+    if sys.argv[1:]:
+        matches = {role:sorted(name for name, value in entries.items() if tuple(value) in excluded)
+                   for role, entries in result['inventory'].items()}
+        print(json.dumps(dict(public=sha256(encoded).hexdigest(), matches=matches), sort_keys=True))
+    else:
+        sys.stdout.buffer.write(gzip.compress(encoded, mtime=0))
