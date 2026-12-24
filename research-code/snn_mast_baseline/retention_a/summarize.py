@@ -64,6 +64,11 @@ def receipts():
     check = r['resources']
     calls = [v for group in r['logs'].values() for v in group]
     gpu = [v for v in calls if v['gpu']]
+    require(r['original_stop']['exit']['exit_code']==r['original_stop']['first_verify'][0]['exit']==1,'original audit stop')
+    require(r['verification']['stats_sha256']==r['original_stop']['anchors']['stats.json'],'stats persistence')
+    require(r['verification_snapshot']['commit']==json.loads((FOLDER/'exit.json').read_text())['verification_commit'],'audit version')
+    for k in ('config_sha256','prereg_sha256'):
+        require(r['verification_snapshot'][k]==r['inputs']['snapshot'][k],'protocol drift')
     require(r['training'] is False and r['conditions']==list('UPC') and len(r['models'])==12,'matrix')
     require(len(gpu)==check['locked_calls'] and all(not v['exit'] for v in calls),'job exits')
     close(sum(v['wait_s'] for v in gpu),check['wait_s'])
@@ -124,7 +129,8 @@ def plot(idx):
             x0,x1,x = map(px,(lo,hi,point))
             svg.append(f'<path d="M{x0},{y}H{x1}M{x0},{y-5}v10M{x1},{y-5}v10" stroke="{color}" stroke-width="2.2"/>')
             svg.append(f'<circle cx="{x}" cy="{y}" r="{5.5 if w==650 else 4.5}" fill="{color}"/>')
-            text(1112,y+5,f'{point:+.3f}   [{lo:+.3f}, {hi:+.3f}]',16,w,'end',color)
+            shown = '0.000' if abs(point)<1e-12 else f'{point:+.3f}'
+            text(1112,y+5,f'{shown}   [{lo:+.3f}, {hi:+.3f}]',16,w,'end',color)
     text(40,859,'E 是实际误报率与未见假片漏检率的均值。区间按来源三元组与整种子共同重抽 4,000 次。',15)
     text(40,884,'离散臂两项宏改善均须达到 0.5 pp，并通过方向、误报、去一和区间检查。使用原片的恢复仅供离线诊断。',15)
     svg.append('</g></svg>')
