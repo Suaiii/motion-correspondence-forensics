@@ -12,27 +12,27 @@
 
 **2026-12-20 · 主线整合。** [A-R4 已停止](mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](../2026-12-20-transfer/README.md) · [下一项建议](../2026-12-20-transfer/NEXT.md)。原实验和任务书按当时计划保留。
 
-**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · 下一轮提案（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md`）。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
 
-[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书执行进度见本页顶部。
+START · A-R4（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md`） 检验相邻帧的局部响应能否补回漏检。OPTIMIZATION · B8（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md`） 修复检索并核验原生产路径。两份任务书执行进度见本页顶部。
 
-**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](joint-ab/NEXT_20261216.md)。保留原头，优先查跨域漏检。[B7 监督初始化审查](joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](joint-ab/GOAL_AR3.md)。
+**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](joint-ab/AR2_B6_REPLAY_20261216.json) · 下一步（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md`）。保留原头，优先查跨域漏检。B7 监督初始化审查（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B7.md`） · A-R3 新材料资格审查（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md`）。
 
 [A-R1 与 B5 复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](joint-ab/GOAL_AR2.md) · [B6 任务书](joint-ab/GOAL_B6.md) · [共同输入](joint-ab/ROUND_TRANSFER_20261215.json)。
 
-**2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
+**2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · B1 v3 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md`） · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 
-**2026-12-13 第二轮原合同（B 已由 v3 更新）。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
+**2026-12-13 第二轮原合同（B 已由 v3 更新）。** [总控复核](AB_REVIEW_DEV996_20261213.md) · A3 积分消融 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md`） · B1 读出恢复 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_B1_DEV996.md`）。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
 
 批次起点：2026-12-04。整理至 2026-12-17。**独立 SNN 支路已过夜复验，保留 918 步。** 联合训练下的受控重编码已完成，跨域对照沿用 612 步单生成器训练，来源归因仍缺独立材料。
 
-[过夜复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · [首轮 A 任务书](mechanism-a/GOAL.md) · [首轮 B 任务书](optimization-b/GOAL.md)
+[过夜复盘与校准敏感性](REVIEW_AFTER_OVERNIGHT_20261213.md) · [交接合同](AB_HANDOFF_20261213.md) · 首轮 A 任务书（历史 `40ca274:research/records/2026-12-04-snn-propagation/mechanism-a/GOAL.md`） · 首轮 B 任务书（历史 `40ca274:research/records/2026-12-04-snn-propagation/optimization-b/GOAL.md`）
 
 [当前状态](../../STATE.md) · [下一项实验与停止条件](PLAN.md) · [既有基线结项](../R-016-snn-robustness-plan-20261127/CLOSEOUT_20261212.md)
 
-[修复版双臂配对复算](E2_PAIRED_REVIEW_20261212.md) · [已执行的微扰任务](NEXT_GOAL_20261212.md)
+[修复版双臂配对复算](E2_PAIRED_REVIEW_20261212.md) · 已执行的微扰任务（历史 `40ca274:research/records/2026-12-04-snn-propagation/NEXT_GOAL_20261212.md`）
 
-[历史三种子翻转方向复核](RGB_MICRODOSE_FLIP_REVIEW_20261212.md) · [历史 LIF 归因协议](NEXT_GOAL_LIF_20261212.md)
+[历史三种子翻转方向复核](RGB_MICRODOSE_FLIP_REVIEW_20261212.md) · 历史 LIF 归因协议（历史 `40ca274:research/records/2026-12-04-snn-propagation/NEXT_GOAL_LIF_20261212.md`）
 
 [14 对长训、独立微扰与固定权重 LIF 结项](OVERNIGHT_CLOSEOUT_20261213.md)：保留 918 步作开发参照；额外翻转跨种子，未证实净损失；不解封 LIF 确认组。
 

@@ -1,6 +1,6 @@
 # 夜间配对长训执行登记 · 2026-12-13
 
-[上游冻结协议](OVERNIGHT_GOAL_20261212.md) · [配对训练配置](OVERNIGHT_TRAIN_CONFIG_20261213.json) · [训练入口](../../../research-code/snn_mast_baseline/p08_overnight.py) · [断点和后端验收](../../../research-code/snn_mast_baseline/p08_overnight_preflight.py)。运行编号 `r016_overnight_20261213_v1`，上游 `1c7eb0c`。快照仅从已提交的树创建，命令传入该树的完整 SHA；每个臂回执写入 SHA、配置哈希、缓存哈希、种子和后端。
+上游冻结协议（历史 `40ca274:research/records/2026-12-04-snn-propagation/OVERNIGHT_GOAL_20261212.md`） · [配对训练配置](OVERNIGHT_TRAIN_CONFIG_20261213.json) · [训练入口](../../../research-code/snn_mast_baseline/p08_overnight.py) · [断点和后端验收](../../../research-code/snn_mast_baseline/p08_overnight_preflight.py)。运行编号 `r016_overnight_20261213_v1`，上游 `1c7eb0c`。快照仅从已提交的树创建，命令传入该树的完整 SHA；每个臂回执写入 SHA、配置哈希、缓存哈希、种子和后端。
 
 训练只用已修复精确网格的 1,197 条，400 条独立真实校准和 3,000 条开发评分。保持 14 个新种子，两臂交替次序，按十轮计划采样与调度、有效批 64、尾批 45 按实际大小归一化。第 918 和 3,060 步保存并评估，后者完成即停止，采样器仍有下一批。干净评分全量、无排除；两个工作点的冻结阈值按原规则用各自干净校准分数计算，严格大于阈值判阳。按祖先和成对种子分别重采样至少 4,000 次，不以样本乘种子当独立样本，不使用历史种子选择任何模型或检查点。
 

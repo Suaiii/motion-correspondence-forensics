@@ -7,7 +7,7 @@
 | B4 D 到底怎么出分 | [逐种子表](../2026-12-04-snn-propagation/optimization-b/B4_989_PER_SEED.csv) · [摘要复算](../2026-12-04-snn-propagation/phase1/results.json) | [时序与独立头](../../../research-code/snn_mast_baseline/train_temporal.py) · [输入和读出](../../../research-code/snn_mast_baseline/model.py) · [训练](../../../research-code/snn_mast_baseline/optimization_b/b4_train.py) |
 | A：原片、CRF 32 的错误能否一一对应 | [工作点和交换计数](../2026-12-04-snn-propagation/mechanism-a/AR2_OPERATING_POINTS_20261216.csv) · [旧 LIF 干预及局限](../2026-12-04-snn-propagation/OVERNIGHT_LIF_REVIEW_20261213.md) | [云端输入、权重和索引](../2026-12-04-snn-propagation/joint-ab/ROUND_TRANSFER_20261215.json) · [读入核验](../../../research-code/snn_mast_baseline/mechanism_a/ar2_data.py) |
 | B：G 相比 hard 多做了什么 | [两向配对差](../2026-12-04-snn-propagation/optimization-b/B10_PAIRED.csv) · [旧 B9 配方](../2026-12-04-snn-propagation/optimization-b/PREREGISTRATION_B9_20261221.md) | [排序](../../../research-code/snn_mast_baseline/optimization_b/b9_loss.py) · [惩罚及开关](../../../research-code/snn_mast_baseline/optimization_b/b11_loss.py) |
-| 材料：还缺哪类独立证据 | [原划分](../R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_PLAN_20261210.md) · [格式混杂](../2026-12-04-snn-propagation/mechanism-a/AR3_REVIEW_20261216.md) | [外库审查](../2026-12-21-transfer-controls/source/README.md) · [旧严格草案](../2026-12-04-snn-propagation/optimization-b/B11_MATERIALS_20261223.md) |
+| 材料：先查哪批来源 | [本地清单与重叠数](../../archive/datasets/README.md) · [原划分](../R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_PLAN_20261210.md) · [格式混杂](../2026-12-04-snn-propagation/mechanism-a/AR3_REVIEW_20261216.md) | [外库审查](../2026-12-21-transfer-controls/source/README.md) · [旧严格草案](../2026-12-04-snn-propagation/optimization-b/B11_MATERIALS_20261223.md) |
 
 ## 手动派发词
 

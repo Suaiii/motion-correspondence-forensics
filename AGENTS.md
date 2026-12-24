@@ -19,7 +19,7 @@
 - 日常计划编辑用 Git 历史追溯。实质性修订标明讨论中、已采用或已执行。涉及数据划分、对照、指标、阈值或模型输入的变更，开跑前提交方案和配置，回执引用实际使用的 Git 提交及配置路径。执行中改协议时用新的运行编号并记录差异。
 - 沿用 `research/README.md` 导航。当前判断变化时更新 `research/STATE.md` 并链接证据。已采用的项目级行动变更写入 `research-plan/WORK_PLAN.md`。需要反复引用的重要记录加入 `research/records/README.md` 索引。
 
-旧规则、计划和 116 项任务已逐字归档，见 [清理记录](research/archive/records/R-002-context-reset-20261018.md)。旧实验和证据保留原路径，按需读取。
+历史派发、旧运行目录和清理前状态按 [归档指引](research/archive/README.md) 从 Git 查阅。清理后的主线只从 BRIEF 和 STATE 恢复，旧指令不进入当前任务。
 
 ## 当前服务器执行入口（2026-12-09）
 

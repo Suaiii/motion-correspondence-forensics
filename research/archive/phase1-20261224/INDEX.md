@@ -1,4 +1,4 @@
-> **历史快照，停止更新。** 来源 `40ca274:research/records/README.md`，仅重定位相对链接。现行入口：[当前状态](../../STATE.md)。
+> **历史快照，停止更新。** 来源 `40ca274:research/records/README.md`，已重定位相对链接；`40ca274:` 路径用 `git show` 查阅。现行入口：[当前状态](../../STATE.md)。
 
 # 实验记录索引
 
@@ -18,11 +18,11 @@
 
 **2026-12-20 · 主线整合。** [A-R4 已停止](../../records/2026-12-04-snn-propagation/mechanism-a/AR4_REVIEW_20261218.md) · [B8 等待盲审](../../records/2026-12-04-snn-propagation/optimization-b/REVIEW_B8_FULL_SCREEN_20261219.md) · [跨生成器开发诊断](../../records/2026-12-20-transfer/README.md) · [文献查重和任务分工](../../records/2026-12-20-transfer/PRIOR_ART.md)。原实验和任务书按当时计划保留。
 
-**2026-12-17 · A-R3 与 B7 已结项。** [复盘](../../records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](../../records/2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](../../records/2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](../../records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](../../records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](../../records/2026-12-04-snn-propagation/joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](../../records/2026-12-04-snn-propagation/joint-ab/AR3_B7_REPLAY_20261217.json) · 下一轮提案（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md`）。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
 
-[START · A-R4](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书执行进度见本页顶部。
+START · A-R4（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md`） 检验相邻帧的局部响应能否补回漏检。OPTIMIZATION · B8（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md`） 修复检索并核验原生产路径。两份任务书执行进度见本页顶部。
 
-**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](../../records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](../../records/2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json) · [下一步](../../records/2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md) · [N3 预检](../../records/2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json) · [B7 监督初始化审查](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_B7.md) · [A-R3 新材料资格审查](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md)。
+**2026-12-16 · A-R2 和 B6 已结项。** [总控复盘](../../records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR2_B6_20261216.md) · [独立复算](../../records/2026-12-04-snn-propagation/joint-ab/AR2_B6_REPLAY_20261216.json) · 下一步（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261216.md`） · [N3 预检](../../records/2026-12-04-snn-propagation/joint-ab/N3_INIT_PREFLIGHT_20261216.json) · B7 监督初始化审查（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B7.md`） · A-R3 新材料资格审查（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR3.md`）。
 
 [A-R1 与 B5 复核](../../records/2026-12-04-snn-propagation/joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_AR2.md) · [B6 任务书](../../records/2026-12-04-snn-propagation/joint-ab/GOAL_B6.md) · [共同输入](../../records/2026-12-04-snn-propagation/joint-ab/ROUND_TRANSFER_20261215.json)。
 
@@ -34,7 +34,7 @@
 
 | 用途 | 记录 | 判读范围 |
 |---|---|---|
-| [双线计划](../../records/2026-12-04-snn-propagation/PLAN.md) | [交接合同](../../records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · [A 机制 Goal](../../records/2026-12-04-snn-propagation/mechanism-a/GOAL.md) · [B 优化 Goal](../../records/2026-12-04-snn-propagation/optimization-b/GOAL.md) | 首轮历史合同。当前任务与判据见本页顶部 |
+| [双线计划](../../records/2026-12-04-snn-propagation/PLAN.md) | [交接合同](../../records/2026-12-04-snn-propagation/AB_HANDOFF_20261213.md) · A 机制 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/mechanism-a/GOAL.md`） · B 优化 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/optimization-b/GOAL.md`） | 首轮历史合同。当前任务与判据见本页顶部 |
 | [过夜复盘与低误报复算](../../records/2026-12-04-snn-propagation/REVIEW_AFTER_OVERNIGHT_20261213.md) | [A 线计划](../../records/2026-12-04-snn-propagation/mechanism-a/PLAN.md) | 918 步干净开发排序与校准敏感性；未放行真实传播 |
 | 14 对长训与独立微扰 | [夜间结项](../../records/2026-12-04-snn-propagation/OVERNIGHT_CLOSEOUT_20261213.md) | 开发结果；LIF 未放行，真实传播未执行 |
 | 共同相位与科学停止点 | [E2 试运行](../../records/2026-12-04-snn-propagation/E2_PHASE_20261212.md) · [机器回执](../../records/2026-12-04-snn-propagation/E2_PHASE_RESULTS_20261212.json) | 18/60 未达到共同剂量门槛，传播未执行 |

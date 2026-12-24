@@ -13,7 +13,7 @@
 |[A-R6 回执](ar6/receipt.json)|`d1cf122b3647a2a502a72defe6fbf195eb495d149f20982adeb2bf77364cebf1`|
 |[B4 D 封签](../joint-ab/ar5-b9/B4_D_REFERENCE.json)|`07980546a8b8d686af03c25f118ca42e2b5f018bb72bdc82288cc37323b3f97e`|
 
-按本批交接，在仓库根读取对应原文。`research/STATE.md` 取发布版本，只更新 [A 线 STATE](STATE.md)。
+按本批交接，在仓库根读取对应原文。`research/STATE.md` 取发布版本，只更新 A 线 STATE（历史 `40ca274:research/records/2026-12-04-snn-propagation/mechanism-a/STATE.md`）。
 
 ```sh
 release=151cd322c7edc9abed5c95cf570160facaccfff6

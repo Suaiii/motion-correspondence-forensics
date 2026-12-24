@@ -1,6 +1,6 @@
 # B｜性能优化 · 待执行
 
-[交接合同](../AB_HANDOFF_20261213.md) · [本线启动](GOAL.md) · [过夜复盘](../REVIEW_AFTER_OVERNIGHT_20261213.md)
+[交接合同](../AB_HANDOFF_20261213.md) · 本线启动（历史 `40ca274:research/records/2026-12-04-snn-propagation/optimization-b/GOAL.md`） · [过夜复盘](../REVIEW_AFTER_OVERNIGHT_20261213.md)
 
 ## 本轮只用原序视图
 

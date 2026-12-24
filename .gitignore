@@ -14,20 +14,15 @@
 *.pt
 *.pth
 *.ckpt
-research-runtime/cache/
-research-runtime/tmp/
-research-runtime/vendor/
-research-runs/*/cache/
-research-runs/*/training/
-research-runs/*/data/
-research-runs/comgenvid_videos_20260914/
-research-runs/cvpr27_deployment/
-research-runs/server_evidence_20260910/
-research-runs/server_runtime_validation_v*/
-research-runs/overnight_*/
-research-runs/*/profile_legacy_*.jsonl
-research-runs/*/full_qc_selection_*.json
-research-runs/source_probe_20260914_cvdf/*.bin
+
+# Local environments, old deployment mirrors and full runtime exports
+/research-runtime/
+/research-runs/
+/server/runs/
+/server/incoming/
+/server/releases/
+/research-plan/artifacts/
+/research/archive/cloud-sync/**/cloud_snapshot/
 
 # Local credentials, environments, and IDE files
 *.pem
@@ -48,7 +43,8 @@ __pycache__/
 
 # Cloud-backed experiment payloads; source and compact receipts stay in Git
 *.tgz
-research/archive/records/R-012-g1-anchor-lock-20261121/frames/
+research/archive/records/R-012-g1-anchor-lock-20261121/frames/*
+!research/archive/records/R-012-g1-anchor-lock-20261121/frames/README.md
 research/archive/records/R-014-g2-prep-20261124/receipts/*_mid.png
 research/archive/records/R-014-g2-prep-20261124/receipts/P_attempt2/*_mid.png
 research/archive/records/R-015-idea-pilots-20261124/p0_sources/paper.html

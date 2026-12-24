@@ -1,6 +1,6 @@
 # A｜机制与来源 · 待执行
 
-[交接合同](../AB_HANDOFF_20261213.md) · [本线启动](GOAL.md) · [过夜复盘](../REVIEW_AFTER_OVERNIGHT_20261213.md)
+[交接合同](../AB_HANDOFF_20261213.md) · 本线启动（历史 `40ca274:research/records/2026-12-04-snn-propagation/mechanism-a/GOAL.md`） · [过夜复盘](../REVIEW_AFTER_OVERNIGHT_20261213.md)
 
 ## A2. 来源准入，与 A1 并行
 

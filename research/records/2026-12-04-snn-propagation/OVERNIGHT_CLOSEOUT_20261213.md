@@ -39,5 +39,5 @@
 ![训练损失、干净开发 AUROC 与微扰净错误](overnight-final-exports/learning-and-microdose.png)
 
 - 训练采用 `b93bc9c`（Triton 反向通过短测与实际中断恢复一致性）；云端 `runs/r016_overnight_20261213_v1/`。北京时间 11:25:15 退出 0，累计训练段 11.09 小时。评测使用 `17ad289`，云端 `runs/r016_overnight_assay_20261213_v1/`；特征、LIF、干净和微扰均成功退出，最后一项北京时间 12:04:26 完成。见[各阶段退出回执](overnight-final-exports/stage-status.txt)和[归档哈希](overnight-final-exports/cloud-sha256.txt)。来源核验位于 `runs/r016_hunyuan_lineage_20261213_v1/`。所有路径相对云端 `/root/autodl-tmp/cvpr27`。
-- [协议](OVERNIGHT_GOAL_20261212.md) · [执行及分阶段核验索引](OVERNIGHT_EXECUTION_20261213.md) · [可复跑命令](overnight-launch-receipts/README.md)。微扰的 972 个聚合估计检查了种子配对、双向计数、净错误和阈值判定；区间由注册分析生成，聚合审计没有重新打分或重采样。完整媒体、特征、权重和原始分数不入 Git。单卡完成，无扩容。
+- 协议（历史 `40ca274:research/records/2026-12-04-snn-propagation/OVERNIGHT_GOAL_20261212.md`） · [执行及分阶段核验索引](OVERNIGHT_EXECUTION_20261213.md) · [可复跑命令](overnight-launch-receipts/README.md)。微扰的 972 个聚合估计检查了种子配对、双向计数、净错误和阈值判定；区间由注册分析生成，聚合审计没有重新打分或重采样。完整媒体、特征、权重和原始分数不入 Git。单卡完成，无扩容。
 - 现在停止扩大训练和新增结构，把研究优先级放在符合条件的同源材料。若下一轮在独立数据及预定工作点观察到稳定净损失，建议先固定权重控制融合通道增益，以等量对照和净错误区间判断是否值得动结构。只有真实母片与首份输出绑定、几何、时基和编码历史通过准入后，才另议实际传播。未启动正式传播、CRF 38 或结构修改；原 P0.7 与 187 个备用祖先保持不变。

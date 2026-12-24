@@ -1,21 +1,21 @@
 # A / B 独立交接合同 · 2026-12-13
 
-**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · [下一轮提案](joint-ab/NEXT_20261217.md)。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
+**2026-12-17 · A-R3 与 B7 已结项。** [复盘](joint-ab/REVIEW_AR3_B7_20261217.md) · [检测统计](joint-ab/TRANSFER_OPERATING_POINTS_20261217.csv) · [独立复核](joint-ab/AR3_B7_REPLAY_20261217.json) · 下一轮提案（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/NEXT_20261217.md`）。未新增模型成绩。独立来源不足，N3 迁移仍暂停。保留 B4 D 原头 O。
 
-[START · A-R4](joint-ab/GOAL_AR4.md) 检验相邻帧的局部响应能否补回漏检。[OPTIMIZATION · B8](joint-ab/GOAL_B8.md) 修复检索并核验原生产路径。两份任务书待手动发起。沿用下文的分支、私有写入范围、单卡锁及封存约束。A 只回放 B4 D 的 612 步模型。B 只核查输入和检索，互不依赖。旧 918 步原序命令不适用于本轮。
+START · A-R4（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_AR4.md`） 检验相邻帧的局部响应能否补回漏检。OPTIMIZATION · B8（历史 `40ca274:research/records/2026-12-04-snn-propagation/joint-ab/GOAL_B8.md`） 修复检索并核验原生产路径。两份任务书待手动发起。沿用下文的分支、私有写入范围、单卡锁及封存约束。A 只回放 B4 D 的 612 步模型。B 只核查输入和检索，互不依赖。旧 918 步原序命令不适用于本轮。
 
 保留分支、写入范围、公共锁和封存约束。各自核对总控完整 SHA，正式执行前提交本轮方案与代码。禁止写对方目录或引用未完成产物。[A-R1 与 B5 复核](joint-ab/REVIEW_AR1_B5_20261215.md) · [A-R2 任务书](joint-ab/GOAL_AR2.md) · [B6 任务书](joint-ab/GOAL_B6.md) · [共同输入](joint-ab/ROUND_TRANSFER_20261215.json)。以下旧任务、分母与原序命令只供追溯。
 
-**2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · [B1 v3 Goal](GOAL_B1_READOUT_V3.md) · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
+**2026-12-13 B1 v3 原协议（已执行）。** [B 线总汇](B_HANDOFF_REVIEW_20261213.md) · B1 v3 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_B1_READOUT_V3.md`） · [冻结参考值](B_READOUT_REFERENCE_20261213.json)。B 主分析 989、敏感性 993；A3 按原合同继续，跨线对照另用同一索引计分。下列为此前记录。
 
-**2026-12-13 第二轮原合同（B 已由 v3 更新）。** [总控复核](AB_REVIEW_DEV996_20261213.md) · [A3 积分消融 Goal](GOAL_A3_DEV996.md) · [B1 读出恢复 Goal](GOAL_B1_DEV996.md)。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
+**2026-12-13 第二轮原合同（B 已由 v3 更新）。** [总控复核](AB_REVIEW_DEV996_20261213.md) · A3 积分消融 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_A3_DEV996.md`） · B1 读出恢复 Goal（历史 `40ca274:research/records/2026-12-04-snn-propagation/GOAL_B1_DEV996.md`）。统一使用[冻结 996 组](DEV996_PROTOCOL_20261213.md)，旧 1,000 组只用于回放。A 只补训关积分的匹配臂；B 先查近重复并以新号恢复 14 对读出。原分支权限、单卡锁与封存边界沿用。
 
 **首轮交接原文，第二轮按上方任务书执行。** 共同协议基于 0368e80；冻结训练 b93bc9c、过夜结项 2f107a7。总控维护 r016/propagation-e2 的全局状态、共同工具和复核，两个任务可任意顺序手动启动。Agent 不相互派单、互相改分支或等待对方完工。
 
 | 负责人 | 分支与本机工作树入口 | 能写的仓库目录 | 云端私有目录 | 唯一任务书 |
 |---|---|---|---|---|
-| START / A | snn/mechanism-a，~/Research/worktrees/snn-mechanism-a | 本批 mechanism-a/、research-code/snn_mast_baseline/mechanism_a/ | mech_a/ | [首轮 A 任务书](mechanism-a/GOAL.md) |
-| OPTIMIZATION / B | snn/optimization-b，~/Research/worktrees/snn-optimization-b | 本批 optimization-b/、research-code/snn_mast_baseline/optimization_b/ | opt_b/ | [首轮 B 任务书](optimization-b/GOAL.md) |
+| START / A | snn/mechanism-a，~/Research/worktrees/snn-mechanism-a | 本批 mechanism-a/、research-code/snn_mast_baseline/mechanism_a/ | mech_a/ | 首轮 A 任务书（历史 `40ca274:research/records/2026-12-04-snn-propagation/mechanism-a/GOAL.md`） |
+| OPTIMIZATION / B | snn/optimization-b，~/Research/worktrees/snn-optimization-b | 本批 optimization-b/、research-code/snn_mast_baseline/optimization_b/ | opt_b/ | 首轮 B 任务书（历史 `40ca274:research/records/2026-12-04-snn-propagation/optimization-b/GOAL.md`） |
 
 每条线的 PLAN.md、STATE.md、配置、判读和回执写入本批对应子目录；本轮各线以其 STATE.md 履行阶段更新义务。共同状态、总计划、原基线脚本、另一线的文件全程只读。开跑前核对 git branch --show-current 和 git status，fetch 自己的分支，仅允许无冲突快进；不得 reset、强推或切换另一工作树。每阶段仅提交自己的文件，推送本分支并验证远端 SHA。运行前先提交计划、配置、脚本与判读规则，记录实际 SHA 和所有版本差异。异常需另立运行号，结果不理想也必须交付。所有涉及指标的结果均为开发性，不是终测。不得自动合并或启动下一轮。
 
