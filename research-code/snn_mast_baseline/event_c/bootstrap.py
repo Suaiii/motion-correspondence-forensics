@@ -110,6 +110,12 @@ def _validate_inputs(clean, crf, values, semantic_by_view, fit_meta):
     for view in _VIEWS:
         require(set(paired_ids) <= set(semantic_by_view[view]),
                 f"semantic scores missing paired {view} rows")
+    for sid in cal_ids:
+        require(sid in semantic_by_view["clean"], "semantic scores missing calibration row")
+        for seed in CONFIG["seeds"]:
+            for arm in _ARMS:
+                require(sid in values[(seed, arm)]["clean"],
+                        f"endpoint missing calibration row {seed}/{arm}/{sid}")
     return paired_ids, cal_ids
 
 
