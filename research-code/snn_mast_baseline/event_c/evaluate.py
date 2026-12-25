@@ -21,6 +21,9 @@ from metrics import (auc, confusion_counts, equal_fpr_recall, paired_contrasts,
                      paired_transition, percentile_interval, rates_for_groups,
                      rescue_counts, threshold)
 
+ALL_ARMS = tuple(dict.fromkeys([*CONFIG["arms"], *CONFIG.get("optional", [])]))
+ALL_VIEWS = ("clean", "crf32", "scale320", "scale480")
+
 
 def json_dump(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
@@ -201,7 +204,7 @@ def by_id_from_ref(scores, ids):
 
 def per_seed_view(project, data_dir, clean, views, semantic_by_view):
     """Load endpoint scores, freeze each clean calibration, and score paired views."""
-    seeds, arms = CONFIG["seeds"], CONFIG["arms"]
+    seeds, arms = CONFIG["seeds"], ALL_ARMS
     endpoint_scores = {}
     endpoint_meta = {}
     fit_meta = {}
@@ -218,7 +221,7 @@ def per_seed_view(project, data_dir, clean, views, semantic_by_view):
             for view in ordered_views:
                 pack = views[view]
                 path = project / CONFIG["run"] / "train" / f"seed{seed}" / arm / f"{view}.npz"
-                if not path.exists():
+                if not path.is_file() or not path.with_suffix(".ready.json").is_file():
                     continue
                 logits, meta = load_endpoint(project, seed, arm, view, pack, clean,
                                              checkpoint=checkpoint)
@@ -381,6 +384,26 @@ def save_csv(path, rows):
         writer.writerows(rows)
 
 
+def required_endpoint_keys():
+    """The sealed endpoint matrix required for a full run (27 models × 4 views)."""
+    return [(seed, arm, view)
+            for seed in CONFIG["seeds"] for arm in ALL_ARMS for view in ALL_VIEWS]
+
+
+def collect_endpoint_inventory(run_dir):
+    """Inventory endpoint and ready sidecars without opening any prediction data."""
+    missing, hashes = [], {}
+    for seed, arm, view in required_endpoint_keys():
+        path = run_dir / "train" / f"seed{seed}" / arm / f"{view}.npz"
+        ready_path = path.with_suffix(".ready.json")
+        key = f"{seed}/{arm}/{view}"
+        if path.is_file() and ready_path.is_file():
+            hashes[key] = {"npz": sha(path), "ready": sha(ready_path)}
+        else:
+            missing.append(key)
+    return missing, hashes
+
+
 def evaluate(project, output, mode, commit):
     project = project.resolve()
     run_dir = project / CONFIG["run"]
@@ -427,21 +450,13 @@ def evaluate(project, output, mode, commit):
                 ref_scores_by_view[view][name] = {sid: float(vals[i]) for i, sid in enumerate(pack["ids"])}
     sem_scores_by_view = {view: scores["semantic"] for view, scores in ref_scores_by_view.items()}
     view_names = ["clean"]
-    if "crf32" in packs:
-        view_names.extend(["clean_common_crf32", "crf32"])
+    for view in ALL_VIEWS[1:]:
+        if view in packs:
+            view_names.append(view)
+            if view == "crf32":
+                view_names.append("clean_common_crf32")
     values, metadata, fit_meta = per_seed_view(project, data_dir, clean, packs, sem_scores_by_view)
-    missing, endpoint_hashes = [], {}
-    for seed in CONFIG["seeds"]:
-        for arm in CONFIG["arms"]:
-            key = (seed, arm)
-            for view in ("clean", "crf32"):
-                path = run_dir / "train" / f"seed{seed}" / arm / f"{view}.npz"
-                if path.exists():
-                    endpoint_hashes[f"{seed}/{arm}/{view}"] = {
-                        "npz": sha(path), "ready": sha(path.with_suffix(".ready.json"))
-                    }
-                else:
-                    missing.append(f"seed{seed}/{arm}/{view}")
+    missing, endpoint_hashes = collect_endpoint_inventory(run_dir)
     if mode == "full" and missing:
         raise ValueError("full mode requires every endpoint: " + ", ".join(missing))
 
@@ -454,8 +469,6 @@ def evaluate(project, output, mode, commit):
         cutoff1 = threshold(np.array([clean_ref[sid] for sid in cal_ids]), .01)
         ref_cutoffs[name] = {"5pct": cutoff5, "1pct": cutoff1}
         for view, pack in packs.items():
-            if view not in ("clean", "crf32"):
-                continue
             if view == "clean":
                 ids = development_ids(clean)
                 population = "all_clean_development"
@@ -471,15 +484,13 @@ def evaluate(project, output, mode, commit):
     summaries, paired, heldouts, extra_retention, errors = {}, {}, {}, {}, []
     for seed in CONFIG["seeds"]:
         summaries[str(seed)] = {}
-        for arm in CONFIG["arms"]:
+        for arm in ALL_ARMS:
             key = (seed, arm)
             if "clean" not in values[key]:
                 continue
             raw_cut = values[key]["__raw_cutoffs"]["5pct"]
             fusion_cut = values[key]["__fusion_cutoffs"]["5pct"]
             for view, pack in packs.items():
-                if view not in ("clean", "crf32"):
-                    continue
                 if view not in values[key]:
                     continue
                 if view == "clean":
@@ -608,8 +619,11 @@ def evaluate(project, output, mode, commit):
         "bootstrap": bootstrap_report,
         "missing_endpoints": missing,
         "not_evaluated": {
-            "scale320_scale480": "feature-only audit views have no sealed A endpoint in the standard contract",
-            "AN": "dense reference is optional and not yet sealed",
+            "unavailable_views": [view for view in ALL_VIEWS if view not in packs],
+            "unavailable_arms": [arm for arm in ALL_ARMS
+                                 if not any((seed, arm) in values and
+                                            "clean" in values[(seed, arm)]
+                                            for seed in CONFIG["seeds"])],
             "note": "single CRF32 view is a development coding probe, not a social-platform claim",
         },
     }
