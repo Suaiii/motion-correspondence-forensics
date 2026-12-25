@@ -2,8 +2,8 @@
   "run": "snn_event_20261225_v1",
   "branch": "snn/event-a-20261225",
   "parent": "0bb44d2459bc9b6db28a83bd44dbe1baeee9b612",
-  "plan_sha256": "f3bb8847e9b4a08e3adfe0506c3aa2664480bac41040ee2ef2750cb12da9ba88",
-  "readme_sha256": "1817f481dc787a25079d5731a56332c670a1c9a6440013da7e75ca3f2a92e48d",
+  "draft_sha256": "f3bb8847e9b4a08e3adfe0506c3aa2664480bac41040ee2ef2750cb12da9ba88",
+  "draft_readme_sha256": "1817f481dc787a25079d5731a56332c670a1c9a6440013da7e75ca3f2a92e48d",
   "model_sha256": "9ced3fefb69084ed5edc58469c443ae20a84acb3cb4377a65521f1340f415d9a",
   "project": "/root/autodl-tmp/cvpr27",
   "gpu_lock": "runs/r016_training_20261201/gpu.lock",
@@ -44,5 +44,9 @@
   "development_real": 2000,
   "development_pika": 1000,
   "development_sources": ["Crafter","Gen2","HotShot","Lavie","ModelScope","MoonValley","MorphStudio","Show_1","Sora","WildScrape"],
-  "poll_seconds": 30
+  "integration_commit": "d7c1cf602fdbada73ecde905683429c63d9ebe1c",
+  "plan_sha256": "4032d93bc62ded84b01730c49fe505f736674ead9d81486201b7aa2f3c6558e7",
+  "readme_sha256": "de5d36bf6b12735baba14081a5139fcea5cde341e9fdfbadd3eb356c1137c4e7",
+  "contract_sha256": "2f55263d31120320f16222b8f07490f4e609bb14dca054f0537d8eb5c52f6135",
+  "views": ["clean","crf32","scale320","scale480"]
 }
