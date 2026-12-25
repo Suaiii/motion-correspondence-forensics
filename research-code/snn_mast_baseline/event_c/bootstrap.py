@@ -327,4 +327,3 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
             "interval95": _interval(persistence)
         }
     return output
-

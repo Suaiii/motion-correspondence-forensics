@@ -330,5 +330,3 @@ if __name__ == '__main__':
             gpu_views()
         else:
             raise ValueError('mode')
-
-
