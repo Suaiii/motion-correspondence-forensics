@@ -1,9 +1,10 @@
 # 实验记录索引
 
-[当前状态](../STATE.md) · [本批实验设计](2026-12-24-snn-retention/PLAN.md) · [本批证据与代码](2026-12-24-snn-retention/README.md)
+[当前状态](../STATE.md) · [本批实验设计](2026-12-25-snn-event-coding/PLAN.md) · [本批证据与代码](2026-12-25-snn-event-coding/README.md)
 
 | 历史问题 | 首选证据 |
 |---|---|
+| 旧通道恢复与困难真片约束是否有效 | [保留实验复核](2026-12-24-snn-retention/audit/README.md) |
 | 哪些结论还成立、哪些已撤回 | [第一阶段结项](2026-12-04-snn-propagation/phase1/README.md) · [逐表复算](2026-12-04-snn-propagation/phase1/results.json) |
 | 统计头是否优于 SNN、来源能否补齐 | [统一对照](2026-12-21-transfer-controls/SYNTHESIS_20261221.md) · [来源审查](2026-12-21-transfer-controls/source/README.md) |
 | 训练方法和神经元的相邻工作 | [12 月 20 日查新](2026-12-20-transfer/PRIOR_ART.md) |
