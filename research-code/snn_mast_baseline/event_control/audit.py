@@ -4,6 +4,8 @@ from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 
 from queue_control import DOC, ROOT, REPO, check, free, read, sha, version, write
 
@@ -16,6 +18,21 @@ DEV = 'development_test'
 def lines(path):
     with path.open() as f:
         return [json.loads(row) for row in f]
+
+
+def exhaustive(survey):
+    rows=[r for r in survey if not r['reject']]
+    data=[str(len(rows))]
+    for r in rows:
+        cells=[h for pair in r['phash'] for h in pair]
+        check(len(cells)==10 and all(len(h)==16 for h in cells),'pHash input')
+        data.append(' '.join(cells+[''.join(r['rgb_sha256'])]))
+    with tempfile.TemporaryDirectory(dir=REPO.parent) as tmp:
+        binary=Path(tmp)/'pairs'
+        subprocess.run(['g++','-std=c++17','-O3','-march=native',Path(__file__).with_name('all_pairs.cpp'),
+                        '-o',binary],check=True)
+        out=subprocess.check_output([binary],input='\n'.join(data)+'\n',text=True)
+    return {rows[int(i)]['sample_id'] for i in out.splitlines()},len(rows)*(len(rows)-1)//2
 
 
 def admission():
@@ -36,6 +53,8 @@ def admission():
         check(sha(path)==ready['survey_sha256'][part], 'survey hash')
         survey.extend(lines(path))
     check(len(survey)==len(by_id) and {r['sample_id'] for r in survey}==set(by_id),'incomplete survey')
+    isolated,pairs=exhaustive(survey)
+    check(isolated==excluded,('pair recheck mismatch',len(isolated-excluded),len(excluded-isolated)))
     pools=defaultdict(list)
     accounting=defaultdict(Counter)
     selected={}
@@ -90,7 +109,7 @@ def admission():
           accounting[CONTRACT['real']][DEV]==2000 and accounting[CONTRACT['seen']][DEV]==1000,'bad sizes')
     return dict(verified=True,source_sha256=sha(source),cohort_sha256=sha(DATA/'cohort.jsonl'),
                 survey_commit=ready['commit'],review_commit=version()['commit'],n=len(cohort),
-                isolated=len(excluded),sizes=sizes,sources=dict(sorted(accounting.items())))
+                pairs=pairs,isolated=len(excluded),sizes=sizes,sources=dict(sorted(accounting.items())))
 
 
 if __name__=='__main__':
