@@ -7,7 +7,7 @@ import torch
 
 from material import DATA, ROOT, check, free, load_material, name, pin, read, sha, snapshot
 from paired import HELD, REAL, MODELS, HEADS, SEEDS, SOURCES, subsets, endpoint, load_refs, take
-from rates import cutoffs
+from rates import cutoffs, evaluate
 
 
 VIEWS = ('clean', 'crf32')
@@ -88,6 +88,15 @@ def scores(rows, sets, refs, hashes):
     prior = read(checkpoint/'cells.json')
     media = read(DEST/'media.json')
     check(media['verified'] and media['views'] == hashes, 'media audit')
+    # Replay the pre-existing single-variable probe; never choose its direction
+    # or a threshold using processed videos.
+    original_probe = read(ROOT/'control/shortcut.json')['results']['mean_motion']
+    cut = cutoffs([-rows[i]['mean_motion'] for i in sets['calibration']])
+    check(original_probe['direction'] == -1 and original_probe['cuts'] == cut.tolist(), 'motion rule')
+    movement_probe = {k:evaluate(-z,labels,cut) for k,z in zip(VIEWS,(a,b))}
+    for g in (*HELD, REAL, 'pika'):
+        check(movement_probe['clean']['source'][g]['hits'] == original_probe['source'][g]['hits'],
+              'motion replay')
     table, summary = {}, {}
     for arm in (*HEADS, *MODELS):
         samples = []
@@ -119,6 +128,7 @@ def scores(rows, sets, refs, hashes):
     pin(DEST/'receipt.json',dict(verified=True,commit=snapshot()['commit'],views=hashes,
         media=sha(DEST/'media.json'), summary=sha(DEST/'summary.json'), cells=sha(DEST/'cells.json'),
         source=sha(checkpoint/'receipt.json'), models=len(table),
+        probe=sha(ROOT/'control/shortcut.json'), movement_probe=movement_probe,
         rule='Delta and 100th-highest real margin in clean calibration SD. Average per source and seed.'))
 
 
