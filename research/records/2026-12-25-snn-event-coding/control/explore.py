@@ -27,7 +27,7 @@ def export(stage):
                 records.setdefault(code,{})[v] = [round(x*100,9) for x in fields]
     for v in views[1:]:
         assert numbers[v] == numbers[views[0] if v=='crf32' else views[2]]
-    counts, ranking = {}, {}
+    counts, ranking, intervals = {}, {}, {}
     if stage == 'full':
         assert load('compare')['verified']
         with (ROOT/'source_counts.csv').open() as f:
@@ -70,7 +70,25 @@ def export(stage):
                 baseline = records[code][v]
                 assert max(abs(p-q) for p,q in zip(rate,[baseline[3],*baseline[5:]]))<1e-6
         assert set(counts)==set(records)
-    return dict(models=records, counts=counts, ranking=ranking, n=numbers, groups=groups, seeds=SEEDS,
+        receipt = load('score_receipt')
+        assert receipt['verified'] and receipt['draws']==CONFIG['resamples']==4000
+        for kind,suffix in (('raw',''),('fusion','+')):
+            scored = verify('score_'+kind,receipt['files'][kind])
+            for label, panels in scored.items():
+                if '-' not in label:
+                    continue
+                first,second = (k+suffix for k in label.split('-'))
+                series = intervals[first+'/'+second] = []
+                for pos,stat in ((0,'recall'),(3,'fpr')):
+                    d0, dp = [records[first][v][pos]-records[second][v][pos]
+                              for v in ('clean_crf32','crf32')]
+                    for v,diff in zip(('clean','crf32','crf32_minus_clean'),(d0,dp,dp-d0)):
+                        z = panels[v][stat]
+                        assert abs(diff-z['point']*100)<1e-6
+                        series.append([round(x*100,9) for x in
+                                       (z['point'],*z['frozen'],*z['recalibrated'],*z['seed'])])
+    return dict(models=records, counts=counts, ranking=ranking, intervals=intervals,
+                n=numbers, groups=groups, seeds=SEEDS,
                 stage=stage, run=CONFIG['run'].split('/')[-1], ref=seal['files']['means'])
 
 
@@ -114,6 +132,9 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:550;padding:4px 0}
 <p id="scope" class="muted"></p>
 <div class="wrap"><table aria-label="同片比较"><thead id="top"></thead><tbody id="metrics"></tbody></table></div>
 <p class="muted">差值均为 A 减 B，变化列为处理后差值减原片差值，单位为百分点。误报越低越好，其余指标越高越好。等误报召回只作排序诊断。</p>
+<details id="paired" hidden><summary>看三个种子是否一致 · 95% 配对区间</summary>
+<div class="wrap"><table aria-label="同片差值与区间"><thead id="cap"></thead><tbody id="ranges"></tbody></table></div>
+<p class="muted">单位：百分点。4,000 次按来源内的祖先和整组种子重抽。左侧区间沿用原片校准阈值；右侧再重抽原片校准真片。两者均不使用转码片定阈值。只描述已选九源与三个种子的开发不确定性。</p></details>
 <h2>逐来源比较</h2>
 <label id="metriclabel">指标<select id="metric" style="max-width:290px;margin-left:10px">
 <option value="fixed">固定阈值召回</option><option value="equal">等 5% 误报召回（诊断）</option>
@@ -155,6 +176,16 @@ function update(){
  $('scope').textContent='同片比较：'+n[0].toLocaleString('zh')+' 条真片，'+n.slice(1,10).reduce((a,b)=>a+b).toLocaleString('zh')+' 条未见生成片。'+(v=='crf32'?'混合组剔除 13 条奇尺寸，九个具名来源全部保留。':'缩放只比较同一子集与同窗原片。');
  $('summary').innerHTML=`处理后，${left} 相对 ${right} 的九源召回差为 <strong>${pp(ap[0]-bp[0])}</strong> 个百分点，实际误报差为 <strong>${pp(ap[3]-bp[3])}</strong> 个百分点。`;
  $('metrics').innerHTML=['九源召回','等 5% 误报召回','宏 AUROC（%）','实际误报','去 Sora 召回'].map((m,i)=>row([m,...calc(i,i==3)])).join('');
+ const direct=data.intervals[a+'/'+b], interval=direct||data.intervals[b+'/'+a];
+ $('paired').hidden=v!=='crf32'||!interval;
+ if(!$('paired').hidden){
+  $('cap').innerHTML=row(['A 减 B','差值','冻结校准','重抽校准','种子 17','种子 29','种子 43'],'','th');
+  $('ranges').innerHTML=interval.map(([z,lo,hi,l2,h2,...seeds],j)=>{
+   const label=(j<3?'召回':'误报')+' · '+['原片','转码','差值变化'][j%3];
+   const sign=direct?1:-1, band=(l,h)=>'['+pp(direct?l:-h)+', '+pp(direct?h:-l)+']';
+   return row([label,pp(sign*z),band(lo,hi),band(l2,h2),...seeds.map(x=>pp(sign*x))],j==3?'line':'');
+  }).join('');
+ }
  $('sources').innerHTML=data.groups.map((g,i)=>row([i==9?'Pika · 已见':i==10?'WildScrape · 混合':g,n[i+1],...src(i)],i==9?'line':'')).join('');
  $('more').hidden=!c[a];
  if(c[a]){

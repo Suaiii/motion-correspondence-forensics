@@ -11,8 +11,25 @@ def digest(name):
     return json.loads((ROOT/(name+'.json')).read_bytes())['cloud_sha256']
 
 
+def canonical_digests():
+    # Reverse only the display indentation added by the export. Exactly two
+    # early examples conceal a device ID; those must be checked at the source.
+    redacted = {'first_train','first_updates'}
+    paths = sorted(ROOT.glob('*.json'))
+    assert redacted <= {p.stem for p in paths}
+    for path in paths:
+        body = load(path.stem)
+        canonical = json.dumps(body,allow_nan=False,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n'
+        if path.stem in redacted:
+            assert 'GPU-redacted' in canonical
+        else:
+            assert sha256(canonical.encode()).hexdigest()==digest(path.stem),path.name
+    print('reconstructed',len(paths)-len(redacted),'original JSON payload digests; excluded two redacted pilots')
+
+
 def main(stage):
     assert stage in ('paired','full')
+    canonical_digests()
     a = load('train_a')
     assert a['verified'] and a['n_models']==24 and not a['pending'] and a['scope']=='all'
     assert a['contract_sha256']==sha256((ROOT.parent/'run.json').read_bytes()).hexdigest()
@@ -75,10 +92,20 @@ def complete(a,keys):
         left,right = pair.split('-')
         diff = table['means']['crf32'][left]['raw']['recall'] - table['means']['crf32'][right]['raw']['recall']
         assert abs(sum(q['contribution'] for q in info.values())-diff)<1e-12
-    for name in ('drift','repair','motionfull','pairs','mask_groups'):
+    for name in ('drift','repair','motionfull','pairs','mask_groups','overlap'):
         s = load(name+'_receipt')
         assert s['verified']
         verify(name+'_summary',s['summary'])
+    overlap = load('overlap_receipt')
+    assert overlap['models']==29 and overlap['parent']==digest('full_receipt')
+    for arm, info in load('overlap_summary').items():
+        for panel,fixed,equal in [('clean_crf32','clean','equal_clean'),('crf32','crf32','equal_crf32')]:
+            expected = (table['means'][panel][arm]['raw'] if arm in ARMS
+                        else load('references_references')[panel][arm])
+            assert abs(info['held'][fixed]-expected['recall'])<1e-12
+            assert abs(info['held'][equal]-expected['eq'])<1e-12
+            assert abs(info['real'][fixed]-expected['fpr'])<1e-12
+            assert abs(info['real'][equal]-.05)<1e-12
     assert load('drift_receipt')['media']==digest('drift_media')
     assert load('drift_receipt')['source']==digest('full_receipt')
     assert load('mask_groups_receipt')['parent']==digest('masks_receipt')

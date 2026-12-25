@@ -96,6 +96,38 @@ def transfers():
             yield dict(model=k,panel=v,**t)
 
 
+def masks():
+    receipt=load('masks_receipt')
+    stats=verify('masks_summary',receipt['files']['summary'])
+    strata=verify('mask_groups_summary',load('mask_groups_receipt')['summary'])
+    real=CONFIG['real']
+    for view in CONFIG['views']:
+        for arm in ARMS:
+            model=stats[view][arm]
+            grouped=strata[arm+'/'+view]
+            base=model['empty']
+            assert sum(x['n'] for x in base['groups'].values())==receipt['views'][view]
+            for g in (*HELD,real):
+                for name in ('mean_motion','dark_border_gap'):
+                    sizes = [grouped[name+side]['n'].get(g,0) for side in ('_at_or_below','_above')]
+                    assert sum(sizes)==base['groups'][g]['n']
+            for mask, item in model.items():
+                groups=item['groups']
+                def rate(g,field):
+                    return statistics.mean(groups[g][field])/groups[g]['n']
+                def macro(field):
+                    return statistics.mean(rate(g,field) for g in HELD)
+                assert abs(macro('hits')-item['recall'])<1e-12
+                assert abs(macro('corrected')-macro('lost')-item['recall']+base['recall'])<1e-12
+                assert abs(rate(real,'lost')-rate(real,'corrected')-item['fpr']+base['fpr'])<1e-12
+                yield dict(view=view,arm=arm,mask=mask,real_n=groups[real]['n'],
+                    held_n=sum(groups[g]['n'] for g in HELD),recall=item['recall'],fpr=item['fpr'],
+                    recall_change=item['recall']-base['recall'],fpr_change=item['fpr']-base['fpr'],
+                    added_miss=macro('lost'),corrected_miss=macro('corrected'),
+                    added_fp=rate(real,'lost'),corrected_fp=rate(real,'corrected'),
+                    **{g:rate(g,'hits') for g in HELD})
+
+
 def run(stage):
     assert stage in ('first','clean','paired','full')
     if stage=='full':
@@ -103,6 +135,7 @@ def run(stage):
         csv_out('intervals',intervals())
         csv_out('rescues',rescues())
         csv_out('transfers',transfers())
+        csv_out('masks',masks())
     csv_out(stage+'_metrics',headline(stage))
 
 
