@@ -63,7 +63,9 @@ def complete(a,keys):
     rec = load('full_receipt')
     assert rec['checked'] and rec['arms']==ARMS and rec['seeds']==SEEDS
     assert rec['views']==load('paired_receipt')['views'] and rec['files']['references']==digest('references_references')
-    table = {k:verify('full_'+k,v) for k,v in rec['files'].items() if k!='cells'}
+    # The standalone reference table is shared byte-for-byte; do not make a
+    # second copy under full_references merely because the panel is complete.
+    table = {k:verify('full_'+k,v) for k,v in rec['files'].items() if k not in ('cells','references')}
     assert set(table['resources'])==all_keys
     for k,v in load('clean_resources').items():
         assert table['resources'][k]==v

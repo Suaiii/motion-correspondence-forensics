@@ -36,6 +36,8 @@ def pivot(stream):
 
     refs = verify('references_references', load('references_receipt')['files']['references'])
     results = verify('full_means', load('full_receipt')['files']['means'])
+    ranking = load('scale_counts')
+    assert ranking['verified'] and ranking['seeds']==SEEDS
     rows = []
     for (s, a, k, v), values in sorted(table.items()):
         assert set(values) == {*FAKES, MACRO}
@@ -54,13 +56,18 @@ def pivot(stream):
             assert 0 <= hit <= n and n == refs[panel]['semantic']['source'][g]['n']
             assert abs(hit/n - float(values[g]['rate'])) < 1e-12
             out[g+'_hits'], out[g+'_n'] = hit, n
+        for field in ('equal_fpr_recall','auc'):
+            assert abs(mean(float(values[g][field]) for g in HELD)-float(avg[field])) < 1e-12
         assert abs(mean(out[g+'_hits']/out[g+'_n'] for g in HELD) - float(avg['rate'])) < 1e-12
         if s == 'REF':
             src = refs[panel][a.lower()]['source']
             assert out['false_positives'] == src[CONFIG['real']]['hits']
             assert all(out[g+'_hits'] == src[g]['hits'] for g in FAKES)
+            for g in FAKES:
+                for field, column in (('equal','equal_fpr_recall'),('auc','auc')):
+                    assert abs(src[g][field]-float(values[g][column])) < 1e-12
         rows.append(out)
-    for v in PANELS.values():
+    for view, v in PANELS.items():
         for a in ARMS:
             for k in ('raw', 'fusion'):
                 subset = [r for r in rows if (r['view'], r['arm'], r['score']) == (v, a, k)]
@@ -71,6 +78,9 @@ def pivot(stream):
                 for g in FAKES:
                     actual = mean(r[g+'_hits']/r[g+'_n'] for r in subset)
                     assert abs(actual - target['source'][g]) < 1e-12
+                    for field, column in (('equal','equal_fpr_recall'),('auc','auc')):
+                        source = mean(float(table[str(s),a,k,view][g][column]) for s in SEEDS)
+                        assert abs(source-ranking['ranking'][a+'/'+k][v][g][field]) < 1e-12
     return rows
 
 

@@ -27,7 +27,7 @@ def export(stage):
                 records.setdefault(code,{})[v] = [round(x*100,9) for x in fields]
     for v in views[1:]:
         assert numbers[v] == numbers[views[0] if v=='crf32' else views[2]]
-    counts = {}
+    counts, ranking = {}, {}
     if stage == 'full':
         assert load('compare')['verified']
         with (ROOT/'source_counts.csv').open() as f:
@@ -44,6 +44,7 @@ def export(stage):
         assert scale['verified'] and scale['seeds']==SEEDS
         assert scale['parent']==json.loads((ROOT/'full_receipt.json').read_bytes())['cloud_sha256']
         for code, views_data in counts.items():
+            ranking[code] = {}
             groups_order = [CONFIG['real'],*groups]
             assert [scale['counts'][g] for g in groups_order] == numbers['clean_scale']
             if code in refs['clean_scale']:
@@ -56,6 +57,12 @@ def export(stage):
                                              for j,s in enumerate(SEEDS)]
             assert set(views_data)==set(views)
             for v, cells in views_data.items():
+                values = refs[v][code]['source'] if code in refs[v] else scale['ranking'][key][v]
+                panel = ranking[code][v] = {
+                    field:[round(values[g][field]*100,9) for g in groups] for field in ('equal','auc')
+                }
+                for i, field in enumerate(('equal','auc'),1):
+                    assert abs(sum(panel[field][:9])/9-records[code][v][i]) < 1e-6
                 ordered = sorted(cells)
                 assert [z[0] for z in ordered] == (['REF'] if code in refs[v] else list(map(str,SEEDS)))
                 views_data[v] = [z[1] for z in ordered]
@@ -63,7 +70,7 @@ def export(stage):
                 baseline = records[code][v]
                 assert max(abs(p-q) for p,q in zip(rate,[baseline[3],*baseline[5:]]))<1e-6
         assert set(counts)==set(records)
-    return dict(models=records, counts=counts, n=numbers, groups=groups, seeds=SEEDS,
+    return dict(models=records, counts=counts, ranking=ranking, n=numbers, groups=groups, seeds=SEEDS,
                 stage=stage, run=CONFIG['run'].split('/')[-1], ref=seal['files']['means'])
 
 
@@ -107,10 +114,13 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:550;padding:4px 0}
 <p id="scope" class="muted"></p>
 <div class="wrap"><table aria-label="同片比较"><thead id="top"></thead><tbody id="metrics"></tbody></table></div>
 <p class="muted">差值均为 A 减 B，变化列为处理后差值减原片差值，单位为百分点。误报越低越好，其余指标越高越好。等误报召回只作排序诊断。</p>
-<h2>各来源的固定阈值召回</h2>
+<h2>逐来源比较</h2>
+<label id="metriclabel">指标<select id="metric" style="max-width:290px;margin-left:10px">
+<option value="fixed">固定阈值召回</option><option value="equal">等 5% 误报召回（诊断）</option>
+<option value="auc">AUROC（%）</option></select></label>
 <p class="muted">时序与融合取三个种子的平均，语义与统计各拟合一次。九个具名未见来源等权，Pika 和 WildScrape 单列。</p>
 <div class="wrap"><table aria-label="逐来源"><thead id="title"></thead><tbody id="sources"></tbody></table></div>
-<details id="more"><summary>查看实际命中与误报数 · 依次为种子 17、29、43</summary>
+<details id="more"><summary>查看固定阈值下的命中与误报数 · 依次为种子 17、29、43</summary>
 <p class="muted">每个数的分母都是该行视频数。语义头和统计头各拟合一次。不同种子的命中不能相加当作独立视频。</p>
 <div class="wrap"><table aria-label="分子与分母"><thead id="ctitle"></thead><tbody id="counts"></tbody></table></div></details>
 <details><summary>输入、神经元与结果边界</summary>
@@ -134,14 +144,18 @@ function update(){
  const a=$('a').value,b=$('b').value,v=$('v').value,o=v=='crf32'?'clean_crf32':'clean_scale';
  const x=data.models[a], y=data.models[b], n=data.n[v], c=data.counts;
  const a0=x[o], ap=x[v], b0=y[o], bp=y[v], left=short(a), right=short(b);
- const calc=(k,rev=false)=>[perc(a0[k]),perc(b0[k]),delta(a0[k]-b0[k],rev),perc(ap[k]),perc(bp[k]),delta(ap[k]-bp[k],rev),delta(ap[k]-bp[k]-a0[k]+b0[k],rev)];
+ const compare=(u,w,r,s,rev=false)=>[perc(u),perc(w),delta(u-w,rev),perc(r),perc(s),delta(r-s,rev),delta(r-s-u+w,rev)];
+ const calc=(k,rev=false)=>compare(a0[k],b0[k],ap[k],bp[k],rev);
+ $('metriclabel').hidden=!c[a];
+ const metric=$('metric').value, rank=data.ranking;
+ const src=i=>metric==='fixed'?calc(5+i):compare(rank[a][o][metric][i],rank[b][o][metric][i],rank[a][v][metric][i],rank[b][v][metric][i]);
  const titles=['原片 '+left,'原片 '+right,'原片差','处理 '+left,'处理 '+right,'处理差','差值变化'];
  $('top').innerHTML=row(['指标',...titles],'','th');
  $('title').innerHTML=row(['来源','样本数',...titles],'','th');
  $('scope').textContent='同片比较：'+n[0].toLocaleString('zh')+' 条真片，'+n.slice(1,10).reduce((a,b)=>a+b).toLocaleString('zh')+' 条未见生成片。'+(v=='crf32'?'混合组剔除 13 条奇尺寸，九个具名来源全部保留。':'缩放只比较同一子集与同窗原片。');
  $('summary').innerHTML=`处理后，${left} 相对 ${right} 的九源召回差为 <strong>${pp(ap[0]-bp[0])}</strong> 个百分点，实际误报差为 <strong>${pp(ap[3]-bp[3])}</strong> 个百分点。`;
  $('metrics').innerHTML=['九源召回','等 5% 误报召回','宏 AUROC（%）','实际误报','去 Sora 召回'].map((m,i)=>row([m,...calc(i,i==3)])).join('');
- $('sources').innerHTML=data.groups.map((g,i)=>row([i==9?'Pika · 已见':i==10?'WildScrape · 混合':g,n[i+1],...calc(i+5)],i==9?'line':'')).join('');
+ $('sources').innerHTML=data.groups.map((g,i)=>row([i==9?'Pika · 已见':i==10?'WildScrape · 混合':g,n[i+1],...src(i)],i==9?'line':'')).join('');
  $('more').hidden=!c[a];
  if(c[a]){
   $('ctitle').innerHTML=row(['来源','样本数',titles[0],titles[1],titles[3],titles[4]],'','th');
@@ -149,6 +163,7 @@ function update(){
  }
  document.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.l==a&&t.dataset.r==b)));
 }
+$('metric').onchange=update;
 for(const id of ['a','b','v']){
  if(id!='v') $(id).innerHTML=Object.keys(data.models).map(k=>`<option value="${k}">${name(k)}</option>`).join('');
  $(id).onchange=update;
