@@ -22,6 +22,9 @@ COMPARISONS = {
     'TD-TF': {'TD':1,'TF':-1}, 'SD-SF': {'SD':1,'SF':-1},
     'TD-AN': {'TD':1,'AN':-1}, 'OD-AN': {'OD':1,'AN':-1},
     'I': {'TD':1,'SD':-1,'TC':-1,'SC':1},
+    # Exploratory, specified only after viewing the first 24 models. Contrast
+    # existing paired cells with the same draws. Not the planned T-vs-S I.
+    'J': {'SD':1,'OD':-1,'SC':-1,'OC':1},
 }
 
 
@@ -188,6 +191,7 @@ def main():
         print(name_,'I',records['I']['crf32_minus_clean']['recall']['point'])
     pin(dest/'receipt.json',dict(verified=True,commit=version['commit'],checked=checked,
                                  files=files,seeds=SEEDS,draws=N,rng=RNG,groups=POP,
+                                 posthoc={'J':'(SD-OD)-(SC-OC); descriptive, not a promotion criterion'},
                                  paired_receipt=sha(source/'receipt.json')))
     print('verified',checked)
 
