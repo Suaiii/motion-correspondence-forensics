@@ -152,6 +152,9 @@ def gradient_check(net):
     check(all(p.grad is None for p in net.classifier.parameters()),'semantic head active')
     selected = ['event_scale','log_tau','log_threshold','channel_conv.weight','blocks.0.qkv.weight',
                 f'blocks.{len(net.blocks)-1}.fc2.weight','gate.weight','auxiliary_head.weight']
+    if net.dense_reference:
+        check(net.log_tau.grad is None and net.log_threshold.grad is None, 'dense arm used a spike parameter')
+        selected[1:3] = ['local_mix.weight', 'fusion.0.weight']
     params = dict(net.named_parameters())
     norms = {k:float(params[k].grad.norm()) for k in selected}
     check(all(0<v<float('inf') for v in norms.values()), ('missing train path',norms))
