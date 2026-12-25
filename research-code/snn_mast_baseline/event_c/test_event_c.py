@@ -139,6 +139,10 @@ class BootstrapTests(unittest.TestCase):
         interval = out["estimands"]["raw"]["crf32"]["I"]["interval95"]
         self.assertEqual(len(interval), 2)
         self.assertTrue(np.isfinite(interval).all())
+        recal = paired_bootstrap(*fixture, draws=8, seed=123, recalibrate=True)
+        self.assertTrue(recal["calibration_resampled"])
+        self.assertTrue(np.isfinite(
+            recal["estimands"]["fusion"]["crf32"]["I"]["interval95"]).all())
 
     def test_bootstrap_rejects_identity_mismatch(self):
         clean, crf, values, semantic, fit_meta = self._fixture()
