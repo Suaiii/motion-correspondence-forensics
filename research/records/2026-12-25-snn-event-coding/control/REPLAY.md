@@ -82,6 +82,9 @@ python3 -B check_release.py full
 python3 -B tables.py full
 python3 -B source_counts.py < per_source_metrics.csv
 python3 -B working_point.py full
+python3 -B explore.py full ../../../../research-runtime/snn_event_20261225_v1/report.html
 ```
+
+离线对照页由 `explore.py` 生成，只含聚合数据。三个处理均用各自共同原片，CRF32 混合组的原片数为 668。两种缩放共用一份原片子集，C 表未另列这份原片的逐种子整数，另用 [scale_counts.py](../../../../research-code/snn_mast_baseline/event_control/scale_counts.py) 从总控 `control/full/cells.json` 导出并逐项对齐均值。
 
 只保留早期 24 模型的签收摘要和变化判断。中间 `paired_means`、`paired_resources`、`paired_common` 以最终包含 AN 的结果为准；相关文件仍在云端 `control/paired/`。`clean_metrics.csv` 对应较早的 24 组原片核查，最终判断用 27 组全量表。
