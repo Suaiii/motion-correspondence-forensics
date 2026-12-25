@@ -4,6 +4,7 @@ import numpy as np
 
 from contract import fit, score
 from bootstrap import paired_bootstrap
+from evaluate import ALL_ARMS, ALL_VIEWS, collect_endpoint_inventory, required_endpoint_keys
 from metrics import (auc, classifications, equal_fpr_recall, paired_contrasts,
                      paired_transition, percentile_interval, rescue_counts, threshold)
 
@@ -149,6 +150,28 @@ class BootstrapTests(unittest.TestCase):
         crf["rows"]["Crafter-0"]["expected_sha256"] = "wrong"
         with self.assertRaises(ValueError):
             paired_bootstrap(clean, crf, values, semantic, fit_meta, draws=4)
+
+
+class ContractCoverageTests(unittest.TestCase):
+    def test_full_endpoint_matrix_is_27_models_by_four_views(self):
+        self.assertEqual(len(ALL_ARMS), 9)
+        self.assertEqual(len(ALL_VIEWS), 4)
+        self.assertEqual(len(required_endpoint_keys()), 108)
+
+    def test_inventory_reports_single_missing_endpoint(self):
+        from pathlib import Path
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = Path(tmp)
+            seed, arm, view = required_endpoint_keys()[0]
+            folder = run_dir / "train" / f"seed{seed}" / arm
+            folder.mkdir(parents=True)
+            (folder / f"{view}.npz").write_bytes(b"endpoint")
+            (folder / f"{view}.ready.json").write_bytes(b"ready")
+            missing, hashes = collect_endpoint_inventory(run_dir)
+            self.assertEqual(len(missing), 107)
+            self.assertEqual(len(hashes), 1)
 
 
 if __name__ == "__main__":
