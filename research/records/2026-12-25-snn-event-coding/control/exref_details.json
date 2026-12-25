@@ -1,0 +1,770 @@
+{
+  "cloud_sha256": "2f2ce84219df4b918f51f6282eb84bf270cf23038af88816d9e19366478001c2",
+  "relative_path": "control/exref/details.json",
+  "summary": {
+    "semantic": {
+      "crf/crf32": {
+        "after": 0.71143390746085,
+        "before": 0.8192484999879545,
+        "corrected": 0.003755999865759107,
+        "fp_after": 69,
+        "fp_before": 107,
+        "groups": {
+          "Crafter": {
+            "both": 1080,
+            "corrected": 8,
+            "lost": 96,
+            "missed": 206,
+            "n": 1390
+          },
+          "Gen2": {
+            "both": 1155,
+            "corrected": 4,
+            "lost": 80,
+            "missed": 104,
+            "n": 1343
+          },
+          "HotShot": {
+            "both": 302,
+            "corrected": 4,
+            "lost": 139,
+            "missed": 255,
+            "n": 700
+          },
+          "Lavie": {
+            "both": 405,
+            "corrected": 2,
+            "lost": 129,
+            "missed": 164,
+            "n": 700
+          },
+          "ModelScope": {
+            "both": 535,
+            "corrected": 3,
+            "lost": 81,
+            "missed": 81,
+            "n": 700
+          },
+          "MoonValley": {
+            "both": 555,
+            "corrected": 2,
+            "lost": 29,
+            "missed": 33,
+            "n": 619
+          },
+          "MorphStudio": {
+            "both": 568,
+            "corrected": 0,
+            "lost": 47,
+            "missed": 85,
+            "n": 700
+          },
+          "Show_1": {
+            "both": 310,
+            "corrected": 6,
+            "lost": 116,
+            "missed": 236,
+            "n": 668
+          },
+          "Sora": {
+            "both": 44,
+            "corrected": 0,
+            "lost": 5,
+            "missed": 7,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 396,
+            "corrected": 2,
+            "lost": 86,
+            "missed": 184,
+            "n": 668
+          },
+          "kinetics400": {
+            "both": 1886,
+            "corrected": 45,
+            "lost": 7,
+            "missed": 62,
+            "n": 2000
+          },
+          "pika": {
+            "both": 976,
+            "corrected": 0,
+            "lost": 15,
+            "missed": 9,
+            "n": 1000
+          }
+        },
+        "lost": 0.11157059239286363,
+        "n": 10544
+      },
+      "four/crf32": {
+        "after": 0.7244543650793651,
+        "before": 0.828125,
+        "corrected": 0.001736111111111111,
+        "fp_after": 15,
+        "fp_before": 28,
+        "groups": {
+          "Crafter": {
+            "both": 54,
+            "corrected": 0,
+            "lost": 5,
+            "missed": 5,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 59,
+            "corrected": 0,
+            "lost": 2,
+            "missed": 3,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 31,
+            "corrected": 0,
+            "lost": 11,
+            "missed": 22,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 32,
+            "corrected": 1,
+            "lost": 8,
+            "missed": 23,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 49,
+            "corrected": 0,
+            "lost": 7,
+            "missed": 8,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 57,
+            "corrected": 0,
+            "lost": 4,
+            "missed": 3,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 50,
+            "corrected": 0,
+            "lost": 7,
+            "missed": 7,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 34,
+            "corrected": 0,
+            "lost": 11,
+            "missed": 19,
+            "n": 64
+          },
+          "Sora": {
+            "both": 44,
+            "corrected": 0,
+            "lost": 5,
+            "missed": 7,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 34,
+            "corrected": 0,
+            "lost": 11,
+            "missed": 18,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 483,
+            "corrected": 14,
+            "lost": 1,
+            "missed": 14,
+            "n": 512
+          },
+          "pika": {
+            "both": 63,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 1,
+            "n": 64
+          }
+        },
+        "lost": 0.10540674603174603,
+        "n": 1207
+      },
+      "four/scale320": {
+        "after": 0.8189484126984127,
+        "before": 0.828125,
+        "corrected": 0.003472222222222222,
+        "fp_after": 29,
+        "fp_before": 28,
+        "groups": {
+          "Crafter": {
+            "both": 58,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 5,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 61,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 3,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 38,
+            "corrected": 2,
+            "lost": 4,
+            "missed": 20,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 40,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 24,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 56,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 8,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 61,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 3,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 57,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 7,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 45,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 19,
+            "n": 64
+          },
+          "Sora": {
+            "both": 47,
+            "corrected": 0,
+            "lost": 2,
+            "missed": 7,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 43,
+            "corrected": 0,
+            "lost": 2,
+            "missed": 18,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 482,
+            "corrected": 1,
+            "lost": 2,
+            "missed": 27,
+            "n": 512
+          },
+          "pika": {
+            "both": 63,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 0,
+            "n": 64
+          }
+        },
+        "lost": 0.012648809523809524,
+        "n": 1207
+      },
+      "four/scale480": {
+        "after": 0.8172123015873016,
+        "before": 0.828125,
+        "corrected": 0.001736111111111111,
+        "fp_after": 30,
+        "fp_before": 28,
+        "groups": {
+          "Crafter": {
+            "both": 58,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 5,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 61,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 3,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 40,
+            "corrected": 1,
+            "lost": 2,
+            "missed": 21,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 39,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 24,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 56,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 8,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 61,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 3,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 57,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 7,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 44,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 19,
+            "n": 64
+          },
+          "Sora": {
+            "both": 47,
+            "corrected": 0,
+            "lost": 2,
+            "missed": 7,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 42,
+            "corrected": 0,
+            "lost": 3,
+            "missed": 18,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 482,
+            "corrected": 0,
+            "lost": 2,
+            "missed": 28,
+            "n": 512
+          },
+          "pika": {
+            "both": 63,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 1,
+            "n": 64
+          }
+        },
+        "lost": 0.012648809523809524,
+        "n": 1207
+      }
+    },
+    "statistics": {
+      "crf/crf32": {
+        "after": 0.21256952940782228,
+        "before": 0.24431669594847966,
+        "corrected": 0.048651824607562254,
+        "fp_after": 68,
+        "fp_before": 110,
+        "groups": {
+          "Crafter": {
+            "both": 451,
+            "corrected": 40,
+            "lost": 121,
+            "missed": 778,
+            "n": 1390
+          },
+          "Gen2": {
+            "both": 450,
+            "corrected": 16,
+            "lost": 334,
+            "missed": 543,
+            "n": 1343
+          },
+          "HotShot": {
+            "both": 12,
+            "corrected": 21,
+            "lost": 7,
+            "missed": 660,
+            "n": 700
+          },
+          "Lavie": {
+            "both": 106,
+            "corrected": 54,
+            "lost": 45,
+            "missed": 495,
+            "n": 700
+          },
+          "ModelScope": {
+            "both": 79,
+            "corrected": 35,
+            "lost": 13,
+            "missed": 573,
+            "n": 700
+          },
+          "MoonValley": {
+            "both": 125,
+            "corrected": 1,
+            "lost": 140,
+            "missed": 353,
+            "n": 619
+          },
+          "MorphStudio": {
+            "both": 109,
+            "corrected": 38,
+            "lost": 21,
+            "missed": 532,
+            "n": 700
+          },
+          "Show_1": {
+            "both": 118,
+            "corrected": 123,
+            "lost": 14,
+            "missed": 413,
+            "n": 668
+          },
+          "Sora": {
+            "both": 0,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 55,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 60,
+            "corrected": 26,
+            "lost": 29,
+            "missed": 553,
+            "n": 668
+          },
+          "kinetics400": {
+            "both": 1880,
+            "corrected": 52,
+            "lost": 10,
+            "missed": 58,
+            "n": 2000
+          },
+          "pika": {
+            "both": 406,
+            "corrected": 8,
+            "lost": 216,
+            "missed": 370,
+            "n": 1000
+          }
+        },
+        "lost": 0.08039899114821963,
+        "n": 10544
+      },
+      "four/crf32": {
+        "after": 0.21354166666666666,
+        "before": 0.24503968253968253,
+        "corrected": 0.046875,
+        "fp_after": 15,
+        "fp_before": 20,
+        "groups": {
+          "Crafter": {
+            "both": 18,
+            "corrected": 2,
+            "lost": 4,
+            "missed": 40,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 24,
+            "corrected": 1,
+            "lost": 15,
+            "missed": 24,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 2,
+            "corrected": 2,
+            "lost": 0,
+            "missed": 60,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 8,
+            "corrected": 5,
+            "lost": 4,
+            "missed": 47,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 6,
+            "corrected": 3,
+            "lost": 2,
+            "missed": 53,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 14,
+            "corrected": 1,
+            "lost": 16,
+            "missed": 33,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 9,
+            "corrected": 1,
+            "lost": 2,
+            "missed": 52,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 15,
+            "corrected": 12,
+            "lost": 1,
+            "missed": 36,
+            "n": 64
+          },
+          "Sora": {
+            "both": 0,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 55,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 7,
+            "corrected": 3,
+            "lost": 1,
+            "missed": 52,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 487,
+            "corrected": 10,
+            "lost": 5,
+            "missed": 10,
+            "n": 512
+          },
+          "pika": {
+            "both": 22,
+            "corrected": 0,
+            "lost": 15,
+            "missed": 27,
+            "n": 64
+          }
+        },
+        "lost": 0.07837301587301587,
+        "n": 1207
+      },
+      "four/scale320": {
+        "after": 0.25570436507936506,
+        "before": 0.24503968253968253,
+        "corrected": 0.010664682539682538,
+        "fp_after": 21,
+        "fp_before": 20,
+        "groups": {
+          "Crafter": {
+            "both": 22,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 42,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 39,
+            "corrected": 2,
+            "lost": 0,
+            "missed": 23,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 2,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 61,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 12,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 52,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 8,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 56,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 30,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 33,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 11,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 52,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 16,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 48,
+            "n": 64
+          },
+          "Sora": {
+            "both": 1,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 54,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 8,
+            "corrected": 2,
+            "lost": 0,
+            "missed": 53,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 491,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 20,
+            "n": 512
+          },
+          "pika": {
+            "both": 37,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 26,
+            "n": 64
+          }
+        },
+        "lost": 0.0,
+        "n": 1207
+      },
+      "four/scale480": {
+        "after": 0.25396825396825395,
+        "before": 0.24503968253968253,
+        "corrected": 0.008928571428571428,
+        "fp_after": 21,
+        "fp_before": 20,
+        "groups": {
+          "Crafter": {
+            "both": 22,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 42,
+            "n": 64
+          },
+          "Gen2": {
+            "both": 39,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 24,
+            "n": 64
+          },
+          "HotShot": {
+            "both": 2,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 61,
+            "n": 64
+          },
+          "Lavie": {
+            "both": 12,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 51,
+            "n": 64
+          },
+          "ModelScope": {
+            "both": 8,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 56,
+            "n": 64
+          },
+          "MoonValley": {
+            "both": 30,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 33,
+            "n": 64
+          },
+          "MorphStudio": {
+            "both": 11,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 53,
+            "n": 64
+          },
+          "Show_1": {
+            "both": 16,
+            "corrected": 0,
+            "lost": 0,
+            "missed": 48,
+            "n": 64
+          },
+          "Sora": {
+            "both": 1,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 54,
+            "n": 56
+          },
+          "WildScrape": {
+            "both": 8,
+            "corrected": 2,
+            "lost": 0,
+            "missed": 53,
+            "n": 63
+          },
+          "kinetics400": {
+            "both": 491,
+            "corrected": 0,
+            "lost": 1,
+            "missed": 20,
+            "n": 512
+          },
+          "pika": {
+            "both": 37,
+            "corrected": 1,
+            "lost": 0,
+            "missed": 26,
+            "n": 64
+          }
+        },
+        "lost": 0.0,
+        "n": 1207
+      }
+    }
+  }
+}
