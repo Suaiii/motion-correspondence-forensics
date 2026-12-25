@@ -1,15 +1,21 @@
 """Synthetic engineering checks. No media, cache or detector checkpoint is opened."""
 import json
 import os
+from pathlib import Path
 import sys
 import time
 from types import SimpleNamespace
 
-from reference import Dense, Detector, mask_scores, masks, torch
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'event_a'))
 from common import CFG, GPU_LOCK, ROOT, check, free, lock_new
+from worker import query
+
+if __name__ == '__main__' and sys.argv[1:] == ['gpu']:
+    os.environ['CUDA_VISIBLE_DEVICES'] = query('gpu','uuid')[0]
+
+from reference import Dense, Detector, mask_scores, masks, torch
 from engine import configure, gradient_check, optimizer_for, peak, sync, update
 from event_model import build
-from worker import query
 
 
 def clips(n, side):
@@ -50,7 +56,7 @@ def gpu():
     with lock_new(GPU_LOCK):
         uuid = query('gpu','uuid')[0]
         check(uuid not in query('compute-apps','gpu_uuid'), 'GPU is occupied')
-        os.environ['CUDA_VISIBLE_DEVICES'] = uuid
+        check(os.environ['CUDA_VISIBLE_DEVICES'] == uuid, 'GPU changed')
         device = torch.device('cuda:0')
         torch.cuda.set_device(device)
         for arm in ('OD','AN'):
