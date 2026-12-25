@@ -44,8 +44,8 @@ def ref_cache_path(run_dir):
     return run_dir / "eval" / "refs" / "refs.npz"
 
 
-def build_references(project, run_dir, original_manifest, data_dir):
-    clean = load_view(data_dir, "clean", original_manifest)
+def build_references(project, run_dir, n3, manifest_path, data_dir, commit):
+    clean = load_view(data_dir, "clean", n3)
     rows = clean["rows"]
     train_ids = [sid for sid, row in rows.items() if row["split"] == "train"]
     require(len(train_ids) == CONFIG["counts"]["train_real"] + CONFIG["counts"]["train_fake"],
@@ -73,8 +73,8 @@ def build_references(project, run_dir, original_manifest, data_dir):
              statistics_logit=output["statistics"].astype(np.float64))
     ref_meta = {
         "verified": True, "type": "exposed_development_reference", "clean_sha256": clean["seal"]["sha256"],
-        "manifest_sha256": sha(original_manifest), "fit": diagnostics, "model": models,
-        "n": len(ids), "sha256": sha(target), "commit": CONFIG["base"],
+        "manifest_sha256": sha(manifest_path), "fit": diagnostics, "model": models,
+        "n": len(ids), "sha256": sha(target), "commit": commit,
         "numpy": np.__version__, "python": platform.python_version(),
     }
     json_dump(target.with_suffix(".json"), ref_meta)
@@ -381,7 +381,7 @@ def save_csv(path, rows):
         writer.writerows(rows)
 
 
-def evaluate(project, output, mode):
+def evaluate(project, output, mode, commit):
     project = project.resolve()
     run_dir = project / CONFIG["run"]
     data_dir = run_dir / "data"
@@ -393,8 +393,11 @@ def evaluate(project, output, mode):
     input_meta = {"clean": {"path": str(data_dir / "clean.pt"), **clean["seal"]},
                   "source_manifest": {"path": str(source_manifest), "sha256": sha(source_manifest)}}
     refs_path = ref_cache_path(run_dir)
-    if mode == "refs" or not refs_path.exists():
-        _, ref_scores, ref_meta = build_references(project, run_dir, source_manifest, data_dir)
+    if mode == "refs":
+        _, ref_scores, ref_meta = build_references(
+            project, run_dir, n3, source_manifest, data_dir, commit)
+    elif not refs_path.exists():
+        raise ValueError("references are absent; run refs first")
     else:
         sem_scores, statistics_scores, ref_meta = load_references(run_dir, clean)
         ref_scores = {"semantic": sem_scores, "statistics": statistics_scores}
@@ -615,7 +618,7 @@ def evaluate(project, output, mode):
     receipt = {
         "verified": not missing, "mode": mode, "type": "exposed_development",
         "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "commit": CONFIG["base"], "project": str(project), "run": CONFIG["run"],
+        "commit": commit, "project": str(project), "run": CONFIG["run"],
         "python": platform.python_version(), "numpy": np.__version__,
         "cpu_threads": 2, "gpu_visible": False,
         "inputs": input_meta, "references": ref_meta, "endpoints": score_checks,
@@ -638,7 +641,7 @@ def main(argv=None):
     tag = args.tag or (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
     require(tag and all(ch.isalnum() or ch in "-_" for ch in tag), "unsafe output tag")
     out = args.project.resolve() / CONFIG["run"] / "eval" / args.commit / tag
-    evaluate(args.project, out, args.mode)
+    evaluate(args.project, out, args.mode, args.commit)
     print(json.dumps({"status": "complete", "mode": args.mode, "output": str(out)}, sort_keys=True))
 
 

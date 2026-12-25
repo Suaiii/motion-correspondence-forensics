@@ -143,7 +143,11 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
     views = {"clean": clean, "crf32": crf}
     populations = _populations(clean["rows"], paired_ids)
     rng = np.random.default_rng(seed + (1 if recalibrate else 0))
-    sampled = {view: _draw_populations(rng, populations, draws) for view in views}
+    # Draw the ancestor IDs once and reuse them for both views.  This is the
+    # paired clean/CRF32 design; drawing each view independently would add
+    # avoidable Monte Carlo noise to P_I.
+    sampled_ids = _draw_populations(rng, populations, draws)
+    sampled = {"clean": sampled_ids, "crf32": sampled_ids}
     seed_ids = list(CONFIG["seeds"])
     seed_choice = rng.integers(0, len(seed_ids), size=(draws, len(seed_ids)))
 
@@ -160,7 +164,38 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
             for kind in _SCORE_KINDS}
     fpr = {kind: {view: {arm: np.zeros(draws) for arm in _ARMS} for view in views}
            for kind in _SCORE_KINDS}
-    source_order = [REAL, *HELD]
+    source_order = list(HELD)
+
+    def original_scores(kind, view_name, arm):
+        """Per-seed point estimates on the unsampled paired population."""
+        per_seed = []
+        fprs = []
+        for model_seed in seed_ids:
+            key = (model_seed, arm)
+            score_map = _score_map(values, key, kind, view_name,
+                                   semantic_by_view[view_name],
+                                   fit_meta[key]["fusion"])
+            cut = values[key]["__raw_cutoffs" if kind == "raw" else
+                          "__fusion_cutoffs"]["5pct"]
+            per_source = []
+            real_ids = populations[REAL]
+            fprs.append(float(np.mean([score_map[sid] > cut for sid in real_ids])))
+            for source in source_order:
+                ids = populations[source]
+                per_source.append(float(np.mean([score_map[sid] > cut for sid in ids])))
+            per_seed.append(per_source)
+        arr = np.asarray(per_seed, dtype=np.float64)
+        return {
+            "fpr": float(np.mean(fprs)),
+            "source": arr,
+            "macro": arr.mean(axis=1),
+        }
+
+    point = {kind: {view: {} for view in views} for kind in _SCORE_KINDS}
+    for kind in _SCORE_KINDS:
+        for view_name in views:
+            for arm in _ARMS:
+                point[kind][view_name][arm] = original_scores(kind, view_name, arm)
 
     for kind in _SCORE_KINDS:
         for view_name, pack in views.items():
@@ -171,8 +206,7 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
                 fp = np.zeros((draws, len(seed_ids)), dtype=np.float64)
                 for seed_idx, model_seed in enumerate(seed_ids):
                     key = (model_seed, arm)
-                    score_map = _score_map(values, key, kind, view_name, sem_map,
-                                           fit_meta[key]["fusion"])
+                    temporal_map = values[key][view_name]
                     if recalibrate:
                         temporal_cal = np.asarray(
                             [values[key]["clean"][sid] for sid in cal_ids], dtype=np.float64
@@ -182,26 +216,58 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
                         )[cal_choice]
                         if kind == "raw":
                             cuts = _threshold_rows(temporal_cal, .05)
+                            sm = ss = tm = ts = None
                         else:
                             sm = semantic_cal.mean(axis=1)
                             ss = np.maximum(semantic_cal.std(axis=1),
-                                             CONFIG["references"]["std_floor"])
+                                            CONFIG["references"]["std_floor"])
                             tm = temporal_cal.mean(axis=1)
                             ts = np.maximum(temporal_cal.std(axis=1),
-                                             CONFIG["references"]["std_floor"])
-                            cuts = _threshold_rows(.5 * ((semantic_cal - sm[:, None]) / ss[:, None] +
-                                                         (temporal_cal - tm[:, None]) / ts[:, None]), .05)
+                                            CONFIG["references"]["std_floor"])
+                            cuts = _threshold_rows(
+                                .5 * ((semantic_cal - sm[:, None]) / ss[:, None] +
+                                      (temporal_cal - tm[:, None]) / ts[:, None]), .05)
                     else:
                         field = "__raw_cutoffs" if kind == "raw" else "__fusion_cutoffs"
                         cuts = np.full(draws, values[key][field]["5pct"], dtype=np.float64)
                     for source_idx, source in enumerate(source_order):
                         ids = sampled[view_name][source]
-                        matrix = np.asarray([[score_map[sid] for sid in row] for row in ids],
+                        matrix = np.asarray([[temporal_map[sid] for sid in row] for row in ids],
                                             dtype=np.float64)
+                        if kind == "fusion":
+                            semantic_matrix = np.asarray(
+                                [[sem_map[sid] for sid in row] for row in ids],
+                                dtype=np.float64)
+                            if recalibrate:
+                                matrix = .5 * ((semantic_matrix - sm[:, None]) / ss[:, None] +
+                                               (matrix - tm[:, None]) / ts[:, None])
+                            else:
+                                params = fit_meta[key]["fusion"]
+                                matrix = .5 * (
+                                    (semantic_matrix - params["semantic_mean"]) /
+                                    params["semantic_std"] +
+                                    (matrix - params["temporal_mean"]) /
+                                    params["temporal_std"])
                         recall[:, seed_idx, source_idx] = (matrix > cuts[:, None]).mean(axis=1)
                     real_matrix = np.asarray(
-                        [[score_map[sid] for sid in row] for row in sampled[view_name][REAL]],
+                        [[temporal_map[sid] for sid in row]
+                         for row in sampled[view_name][REAL]],
                         dtype=np.float64)
+                    if kind == "fusion":
+                        semantic_matrix = np.asarray(
+                            [[sem_map[sid] for sid in row]
+                             for row in sampled[view_name][REAL]], dtype=np.float64)
+                        if recalibrate:
+                            real_matrix = .5 * (
+                                (semantic_matrix - sm[:, None]) / ss[:, None] +
+                                (real_matrix - tm[:, None]) / ts[:, None])
+                        else:
+                            params = fit_meta[key]["fusion"]
+                            real_matrix = .5 * (
+                                (semantic_matrix - params["semantic_mean"]) /
+                                params["semantic_std"] +
+                                (real_matrix - params["temporal_mean"]) /
+                                params["temporal_std"])
                     fp[:, seed_idx] = (real_matrix > cuts[:, None]).mean(axis=1)
                 cell[kind][view_name][arm] = recall
                 fpr[kind][view_name][arm] = fp
@@ -220,7 +286,8 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
                 vals = fpr[kind][view][arm]
                 vals = vals[np.arange(draws)[:, None], seed_choice].mean(axis=1)
                 output["mean_actual_fpr"][kind][view][arm] = {
-                    "point": float(vals.mean()), "interval95": _interval(vals)
+                    "point": point[kind][view][arm]["fpr"],
+                    "interval95": _interval(vals)
                 }
             for name in _CONTRASTS:
                 # Select a complete seed block in each draw, then average source
@@ -236,13 +303,22 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
                 chosen = contrast[np.arange(draws)[:, None], seed_choice]
                 vals = chosen.mean(axis=(1, 2))
                 output["estimands"][kind][view][name] = {
-                    "point": float(vals.mean()), "interval95": _interval(vals)
+                    "point": float(np.mean([
+                        point[kind][view]["TD"]["source"][:, :].mean(axis=1)[i] -
+                        point[kind][view]["SD"]["source"][:, :].mean(axis=1)[i]
+                        if name == "TD_minus_SD" else
+                        point[kind][view]["TC"]["source"][:, :].mean(axis=1)[i] -
+                        point[kind][view]["SC"]["source"][:, :].mean(axis=1)[i]
+                        for i in range(len(seed_ids))
+                    ])) if name != "I" else float(np.mean(
+                        (point[kind][view]["TD"]["source"].mean(axis=1) -
+                         point[kind][view]["SD"]["source"].mean(axis=1)) -
+                        (point[kind][view]["TC"]["source"].mean(axis=1) -
+                         point[kind][view]["SC"]["source"].mean(axis=1))
+                    )),
+                    "interval95": _interval(vals)
                 }
 
-        clean_i = np.asarray([
-            output["estimands"][kind]["clean"]["I"]["point"]
-        ])  # retained below for schema clarity
-        del clean_i
         clean_draw = ((cell[kind]["clean"]["TD"] - cell[kind]["clean"]["SD"]) -
                       (cell[kind]["clean"]["TC"] - cell[kind]["clean"]["SC"]))
         crf_draw = ((cell[kind]["crf32"]["TD"] - cell[kind]["crf32"]["SD"]) -
@@ -250,8 +326,17 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
         clean_draw = clean_draw[np.arange(draws)[:, None], seed_choice].mean(axis=(1, 2))
         crf_draw = crf_draw[np.arange(draws)[:, None], seed_choice].mean(axis=(1, 2))
         persistence = crf_draw - clean_draw
+        clean_point = ((point[kind]["clean"]["TD"]["source"].mean(axis=1) -
+                        point[kind]["clean"]["SD"]["source"].mean(axis=1)) -
+                       (point[kind]["clean"]["TC"]["source"].mean(axis=1) -
+                        point[kind]["clean"]["SC"]["source"].mean(axis=1)))
+        crf_point = ((point[kind]["crf32"]["TD"]["source"].mean(axis=1) -
+                      point[kind]["crf32"]["SD"]["source"].mean(axis=1)) -
+                     (point[kind]["crf32"]["TC"]["source"].mean(axis=1) -
+                      point[kind]["crf32"]["SC"]["source"].mean(axis=1)))
         output["estimands"][kind]["P_I_crf_minus_clean_common"] = {
-            "point": float(persistence.mean()), "interval95": _interval(persistence)
+            "point": float(np.mean(crf_point - clean_point)),
+            "interval95": _interval(persistence)
         }
     return output
 
