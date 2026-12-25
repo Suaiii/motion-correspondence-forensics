@@ -66,7 +66,7 @@ def _draw_populations(rng, populations, draws):
     sampled = {}
     for source, ids in populations.items():
         index = rng.integers(0, len(ids), size=(draws, len(ids)))
-        sampled[source] = ids[index]
+        sampled[source] = index
     return sampled
 
 
@@ -136,11 +136,10 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
 
     ``values`` and ``fit_meta`` are the dictionaries emitted by
     :func:`evaluate.per_seed_view`.  `draws` is intentionally modest by default
-    in config but can be overridden for a smoke test.  ``chunk_size`` is kept in
-    the API for compatibility; calculation is already bounded by the number of
-    development rows and uses no GPU.
+    in config but can be overridden for a smoke test. Index resampled scores in
+    bounded chunks. Frozen and recalibrated estimates use identical video and seed draws.
     """
-    del chunk_size  # retained for a stable caller API
+    require(int(chunk_size)>0, 'invalid batch size')
     draws = int(draws or CONFIG["bootstrap"]["draws"])
     seed = int(CONFIG["bootstrap"]["seed"] if seed is None else seed)
     require(draws >= 2, "bootstrap requires at least two draws")
@@ -148,7 +147,7 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
 
     views = {"clean": clean, "crf32": crf}
     populations = _populations(clean["rows"], paired_ids)
-    rng = np.random.default_rng(seed + (1 if recalibrate else 0))
+    rng = np.random.default_rng(seed)
     # Draw the ancestor IDs once and reuse them for both views.  This is the
     # paired clean/CRF32 design; drawing each view independently would add
     # avoidable Monte Carlo noise to P_I.
@@ -236,45 +235,28 @@ def paired_bootstrap(clean, crf, values, semantic_by_view, fit_meta, draws=None,
                     else:
                         field = "__raw_cutoffs" if kind == "raw" else "__fusion_cutoffs"
                         cuts = np.full(draws, values[key][field]["5pct"], dtype=np.float64)
-                    for source_idx, source in enumerate(source_order):
-                        ids = sampled[view_name][source]
-                        matrix = np.asarray([[temporal_map[sid] for sid in row] for row in ids],
-                                            dtype=np.float64)
-                        if kind == "fusion":
-                            semantic_matrix = np.asarray(
-                                [[sem_map[sid] for sid in row] for row in ids],
-                                dtype=np.float64)
-                            if recalibrate:
-                                matrix = .5 * ((semantic_matrix - sm[:, None]) / ss[:, None] +
-                                               (matrix - tm[:, None]) / ts[:, None])
-                            else:
-                                params = fit_meta[key]["fusion"]
-                                matrix = .5 * (
-                                    (semantic_matrix - params["semantic_mean"]) /
-                                    params["semantic_std"] +
-                                    (matrix - params["temporal_mean"]) /
-                                    params["temporal_std"])
-                        recall[:, seed_idx, source_idx] = (matrix > cuts[:, None]).mean(axis=1)
-                    real_matrix = np.asarray(
-                        [[temporal_map[sid] for sid in row]
-                         for row in sampled[view_name][REAL]],
-                        dtype=np.float64)
-                    if kind == "fusion":
-                        semantic_matrix = np.asarray(
-                            [[sem_map[sid] for sid in row]
-                             for row in sampled[view_name][REAL]], dtype=np.float64)
-                        if recalibrate:
-                            real_matrix = .5 * (
-                                (semantic_matrix - sm[:, None]) / ss[:, None] +
-                                (real_matrix - tm[:, None]) / ts[:, None])
-                        else:
-                            params = fit_meta[key]["fusion"]
-                            real_matrix = .5 * (
-                                (semantic_matrix - params["semantic_mean"]) /
-                                params["semantic_std"] +
-                                (real_matrix - params["temporal_mean"]) /
-                                params["temporal_std"])
-                    fp[:, seed_idx] = (real_matrix > cuts[:, None]).mean(axis=1)
+                    for source_idx, source in enumerate([*source_order, REAL]):
+                        ids = populations[source]
+                        scores = _map_values(temporal_map, ids)
+                        indices = sampled[view_name][source]
+                        result = fp[:, seed_idx] if source == REAL else recall[:, seed_idx, source_idx]
+                        if kind == 'fusion':
+                            semantic = _map_values(sem_map, ids)
+                            if not recalibrate:
+                                params = fit_meta[key]['fusion']
+                                scores = .5 * ((semantic-params['semantic_mean'])/params['semantic_std'] +
+                                               (scores-params['temporal_mean'])/params['temporal_std'])
+                        if not recalibrate:
+                            result[:] = (scores > cuts[0])[indices].mean(axis=1)
+                            continue
+                        for start in range(0, draws, chunk_size):
+                            chunk = slice(start, start + chunk_size)
+                            ix = indices[chunk]
+                            matrix = scores[ix]
+                            if kind == 'fusion':
+                                matrix = .5 * ((semantic[ix] - sm[chunk,None])/ss[chunk,None] +
+                                               (matrix - tm[chunk,None])/ts[chunk,None])
+                            result[chunk] = (matrix > cuts[chunk,None]).mean(axis=1)
                 cell[kind][view_name][arm] = recall
                 fpr[kind][view_name][arm] = fp
 

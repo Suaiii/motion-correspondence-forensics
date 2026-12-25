@@ -90,7 +90,18 @@ def load_references(run_dir, clean, commit):
     require(target.is_file() and meta_path.is_file(), "references are absent; run refs first")
     meta = json.loads(meta_path.read_bytes())
     check_seal(target, meta)
-    require(meta.get("commit") == commit, "references were produced by another code commit")
+    # The original evaluator and independently fitted, autograd-checked references
+    # have separate immutable releases. Validate the producer, not a later reader.
+    if meta.get("commit") != commit:
+        expected = {
+            "commit": "123c7c8293ba9c21ecc27001c05d5bbd0130b8ef",
+            "sha256": "b4bc713ca5beba13f15debffb9948a2a1a6b1f964099671144a4ed7f9c456caa",
+            "contract_sha256": sha(Path(__file__).with_name('contract.py')),
+            "config_sha256": sha(Path(__file__).resolve().parents[3] /
+                "research/records/2026-12-25-snn-event-coding/c/config.json"),
+            "manifest_sha256": CONFIG["source_sha256"]
+        }
+        require(all(meta.get(k)==v for k,v in expected.items()), "unverified reference producer")
     require(meta["clean_sha256"] == clean["seal"]["sha256"] and meta["n"] == len(clean["ids"]),
             "references belong to another clean cache")
     with np.load(target, allow_pickle=False) as pack:
@@ -98,6 +109,11 @@ def load_references(run_dir, clean, commit):
     require(ids.dtype.kind == "U" and sem.shape == stats.shape == ids.shape and
             set(ids.tolist()) == set(clean["ids"]) and np.isfinite(sem).all() and np.isfinite(stats).all(),
             "reference score file shape/content")
+    order = {sid:i for i,sid in enumerate(ids.tolist())}
+    for label, recorded in (('semantic',sem),('statistics',stats)):
+        replay = apply_reference_model(clean['features'][label],meta['model'][label])
+        target_scores = recorded[[order[sid] for sid in clean['ids']]]
+        require(np.max(np.abs(replay-target_scores))<1e-8, 'reference weight or score mismatch')
     return ({sid: float(sem[i]) for i, sid in enumerate(ids.tolist())},
             {sid: float(stats[i]) for i, sid in enumerate(ids.tolist())}, meta)
 
@@ -418,6 +434,7 @@ def evaluate(project, output, mode, commit):
                   "source_manifest": {"path": str(source_manifest), "sha256": sha(source_manifest)}}
     refs_path = ref_cache_path(run_dir)
     if mode == "refs":
+        require(not refs_path.exists() and not refs_path.with_suffix(".json").exists(), "references already fitted")
         _, ref_scores, ref_meta = build_references(
             project, run_dir, n3, source_manifest, data_dir, commit)
     elif not refs_path.exists():
@@ -460,6 +477,9 @@ def evaluate(project, output, mode, commit):
     missing, endpoint_hashes = collect_endpoint_inventory(run_dir)
     if mode == "full" and missing:
         raise ValueError("full mode requires every endpoint: " + ", ".join(missing))
+    if mode == "full":
+        require(set(packs)==set(ALL_VIEWS) and all(set(v)==set(ALL_VIEWS) for v in metadata.values()),
+                "full mode requires all four verified input views")
 
     table_rows, point = [], {"raw": {}, "fusion": {}}
     ref_cutoffs = {}
@@ -497,7 +517,7 @@ def evaluate(project, output, mode, commit):
                 if view == "clean":
                     common_ids = development_ids(clean)
                     clean_view = pack
-                    pop_label = "all_clean_development" 
+                    pop_label = "all_clean_development"
                 else:
                     common_ids, clean_all_ids, changed_ids = check_populations(clean, pack)
                     common_ids = sorted(set(common_ids) & set(values[key][view]))

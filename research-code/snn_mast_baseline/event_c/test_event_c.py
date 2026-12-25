@@ -151,6 +151,24 @@ class BootstrapTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             paired_bootstrap(clean, crf, values, semantic, fit_meta, draws=4)
 
+    def test_same_view_has_zero_persistence_with_nonconstant_interaction(self):
+        clean, crf, values, semantic, fit_meta = self._fixture()
+        for (seed, arm), scores in values.items():
+            for v in ("clean","crf32"):
+                # Only the discrete history arm misses one of the two Crafter clips.
+                # Real errors deliberately differ, and must not enter held-source means.
+                if arm=="TD":
+                    scores[v]["Crafter-1"] = -1.
+                    scores[v]["kinetics400-0"] = 1.
+        for recalibrate in (False,True):
+            result = paired_bootstrap(clean,crf,values,semantic,fit_meta,draws=90,
+                                      seed=999,chunk_size=13,recalibrate=recalibrate)
+            for kind in ("raw","fusion"):
+                estimates=result["estimands"][kind]
+                self.assertEqual(estimates["P_I_crf_minus_clean_common"]["interval95"],[0.,0.])
+                self.assertAlmostEqual(estimates["clean"]["I"]["point"],-1/18)
+                self.assertLess(*estimates["clean"]["I"]["interval95"])
+
 
 class ContractCoverageTests(unittest.TestCase):
     def test_full_endpoint_matrix_is_27_models_by_four_views(self):
