@@ -15,6 +15,7 @@ from tables import ARMS, CONFIG, HELD, SEEDS, csv_out, load, verify
 
 FAKES = [*HELD, CONFIG['seen'], CONFIG['mixed']]
 MACRO = '__held_macro__'
+REFS = ('SEMANTIC', 'STATISTICS')
 PANELS = {'clean': 'clean', 'clean_common_crf32': 'clean_crf32',
           'crf32': 'crf32', 'scale320': 'scale320', 'scale480': 'scale480'}
 
@@ -26,10 +27,11 @@ def pivot(stream):
     assert hashlib.sha256(data).hexdigest() == seal['output_sha256']['per_source_metrics.csv']
     table = defaultdict(dict)
     for row in csv.DictReader(io.StringIO(data.decode())):
-        key = (int(row['seed']), row['arm'], row['score'], row['view'])
+        key = (row['seed'], row['arm'], row['score'], row['view'])
         assert row['group'] not in table[key]
         table[key][row['group']] = row
-    expected = {(s, a, k, v) for s in SEEDS for a in ARMS for k in ('raw', 'fusion') for v in PANELS}
+    expected = {(str(s), a, k, v) for s in SEEDS for a in ARMS for k in ('raw', 'fusion') for v in PANELS}
+    expected |= {('REF', a, 'raw', v) for a in REFS for v in PANELS}
     assert set(table) == expected
 
     refs = verify('references_references', load('references_receipt')['files']['references'])
@@ -53,6 +55,10 @@ def pivot(stream):
             assert abs(hit/n - float(values[g]['rate'])) < 1e-12
             out[g+'_hits'], out[g+'_n'] = hit, n
         assert abs(mean(out[g+'_hits']/out[g+'_n'] for g in HELD) - float(avg['rate'])) < 1e-12
+        if s == 'REF':
+            src = refs[panel][a.lower()]['source']
+            assert out['false_positives'] == src[CONFIG['real']]['hits']
+            assert all(out[g+'_hits'] == src[g]['hits'] for g in FAKES)
         rows.append(out)
     for v in PANELS.values():
         for a in ARMS:
