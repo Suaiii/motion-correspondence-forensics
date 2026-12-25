@@ -1,10 +1,10 @@
 # A 线训练代码交接
 
-本批 A 仅由总控在原服务器启动一次。代码在 `research-code/snn_mast_baseline/event_a/`，分支 `snn/event-a-20261225`，基点 `0bb44d2459bc9b6db28a83bd44dbe1baeee9b612`。见 [预注册](PROTOCOL.md) 与 [配置](config.json)。使用总控 `d7c1cf602fdbada73ecde905683429c63d9ebe1c` 的运行合同。只训练三种子六格及 SF、TF，不涉及 B、C、AN 的作业。
+本批 A 仅由总控在原服务器启动一次。代码在 `research-code/snn_mast_baseline/event_a/`，执行提交 `2138ca16d9c0af1658504ec868ae65cb9b5a00b2`（本地发布分支 `snn/event-a-release-20261225`），基点 `0bb44d2459bc9b6db28a83bd44dbe1baeee9b612`。见 [预注册](PROTOCOL.md) 与 [配置](config.json)。使用总控 `d7c1cf602fdbada73ecde905683429c63d9ebe1c` 的运行合同。只训练三种子六格及 SF、TF，不涉及 B、C、AN 的作业。
 
 ## 生成交接件
 
-在该分支的干净提交上运行。打包用系统 Python 3，测试需已有 PyTorch 和 NumPy。Git bundle 仅包含 A 在上述基点之后的提交。
+在上面指定的执行提交上运行。集成分支保留程序，但提交树不同，不用集成分支 HEAD 重新生成本轮交付。打包用系统 Python 3，测试需已有 PyTorch 和 NumPy。Git bundle 仅包含 A 在上述基点之后的提交。
 
 ```bash
 p=research-code/snn_mast_baseline/event_a
@@ -13,7 +13,7 @@ python3 -B "$p/pack.py"
 d="$a/delivery/$(git rev-parse HEAD)"
 (cd "$d" && shasum -a 256 -c SHA256SUMS)
 git bundle verify "$d/event-a.bundle"
-py=/Users/apple/Research/CVPR2027/motion-correspondence-forensics/research-runtime/snn_robust_venv/bin/python
+py="${EVENT_A_PYTHON:-$PWD/research-runtime/snn_robust_venv/bin/python}"
 EVENT_A_LOCAL_CHECK="$PWD/$d" EVENT_A_PYTHON="$py" bash "$d/event-a.sh" check
 ```
 
