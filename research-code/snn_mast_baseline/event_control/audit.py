@@ -55,6 +55,16 @@ def admission():
     check(len(survey)==len(by_id) and {r['sample_id'] for r in survey}==set(by_id),'incomplete survey')
     isolated,pairs=exhaustive(survey)
     check(isolated==excluded,('pair recheck mismatch',len(isolated-excluded),len(excluded-isolated)))
+    lavie=defaultdict(list)
+    for sid,doc in by_id.items():
+        if doc['generator']=='Lavie':
+            sample_number=int(Path(doc['path']).stem.rsplit('_',1)[1])
+            lavie[sample_number%700].append(sid)
+    check(len(lavie)==700 and all(len(group)==2 and set(group)<=excluded for group in lavie.values()),
+          'unexpected rendition IDs')
+    keep={min(group) for group in lavie.values()}
+    excluded=excluded-keep
+    check({s['sample_id'] for s in cohort if s['component_representative']}==keep,'representative rule')
     pools=defaultdict(list)
     accounting=defaultdict(Counter)
     selected={}
@@ -109,7 +119,8 @@ def admission():
           accounting[CONTRACT['real']][DEV]==2000 and accounting[CONTRACT['seen']][DEV]==1000,'bad sizes')
     return dict(verified=True,source_sha256=sha(source),cohort_sha256=sha(DATA/'cohort.jsonl'),
                 survey_commit=ready['commit'],review_commit=version()['commit'],n=len(cohort),
-                pairs=pairs,isolated=len(excluded),sizes=sizes,sources=dict(sorted(accounting.items())))
+                pairs=pairs,isolated=len(excluded),representatives=len(keep),sizes=sizes,
+                paired_fps=ready['rendition_review']['representative_fps'],sources=dict(sorted(accounting.items())))
 
 
 if __name__=='__main__':

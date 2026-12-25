@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from base import CFG, DATA, COMMIT, check, digest, emit, lines, manifest, pilots, put, read, room, sha, source
+from confirmed_pairs import review
 
 
 def screen():
@@ -73,6 +74,8 @@ def screen():
         excluded_ids.update(members)
     components.sort(key=lambda item: item["component_id"])
     component_for = {sample_id: item["component_id"] for item in components for sample_id in item["sample_ids"]}
+    representatives, pair_review = review(components, by_id, accepted)
+    excluded_ids.difference_update(representatives)
 
     # Assign all pools after content-only grouping has finished. Each eligible
     # ancestor appears once; train/calibration/development are deterministic.
@@ -118,6 +121,7 @@ def screen():
                    ordinals=record.get("ordinals", []), rgb_sha256=record.get("rgb_sha256", []),
                    reject=record["reject"],
                    component_id=component_for.get(doc["sample_id"], ""),
+                   component_representative=doc["sample_id"] in representatives,
                    content_excluded=doc["sample_id"] in excluded_ids)
         material.append(row)
     emit(DATA / "survey/components.jsonl", [
@@ -149,6 +153,9 @@ def screen():
         cohort_sha256=sha(DATA / "cohort.jsonl"),
         admission_sha256=sha(DATA / "survey/admission.jsonl"),
         accepted=len(accepted),
+        rendition_review=pair_review,
+        representative_rule="screen-r2: min sample_id of each confirmed rendition pair; quarantine all unresolved groups",
+        review_sha256=sha(Path(__file__).with_name('confirmed_pairs.py')),
         unique_after_component_exclusion=len(eligible),
         component_count=len(components),
         excluded_endpoints=len(excluded_ids),
@@ -171,4 +178,5 @@ if __name__ == "__main__":
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         check(len(COMMIT) == 40, "execution SHA required")
         room()
+        check(not (DATA/'survey/admission.ready.json').exists(), 'admission already published')
         screen()
