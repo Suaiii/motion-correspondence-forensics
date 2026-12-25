@@ -15,6 +15,7 @@
 | 已有预测的错误分解 | `510fce4` 四视图、`7c51a12` 语义互补、`3094fde` 排序、`dba6aa7` 运动、`f4d38e3` 共同命中 | `control/{exfull,repair,pairs,motionfull,retained}/` |
 | 补充核查 | `ea5df2d` 媒体、`099a599` 分数移动、`cdd75f6` 输入、`d6a2773` 训练记录、`461e033` 遮挡分层 | `control/{drift,input_path,mask_groups}/`、`control/health.json` |
 | 固定与等误报分开核查 | `92033fa` 逐源排名、`2c38e09` 同片检出交集 | `control/scale_counts.json`、`control/overlap/`。后验查错，既有工作点，无新训练或调参 |
+| 全部进程与图表 | `4a67209` 时间核对，`33a0051` 比较图 | `control/wall.json`、`control/figures/full.{json,png}` |
 
 在 A 和总控上分别使用 `code_a/<完整 SHA>/src`、`code_control/<完整 SHA>/src`，代码归档和每个文件逐字节验证。C 直接核验 4 份 Python 和配置。模型文件和逐片分数只在训练机；本目录 JSON 用 `relative_path` 和 `cloud_sha256` 指向云端原件，`summary` 是内容，局部设备标识已去掉。外包装的文件摘要与原件不同。除早期两份脱敏记录外，`check_release.py` 按原格式重建并验证摘要。总控看完 24 组结果后另列探索项 `J=(SD−OD)−(SC−OC)`，沿用同一组重抽；C 的重抽对账针对计划内的主要估计量，不涵盖 J。
 

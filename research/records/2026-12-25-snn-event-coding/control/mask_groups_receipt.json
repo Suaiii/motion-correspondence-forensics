@@ -1,0 +1,21 @@
+{
+  "cloud_sha256": "e6a30fb16dc266c48dac6da460e6575a12bbc7969fc332ab01f60b7f35e3fc8b",
+  "relative_path": "control/mask_groups/receipt.json",
+  "summary": {
+    "bins": "Original per-source development median; ties below. No watermark annotations.",
+    "cell_counts": "n, original positive, [lost correct decisions, rescued wrong decisions] per mask",
+    "cells": "7ea0142810fb99c41bb1dc6150004686757d4b5e6d13f0041d3e0503ef355301",
+    "commit": "461e033293b51ac6baba4c4a15745c0e53e14e38",
+    "fields": [
+      "mean_motion_at_or_below",
+      "mean_motion_above",
+      "dark_border_gap_at_or_below",
+      "dark_border_gap_above"
+    ],
+    "macro": "Average within seed and represented source groups; held excludes Pika and WildScrape.",
+    "n": 108,
+    "parent": "424977fc1cb3d97225c0932dbce692a66ff6fedb81b12505a900de3b42a05199",
+    "summary": "4e5ee0613df0fb074cf80d8aeaa775376a878ad501bc231fb454ad6a0ec473a4",
+    "verified": true
+  }
+}

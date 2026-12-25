@@ -127,6 +127,21 @@ def complete(a,keys):
     health = load('health')
     assert set(health['models'])==all_keys and health['verified']
     assert sum(q['n_updates'] for q in health['models'].values())==1880*len(all_keys)
+    wall = load('wall')
+    assert wall['verified'] and wall['health']==digest('health') and wall['masks']==digest('mask_seals')
+    assert len(wall['logs'])==54 and wall['periods']['all']['n']==150
+    for metric in ('train_s','predict_s'):
+        assert isclose(sum(z[metric] for z in health['totals'].values()),wall['periods']['models'][metric])
+    plot = load('figure_full')
+    assert plot['verified'] and plot['stage']=='full'
+    assert plot['sha256']==sha256((ROOT/'full_comparison.png').read_bytes()).hexdigest()
+    assert plot['sources']=={k:digest(k+'_receipt') for k in ('full','references','motionfull')}
+    for k in ('raw','fusion'):
+        scores=load('score_'+k)
+        for panel,item in scores['J'].items():
+            for name in ('recall','fpr'):
+                contrast=scores['SD-OD'][panel][name]['point']-scores['SC-OC'][panel][name]['point']
+                assert abs(contrast-item[name]['point'])<1e-12
     for variant,entry in table['resources'].items():
         assert isclose(entry['train_s'],health['models'][variant]['train_s'])
     for k in ('clean','crf32'):

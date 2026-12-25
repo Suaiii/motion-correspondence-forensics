@@ -1,6 +1,17 @@
 # 多来源八帧开发训练与复核
 
-**运行中** [实际执行与工作点](control/README.md) · [第一批结果、两种子运动诊断](control/FIRST.md) · [独立材料盘点](b/TRANSFER.md)。服务器实验号 `snn_event_20261225_v1`；以下为开跑前材料核对，实际入组以执行回执为准。
+**27 个模型已完成，历史项 T 未晋级。** [研究判断与证据](REVIEW_20261225.md) · [中文主图](control/working_point.png) · [低运动误报图](control/full_comparison.png) · [交互页生成和复算](control/REPLAY.md)。服务器实验号 `snn_event_20261225_v1`。
+
+| 要查什么 | 直接入口 |
+|---|---|
+| 单路、融合、主要误报目标和附录 1% 目标 | [120 行汇总](control/full_metrics.csv) · [逐源和逐种子整数](control/source_counts.csv) · [缩放共同原片及逐源排序](control/scale_counts.json) |
+| 原片与处理差、种子稳定性和去来源检查 | [300 行配对结果](control/intervals.csv) · [两实现对账](control/compare.json) · [错误交换](control/transfers.csv) |
+| 同片检出是否保留，能否补语义漏检 | [共同原片命中分解](control/retained_summary.json) · [等误报重叠](control/overlap_summary.json) · [互补得失](control/rescues.csv) |
+| 输入与神经元是否生效 | [首层写入和切档](control/INPUT.md) · [训练诊断](control/health.json) · [分数位移](control/drift_summary.json) · [运动分层](control/motionfull_summary.json) |
+| 是否依赖外圈、训练到底用了多久 | [108 行遮挡对照](control/masks.csv) · [遮挡分层](control/mask_groups_summary.json) · [150 段进程用时](control/wall.json) |
+| 训练、数据和代码版本 | [实际执行与工作点](control/README.md) · [版本与命令](control/REPLAY.md) · [独立材料盘点](b/TRANSFER.md) |
+
+汇总表中率和差均为 **0 至 1 的比例或相应的有符号差**；与正文百分数或百分点对照时乘 100。`clean` 为原片全量，`clean_crf32`、`clean_scale` 是各处理共同原片；`fusion` 是与全局语义头等权融合。以下为开跑前材料核对，实际入组以执行回执为准。
 
 2026-12-25 · [实验设计（已采用）](PLAN.md) · [运行合同](run.json)。下列先导检查仅清点旧开发材料和算力，不是正式训练的样本数或结果。视频头、原生解码、模型成绩是三类证据。
 
