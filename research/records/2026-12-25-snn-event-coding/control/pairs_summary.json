@@ -1,0 +1,2448 @@
+{
+  "cloud_sha256": "cc178ce24f55b142e8191dd1bc3a94e8187dbdddca09dc70d2f353542dc37a26",
+  "relative_path": "control/pairs/summary.json",
+  "summary": {
+    "clean/AN-negative_motion": {
+      "macro": {
+        "both_rate": 0.06500192130594415,
+        "disagreement": 0.33147501050083056,
+        "left_only_rate": 0.31190762563326285,
+        "missed_rate": 0.6035230681932253,
+        "right_only_rate": 0.01956738486756777,
+        "spearman": 0.608691154683187
+      },
+      "pooled": {
+        "both": [
+          471,
+          495,
+          440
+        ],
+        "both_rate": 0.06815978281946868,
+        "disagreement": 0.3985844483226682,
+        "left_only": [
+          2534,
+          2695,
+          2614
+        ],
+        "left_only_rate": 0.38021136319565635,
+        "missed": [
+          3747,
+          3586,
+          3667
+        ],
+        "missed_rate": 0.5332557688578631,
+        "right_only": [
+          124,
+          100,
+          155
+        ],
+        "right_only_rate": 0.01837308512701183,
+        "spearman": 0.6348016433958205
+      },
+      "real": {
+        "both": [
+          1819,
+          1812,
+          1832
+        ],
+        "both_rate": 0.9105,
+        "disagreement": 0.08,
+        "left_only": [
+          76,
+          73,
+          82
+        ],
+        "left_only_rate": 0.0385,
+        "missed": [
+          20,
+          23,
+          14
+        ],
+        "missed_rate": 0.0095,
+        "right_only": [
+          85,
+          92,
+          72
+        ],
+        "right_only_rate": 0.0415,
+        "spearman": 0.547168128857931
+      }
+    },
+    "clean/AN-statistics": {
+      "macro": {
+        "both_rate": 0.192884102566541,
+        "disagreement": 0.23545803775460467,
+        "left_only_rate": 0.18402544437266602,
+        "missed_rate": 0.5716578596788544,
+        "right_only_rate": 0.05143259338193866,
+        "spearman": 0.5878654680208334
+      },
+      "pooled": {
+        "both": [
+          1739,
+          1774,
+          1705
+        ],
+        "both_rate": 0.2529571456273027,
+        "disagreement": 0.2545569129338763,
+        "left_only": [
+          1266,
+          1416,
+          1349
+        ],
+        "left_only_rate": 0.1954140003878224,
+        "missed": [
+          3464,
+          3314,
+          3381
+        ],
+        "missed_rate": 0.492485941438821,
+        "right_only": [
+          407,
+          372,
+          441
+        ],
+        "right_only_rate": 0.05914291254605391,
+        "spearman": 0.6760523730666691
+      },
+      "real": {
+        "both": [
+          1817,
+          1806,
+          1822
+        ],
+        "both_rate": 0.9075000000000001,
+        "disagreement": 0.079,
+        "left_only": [
+          78,
+          79,
+          92
+        ],
+        "left_only_rate": 0.0415,
+        "missed": [
+          32,
+          31,
+          18
+        ],
+        "missed_rate": 0.0135,
+        "right_only": [
+          73,
+          84,
+          68
+        ],
+        "right_only_rate": 0.0375,
+        "spearman": 0.38900040498630045
+      }
+    },
+    "clean/OD-AN": {
+      "macro": {
+        "both_rate": 0.2653146164895554,
+        "disagreement": 0.16825713324566968,
+        "left_only_rate": 0.056662202796018135,
+        "missed_rate": 0.566428250264775,
+        "right_only_rate": 0.11159493044965159,
+        "spearman": 0.7232820550898718
+      },
+      "pooled": {
+        "both": [
+          2301,
+          2333,
+          2234
+        ],
+        "both_rate": 0.3329455109559822,
+        "disagreement": 0.17767112662400622,
+        "left_only": [
+          353,
+          401,
+          530
+        ],
+        "left_only_rate": 0.06224549156486329,
+        "missed": [
+          3518,
+          3285,
+          3292
+        ],
+        "missed_rate": 0.4893833624200116,
+        "right_only": [
+          704,
+          857,
+          820
+        ],
+        "right_only_rate": 0.1154256350591429,
+        "spearman": 0.7858708206160002
+      },
+      "real": {
+        "both": [
+          1862,
+          1848,
+          1867
+        ],
+        "both_rate": 0.9295,
+        "disagreement": 0.043666666666666666,
+        "left_only": [
+          41,
+          61,
+          43
+        ],
+        "left_only_rate": 0.02416666666666667,
+        "missed": [
+          64,
+          54,
+          43
+        ],
+        "missed_rate": 0.02683333333333333,
+        "right_only": [
+          33,
+          37,
+          47
+        ],
+        "right_only_rate": 0.0195,
+        "spearman": 0.5682640277801351
+      }
+    },
+    "clean/OD-OC": {
+      "macro": {
+        "both_rate": 0.29137413504123666,
+        "disagreement": 0.06404733193362507,
+        "left_only_rate": 0.030602684244336847,
+        "missed_rate": 0.6445785330251382,
+        "right_only_rate": 0.03344464768928822,
+        "spearman": 0.9347123793979318
+      },
+      "pooled": {
+        "both": [
+          2538,
+          2578,
+          2346
+        ],
+        "both_rate": 0.36174132247430674,
+        "disagreement": 0.06656001551289509,
+        "left_only": [
+          116,
+          156,
+          418
+        ],
+        "left_only_rate": 0.033449680046538685,
+        "missed": [
+          4083,
+          3872,
+          3838
+        ],
+        "missed_rate": 0.5716986620127981,
+        "right_only": [
+          139,
+          270,
+          274
+        ],
+        "right_only_rate": 0.03311033546635641,
+        "spearman": 0.9601212254700254
+      },
+      "real": {
+        "both": [
+          1889,
+          1892,
+          1879
+        ],
+        "both_rate": 0.9433333333333334,
+        "disagreement": 0.018166666666666664,
+        "left_only": [
+          14,
+          17,
+          31
+        ],
+        "left_only_rate": 0.010333333333333333,
+        "missed": [
+          93,
+          68,
+          70
+        ],
+        "missed_rate": 0.0385,
+        "right_only": [
+          4,
+          23,
+          20
+        ],
+        "right_only_rate": 0.007833333333333333,
+        "spearman": 0.8979959763661624
+      }
+    },
+    "clean/OD-negative_motion": {
+      "macro": {
+        "both_rate": 0.06792328527333692,
+        "disagreement": 0.2706995549124116,
+        "left_only_rate": 0.25405353401223657,
+        "missed_rate": 0.6613771598142514,
+        "right_only_rate": 0.016646020900175005,
+        "spearman": 0.7470453114328813
+      },
+      "pooled": {
+        "both": [
+          539,
+          471,
+          468
+        ],
+        "both_rate": 0.07165018421562924,
+        "disagreement": 0.3384235020360675,
+        "left_only": [
+          2115,
+          2263,
+          2296
+        ],
+        "left_only_rate": 0.3235408183052162,
+        "missed": [
+          4166,
+          4018,
+          3985
+        ],
+        "missed_rate": 0.5899263137483032,
+        "right_only": [
+          56,
+          124,
+          127
+        ],
+        "right_only_rate": 0.01488268373085127,
+        "spearman": 0.7858324146461317
+      },
+      "real": {
+        "both": [
+          1835,
+          1834,
+          1832
+        ],
+        "both_rate": 0.9168333333333334,
+        "disagreement": 0.07200000000000001,
+        "left_only": [
+          68,
+          75,
+          78
+        ],
+        "left_only_rate": 0.036833333333333336,
+        "missed": [
+          28,
+          21,
+          18
+        ],
+        "missed_rate": 0.011166666666666667,
+        "right_only": [
+          69,
+          70,
+          72
+        ],
+        "right_only_rate": 0.03516666666666667,
+        "spearman": 0.5983139330451559
+      }
+    },
+    "clean/OD-statistics": {
+      "macro": {
+        "both_rate": 0.1883554195206185,
+        "disagreement": 0.18958267619281624,
+        "left_only_rate": 0.13362139976495505,
+        "missed_rate": 0.6220619042865652,
+        "right_only_rate": 0.05596127642786119,
+        "spearman": 0.7004391002383087
+      },
+      "pooled": {
+        "both": [
+          1753,
+          1734,
+          1709
+        ],
+        "both_rate": 0.25189063408958695,
+        "disagreement": 0.20350979251502813,
+        "left_only": [
+          901,
+          1000,
+          1055
+        ],
+        "left_only_rate": 0.14330036843125848,
+        "missed": [
+          3829,
+          3730,
+          3675
+        ],
+        "missed_rate": 0.5445995733953849,
+        "right_only": [
+          393,
+          412,
+          437
+        ],
+        "right_only_rate": 0.060209424083769635,
+        "spearman": 0.7863916080640913
+      },
+      "real": {
+        "both": [
+          1829,
+          1837,
+          1828
+        ],
+        "both_rate": 0.9156666666666666,
+        "disagreement": 0.06733333333333334,
+        "left_only": [
+          74,
+          72,
+          82
+        ],
+        "left_only_rate": 0.038,
+        "missed": [
+          36,
+          38,
+          28
+        ],
+        "missed_rate": 0.016999999999999998,
+        "right_only": [
+          61,
+          53,
+          62
+        ],
+        "right_only_rate": 0.029333333333333333,
+        "spearman": 0.46947046453424024
+      }
+    },
+    "clean/SD-OD": {
+      "macro": {
+        "both_rate": 0.24907849517923453,
+        "disagreement": 0.12026148161811971,
+        "left_only_rate": 0.04736315751178074,
+        "missed_rate": 0.6306600232026457,
+        "right_only_rate": 0.072898324106339,
+        "spearman": 0.8781435853702008
+      },
+      "pooled": {
+        "both": [
+          2180,
+          2348,
+          1812
+        ],
+        "both_rate": 0.3073492340508048,
+        "disagreement": 0.13161721931355438,
+        "left_only": [
+          257,
+          392,
+          254
+        ],
+        "left_only_rate": 0.04377545084351367,
+        "missed": [
+          3965,
+          3750,
+          3858
+        ],
+        "missed_rate": 0.5610335466356409,
+        "right_only": [
+          474,
+          386,
+          952
+        ],
+        "right_only_rate": 0.08784176847004073,
+        "spearman": 0.9065788871181754
+      },
+      "real": {
+        "both": [
+          1882,
+          1871,
+          1871
+        ],
+        "both_rate": 0.9373333333333335,
+        "disagreement": 0.033999999999999996,
+        "left_only": [
+          34,
+          25,
+          47
+        ],
+        "left_only_rate": 0.017666666666666667,
+        "missed": [
+          63,
+          66,
+          43
+        ],
+        "missed_rate": 0.028666666666666663,
+        "right_only": [
+          21,
+          38,
+          39
+        ],
+        "right_only_rate": 0.016333333333333335,
+        "spearman": 0.8342776875332615
+      }
+    },
+    "clean/SD-SC": {
+      "macro": {
+        "both_rate": 0.27761575549608897,
+        "disagreement": 0.047761341802423606,
+        "left_only_rate": 0.018825897194926267,
+        "missed_rate": 0.6746229027014875,
+        "right_only_rate": 0.02893544460749733,
+        "spearman": 0.9566645518164499
+      },
+      "pooled": {
+        "both": [
+          2333,
+          2596,
+          1899
+        ],
+        "both_rate": 0.3310063990692263,
+        "disagreement": 0.05075625363583478,
+        "left_only": [
+          104,
+          144,
+          167
+        ],
+        "left_only_rate": 0.02011828582509211,
+        "missed": [
+          4270,
+          3967,
+          4516
+        ],
+        "missed_rate": 0.6182373472949388,
+        "right_only": [
+          169,
+          169,
+          294
+        ],
+        "right_only_rate": 0.030637967810742683,
+        "spearman": 0.9722892145400825
+      },
+      "real": {
+        "both": [
+          1898,
+          1883,
+          1899
+        ],
+        "both_rate": 0.9466666666666667,
+        "disagreement": 0.017333333333333336,
+        "left_only": [
+          18,
+          13,
+          19
+        ],
+        "left_only_rate": 0.008333333333333333,
+        "missed": [
+          67,
+          89,
+          60
+        ],
+        "missed_rate": 0.036,
+        "right_only": [
+          17,
+          15,
+          22
+        ],
+        "right_only_rate": 0.009,
+        "spearman": 0.9243565483631988
+      }
+    },
+    "clean/TC-SC": {
+      "macro": {
+        "both_rate": 0.29985500465698806,
+        "disagreement": 0.011278545703121631,
+        "left_only_rate": 0.004582350256523385,
+        "missed_rate": 0.6888664496398904,
+        "right_only_rate": 0.0066961954465982465,
+        "spearman": 0.9971218958610785
+      },
+      "pooled": {
+        "both": [
+          2450,
+          2738,
+          2126
+        ],
+        "both_rate": 0.35456660849331006,
+        "disagreement": 0.012022493697886369,
+        "left_only": [
+          22,
+          44,
+          36
+        ],
+        "left_only_rate": 0.0049447353112274574,
+        "missed": [
+          4352,
+          4067,
+          4647
+        ],
+        "missed_rate": 0.6334108978088034,
+        "right_only": [
+          52,
+          27,
+          67
+        ],
+        "right_only_rate": 0.00707775838665891,
+        "spearman": 0.9981730360227264
+      },
+      "real": {
+        "both": [
+          1914,
+          1894,
+          1917
+        ],
+        "both_rate": 0.9541666666666666,
+        "disagreement": 0.0033333333333333327,
+        "left_only": [
+          4,
+          2,
+          5
+        ],
+        "left_only_rate": 0.0018333333333333333,
+        "missed": [
+          81,
+          100,
+          74
+        ],
+        "missed_rate": 0.0425,
+        "right_only": [
+          1,
+          4,
+          4
+        ],
+        "right_only_rate": 0.0015000000000000002,
+        "spearman": 0.9950836668879101
+      }
+    },
+    "clean/TD-AN": {
+      "macro": {
+        "both_rate": 0.24391692055633488,
+        "disagreement": 0.1836728926126286,
+        "left_only_rate": 0.05068026622975643,
+        "missed_rate": 0.5724101868310366,
+        "right_only_rate": 0.13299262638287213,
+        "spearman": 0.7038275347172692
+      },
+      "pooled": {
+        "both": [
+          2147,
+          2324,
+          1692
+        ],
+        "both_rate": 0.29876866395191,
+        "disagreement": 0.19977700213302307,
+        "left_only": [
+          352,
+          381,
+          302
+        ],
+        "left_only_rate": 0.05017452006980803,
+        "missed": [
+          3519,
+          3305,
+          3520
+        ],
+        "missed_rate": 0.5014543339150669,
+        "right_only": [
+          858,
+          866,
+          1362
+        ],
+        "right_only_rate": 0.14960248206321505,
+        "spearman": 0.768190989751227
+      },
+      "real": {
+        "both": [
+          1859,
+          1845,
+          1872
+        ],
+        "both_rate": 0.9293333333333332,
+        "disagreement": 0.04733333333333333,
+        "left_only": [
+          49,
+          56,
+          61
+        ],
+        "left_only_rate": 0.02766666666666667,
+        "missed": [
+          56,
+          59,
+          25
+        ],
+        "missed_rate": 0.02333333333333333,
+        "right_only": [
+          36,
+          40,
+          42
+        ],
+        "right_only_rate": 0.019666666666666666,
+        "spearman": 0.557386813067639
+      }
+    },
+    "clean/TD-OD": {
+      "macro": {
+        "both_rate": 0.24969300999549923,
+        "disagreement": 0.11718798608066636,
+        "left_only_rate": 0.044904176790592054,
+        "missed_rate": 0.6331190039238344,
+        "right_only_rate": 0.07228380929007429,
+        "spearman": 0.8837375053008641
+      },
+      "pooled": {
+        "both": [
+          2234,
+          2330,
+          1780
+        ],
+        "both_rate": 0.30754314523948034,
+        "disagreement": 0.12904789606360287,
+        "left_only": [
+          265,
+          375,
+          214
+        ],
+        "left_only_rate": 0.04140003878223774,
+        "missed": [
+          3957,
+          3767,
+          3898
+        ],
+        "missed_rate": 0.5634089586969169,
+        "right_only": [
+          420,
+          404,
+          984
+        ],
+        "right_only_rate": 0.08764785728136514,
+        "spearman": 0.9113822633600344
+      },
+      "real": {
+        "both": [
+          1881,
+          1875,
+          1882
+        ],
+        "both_rate": 0.9396666666666667,
+        "disagreement": 0.03133333333333333,
+        "left_only": [
+          27,
+          26,
+          51
+        ],
+        "left_only_rate": 0.017333333333333333,
+        "missed": [
+          70,
+          65,
+          39
+        ],
+        "missed_rate": 0.029,
+        "right_only": [
+          22,
+          34,
+          28
+        ],
+        "right_only_rate": 0.014,
+        "spearman": 0.8399731768376082
+      }
+    },
+    "clean/TD-SD": {
+      "macro": {
+        "both_rate": 0.2879868259171176,
+        "disagreement": 0.01506518764287136,
+        "left_only_rate": 0.006610360868973697,
+        "missed_rate": 0.6969479864400109,
+        "right_only_rate": 0.008454826773897663,
+        "spearman": 0.9950632629287726
+      },
+      "pooled": {
+        "both": [
+          2425,
+          2688,
+          1930
+        ],
+        "both_rate": 0.34142912546053905,
+        "disagreement": 0.01720961799495831,
+        "left_only": [
+          74,
+          17,
+          64
+        ],
+        "left_only_rate": 0.00751405856117898,
+        "missed": [
+          4365,
+          4119,
+          4746
+        ],
+        "missed_rate": 0.6413612565445026,
+        "right_only": [
+          12,
+          52,
+          136
+        ],
+        "right_only_rate": 0.00969555943377933,
+        "spearman": 0.9968412001864707
+      },
+      "real": {
+        "both": [
+          1907,
+          1895,
+          1915
+        ],
+        "both_rate": 0.9528333333333334,
+        "disagreement": 0.006333333333333334,
+        "left_only": [
+          1,
+          6,
+          18
+        ],
+        "left_only_rate": 0.004166666666666667,
+        "missed": [
+          83,
+          98,
+          64
+        ],
+        "missed_rate": 0.04083333333333333,
+        "right_only": [
+          9,
+          1,
+          3
+        ],
+        "right_only_rate": 0.002166666666666666,
+        "spearman": 0.9942326169192705
+      }
+    },
+    "clean/TD-TC": {
+      "macro": {
+        "both_rate": 0.2767172145297793,
+        "disagreement": 0.04560011264004417,
+        "left_only_rate": 0.017879972256311997,
+        "missed_rate": 0.6776826728301768,
+        "right_only_rate": 0.02772014038373217,
+        "spearman": 0.9591210086752059
+      },
+      "pooled": {
+        "both": [
+          2348,
+          2581,
+          1870
+        ],
+        "both_rate": 0.3296005429513283,
+        "disagreement": 0.04925344192359899,
+        "left_only": [
+          151,
+          124,
+          124
+        ],
+        "left_only_rate": 0.01934264107038976,
+        "missed": [
+          4253,
+          3970,
+          4590
+        ],
+        "missed_rate": 0.6211460151250727,
+        "right_only": [
+          124,
+          201,
+          292
+        ],
+        "right_only_rate": 0.02991080085320923,
+        "spearman": 0.9745558537714042
+      },
+      "real": {
+        "both": [
+          1896,
+          1885,
+          1908
+        ],
+        "both_rate": 0.9481666666666667,
+        "disagreement": 0.016666666666666666,
+        "left_only": [
+          12,
+          16,
+          25
+        ],
+        "left_only_rate": 0.008833333333333334,
+        "missed": [
+          70,
+          88,
+          53
+        ],
+        "missed_rate": 0.035166666666666666,
+        "right_only": [
+          22,
+          11,
+          14
+        ],
+        "right_only_rate": 0.007833333333333333,
+        "spearman": 0.9260492492878005
+      }
+    },
+    "clean/TD-TF": {
+      "macro": {
+        "both_rate": 0.26747768152552087,
+        "disagreement": 0.055463082070393147,
+        "left_only_rate": 0.02711950526057043,
+        "missed_rate": 0.677059236404086,
+        "right_only_rate": 0.02834357680982272,
+        "spearman": 0.9522575343451029
+      },
+      "pooled": {
+        "both": [
+          2338,
+          2456,
+          1785
+        ],
+        "both_rate": 0.318935427574171,
+        "disagreement": 0.059433779329067286,
+        "left_only": [
+          161,
+          249,
+          209
+        ],
+        "left_only_rate": 0.030007756447547024,
+        "missed": [
+          4316,
+          4013,
+          4494
+        ],
+        "missed_rate": 0.6216307930967617,
+        "right_only": [
+          61,
+          158,
+          388
+        ],
+        "right_only_rate": 0.029426022881520266,
+        "spearman": 0.969302233762328
+      },
+      "real": {
+        "both": [
+          1900,
+          1886,
+          1899
+        ],
+        "both_rate": 0.9474999999999999,
+        "disagreement": 0.016833333333333336,
+        "left_only": [
+          8,
+          15,
+          34
+        ],
+        "left_only_rate": 0.0095,
+        "missed": [
+          74,
+          87,
+          53
+        ],
+        "missed_rate": 0.03566666666666666,
+        "right_only": [
+          18,
+          12,
+          14
+        ],
+        "right_only_rate": 0.007333333333333333,
+        "spearman": 0.9015481032851712
+      }
+    },
+    "clean/TD-negative_motion": {
+      "macro": {
+        "both_rate": 0.07281848912046585,
+        "disagreement": 0.23352951471867148,
+        "left_only_rate": 0.22177869766562544,
+        "missed_rate": 0.6936519961608626,
+        "right_only_rate": 0.011750817053046073,
+        "spearman": 0.7294579247342718
+      },
+      "pooled": {
+        "both": [
+          547,
+          542,
+          478
+        ],
+        "both_rate": 0.07596470816366103,
+        "disagreement": 0.28354663564087645,
+        "left_only": [
+          1952,
+          2163,
+          1516
+        ],
+        "left_only_rate": 0.272978475858057,
+        "missed": [
+          4329,
+          4118,
+          4765
+        ],
+        "missed_rate": 0.6404886561954625,
+        "right_only": [
+          48,
+          53,
+          117
+        ],
+        "right_only_rate": 0.01056815978281947,
+        "spearman": 0.7692541611526608
+      },
+      "real": {
+        "both": [
+          1841,
+          1832,
+          1862
+        ],
+        "both_rate": 0.9225,
+        "disagreement": 0.064,
+        "left_only": [
+          67,
+          69,
+          71
+        ],
+        "left_only_rate": 0.0345,
+        "missed": [
+          29,
+          27,
+          25
+        ],
+        "missed_rate": 0.0135,
+        "right_only": [
+          63,
+          72,
+          42
+        ],
+        "right_only_rate": 0.029500000000000002,
+        "spearman": 0.6278118581996831
+      }
+    },
+    "clean/TD-semantic": {
+      "macro": {
+        "both_rate": 0.25479611201433566,
+        "disagreement": 0.6042534627453746,
+        "left_only_rate": 0.03980107477175561,
+        "missed_rate": 0.14095042524028978,
+        "right_only_rate": 0.564452387973619,
+        "spearman": 0.07893188621180294
+      },
+      "pooled": {
+        "both": [
+          2184,
+          2345,
+          1738
+        ],
+        "both_rate": 0.30381035485747526,
+        "disagreement": 0.5668024044987395,
+        "left_only": [
+          315,
+          360,
+          256
+        ],
+        "left_only_rate": 0.04513282916424278,
+        "missed": [
+          885,
+          840,
+          944
+        ],
+        "missed_rate": 0.12938724064378515,
+        "right_only": [
+          3492,
+          3331,
+          3938
+        ],
+        "right_only_rate": 0.5216695753344968,
+        "spearman": 0.1593583166525456
+      },
+      "real": {
+        "both": [
+          1812,
+          1805,
+          1834
+        ],
+        "both_rate": 0.9085000000000001,
+        "disagreement": 0.08650000000000001,
+        "left_only": [
+          96,
+          96,
+          99
+        ],
+        "left_only_rate": 0.04850000000000001,
+        "missed": [
+          11,
+          11,
+          8
+        ],
+        "missed_rate": 0.005,
+        "right_only": [
+          81,
+          88,
+          59
+        ],
+        "right_only_rate": 0.038,
+        "spearman": 0.15267170280238263
+      }
+    },
+    "clean/TD-statistics": {
+      "macro": {
+        "both_rate": 0.17984893829307821,
+        "disagreement": 0.17921600614841451,
+        "left_only_rate": 0.11474824849301309,
+        "missed_rate": 0.6409350555585073,
+        "right_only_rate": 0.06446775765540146,
+        "spearman": 0.6844508238464234
+      },
+      "pooled": {
+        "both": [
+          1674,
+          1716,
+          1391
+        ],
+        "both_rate": 0.2317723482644949,
+        "disagreement": 0.19749854566608493,
+        "left_only": [
+          825,
+          989,
+          603
+        ],
+        "left_only_rate": 0.11717083575722319,
+        "missed": [
+          3905,
+          3741,
+          4127
+        ],
+        "missed_rate": 0.5707291060694202,
+        "right_only": [
+          472,
+          430,
+          755
+        ],
+        "right_only_rate": 0.08032770990886175,
+        "spearman": 0.77044804087374
+      },
+      "real": {
+        "both": [
+          1844,
+          1828,
+          1855
+        ],
+        "both_rate": 0.9211666666666667,
+        "disagreement": 0.059666666666666666,
+        "left_only": [
+          64,
+          73,
+          78
+        ],
+        "left_only_rate": 0.035833333333333335,
+        "missed": [
+          46,
+          37,
+          32
+        ],
+        "missed_rate": 0.019166666666666665,
+        "right_only": [
+          46,
+          62,
+          35
+        ],
+        "right_only_rate": 0.023833333333333335,
+        "spearman": 0.45566218056559965
+      }
+    },
+    "clean/TF-SF": {
+      "macro": {
+        "both_rate": 0.292655315383877,
+        "disagreement": 0.0172085826692586,
+        "left_only_rate": 0.0031659429514665706,
+        "missed_rate": 0.6901361019468645,
+        "right_only_rate": 0.014042639717792032,
+        "spearman": 0.9962467632606082
+      },
+      "pooled": {
+        "both": [
+          2379,
+          2592,
+          2149
+        ],
+        "both_rate": 0.34516191584254413,
+        "disagreement": 0.019972852433585417,
+        "left_only": [
+          20,
+          22,
+          24
+        ],
+        "left_only_rate": 0.003199534613147179,
+        "missed": [
+          4416,
+          4189,
+          4491
+        ],
+        "missed_rate": 0.6348652317238704,
+        "right_only": [
+          61,
+          73,
+          212
+        ],
+        "right_only_rate": 0.01677331782043824,
+        "spearman": 0.9978250672664384
+      },
+      "real": {
+        "both": [
+          1913,
+          1893,
+          1908
+        ],
+        "both_rate": 0.9523333333333334,
+        "disagreement": 0.004833333333333333,
+        "left_only": [
+          5,
+          5,
+          5
+        ],
+        "left_only_rate": 0.0025,
+        "missed": [
+          78,
+          96,
+          83
+        ],
+        "missed_rate": 0.042833333333333334,
+        "right_only": [
+          4,
+          6,
+          4
+        ],
+        "right_only_rate": 0.0023333333333333335,
+        "spearman": 0.989313444441907
+      }
+    },
+    "clean/TF-statistics": {
+      "macro": {
+        "both_rate": 0.18114010871153793,
+        "disagreement": 0.17785773686074738,
+        "left_only_rate": 0.11468114962380566,
+        "missed_rate": 0.6410021544277148,
+        "right_only_rate": 0.06317658723694175,
+        "spearman": 0.6710286307044901
+      },
+      "pooled": {
+        "both": [
+          1638,
+          1692,
+          1471
+        ],
+        "both_rate": 0.2327419042078728,
+        "disagreement": 0.1949777002133023,
+        "left_only": [
+          761,
+          922,
+          702
+        ],
+        "left_only_rate": 0.11561954624781849,
+        "missed": [
+          3969,
+          3808,
+          4028
+        ],
+        "missed_rate": 0.5722803955788249,
+        "right_only": [
+          508,
+          454,
+          675
+        ],
+        "right_only_rate": 0.0793581539654838,
+        "spearman": 0.760504436396609
+      },
+      "real": {
+        "both": [
+          1854,
+          1828,
+          1843
+        ],
+        "both_rate": 0.9208333333333334,
+        "disagreement": 0.05816666666666667,
+        "left_only": [
+          64,
+          70,
+          70
+        ],
+        "left_only_rate": 0.034,
+        "missed": [
+          46,
+          40,
+          40
+        ],
+        "missed_rate": 0.021,
+        "right_only": [
+          36,
+          62,
+          47
+        ],
+        "right_only_rate": 0.02416666666666667,
+        "spearman": 0.44024929290048104
+      }
+    },
+    "clean/semantic-negative_motion": {
+      "macro": {
+        "both_rate": 0.07163513067642567,
+        "disagreement": 0.7605475448086152,
+        "left_only_rate": 0.7476133693115289,
+        "missed_rate": 0.16781732451495918,
+        "right_only_rate": 0.012934175497086255,
+        "spearman": 0.052454186517130144
+      },
+      "pooled": {
+        "both": [
+          507,
+          507,
+          507
+        ],
+        "both_rate": 0.0737347294938918,
+        "disagreement": 0.764543339150669,
+        "left_only": [
+          5169,
+          5169,
+          5169
+        ],
+        "left_only_rate": 0.7517452006980804,
+        "missed": [
+          1112,
+          1112,
+          1112
+        ],
+        "missed_rate": 0.16172193135543922,
+        "right_only": [
+          88,
+          88,
+          88
+        ],
+        "right_only_rate": 0.012798138452588712,
+        "spearman": 0.06378910063369335
+      },
+      "real": {
+        "both": [
+          1810,
+          1810,
+          1810
+        ],
+        "both_rate": 0.9049999999999999,
+        "disagreement": 0.08849999999999998,
+        "left_only": [
+          83,
+          83,
+          83
+        ],
+        "left_only_rate": 0.0415,
+        "missed": [
+          13,
+          13,
+          13
+        ],
+        "missed_rate": 0.0065,
+        "right_only": [
+          94,
+          94,
+          94
+        ],
+        "right_only_rate": 0.04700000000000001,
+        "spearman": 0.14187026646756662
+      }
+    },
+    "clean/statistics-negative_motion": {
+      "macro": {
+        "both_rate": 0.057917081851990376,
+        "disagreement": 0.21305183841801084,
+        "left_only_rate": 0.18639961409648928,
+        "missed_rate": 0.7290310797299988,
+        "right_only_rate": 0.02665222432152156,
+        "spearman": 0.6633574694876926
+      },
+      "pooled": {
+        "both": [
+          436,
+          436,
+          436
+        ],
+        "both_rate": 0.06340895869691682,
+        "disagreement": 0.2718150087260035,
+        "left_only": [
+          1710,
+          1710,
+          1710
+        ],
+        "left_only_rate": 0.24869109947643983,
+        "missed": [
+          4571,
+          4571,
+          4571
+        ],
+        "missed_rate": 0.6647760325770797,
+        "right_only": [
+          159,
+          159,
+          159
+        ],
+        "right_only_rate": 0.0231239092495637,
+        "spearman": 0.7131667494176068
+      },
+      "real": {
+        "both": [
+          1830,
+          1830,
+          1830
+        ],
+        "both_rate": 0.915,
+        "disagreement": 0.067,
+        "left_only": [
+          60,
+          60,
+          60
+        ],
+        "left_only_rate": 0.03,
+        "missed": [
+          36,
+          36,
+          36
+        ],
+        "missed_rate": 0.018,
+        "right_only": [
+          74,
+          74,
+          74
+        ],
+        "right_only_rate": 0.037,
+        "spearman": 0.4211331332832833
+      }
+    },
+    "crf32/AN-statistics": {
+      "macro": {
+        "both_rate": 0.04733440357749414,
+        "disagreement": 0.2173387811263039,
+        "left_only_rate": 0.052103655295975757,
+        "missed_rate": 0.7353268152962021,
+        "right_only_rate": 0.1652351258303281,
+        "spearman": 0.40342776016994364
+      },
+      "pooled": {
+        "both": [
+          485,
+          511,
+          282
+        ],
+        "both_rate": 0.06195462478184991,
+        "disagreement": 0.2503878223773512,
+        "left_only": [
+          409,
+          390,
+          310
+        ],
+        "left_only_rate": 0.053761877060306384,
+        "missed": [
+          4689,
+          4708,
+          4788
+        ],
+        "missed_rate": 0.687657552840799,
+        "right_only": [
+          1293,
+          1267,
+          1496
+        ],
+        "right_only_rate": 0.1966259453170448,
+        "spearman": 0.43039202757430967
+      },
+      "real": {
+        "both": [
+          1921,
+          1916,
+          1919
+        ],
+        "both_rate": 0.9593333333333334,
+        "disagreement": 0.04033333333333333,
+        "left_only": [
+          67,
+          67,
+          68
+        ],
+        "left_only_rate": 0.03366666666666667,
+        "missed": [
+          1,
+          1,
+          0
+        ],
+        "missed_rate": 0.0003333333333333333,
+        "right_only": [
+          11,
+          16,
+          13
+        ],
+        "right_only_rate": 0.006666666666666667,
+        "spearman": 0.14069972619945795
+      }
+    },
+    "crf32/OD-AN": {
+      "macro": {
+        "both_rate": 0.04077086248625629,
+        "disagreement": 0.08714066437641052,
+        "left_only_rate": 0.028473467989196897,
+        "missed_rate": 0.8720884731373333,
+        "right_only_rate": 0.05866719638721361,
+        "spearman": 0.5860055260145584
+      },
+      "pooled": {
+        "both": [
+          469,
+          384,
+          249
+        ],
+        "both_rate": 0.05342253248012411,
+        "disagreement": 0.09758580570098896,
+        "left_only": [
+          192,
+          259,
+          277
+        ],
+        "left_only_rate": 0.03529183633895675,
+        "missed": [
+          5790,
+          5716,
+          6007
+        ],
+        "missed_rate": 0.848991661818887,
+        "right_only": [
+          425,
+          517,
+          343
+        ],
+        "right_only_rate": 0.06229396936203219,
+        "spearman": 0.6487255538293566
+      },
+      "real": {
+        "both": [
+          1981,
+          1976,
+          1983
+        ],
+        "both_rate": 0.9899999999999999,
+        "disagreement": 0.009666666666666665,
+        "left_only": [
+          11,
+          16,
+          13
+        ],
+        "left_only_rate": 0.006666666666666667,
+        "missed": [
+          1,
+          1,
+          0
+        ],
+        "missed_rate": 0.0003333333333333333,
+        "right_only": [
+          7,
+          7,
+          4
+        ],
+        "right_only_rate": 0.0030000000000000005,
+        "spearman": 0.36857554489565
+      }
+    },
+    "crf32/OD-OC": {
+      "macro": {
+        "both_rate": 0.05355265822744882,
+        "disagreement": 0.041330123726408464,
+        "left_only_rate": 0.015691672248004367,
+        "missed_rate": 0.9051172180461428,
+        "right_only_rate": 0.025638451478404108,
+        "spearman": 0.9134544706360047
+      },
+      "pooled": {
+        "both": [
+          637,
+          432,
+          337
+        ],
+        "both_rate": 0.06815978281946869,
+        "disagreement": 0.051580376187706035,
+        "left_only": [
+          24,
+          211,
+          189
+        ],
+        "left_only_rate": 0.020554585999612178,
+        "missed": [
+          6004,
+          6101,
+          6053
+        ],
+        "missed_rate": 0.8802598409928253,
+        "right_only": [
+          211,
+          132,
+          297
+        ],
+        "right_only_rate": 0.031025790188093854,
+        "spearman": 0.935003075469892
+      },
+      "real": {
+        "both": [
+          1988,
+          1991,
+          1991
+        ],
+        "both_rate": 0.9950000000000001,
+        "disagreement": 0.0029999999999999996,
+        "left_only": [
+          4,
+          1,
+          5
+        ],
+        "left_only_rate": 0.0016666666666666668,
+        "missed": [
+          8,
+          2,
+          2
+        ],
+        "missed_rate": 0.002,
+        "right_only": [
+          0,
+          6,
+          2
+        ],
+        "right_only_rate": 0.0013333333333333333,
+        "spearman": 0.8399911776637378
+      }
+    },
+    "crf32/OD-statistics": {
+      "macro": {
+        "both_rate": 0.04455920530283404,
+        "disagreement": 0.19269544927760743,
+        "left_only_rate": 0.024685125172619154,
+        "missed_rate": 0.7627453454195586,
+        "right_only_rate": 0.1680103241049882,
+        "spearman": 0.5735107621642285
+      },
+      "pooled": {
+        "both": [
+          486,
+          417,
+          302
+        ],
+        "both_rate": 0.05841574558852045,
+        "disagreement": 0.23046344774093463,
+        "left_only": [
+          175,
+          226,
+          224
+        ],
+        "left_only_rate": 0.0302986232305604,
+        "missed": [
+          4923,
+          4872,
+          4874
+        ],
+        "missed_rate": 0.7111208066705449,
+        "right_only": [
+          1292,
+          1361,
+          1476
+        ],
+        "right_only_rate": 0.2001648245103743,
+        "spearman": 0.6217344144276146
+      },
+      "real": {
+        "both": [
+          1927,
+          1926,
+          1928
+        ],
+        "both_rate": 0.9634999999999999,
+        "disagreement": 0.03566666666666667,
+        "left_only": [
+          65,
+          66,
+          68
+        ],
+        "left_only_rate": 0.03316666666666667,
+        "missed": [
+          3,
+          2,
+          0
+        ],
+        "missed_rate": 0.0008333333333333334,
+        "right_only": [
+          5,
+          6,
+          4
+        ],
+        "right_only_rate": 0.0025,
+        "spearman": 0.34542442165218895
+      }
+    },
+    "crf32/SD-OD": {
+      "macro": {
+        "both_rate": 0.051157864436932675,
+        "disagreement": 0.0882060724422895,
+        "left_only_rate": 0.07011960640376896,
+        "missed_rate": 0.8606360631207778,
+        "right_only_rate": 0.018086466038520512,
+        "spearman": 0.84675556371881
+      },
+      "pooled": {
+        "both": [
+          575,
+          505,
+          287
+        ],
+        "both_rate": 0.06626914872988171,
+        "disagreement": 0.10616637579988364,
+        "left_only": [
+          547,
+          514,
+          666
+        ],
+        "left_only_rate": 0.0837211557106845,
+        "missed": [
+          5668,
+          5719,
+          5684
+        ],
+        "missed_rate": 0.8275644754702346,
+        "right_only": [
+          86,
+          138,
+          239
+        ],
+        "right_only_rate": 0.022445220089199146,
+        "spearman": 0.869618164117626
+      },
+      "real": {
+        "both": [
+          1983,
+          1985,
+          1979
+        ],
+        "both_rate": 0.9911666666666666,
+        "disagreement": 0.006666666666666667,
+        "left_only": [
+          1,
+          3,
+          3
+        ],
+        "left_only_rate": 0.0011666666666666668,
+        "missed": [
+          7,
+          5,
+          1
+        ],
+        "missed_rate": 0.002166666666666667,
+        "right_only": [
+          9,
+          7,
+          17
+        ],
+        "right_only_rate": 0.0055000000000000005,
+        "spearman": 0.7660055397452049
+      }
+    },
+    "crf32/SD-SC": {
+      "macro": {
+        "both_rate": 0.1027613706919681,
+        "disagreement": 0.03873049691797844,
+        "left_only_rate": 0.018516100148733564,
+        "missed_rate": 0.8585081323900534,
+        "right_only_rate": 0.020214396769244882,
+        "spearman": 0.9551781450318046
+      },
+      "pooled": {
+        "both": [
+          1026,
+          859,
+          745
+        ],
+        "both_rate": 0.12749660655419817,
+        "disagreement": 0.04319371727748691,
+        "left_only": [
+          96,
+          160,
+          208
+        ],
+        "left_only_rate": 0.02249369788636804,
+        "missed": [
+          5591,
+          5726,
+          5790
+        ],
+        "missed_rate": 0.8293096761683149,
+        "right_only": [
+          163,
+          131,
+          133
+        ],
+        "right_only_rate": 0.020700019391118863,
+        "spearman": 0.9699677636813401
+      },
+      "real": {
+        "both": [
+          1980,
+          1985,
+          1977
+        ],
+        "both_rate": 0.9903333333333334,
+        "disagreement": 0.004166666666666667,
+        "left_only": [
+          4,
+          3,
+          5
+        ],
+        "left_only_rate": 0.002,
+        "missed": [
+          14,
+          10,
+          9
+        ],
+        "missed_rate": 0.0055000000000000005,
+        "right_only": [
+          2,
+          2,
+          9
+        ],
+        "right_only_rate": 0.0021666666666666666,
+        "spearman": 0.8869234510233639
+      }
+    },
+    "crf32/TC-SC": {
+      "macro": {
+        "both_rate": 0.11870427604145053,
+        "disagreement": 0.009372639637527812,
+        "left_only_rate": 0.005101148217765376,
+        "missed_rate": 0.8719230843210217,
+        "right_only_rate": 0.004271491419762436,
+        "spearman": 0.9962316445620637
+      },
+      "pooled": {
+        "both": [
+          1155,
+          975,
+          823
+        ],
+        "both_rate": 0.14315493503975182,
+        "disagreement": 0.01124684894318402,
+        "left_only": [
+          43,
+          55,
+          30
+        ],
+        "left_only_rate": 0.006205158037618771,
+        "missed": [
+          5644,
+          5831,
+          5968
+        ],
+        "missed_rate": 0.8455982160170642,
+        "right_only": [
+          34,
+          15,
+          55
+        ],
+        "right_only_rate": 0.005041690905565251,
+        "spearman": 0.9973639269860534
+      },
+      "real": {
+        "both": [
+          1981,
+          1986,
+          1986
+        ],
+        "both_rate": 0.9921666666666668,
+        "disagreement": 0.0003333333333333333,
+        "left_only": [
+          0,
+          0,
+          0
+        ],
+        "left_only_rate": 0.0,
+        "missed": [
+          18,
+          13,
+          14
+        ],
+        "missed_rate": 0.0075,
+        "right_only": [
+          1,
+          1,
+          0
+        ],
+        "right_only_rate": 0.0003333333333333333,
+        "spearman": 0.9933021185484824
+      }
+    },
+    "crf32/TD-AN": {
+      "macro": {
+        "both_rate": 0.04722470582360221,
+        "disagreement": 0.12304473567976741,
+        "left_only_rate": 0.07083138262989973,
+        "missed_rate": 0.8297305584966304,
+        "right_only_rate": 0.05221335304986769,
+        "spearman": 0.5289791572356342
+      },
+      "pooled": {
+        "both": [
+          546,
+          501,
+          218
+        ],
+        "both_rate": 0.06132441341865425,
+        "disagreement": 0.1375799883653287,
+        "left_only": [
+          618,
+          495,
+          603
+        ],
+        "left_only_rate": 0.08318789994182664,
+        "missed": [
+          5364,
+          5480,
+          5681
+        ],
+        "missed_rate": 0.8010955982160172,
+        "right_only": [
+          348,
+          400,
+          374
+        ],
+        "right_only_rate": 0.05439208842350204,
+        "spearman": 0.5713508144089746
+      },
+      "real": {
+        "both": [
+          1971,
+          1973,
+          1973
+        ],
+        "both_rate": 0.9861666666666666,
+        "disagreement": 0.0135,
+        "left_only": [
+          11,
+          16,
+          13
+        ],
+        "left_only_rate": 0.006666666666666667,
+        "missed": [
+          1,
+          1,
+          0
+        ],
+        "missed_rate": 0.0003333333333333333,
+        "right_only": [
+          17,
+          10,
+          14
+        ],
+        "right_only_rate": 0.006833333333333334,
+        "spearman": 0.3435862131051693
+      }
+    },
+    "crf32/TD-OD": {
+      "macro": {
+        "both_rate": 0.050933020505013214,
+        "disagreement": 0.08543437791892872,
+        "left_only_rate": 0.06712306794848873,
+        "missed_rate": 0.8636326015760581,
+        "right_only_rate": 0.01831130997043997,
+        "spearman": 0.8530884163497732
+      },
+      "pooled": {
+        "both": [
+          588,
+          503,
+          273
+        ],
+        "both_rate": 0.06612371533837502,
+        "disagreement": 0.10097925150281171,
+        "left_only": [
+          576,
+          493,
+          548
+        ],
+        "left_only_rate": 0.07838859802210589,
+        "missed": [
+          5639,
+          5740,
+          5802
+        ],
+        "missed_rate": 0.8328970331588134,
+        "right_only": [
+          73,
+          140,
+          253
+        ],
+        "right_only_rate": 0.02259065348070584,
+        "spearman": 0.8752518442493686
+      },
+      "real": {
+        "both": [
+          1981,
+          1985,
+          1983
+        ],
+        "both_rate": 0.9914999999999999,
+        "disagreement": 0.0065,
+        "left_only": [
+          1,
+          4,
+          3
+        ],
+        "left_only_rate": 0.0013333333333333333,
+        "missed": [
+          7,
+          4,
+          1
+        ],
+        "missed_rate": 0.002,
+        "right_only": [
+          11,
+          7,
+          13
+        ],
+        "right_only_rate": 0.005166666666666667,
+        "spearman": 0.7726097345544797
+      }
+    },
+    "crf32/TD-SD": {
+      "macro": {
+        "both_rate": 0.11284845415224706,
+        "disagreement": 0.013636650989709516,
+        "left_only_rate": 0.005207634301254908,
+        "missed_rate": 0.8735148948580433,
+        "right_only_rate": 0.008429016688454609,
+        "spearman": 0.995606670805723
+      },
+      "pooled": {
+        "both": [
+          1102,
+          978,
+          798
+        ],
+        "both_rate": 0.13951910025208455,
+        "disagreement": 0.01546441729687803,
+        "left_only": [
+          62,
+          18,
+          23
+        ],
+        "left_only_rate": 0.004993213108396354,
+        "missed": [
+          5692,
+          5839,
+          5900
+        ],
+        "missed_rate": 0.8450164824510374,
+        "right_only": [
+          20,
+          41,
+          155
+        ],
+        "right_only_rate": 0.010471204188481674,
+        "spearman": 0.997175582523496
+      },
+      "real": {
+        "both": [
+          1982,
+          1987,
+          1980
+        ],
+        "both_rate": 0.9914999999999999,
+        "disagreement": 0.002166666666666667,
+        "left_only": [
+          0,
+          2,
+          6
+        ],
+        "left_only_rate": 0.0013333333333333333,
+        "missed": [
+          16,
+          10,
+          12
+        ],
+        "missed_rate": 0.006333333333333334,
+        "right_only": [
+          2,
+          1,
+          2
+        ],
+        "right_only_rate": 0.0008333333333333334,
+        "spearman": 0.9907096477557035
+      }
+    },
+    "crf32/TD-TC": {
+      "macro": {
+        "both_rate": 0.10307305388242656,
+        "disagreement": 0.035715404947864696,
+        "left_only_rate": 0.014983034571075369,
+        "missed_rate": 0.8612115411697089,
+        "right_only_rate": 0.020732370376789325,
+        "spearman": 0.9554343357889893
+      },
+      "pooled": {
+        "both": [
+          1059,
+          861,
+          688
+        ],
+        "both_rate": 0.12643009501648245,
+        "disagreement": 0.041012216404886566,
+        "left_only": [
+          105,
+          135,
+          133
+        ],
+        "left_only_rate": 0.01808221834399845,
+        "missed": [
+          5573,
+          5711,
+          5890
+        ],
+        "missed_rate": 0.832557688578631,
+        "right_only": [
+          139,
+          169,
+          165
+        ],
+        "right_only_rate": 0.022929998060888118,
+        "spearman": 0.9718825119821698
+      },
+      "real": {
+        "both": [
+          1979,
+          1985,
+          1982
+        ],
+        "both_rate": 0.9910000000000001,
+        "disagreement": 0.0030000000000000005,
+        "left_only": [
+          3,
+          4,
+          4
+        ],
+        "left_only_rate": 0.0018333333333333333,
+        "missed": [
+          16,
+          10,
+          10
+        ],
+        "missed_rate": 0.006000000000000001,
+        "right_only": [
+          2,
+          1,
+          4
+        ],
+        "right_only_rate": 0.0011666666666666668,
+        "spearman": 0.8905027967543754
+      }
+    },
+    "crf32/TD-TF": {
+      "macro": {
+        "both_rate": 0.10037251056306312,
+        "disagreement": 0.046204983369270106,
+        "left_only_rate": 0.017683577890438843,
+        "missed_rate": 0.8534225060676669,
+        "right_only_rate": 0.02852140547883127,
+        "spearman": 0.9382408415075317
+      },
+      "pooled": {
+        "both": [
+          1053,
+          784,
+          697
+        ],
+        "both_rate": 0.12284273802598411,
+        "disagreement": 0.05526468877254217,
+        "left_only": [
+          111,
+          212,
+          124
+        ],
+        "left_only_rate": 0.021669575334496798,
+        "missed": [
+          5629,
+          5639,
+          5686
+        ],
+        "missed_rate": 0.8218925732014738,
+        "right_only": [
+          83,
+          241,
+          369
+        ],
+        "right_only_rate": 0.033595113438045374,
+        "spearman": 0.9613410810266209
+      },
+      "real": {
+        "both": [
+          1979,
+          1980,
+          1977
+        ],
+        "both_rate": 0.9893333333333333,
+        "disagreement": 0.005166666666666667,
+        "left_only": [
+          3,
+          9,
+          9
+        ],
+        "left_only_rate": 0.0034999999999999996,
+        "missed": [
+          17,
+          9,
+          7
+        ],
+        "missed_rate": 0.0055000000000000005,
+        "right_only": [
+          1,
+          2,
+          7
+        ],
+        "right_only_rate": 0.0016666666666666668,
+        "spearman": 0.8108636694759227
+      }
+    },
+    "crf32/TD-semantic": {
+      "macro": {
+        "both_rate": 0.09273874537682616,
+        "disagreement": 0.6440125051606996,
+        "left_only_rate": 0.025317343076675783,
+        "missed_rate": 0.2632487494624742,
+        "right_only_rate": 0.618695162084024,
+        "spearman": 0.09086062820978287
+      },
+      "pooled": {
+        "both": [
+          945,
+          786,
+          666
+        ],
+        "both_rate": 0.11620127981384526,
+        "disagreement": 0.6368043436106263,
+        "left_only": [
+          219,
+          210,
+          155
+        ],
+        "left_only_rate": 0.02831103354663564,
+        "missed": [
+          1674,
+          1683,
+          1738
+        ],
+        "missed_rate": 0.2469943765755284,
+        "right_only": [
+          4038,
+          4197,
+          4317
+        ],
+        "right_only_rate": 0.6084933100639907,
+        "spearman": 0.17613609642149183
+      },
+      "real": {
+        "both": [
+          1915,
+          1920,
+          1918
+        ],
+        "both_rate": 0.9588333333333333,
+        "disagreement": 0.04066666666666666,
+        "left_only": [
+          67,
+          69,
+          68
+        ],
+        "left_only_rate": 0.034,
+        "missed": [
+          2,
+          0,
+          1
+        ],
+        "missed_rate": 0.0005,
+        "right_only": [
+          16,
+          11,
+          13
+        ],
+        "right_only_rate": 0.006666666666666667,
+        "spearman": 0.1318892335523916
+      }
+    },
+    "crf32/TD-statistics": {
+      "macro": {
+        "both_rate": 0.07535796687453528,
+        "disagreement": 0.17990968411225364,
+        "left_only_rate": 0.04269812157896667,
+        "missed_rate": 0.7447323490132111,
+        "right_only_rate": 0.13721156253328698,
+        "spearman": 0.5911763234467359
+      },
+      "pooled": {
+        "both": [
+          810,
+          634,
+          549
+        ],
+        "both_rate": 0.09661624975761102,
+        "disagreement": 0.20986038394415354,
+        "left_only": [
+          354,
+          362,
+          272
+        ],
+        "left_only_rate": 0.04789606360286989,
+        "missed": [
+          4744,
+          4736,
+          4826
+        ],
+        "missed_rate": 0.6935233662982353,
+        "right_only": [
+          968,
+          1144,
+          1229
+        ],
+        "right_only_rate": 0.1619643203412837,
+        "spearman": 0.6564133942337625
+      },
+      "real": {
+        "both": [
+          1922,
+          1926,
+          1923
+        ],
+        "both_rate": 0.9618333333333333,
+        "disagreement": 0.03516666666666667,
+        "left_only": [
+          60,
+          63,
+          63
+        ],
+        "left_only_rate": 0.031,
+        "missed": [
+          8,
+          5,
+          5
+        ],
+        "missed_rate": 0.0030000000000000005,
+        "right_only": [
+          10,
+          6,
+          9
+        ],
+        "right_only_rate": 0.004166666666666667,
+        "spearman": 0.34639263904448914
+      }
+    },
+    "crf32/TF-SF": {
+      "macro": {
+        "both_rate": 0.12409135234811819,
+        "disagreement": 0.014251889867740461,
+        "left_only_rate": 0.004802563693776205,
+        "missed_rate": 0.8616567577841415,
+        "right_only_rate": 0.009449326173964255,
+        "spearman": 0.9941802182526279
+      },
+      "pooled": {
+        "both": [
+          1104,
+          1005,
+          1014
+        ],
+        "both_rate": 0.15139616055846425,
+        "disagreement": 0.015367461702540238,
+        "left_only": [
+          32,
+          20,
+          52
+        ],
+        "left_only_rate": 0.005041690905565251,
+        "missed": [
+          5700,
+          5773,
+          5715
+        ],
+        "missed_rate": 0.8332363777389955,
+        "right_only": [
+          40,
+          78,
+          95
+        ],
+        "right_only_rate": 0.010325770796974986,
+        "spearman": 0.9959418486947035
+      },
+      "real": {
+        "both": [
+          1980,
+          1980,
+          1982
+        ],
+        "both_rate": 0.9903333333333334,
+        "disagreement": 0.0015000000000000002,
+        "left_only": [
+          0,
+          2,
+          2
+        ],
+        "left_only_rate": 0.0006666666666666666,
+        "missed": [
+          18,
+          16,
+          15
+        ],
+        "missed_rate": 0.008166666666666668,
+        "right_only": [
+          2,
+          2,
+          1
+        ],
+        "right_only_rate": 0.0008333333333333334,
+        "spearman": 0.9814290934356377
+      }
+    },
+    "crf32/TF-statistics": {
+      "macro": {
+        "both_rate": 0.08157592548601605,
+        "disagreement": 0.17831159447768455,
+        "left_only_rate": 0.04731799055587831,
+        "missed_rate": 0.7401124800362994,
+        "right_only_rate": 0.13099360392180623,
+        "spearman": 0.576669440927767
+      },
+      "pooled": {
+        "both": [
+          804,
+          651,
+          708
+        ],
+        "both_rate": 0.10485747527632344,
+        "disagreement": 0.20530347101027727,
+        "left_only": [
+          332,
+          374,
+          358
+        ],
+        "left_only_rate": 0.05158037618770603,
+        "missed": [
+          4766,
+          4724,
+          4740
+        ],
+        "missed_rate": 0.6898390537133993,
+        "right_only": [
+          974,
+          1127,
+          1070
+        ],
+        "right_only_rate": 0.15372309482257127,
+        "spearman": 0.6528392740633638
+      },
+      "real": {
+        "both": [
+          1920,
+          1922,
+          1922
+        ],
+        "both_rate": 0.9606666666666666,
+        "disagreement": 0.03566666666666667,
+        "left_only": [
+          60,
+          60,
+          62
+        ],
+        "left_only_rate": 0.030333333333333334,
+        "missed": [
+          8,
+          8,
+          6
+        ],
+        "missed_rate": 0.0036666666666666666,
+        "right_only": [
+          12,
+          10,
+          10
+        ],
+        "right_only_rate": 0.005333333333333333,
+        "spearman": 0.32753099386283707
+      }
+    }
+  }
+}

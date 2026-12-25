@@ -1,0 +1,1734 @@
+{
+  "cloud_sha256": "dc28697c3085f0abd455987ac547a5051efe0c80cbfcc05fa174e79385d8d364",
+  "relative_path": "control/exfull/rescue.json",
+  "summary": {
+    "17/AN/clean": {
+      "held": {
+        "both": 2638,
+        "corrected": 367,
+        "fusion_lost": 1703,
+        "fusion_new_error": 0,
+        "fusion_rescued": 441,
+        "lost": 3038,
+        "missed": 833,
+        "n": 6876
+      },
+      "pika": {
+        "both": 791,
+        "corrected": 7,
+        "fusion_lost": 50,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 200,
+        "missed": 2,
+        "n": 1000
+      },
+      "true": {
+        "both": 1798,
+        "corrected": 97,
+        "fusion_lost": 84,
+        "fusion_new_error": 18,
+        "fusion_rescued": 81,
+        "lost": 95,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "17/AN/crf32": {
+      "held": {
+        "both": 692,
+        "corrected": 202,
+        "fusion_lost": 2872,
+        "fusion_new_error": 0,
+        "fusion_rescued": 270,
+        "lost": 4291,
+        "missed": 1691,
+        "n": 6876
+      },
+      "pika": {
+        "both": 85,
+        "corrected": 2,
+        "fusion_lost": 385,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 891,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1920,
+        "corrected": 68,
+        "fusion_lost": 11,
+        "fusion_new_error": 5,
+        "fusion_rescued": 63,
+        "lost": 11,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "17/OC/clean": {
+      "held": {
+        "both": 2332,
+        "corrected": 345,
+        "fusion_lost": 1899,
+        "fusion_new_error": 0,
+        "fusion_rescued": 378,
+        "lost": 3344,
+        "missed": 855,
+        "n": 6876
+      },
+      "pika": {
+        "both": 645,
+        "corrected": 6,
+        "fusion_lost": 99,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 346,
+        "missed": 3,
+        "n": 1000
+      },
+      "true": {
+        "both": 1797,
+        "corrected": 96,
+        "fusion_lost": 78,
+        "fusion_new_error": 13,
+        "fusion_rescued": 91,
+        "lost": 96,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "17/OC/crf32": {
+      "held": {
+        "both": 671,
+        "corrected": 177,
+        "fusion_lost": 2828,
+        "fusion_new_error": 0,
+        "fusion_rescued": 221,
+        "lost": 4312,
+        "missed": 1716,
+        "n": 6876
+      },
+      "pika": {
+        "both": 103,
+        "corrected": 2,
+        "fusion_lost": 361,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 873,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1920,
+        "corrected": 68,
+        "fusion_lost": 9,
+        "fusion_new_error": 2,
+        "fusion_rescued": 67,
+        "lost": 11,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "17/OD/clean": {
+      "held": {
+        "both": 2307,
+        "corrected": 347,
+        "fusion_lost": 1649,
+        "fusion_new_error": 0,
+        "fusion_rescued": 395,
+        "lost": 3369,
+        "missed": 853,
+        "n": 6876
+      },
+      "pika": {
+        "both": 637,
+        "corrected": 4,
+        "fusion_lost": 68,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 354,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1807,
+        "corrected": 96,
+        "fusion_lost": 90,
+        "fusion_new_error": 23,
+        "fusion_rescued": 86,
+        "lost": 86,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "17/OD/crf32": {
+      "held": {
+        "both": 527,
+        "corrected": 134,
+        "fusion_lost": 2566,
+        "fusion_new_error": 0,
+        "fusion_rescued": 213,
+        "lost": 4456,
+        "missed": 1759,
+        "n": 6876
+      },
+      "pika": {
+        "both": 82,
+        "corrected": 1,
+        "fusion_lost": 303,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 894,
+        "missed": 23,
+        "n": 1000
+      },
+      "true": {
+        "both": 1924,
+        "corrected": 68,
+        "fusion_lost": 8,
+        "fusion_new_error": 2,
+        "fusion_rescued": 66,
+        "lost": 7,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "17/SC/clean": {
+      "held": {
+        "both": 2187,
+        "corrected": 315,
+        "fusion_lost": 1989,
+        "fusion_new_error": 0,
+        "fusion_rescued": 350,
+        "lost": 3489,
+        "missed": 885,
+        "n": 6876
+      },
+      "pika": {
+        "both": 686,
+        "corrected": 5,
+        "fusion_lost": 83,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 305,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1821,
+        "corrected": 94,
+        "fusion_lost": 62,
+        "fusion_new_error": 17,
+        "fusion_rescued": 84,
+        "lost": 72,
+        "missed": 13,
+        "n": 2000
+      }
+    },
+    "17/SC/crf32": {
+      "held": {
+        "both": 958,
+        "corrected": 231,
+        "fusion_lost": 2483,
+        "fusion_new_error": 0,
+        "fusion_rescued": 292,
+        "lost": 4025,
+        "missed": 1662,
+        "n": 6876
+      },
+      "pika": {
+        "both": 236,
+        "corrected": 4,
+        "fusion_lost": 246,
+        "fusion_new_error": 0,
+        "fusion_rescued": 4,
+        "lost": 740,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1916,
+        "corrected": 66,
+        "fusion_lost": 12,
+        "fusion_new_error": 3,
+        "fusion_rescued": 63,
+        "lost": 15,
+        "missed": 3,
+        "n": 2000
+      }
+    },
+    "17/SD/clean": {
+      "held": {
+        "both": 2134,
+        "corrected": 303,
+        "fusion_lost": 1902,
+        "fusion_new_error": 0,
+        "fusion_rescued": 358,
+        "lost": 3542,
+        "missed": 897,
+        "n": 6876
+      },
+      "pika": {
+        "both": 650,
+        "corrected": 5,
+        "fusion_lost": 85,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 341,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1819,
+        "corrected": 97,
+        "fusion_lost": 75,
+        "fusion_new_error": 29,
+        "fusion_rescued": 87,
+        "lost": 74,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "17/SD/crf32": {
+      "held": {
+        "both": 909,
+        "corrected": 213,
+        "fusion_lost": 2404,
+        "fusion_new_error": 0,
+        "fusion_rescued": 281,
+        "lost": 4074,
+        "missed": 1680,
+        "n": 6876
+      },
+      "pika": {
+        "both": 222,
+        "corrected": 4,
+        "fusion_lost": 234,
+        "fusion_new_error": 0,
+        "fusion_rescued": 5,
+        "lost": 754,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1917,
+        "corrected": 67,
+        "fusion_lost": 13,
+        "fusion_new_error": 3,
+        "fusion_rescued": 64,
+        "lost": 14,
+        "missed": 2,
+        "n": 2000
+      }
+    },
+    "17/SF/clean": {
+      "held": {
+        "both": 2134,
+        "corrected": 306,
+        "fusion_lost": 2038,
+        "fusion_new_error": 0,
+        "fusion_rescued": 342,
+        "lost": 3542,
+        "missed": 894,
+        "n": 6876
+      },
+      "pika": {
+        "both": 660,
+        "corrected": 5,
+        "fusion_lost": 89,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 331,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1822,
+        "corrected": 95,
+        "fusion_lost": 56,
+        "fusion_new_error": 9,
+        "fusion_rescued": 86,
+        "lost": 71,
+        "missed": 12,
+        "n": 2000
+      }
+    },
+    "17/SF/crf32": {
+      "held": {
+        "both": 929,
+        "corrected": 215,
+        "fusion_lost": 2507,
+        "fusion_new_error": 0,
+        "fusion_rescued": 280,
+        "lost": 4054,
+        "missed": 1678,
+        "n": 6876
+      },
+      "pika": {
+        "both": 226,
+        "corrected": 4,
+        "fusion_lost": 251,
+        "fusion_new_error": 0,
+        "fusion_rescued": 4,
+        "lost": 750,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1916,
+        "corrected": 66,
+        "fusion_lost": 13,
+        "fusion_new_error": 3,
+        "fusion_rescued": 63,
+        "lost": 15,
+        "missed": 3,
+        "n": 2000
+      }
+    },
+    "17/TC/clean": {
+      "held": {
+        "both": 2162,
+        "corrected": 310,
+        "fusion_lost": 2005,
+        "fusion_new_error": 0,
+        "fusion_rescued": 353,
+        "lost": 3514,
+        "missed": 890,
+        "n": 6876
+      },
+      "pika": {
+        "both": 679,
+        "corrected": 5,
+        "fusion_lost": 86,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 312,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1823,
+        "corrected": 95,
+        "fusion_lost": 62,
+        "fusion_new_error": 16,
+        "fusion_rescued": 84,
+        "lost": 70,
+        "missed": 12,
+        "n": 2000
+      }
+    },
+    "17/TC/crf32": {
+      "held": {
+        "both": 969,
+        "corrected": 229,
+        "fusion_lost": 2466,
+        "fusion_new_error": 0,
+        "fusion_rescued": 286,
+        "lost": 4014,
+        "missed": 1664,
+        "n": 6876
+      },
+      "pika": {
+        "both": 246,
+        "corrected": 4,
+        "fusion_lost": 239,
+        "fusion_new_error": 0,
+        "fusion_rescued": 5,
+        "lost": 730,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1915,
+        "corrected": 66,
+        "fusion_lost": 12,
+        "fusion_new_error": 3,
+        "fusion_rescued": 63,
+        "lost": 16,
+        "missed": 3,
+        "n": 2000
+      }
+    },
+    "17/TD/clean": {
+      "held": {
+        "both": 2184,
+        "corrected": 315,
+        "fusion_lost": 1906,
+        "fusion_new_error": 0,
+        "fusion_rescued": 353,
+        "lost": 3492,
+        "missed": 885,
+        "n": 6876
+      },
+      "pika": {
+        "both": 655,
+        "corrected": 6,
+        "fusion_lost": 84,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 336,
+        "missed": 3,
+        "n": 1000
+      },
+      "true": {
+        "both": 1812,
+        "corrected": 96,
+        "fusion_lost": 71,
+        "fusion_new_error": 21,
+        "fusion_rescued": 87,
+        "lost": 81,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "17/TD/crf32": {
+      "held": {
+        "both": 945,
+        "corrected": 219,
+        "fusion_lost": 2394,
+        "fusion_new_error": 0,
+        "fusion_rescued": 274,
+        "lost": 4038,
+        "missed": 1674,
+        "n": 6876
+      },
+      "pika": {
+        "both": 233,
+        "corrected": 4,
+        "fusion_lost": 232,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 743,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1915,
+        "corrected": 67,
+        "fusion_lost": 13,
+        "fusion_new_error": 2,
+        "fusion_rescued": 64,
+        "lost": 16,
+        "missed": 2,
+        "n": 2000
+      }
+    },
+    "17/TF/clean": {
+      "held": {
+        "both": 2095,
+        "corrected": 304,
+        "fusion_lost": 1994,
+        "fusion_new_error": 0,
+        "fusion_rescued": 340,
+        "lost": 3581,
+        "missed": 896,
+        "n": 6876
+      },
+      "pika": {
+        "both": 654,
+        "corrected": 5,
+        "fusion_lost": 84,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 337,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1823,
+        "corrected": 95,
+        "fusion_lost": 60,
+        "fusion_new_error": 14,
+        "fusion_rescued": 87,
+        "lost": 70,
+        "missed": 12,
+        "n": 2000
+      }
+    },
+    "17/TF/crf32": {
+      "held": {
+        "both": 921,
+        "corrected": 215,
+        "fusion_lost": 2428,
+        "fusion_new_error": 0,
+        "fusion_rescued": 284,
+        "lost": 4062,
+        "missed": 1678,
+        "n": 6876
+      },
+      "pika": {
+        "both": 240,
+        "corrected": 4,
+        "fusion_lost": 230,
+        "fusion_new_error": 0,
+        "fusion_rescued": 5,
+        "lost": 736,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1914,
+        "corrected": 66,
+        "fusion_lost": 13,
+        "fusion_new_error": 3,
+        "fusion_rescued": 63,
+        "lost": 17,
+        "missed": 3,
+        "n": 2000
+      }
+    },
+    "29/AN/clean": {
+      "held": {
+        "both": 2785,
+        "corrected": 405,
+        "fusion_lost": 1258,
+        "fusion_new_error": 0,
+        "fusion_rescued": 510,
+        "lost": 2891,
+        "missed": 795,
+        "n": 6876
+      },
+      "pika": {
+        "both": 780,
+        "corrected": 7,
+        "fusion_lost": 26,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 211,
+        "missed": 2,
+        "n": 1000
+      },
+      "true": {
+        "both": 1789,
+        "corrected": 96,
+        "fusion_lost": 96,
+        "fusion_new_error": 51,
+        "fusion_rescued": 76,
+        "lost": 104,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "29/AN/crf32": {
+      "held": {
+        "both": 696,
+        "corrected": 205,
+        "fusion_lost": 2265,
+        "fusion_new_error": 0,
+        "fusion_rescued": 333,
+        "lost": 4287,
+        "missed": 1688,
+        "n": 6876
+      },
+      "pika": {
+        "both": 78,
+        "corrected": 2,
+        "fusion_lost": 303,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 898,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1916,
+        "corrected": 67,
+        "fusion_lost": 13,
+        "fusion_new_error": 8,
+        "fusion_rescued": 64,
+        "lost": 15,
+        "missed": 2,
+        "n": 2000
+      }
+    },
+    "29/OC/clean": {
+      "held": {
+        "both": 2466,
+        "corrected": 382,
+        "fusion_lost": 1445,
+        "fusion_new_error": 0,
+        "fusion_rescued": 408,
+        "lost": 3210,
+        "missed": 818,
+        "n": 6876
+      },
+      "pika": {
+        "both": 634,
+        "corrected": 5,
+        "fusion_lost": 56,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 357,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1815,
+        "corrected": 100,
+        "fusion_lost": 48,
+        "fusion_new_error": 18,
+        "fusion_rescued": 82,
+        "lost": 78,
+        "missed": 7,
+        "n": 2000
+      }
+    },
+    "29/OC/crf32": {
+      "held": {
+        "both": 433,
+        "corrected": 131,
+        "fusion_lost": 2251,
+        "fusion_new_error": 0,
+        "fusion_rescued": 217,
+        "lost": 4550,
+        "missed": 1762,
+        "n": 6876
+      },
+      "pika": {
+        "both": 49,
+        "corrected": 1,
+        "fusion_lost": 222,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 927,
+        "missed": 23,
+        "n": 1000
+      },
+      "true": {
+        "both": 1928,
+        "corrected": 69,
+        "fusion_lost": 3,
+        "fusion_new_error": 3,
+        "fusion_rescued": 64,
+        "lost": 3,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/OD/clean": {
+      "held": {
+        "both": 2352,
+        "corrected": 382,
+        "fusion_lost": 1378,
+        "fusion_new_error": 0,
+        "fusion_rescued": 397,
+        "lost": 3324,
+        "missed": 818,
+        "n": 6876
+      },
+      "pika": {
+        "both": 617,
+        "corrected": 4,
+        "fusion_lost": 48,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 374,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1810,
+        "corrected": 99,
+        "fusion_lost": 58,
+        "fusion_new_error": 27,
+        "fusion_rescued": 79,
+        "lost": 83,
+        "missed": 8,
+        "n": 2000
+      }
+    },
+    "29/OD/crf32": {
+      "held": {
+        "both": 504,
+        "corrected": 139,
+        "fusion_lost": 2022,
+        "fusion_new_error": 0,
+        "fusion_rescued": 282,
+        "lost": 4479,
+        "missed": 1754,
+        "n": 6876
+      },
+      "pika": {
+        "both": 82,
+        "corrected": 1,
+        "fusion_lost": 173,
+        "fusion_new_error": 0,
+        "fusion_rescued": 5,
+        "lost": 894,
+        "missed": 23,
+        "n": 1000
+      },
+      "true": {
+        "both": 1923,
+        "corrected": 69,
+        "fusion_lost": 4,
+        "fusion_new_error": 3,
+        "fusion_rescued": 59,
+        "lost": 8,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/SC/clean": {
+      "held": {
+        "both": 2396,
+        "corrected": 369,
+        "fusion_lost": 1544,
+        "fusion_new_error": 0,
+        "fusion_rescued": 402,
+        "lost": 3280,
+        "missed": 831,
+        "n": 6876
+      },
+      "pika": {
+        "both": 657,
+        "corrected": 5,
+        "fusion_lost": 59,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 334,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1801,
+        "corrected": 97,
+        "fusion_lost": 66,
+        "fusion_new_error": 33,
+        "fusion_rescued": 76,
+        "lost": 92,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "29/SC/crf32": {
+      "held": {
+        "both": 793,
+        "corrected": 197,
+        "fusion_lost": 1937,
+        "fusion_new_error": 0,
+        "fusion_rescued": 335,
+        "lost": 4190,
+        "missed": 1696,
+        "n": 6876
+      },
+      "pika": {
+        "both": 127,
+        "corrected": 2,
+        "fusion_lost": 146,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 849,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1918,
+        "corrected": 69,
+        "fusion_lost": 11,
+        "fusion_new_error": 7,
+        "fusion_rescued": 60,
+        "lost": 13,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/SD/clean": {
+      "held": {
+        "both": 2385,
+        "corrected": 355,
+        "fusion_lost": 1452,
+        "fusion_new_error": 0,
+        "fusion_rescued": 393,
+        "lost": 3291,
+        "missed": 845,
+        "n": 6876
+      },
+      "pika": {
+        "both": 647,
+        "corrected": 5,
+        "fusion_lost": 54,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 344,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1800,
+        "corrected": 96,
+        "fusion_lost": 65,
+        "fusion_new_error": 27,
+        "fusion_rescued": 76,
+        "lost": 93,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "29/SD/crf32": {
+      "held": {
+        "both": 806,
+        "corrected": 213,
+        "fusion_lost": 1809,
+        "fusion_new_error": 0,
+        "fusion_rescued": 357,
+        "lost": 4177,
+        "missed": 1680,
+        "n": 6876
+      },
+      "pika": {
+        "both": 136,
+        "corrected": 2,
+        "fusion_lost": 136,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 840,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1919,
+        "corrected": 69,
+        "fusion_lost": 11,
+        "fusion_new_error": 7,
+        "fusion_rescued": 60,
+        "lost": 12,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/SF/clean": {
+      "held": {
+        "both": 2324,
+        "corrected": 341,
+        "fusion_lost": 1558,
+        "fusion_new_error": 0,
+        "fusion_rescued": 392,
+        "lost": 3352,
+        "missed": 859,
+        "n": 6876
+      },
+      "pika": {
+        "both": 647,
+        "corrected": 4,
+        "fusion_lost": 59,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 344,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1803,
+        "corrected": 96,
+        "fusion_lost": 60,
+        "fusion_new_error": 31,
+        "fusion_rescued": 78,
+        "lost": 90,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "29/SF/crf32": {
+      "held": {
+        "both": 865,
+        "corrected": 218,
+        "fusion_lost": 1800,
+        "fusion_new_error": 0,
+        "fusion_rescued": 358,
+        "lost": 4118,
+        "missed": 1675,
+        "n": 6876
+      },
+      "pika": {
+        "both": 168,
+        "corrected": 4,
+        "fusion_lost": 128,
+        "fusion_new_error": 0,
+        "fusion_rescued": 8,
+        "lost": 808,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1913,
+        "corrected": 69,
+        "fusion_lost": 11,
+        "fusion_new_error": 6,
+        "fusion_rescued": 61,
+        "lost": 18,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/TC/clean": {
+      "held": {
+        "both": 2410,
+        "corrected": 372,
+        "fusion_lost": 1511,
+        "fusion_new_error": 0,
+        "fusion_rescued": 408,
+        "lost": 3266,
+        "missed": 828,
+        "n": 6876
+      },
+      "pika": {
+        "both": 665,
+        "corrected": 5,
+        "fusion_lost": 55,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 326,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1799,
+        "corrected": 97,
+        "fusion_lost": 68,
+        "fusion_new_error": 32,
+        "fusion_rescued": 76,
+        "lost": 94,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "29/TC/crf32": {
+      "held": {
+        "both": 821,
+        "corrected": 209,
+        "fusion_lost": 1874,
+        "fusion_new_error": 0,
+        "fusion_rescued": 340,
+        "lost": 4162,
+        "missed": 1684,
+        "n": 6876
+      },
+      "pika": {
+        "both": 138,
+        "corrected": 2,
+        "fusion_lost": 139,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 838,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1917,
+        "corrected": 69,
+        "fusion_lost": 13,
+        "fusion_new_error": 8,
+        "fusion_rescued": 60,
+        "lost": 14,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/TD/clean": {
+      "held": {
+        "both": 2345,
+        "corrected": 360,
+        "fusion_lost": 1453,
+        "fusion_new_error": 0,
+        "fusion_rescued": 394,
+        "lost": 3331,
+        "missed": 840,
+        "n": 6876
+      },
+      "pika": {
+        "both": 644,
+        "corrected": 5,
+        "fusion_lost": 53,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 347,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1805,
+        "corrected": 96,
+        "fusion_lost": 69,
+        "fusion_new_error": 32,
+        "fusion_rescued": 77,
+        "lost": 88,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "29/TD/crf32": {
+      "held": {
+        "both": 786,
+        "corrected": 210,
+        "fusion_lost": 1780,
+        "fusion_new_error": 0,
+        "fusion_rescued": 358,
+        "lost": 4197,
+        "missed": 1683,
+        "n": 6876
+      },
+      "pika": {
+        "both": 132,
+        "corrected": 2,
+        "fusion_lost": 129,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 844,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1920,
+        "corrected": 69,
+        "fusion_lost": 15,
+        "fusion_new_error": 11,
+        "fusion_rescued": 59,
+        "lost": 11,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "29/TF/clean": {
+      "held": {
+        "both": 2277,
+        "corrected": 337,
+        "fusion_lost": 1545,
+        "fusion_new_error": 0,
+        "fusion_rescued": 390,
+        "lost": 3399,
+        "missed": 863,
+        "n": 6876
+      },
+      "pika": {
+        "both": 631,
+        "corrected": 4,
+        "fusion_lost": 59,
+        "fusion_new_error": 0,
+        "fusion_rescued": 6,
+        "lost": 360,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1802,
+        "corrected": 96,
+        "fusion_lost": 60,
+        "fusion_new_error": 29,
+        "fusion_rescued": 78,
+        "lost": 91,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "29/TF/crf32": {
+      "held": {
+        "both": 822,
+        "corrected": 203,
+        "fusion_lost": 1771,
+        "fusion_new_error": 0,
+        "fusion_rescued": 360,
+        "lost": 4161,
+        "missed": 1690,
+        "n": 6876
+      },
+      "pika": {
+        "both": 154,
+        "corrected": 4,
+        "fusion_lost": 117,
+        "fusion_new_error": 0,
+        "fusion_rescued": 9,
+        "lost": 822,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1913,
+        "corrected": 69,
+        "fusion_lost": 14,
+        "fusion_new_error": 9,
+        "fusion_rescued": 59,
+        "lost": 18,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "43/AN/clean": {
+      "held": {
+        "both": 2667,
+        "corrected": 387,
+        "fusion_lost": 1345,
+        "fusion_new_error": 0,
+        "fusion_rescued": 483,
+        "lost": 3009,
+        "missed": 813,
+        "n": 6876
+      },
+      "pika": {
+        "both": 780,
+        "corrected": 7,
+        "fusion_lost": 37,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 211,
+        "missed": 2,
+        "n": 1000
+      },
+      "true": {
+        "both": 1814,
+        "corrected": 100,
+        "fusion_lost": 84,
+        "fusion_new_error": 40,
+        "fusion_rescued": 80,
+        "lost": 79,
+        "missed": 7,
+        "n": 2000
+      }
+    },
+    "43/AN/crf32": {
+      "held": {
+        "both": 468,
+        "corrected": 124,
+        "fusion_lost": 2604,
+        "fusion_new_error": 0,
+        "fusion_rescued": 244,
+        "lost": 4515,
+        "missed": 1769,
+        "n": 6876
+      },
+      "pika": {
+        "both": 44,
+        "corrected": 1,
+        "fusion_lost": 354,
+        "fusion_new_error": 0,
+        "fusion_rescued": 2,
+        "lost": 932,
+        "missed": 23,
+        "n": 1000
+      },
+      "true": {
+        "both": 1920,
+        "corrected": 67,
+        "fusion_lost": 11,
+        "fusion_new_error": 6,
+        "fusion_rescued": 63,
+        "lost": 11,
+        "missed": 2,
+        "n": 2000
+      }
+    },
+    "43/OC/clean": {
+      "held": {
+        "both": 2271,
+        "corrected": 349,
+        "fusion_lost": 1453,
+        "fusion_new_error": 0,
+        "fusion_rescued": 405,
+        "lost": 3405,
+        "missed": 851,
+        "n": 6876
+      },
+      "pika": {
+        "both": 648,
+        "corrected": 4,
+        "fusion_lost": 42,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 343,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1803,
+        "corrected": 96,
+        "fusion_lost": 68,
+        "fusion_new_error": 26,
+        "fusion_rescued": 80,
+        "lost": 90,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "43/OC/crf32": {
+      "held": {
+        "both": 497,
+        "corrected": 137,
+        "fusion_lost": 2312,
+        "fusion_new_error": 0,
+        "fusion_rescued": 255,
+        "lost": 4486,
+        "missed": 1756,
+        "n": 6876
+      },
+      "pika": {
+        "both": 62,
+        "corrected": 0,
+        "fusion_lost": 255,
+        "fusion_new_error": 0,
+        "fusion_rescued": 3,
+        "lost": 914,
+        "missed": 24,
+        "n": 1000
+      },
+      "true": {
+        "both": 1924,
+        "corrected": 69,
+        "fusion_lost": 6,
+        "fusion_new_error": 4,
+        "fusion_rescued": 63,
+        "lost": 7,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "43/OD/clean": {
+      "held": {
+        "both": 2374,
+        "corrected": 390,
+        "fusion_lost": 1301,
+        "fusion_new_error": 0,
+        "fusion_rescued": 439,
+        "lost": 3302,
+        "missed": 810,
+        "n": 6876
+      },
+      "pika": {
+        "both": 612,
+        "corrected": 4,
+        "fusion_lost": 36,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 379,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1811,
+        "corrected": 99,
+        "fusion_lost": 64,
+        "fusion_new_error": 20,
+        "fusion_rescued": 72,
+        "lost": 82,
+        "missed": 8,
+        "n": 2000
+      }
+    },
+    "43/OD/crf32": {
+      "held": {
+        "both": 409,
+        "corrected": 117,
+        "fusion_lost": 1901,
+        "fusion_new_error": 0,
+        "fusion_rescued": 234,
+        "lost": 4574,
+        "missed": 1776,
+        "n": 6876
+      },
+      "pika": {
+        "both": 53,
+        "corrected": 1,
+        "fusion_lost": 175,
+        "fusion_new_error": 0,
+        "fusion_rescued": 4,
+        "lost": 923,
+        "missed": 23,
+        "n": 1000
+      },
+      "true": {
+        "both": 1927,
+        "corrected": 69,
+        "fusion_lost": 4,
+        "fusion_new_error": 3,
+        "fusion_rescued": 60,
+        "lost": 4,
+        "missed": 0,
+        "n": 2000
+      }
+    },
+    "43/SC/clean": {
+      "held": {
+        "both": 1897,
+        "corrected": 296,
+        "fusion_lost": 1466,
+        "fusion_new_error": 0,
+        "fusion_rescued": 392,
+        "lost": 3779,
+        "missed": 904,
+        "n": 6876
+      },
+      "pika": {
+        "both": 593,
+        "corrected": 5,
+        "fusion_lost": 47,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 398,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1823,
+        "corrected": 98,
+        "fusion_lost": 58,
+        "fusion_new_error": 28,
+        "fusion_rescued": 75,
+        "lost": 70,
+        "missed": 9,
+        "n": 2000
+      }
+    },
+    "43/SC/crf32": {
+      "held": {
+        "both": 705,
+        "corrected": 173,
+        "fusion_lost": 1782,
+        "fusion_new_error": 0,
+        "fusion_rescued": 370,
+        "lost": 4278,
+        "missed": 1720,
+        "n": 6876
+      },
+      "pika": {
+        "both": 172,
+        "corrected": 3,
+        "fusion_lost": 118,
+        "fusion_new_error": 0,
+        "fusion_rescued": 9,
+        "lost": 804,
+        "missed": 21,
+        "n": 1000
+      },
+      "true": {
+        "both": 1918,
+        "corrected": 68,
+        "fusion_lost": 19,
+        "fusion_new_error": 15,
+        "fusion_rescued": 58,
+        "lost": 13,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "43/SD/clean": {
+      "held": {
+        "both": 1797,
+        "corrected": 269,
+        "fusion_lost": 1522,
+        "fusion_new_error": 0,
+        "fusion_rescued": 333,
+        "lost": 3879,
+        "missed": 931,
+        "n": 6876
+      },
+      "pika": {
+        "both": 531,
+        "corrected": 4,
+        "fusion_lost": 54,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 460,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1821,
+        "corrected": 97,
+        "fusion_lost": 45,
+        "fusion_new_error": 26,
+        "fusion_rescued": 75,
+        "lost": 72,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "43/SD/crf32": {
+      "held": {
+        "both": 776,
+        "corrected": 177,
+        "fusion_lost": 1794,
+        "fusion_new_error": 0,
+        "fusion_rescued": 334,
+        "lost": 4207,
+        "missed": 1716,
+        "n": 6876
+      },
+      "pika": {
+        "both": 209,
+        "corrected": 3,
+        "fusion_lost": 119,
+        "fusion_new_error": 0,
+        "fusion_rescued": 9,
+        "lost": 767,
+        "missed": 21,
+        "n": 1000
+      },
+      "true": {
+        "both": 1914,
+        "corrected": 68,
+        "fusion_lost": 17,
+        "fusion_new_error": 12,
+        "fusion_rescued": 58,
+        "lost": 17,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "43/SF/clean": {
+      "held": {
+        "both": 2049,
+        "corrected": 312,
+        "fusion_lost": 1568,
+        "fusion_new_error": 0,
+        "fusion_rescued": 362,
+        "lost": 3627,
+        "missed": 888,
+        "n": 6876
+      },
+      "pika": {
+        "both": 610,
+        "corrected": 6,
+        "fusion_lost": 57,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 381,
+        "missed": 3,
+        "n": 1000
+      },
+      "true": {
+        "both": 1815,
+        "corrected": 97,
+        "fusion_lost": 47,
+        "fusion_new_error": 27,
+        "fusion_rescued": 77,
+        "lost": 78,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "43/SF/crf32": {
+      "held": {
+        "both": 876,
+        "corrected": 233,
+        "fusion_lost": 1909,
+        "fusion_new_error": 0,
+        "fusion_rescued": 336,
+        "lost": 4107,
+        "missed": 1660,
+        "n": 6876
+      },
+      "pika": {
+        "both": 199,
+        "corrected": 2,
+        "fusion_lost": 148,
+        "fusion_new_error": 0,
+        "fusion_rescued": 8,
+        "lost": 777,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1915,
+        "corrected": 68,
+        "fusion_lost": 15,
+        "fusion_new_error": 11,
+        "fusion_rescued": 59,
+        "lost": 16,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "43/TC/clean": {
+      "held": {
+        "both": 1867,
+        "corrected": 295,
+        "fusion_lost": 1479,
+        "fusion_new_error": 0,
+        "fusion_rescued": 389,
+        "lost": 3809,
+        "missed": 905,
+        "n": 6876
+      },
+      "pika": {
+        "both": 591,
+        "corrected": 5,
+        "fusion_lost": 47,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 400,
+        "missed": 4,
+        "n": 1000
+      },
+      "true": {
+        "both": 1825,
+        "corrected": 97,
+        "fusion_lost": 63,
+        "fusion_new_error": 34,
+        "fusion_rescued": 76,
+        "lost": 68,
+        "missed": 10,
+        "n": 2000
+      }
+    },
+    "43/TC/crf32": {
+      "held": {
+        "both": 681,
+        "corrected": 172,
+        "fusion_lost": 1763,
+        "fusion_new_error": 0,
+        "fusion_rescued": 370,
+        "lost": 4302,
+        "missed": 1721,
+        "n": 6876
+      },
+      "pika": {
+        "both": 170,
+        "corrected": 2,
+        "fusion_lost": 114,
+        "fusion_new_error": 0,
+        "fusion_rescued": 9,
+        "lost": 806,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1918,
+        "corrected": 68,
+        "fusion_lost": 19,
+        "fusion_new_error": 15,
+        "fusion_rescued": 58,
+        "lost": 13,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "43/TD/clean": {
+      "held": {
+        "both": 1738,
+        "corrected": 256,
+        "fusion_lost": 1505,
+        "fusion_new_error": 0,
+        "fusion_rescued": 339,
+        "lost": 3938,
+        "missed": 944,
+        "n": 6876
+      },
+      "pika": {
+        "both": 522,
+        "corrected": 4,
+        "fusion_lost": 51,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 469,
+        "missed": 5,
+        "n": 1000
+      },
+      "true": {
+        "both": 1834,
+        "corrected": 99,
+        "fusion_lost": 51,
+        "fusion_new_error": 31,
+        "fusion_rescued": 75,
+        "lost": 59,
+        "missed": 8,
+        "n": 2000
+      }
+    },
+    "43/TD/crf32": {
+      "held": {
+        "both": 666,
+        "corrected": 155,
+        "fusion_lost": 1791,
+        "fusion_new_error": 0,
+        "fusion_rescued": 331,
+        "lost": 4317,
+        "missed": 1738,
+        "n": 6876
+      },
+      "pika": {
+        "both": 180,
+        "corrected": 4,
+        "fusion_lost": 113,
+        "fusion_new_error": 0,
+        "fusion_rescued": 8,
+        "lost": 796,
+        "missed": 20,
+        "n": 1000
+      },
+      "true": {
+        "both": 1918,
+        "corrected": 68,
+        "fusion_lost": 17,
+        "fusion_new_error": 13,
+        "fusion_rescued": 59,
+        "lost": 13,
+        "missed": 1,
+        "n": 2000
+      }
+    },
+    "43/TF/clean": {
+      "held": {
+        "both": 1897,
+        "corrected": 276,
+        "fusion_lost": 1571,
+        "fusion_new_error": 0,
+        "fusion_rescued": 362,
+        "lost": 3779,
+        "missed": 924,
+        "n": 6876
+      },
+      "pika": {
+        "both": 588,
+        "corrected": 6,
+        "fusion_lost": 56,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 403,
+        "missed": 3,
+        "n": 1000
+      },
+      "true": {
+        "both": 1817,
+        "corrected": 96,
+        "fusion_lost": 48,
+        "fusion_new_error": 31,
+        "fusion_rescued": 77,
+        "lost": 76,
+        "missed": 11,
+        "n": 2000
+      }
+    },
+    "43/TF/crf32": {
+      "held": {
+        "both": 848,
+        "corrected": 218,
+        "fusion_lost": 1880,
+        "fusion_new_error": 0,
+        "fusion_rescued": 339,
+        "lost": 4135,
+        "missed": 1675,
+        "n": 6876
+      },
+      "pika": {
+        "both": 206,
+        "corrected": 2,
+        "fusion_lost": 142,
+        "fusion_new_error": 0,
+        "fusion_rescued": 7,
+        "lost": 770,
+        "missed": 22,
+        "n": 1000
+      },
+      "true": {
+        "both": 1916,
+        "corrected": 68,
+        "fusion_lost": 14,
+        "fusion_new_error": 10,
+        "fusion_rescued": 60,
+        "lost": 15,
+        "missed": 1,
+        "n": 2000
+      }
+    }
+  }
+}

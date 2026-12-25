@@ -1,0 +1,978 @@
+{
+  "cloud_sha256": "8ccfba26f3b9b36fc4805caccfa7fe243f7587895d8e4a115f0e214fe4f190ad",
+  "relative_path": "control/repair/summary.json",
+  "summary": {
+    "AN/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 96,
+        "net_correct": -2602,
+        "on_semantic_loss": 108,
+        "on_semantic_persistent_error": 162,
+        "recovered": 270,
+        "wrong_on_semantic_success": 2872
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 52,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "AN/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 143,
+        "net_correct": -1932,
+        "on_semantic_loss": 156,
+        "on_semantic_persistent_error": 177,
+        "recovered": 333,
+        "wrong_on_semantic_success": 2265
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 57,
+        "recovered": 64,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "AN/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 103,
+        "net_correct": -2360,
+        "on_semantic_loss": 115,
+        "on_semantic_persistent_error": 129,
+        "recovered": 244,
+        "wrong_on_semantic_success": 2604
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 52,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "AN/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 60,
+        "net_correct": -4089,
+        "on_semantic_loss": 70,
+        "on_semantic_persistent_error": 132,
+        "recovered": 202,
+        "wrong_on_semantic_success": 4291
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 57,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "AN/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 53,
+        "net_correct": -4082,
+        "on_semantic_loss": 70,
+        "on_semantic_persistent_error": 135,
+        "recovered": 205,
+        "wrong_on_semantic_success": 4287
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 52,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 60,
+        "recovered": 67,
+        "wrong_on_semantic_success": 15
+      }
+    },
+    "AN/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 35,
+        "net_correct": -4391,
+        "on_semantic_loss": 49,
+        "on_semantic_persistent_error": 75,
+        "recovered": 124,
+        "wrong_on_semantic_success": 4515
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 56,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 60,
+        "recovered": 67,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "OC/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 90,
+        "net_correct": -2607,
+        "on_semantic_loss": 92,
+        "on_semantic_persistent_error": 129,
+        "recovered": 221,
+        "wrong_on_semantic_success": 2828
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 58,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 60,
+        "recovered": 67,
+        "wrong_on_semantic_success": 9
+      }
+    },
+    "OC/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 115,
+        "net_correct": -2034,
+        "on_semantic_loss": 116,
+        "on_semantic_persistent_error": 101,
+        "recovered": 217,
+        "wrong_on_semantic_success": 2251
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 61,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 57,
+        "recovered": 64,
+        "wrong_on_semantic_success": 3
+      }
+    },
+    "OC/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 132,
+        "net_correct": -2057,
+        "on_semantic_loss": 134,
+        "on_semantic_persistent_error": 121,
+        "recovered": 255,
+        "wrong_on_semantic_success": 2312
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 57,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 6
+      }
+    },
+    "OC/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 58,
+        "net_correct": -4135,
+        "on_semantic_loss": 61,
+        "on_semantic_persistent_error": 116,
+        "recovered": 177,
+        "wrong_on_semantic_success": 4312
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 57,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "OC/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 45,
+        "net_correct": -4419,
+        "on_semantic_loss": 46,
+        "on_semantic_persistent_error": 85,
+        "recovered": 131,
+        "wrong_on_semantic_success": 4550
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 66,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 3
+      }
+    },
+    "OC/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 42,
+        "net_correct": -4349,
+        "on_semantic_loss": 45,
+        "on_semantic_persistent_error": 92,
+        "recovered": 137,
+        "wrong_on_semantic_success": 4486
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 62,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 7
+      }
+    },
+    "OD/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 89,
+        "net_correct": -2353,
+        "on_semantic_loss": 90,
+        "on_semantic_persistent_error": 123,
+        "recovered": 213,
+        "wrong_on_semantic_success": 2566
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 58,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 59,
+        "recovered": 66,
+        "wrong_on_semantic_success": 8
+      }
+    },
+    "OD/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 155,
+        "net_correct": -1740,
+        "on_semantic_loss": 156,
+        "on_semantic_persistent_error": 126,
+        "recovered": 282,
+        "wrong_on_semantic_success": 2022
+      },
+      "real": {
+        "both_on_semantic_loss": 4,
+        "net_correct": 55,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 52,
+        "recovered": 59,
+        "wrong_on_semantic_success": 4
+      }
+    },
+    "OD/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 131,
+        "net_correct": -1667,
+        "on_semantic_loss": 132,
+        "on_semantic_persistent_error": 102,
+        "recovered": 234,
+        "wrong_on_semantic_success": 1901
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 56,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 53,
+        "recovered": 60,
+        "wrong_on_semantic_success": 4
+      }
+    },
+    "OD/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 42,
+        "net_correct": -4322,
+        "on_semantic_loss": 43,
+        "on_semantic_persistent_error": 91,
+        "recovered": 134,
+        "wrong_on_semantic_success": 4456
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 61,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 7
+      }
+    },
+    "OD/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 50,
+        "net_correct": -4340,
+        "on_semantic_loss": 55,
+        "on_semantic_persistent_error": 84,
+        "recovered": 139,
+        "wrong_on_semantic_success": 4479
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 61,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 8
+      }
+    },
+    "OD/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 41,
+        "net_correct": -4457,
+        "on_semantic_loss": 44,
+        "on_semantic_persistent_error": 73,
+        "recovered": 117,
+        "wrong_on_semantic_success": 4574
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 65,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 4
+      }
+    },
+    "SC/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 125,
+        "net_correct": -2191,
+        "on_semantic_loss": 129,
+        "on_semantic_persistent_error": 163,
+        "recovered": 292,
+        "wrong_on_semantic_success": 2483
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 12
+      }
+    },
+    "SC/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 169,
+        "net_correct": -1602,
+        "on_semantic_loss": 171,
+        "on_semantic_persistent_error": 164,
+        "recovered": 335,
+        "wrong_on_semantic_success": 1937
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 49,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 53,
+        "recovered": 60,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "SC/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 183,
+        "net_correct": -1412,
+        "on_semantic_loss": 184,
+        "on_semantic_persistent_error": 186,
+        "recovered": 370,
+        "wrong_on_semantic_success": 1782
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 39,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 51,
+        "recovered": 58,
+        "wrong_on_semantic_success": 19
+      }
+    },
+    "SC/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 78,
+        "net_correct": -3794,
+        "on_semantic_loss": 80,
+        "on_semantic_persistent_error": 151,
+        "recovered": 231,
+        "wrong_on_semantic_success": 4025
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 59,
+        "recovered": 66,
+        "wrong_on_semantic_success": 15
+      }
+    },
+    "SC/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 64,
+        "net_correct": -3993,
+        "on_semantic_loss": 65,
+        "on_semantic_persistent_error": 132,
+        "recovered": 197,
+        "wrong_on_semantic_success": 4190
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 56,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "SC/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 58,
+        "net_correct": -4105,
+        "on_semantic_loss": 62,
+        "on_semantic_persistent_error": 111,
+        "recovered": 173,
+        "wrong_on_semantic_success": 4278
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 55,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "SD/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 117,
+        "net_correct": -2123,
+        "on_semantic_loss": 117,
+        "on_semantic_persistent_error": 164,
+        "recovered": 281,
+        "wrong_on_semantic_success": 2404
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 57,
+        "recovered": 64,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "SD/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 181,
+        "net_correct": -1452,
+        "on_semantic_loss": 184,
+        "on_semantic_persistent_error": 173,
+        "recovered": 357,
+        "wrong_on_semantic_success": 1809
+      },
+      "real": {
+        "both_on_semantic_loss": 4,
+        "net_correct": 49,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 53,
+        "recovered": 60,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "SD/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 178,
+        "net_correct": -1460,
+        "on_semantic_loss": 179,
+        "on_semantic_persistent_error": 155,
+        "recovered": 334,
+        "wrong_on_semantic_success": 1794
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 41,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 51,
+        "recovered": 58,
+        "wrong_on_semantic_success": 17
+      }
+    },
+    "SD/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 75,
+        "net_correct": -3861,
+        "on_semantic_loss": 75,
+        "on_semantic_persistent_error": 138,
+        "recovered": 213,
+        "wrong_on_semantic_success": 4074
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 53,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 60,
+        "recovered": 67,
+        "wrong_on_semantic_success": 14
+      }
+    },
+    "SD/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 76,
+        "net_correct": -3964,
+        "on_semantic_loss": 81,
+        "on_semantic_persistent_error": 132,
+        "recovered": 213,
+        "wrong_on_semantic_success": 4177
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 57,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 12
+      }
+    },
+    "SD/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 61,
+        "net_correct": -4030,
+        "on_semantic_loss": 67,
+        "on_semantic_persistent_error": 110,
+        "recovered": 177,
+        "wrong_on_semantic_success": 4207
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 17
+      }
+    },
+    "SF/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 120,
+        "net_correct": -2227,
+        "on_semantic_loss": 122,
+        "on_semantic_persistent_error": 158,
+        "recovered": 280,
+        "wrong_on_semantic_success": 2507
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 50,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "SF/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 176,
+        "net_correct": -1442,
+        "on_semantic_loss": 179,
+        "on_semantic_persistent_error": 179,
+        "recovered": 358,
+        "wrong_on_semantic_success": 1800
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 50,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 54,
+        "recovered": 61,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "SF/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 180,
+        "net_correct": -1573,
+        "on_semantic_loss": 180,
+        "on_semantic_persistent_error": 156,
+        "recovered": 336,
+        "wrong_on_semantic_success": 1909
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 44,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 52,
+        "recovered": 59,
+        "wrong_on_semantic_success": 15
+      }
+    },
+    "SF/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 72,
+        "net_correct": -3839,
+        "on_semantic_loss": 73,
+        "on_semantic_persistent_error": 142,
+        "recovered": 215,
+        "wrong_on_semantic_success": 4054
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 59,
+        "recovered": 66,
+        "wrong_on_semantic_success": 15
+      }
+    },
+    "SF/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 75,
+        "net_correct": -3900,
+        "on_semantic_loss": 77,
+        "on_semantic_persistent_error": 141,
+        "recovered": 218,
+        "wrong_on_semantic_success": 4118
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 18
+      }
+    },
+    "SF/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 73,
+        "net_correct": -3874,
+        "on_semantic_loss": 81,
+        "on_semantic_persistent_error": 152,
+        "recovered": 233,
+        "wrong_on_semantic_success": 4107
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 52,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 16
+      }
+    },
+    "TC/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 120,
+        "net_correct": -2180,
+        "on_semantic_loss": 124,
+        "on_semantic_persistent_error": 162,
+        "recovered": 286,
+        "wrong_on_semantic_success": 2466
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 12
+      }
+    },
+    "TC/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 170,
+        "net_correct": -1534,
+        "on_semantic_loss": 172,
+        "on_semantic_persistent_error": 168,
+        "recovered": 340,
+        "wrong_on_semantic_success": 1874
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 47,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 53,
+        "recovered": 60,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "TC/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 182,
+        "net_correct": -1393,
+        "on_semantic_loss": 183,
+        "on_semantic_persistent_error": 187,
+        "recovered": 370,
+        "wrong_on_semantic_success": 1763
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 39,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 51,
+        "recovered": 58,
+        "wrong_on_semantic_success": 19
+      }
+    },
+    "TC/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 78,
+        "net_correct": -3785,
+        "on_semantic_loss": 81,
+        "on_semantic_persistent_error": 148,
+        "recovered": 229,
+        "wrong_on_semantic_success": 4014
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 50,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 59,
+        "recovered": 66,
+        "wrong_on_semantic_success": 16
+      }
+    },
+    "TC/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 71,
+        "net_correct": -3953,
+        "on_semantic_loss": 72,
+        "on_semantic_persistent_error": 137,
+        "recovered": 209,
+        "wrong_on_semantic_success": 4162
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 55,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 14
+      }
+    },
+    "TC/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 55,
+        "net_correct": -4130,
+        "on_semantic_loss": 59,
+        "on_semantic_persistent_error": 113,
+        "recovered": 172,
+        "wrong_on_semantic_success": 4302
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 55,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "TD/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 116,
+        "net_correct": -2120,
+        "on_semantic_loss": 116,
+        "on_semantic_persistent_error": 158,
+        "recovered": 274,
+        "wrong_on_semantic_success": 2394
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 57,
+        "recovered": 64,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "TD/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 182,
+        "net_correct": -1422,
+        "on_semantic_loss": 184,
+        "on_semantic_persistent_error": 174,
+        "recovered": 358,
+        "wrong_on_semantic_success": 1780
+      },
+      "real": {
+        "both_on_semantic_loss": 4,
+        "net_correct": 44,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 52,
+        "recovered": 59,
+        "wrong_on_semantic_success": 15
+      }
+    },
+    "TD/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 176,
+        "net_correct": -1460,
+        "on_semantic_loss": 177,
+        "on_semantic_persistent_error": 154,
+        "recovered": 331,
+        "wrong_on_semantic_success": 1791
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 42,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 52,
+        "recovered": 59,
+        "wrong_on_semantic_success": 17
+      }
+    },
+    "TD/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 79,
+        "net_correct": -3819,
+        "on_semantic_loss": 79,
+        "on_semantic_persistent_error": 140,
+        "recovered": 219,
+        "wrong_on_semantic_success": 4038
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 60,
+        "recovered": 67,
+        "wrong_on_semantic_success": 16
+      }
+    },
+    "TD/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 73,
+        "net_correct": -3987,
+        "on_semantic_loss": 78,
+        "on_semantic_persistent_error": 132,
+        "recovered": 210,
+        "wrong_on_semantic_success": 4197
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 58,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 11
+      }
+    },
+    "TD/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 49,
+        "net_correct": -4162,
+        "on_semantic_loss": 57,
+        "on_semantic_persistent_error": 98,
+        "recovered": 155,
+        "wrong_on_semantic_success": 4317
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 55,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "TF/fusion/17": {
+      "nine": {
+        "both_on_semantic_loss": 119,
+        "net_correct": -2144,
+        "on_semantic_loss": 123,
+        "on_semantic_persistent_error": 161,
+        "recovered": 284,
+        "wrong_on_semantic_success": 2428
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 50,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 56,
+        "recovered": 63,
+        "wrong_on_semantic_success": 13
+      }
+    },
+    "TF/fusion/29": {
+      "nine": {
+        "both_on_semantic_loss": 178,
+        "net_correct": -1411,
+        "on_semantic_loss": 181,
+        "on_semantic_persistent_error": 179,
+        "recovered": 360,
+        "wrong_on_semantic_success": 1771
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 45,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 52,
+        "recovered": 59,
+        "wrong_on_semantic_success": 14
+      }
+    },
+    "TF/fusion/43": {
+      "nine": {
+        "both_on_semantic_loss": 182,
+        "net_correct": -1541,
+        "on_semantic_loss": 182,
+        "on_semantic_persistent_error": 157,
+        "recovered": 339,
+        "wrong_on_semantic_success": 1880
+      },
+      "real": {
+        "both_on_semantic_loss": 5,
+        "net_correct": 46,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 53,
+        "recovered": 60,
+        "wrong_on_semantic_success": 14
+      }
+    },
+    "TF/raw/17": {
+      "nine": {
+        "both_on_semantic_loss": 73,
+        "net_correct": -3847,
+        "on_semantic_loss": 75,
+        "on_semantic_persistent_error": 140,
+        "recovered": 215,
+        "wrong_on_semantic_success": 4062
+      },
+      "real": {
+        "both_on_semantic_loss": 6,
+        "net_correct": 49,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 59,
+        "recovered": 66,
+        "wrong_on_semantic_success": 17
+      }
+    },
+    "TF/raw/29": {
+      "nine": {
+        "both_on_semantic_loss": 69,
+        "net_correct": -3958,
+        "on_semantic_loss": 70,
+        "on_semantic_persistent_error": 133,
+        "recovered": 203,
+        "wrong_on_semantic_success": 4161
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 51,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 62,
+        "recovered": 69,
+        "wrong_on_semantic_success": 18
+      }
+    },
+    "TF/raw/43": {
+      "nine": {
+        "both_on_semantic_loss": 69,
+        "net_correct": -3917,
+        "on_semantic_loss": 80,
+        "on_semantic_persistent_error": 138,
+        "recovered": 218,
+        "wrong_on_semantic_success": 4135
+      },
+      "real": {
+        "both_on_semantic_loss": 7,
+        "net_correct": 53,
+        "on_semantic_loss": 7,
+        "on_semantic_persistent_error": 61,
+        "recovered": 68,
+        "wrong_on_semantic_success": 15
+      }
+    }
+  }
+}

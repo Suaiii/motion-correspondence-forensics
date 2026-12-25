@@ -1,0 +1,43 @@
+{
+  "cloud_sha256": "c20bcaab194ed74fd66cd9f544260d587e4a476a0fc107735994925dc92649fd",
+  "relative_path": "control/motionfull/receipt.json",
+  "summary": {
+    "arms": [
+      "OD",
+      "OC",
+      "SD",
+      "SC",
+      "TD",
+      "TC",
+      "SF",
+      "TF",
+      "AN"
+    ],
+    "cells": "635e14256fadde4272fcff7f4000d7c5e4516e8c37e2ce7972904459214e7115",
+    "commit": "dba6aa76dceb7a65041728208413688e8b53a7f8",
+    "edges": [
+      0.008383216429501772,
+      0.015430565550923347,
+      0.022905510663986207,
+      0.03048291206359863,
+      0.03991395980119705,
+      0.050412245094776154,
+      0.0631150797009468,
+      0.07960285693407057,
+      0.10411466360092164
+    ],
+    "n_train_real": 6000,
+    "rule": "Exploratory after seed 17; original real training deciles; within-source fake count weighting",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "summary": "cc26ba5d3f0e8531c5107bf45d671414290e65eabf371a819cfb0e49ef46959e",
+    "verified": true,
+    "views": {
+      "clean": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+      "crf32": "0e075da1e2c1671bed836e842197f5a6cae7918a8d70f019d7dd3df4589397ae"
+    }
+  }
+}
