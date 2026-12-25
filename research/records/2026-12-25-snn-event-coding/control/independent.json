@@ -1,0 +1,90 @@
+{
+  "cloud_sha256": "d129b95a7ace18a0bb1fc5e659af7e8ed34e216b96738f87f4358e875cbf419b",
+  "relative_path": "code_control/337ebad56585c7a43a03975018def9eff6addc27/admission_review.json",
+  "summary": {
+    "cohort_sha256": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "isolated": 3014,
+    "n": 23557,
+    "paired_fps": {
+      "24/1": 275,
+      "8/1": 425
+    },
+    "pairs": 388354515,
+    "representatives": 700,
+    "review_commit": "337ebad56585c7a43a03975018def9eff6addc27",
+    "sizes": {
+      "calibration": 1000,
+      "development_test": 10557,
+      "train": 12000
+    },
+    "source_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "sources": {
+      "Crafter": {
+        "development_test": 1390,
+        "isolated": 8,
+        "total": 1398
+      },
+      "Gen2": {
+        "development_test": 1343,
+        "total": 1343
+      },
+      "HotShot": {
+        "development_test": 700,
+        "total": 700
+      },
+      "Lavie": {
+        "development_test": 700,
+        "isolated": 700,
+        "total": 1400
+      },
+      "ModelScope": {
+        "development_test": 700,
+        "total": 700
+      },
+      "MoonValley": {
+        "development_test": 619,
+        "total": 619
+      },
+      "MorphStudio": {
+        "development_test": 700,
+        "total": 700
+      },
+      "Show_1": {
+        "development_test": 668,
+        "isolated": 32,
+        "total": 700
+      },
+      "Sora": {
+        "development_test": 56,
+        "total": 56
+      },
+      "WildScrape": {
+        "development_test": 681,
+        "isolated": 54,
+        "repeated_pts": 133,
+        "selected_repeated_rgb": 1,
+        "total": 868
+      },
+      "kinetics400": {
+        "calibration": 1000,
+        "development_test": 2000,
+        "isolated": 3,
+        "off_grid": 1,
+        "repeated_pts": 40,
+        "selected_repeated_rgb": 40,
+        "total": 9780,
+        "train": 6000,
+        "unused": 736
+      },
+      "pika": {
+        "development_test": 1000,
+        "isolated": 2217,
+        "total": 9780,
+        "train": 6000,
+        "unused": 563
+      }
+    },
+    "survey_commit": "337ebad56585c7a43a03975018def9eff6addc27",
+    "verified": true
+  }
+}
