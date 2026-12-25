@@ -46,10 +46,10 @@ def plot(stage):
         views=['clean'] if early else ['clean_crf32','crf32']
         a=np.arange(len(names))
         fig=plt.figure(figsize=(14,8),facecolor='white')
-        grid=fig.add_gridspec(1,3,left=.13,bottom=.26,top=.76,right=.96,width_ratios=[1.04,.79,1.24],wspace=.27)
+        grid=fig.add_gridspec(1,3,left=.13,bottom=.26,top=.743,right=.96,width_ratios=[1.04,.79,1.24],wspace=.27)
         ax,bx,cx=(fig.add_subplot(grid[i]) for i in range(3))
         title='First seed  /  original only' if early else 'Three seeds  /  same videos before and after one transcode'
-        fig.text(.045,.922,'Which signal survives compression?',fontsize=24,weight='bold')
+        fig.text(.045,.922,'Original-view performance' if early else 'Detection before and after H.264 compression',fontsize=24,weight='bold')
         fig.text(.045,.865,title+'     •     K400 vs Pika training     •     9 unseen sources     •     development only',fontsize=12)
         def get_rate(v,model,k):
             q=refs[v][model] if model in refs[v] else means[v][model]['raw']
@@ -65,7 +65,8 @@ def plot(stage):
             axis.set_axisbelow(True)
             axis.grid(axis='x',color='#DEE6EA',lw=.8)
             axis.axhline(1.5,color='#B9C6CA',lw=.8)
-            axis.axhline(7.5,color='#B9C6CA',lw=.8) if len(names)>8 else None
+            if len(names)>8:
+                axis.axhline(7.5,color='#B9C6CA',lw=.8)
             axis.axhspan(names.index('TD')-.43,names.index('TD')+.43,color='#F3F0E6',zorder=-1)
             if k=='fpr':
                 axis.axvline(5,color='#756442',lw=1.15,ls='--')
@@ -89,10 +90,10 @@ def plot(stage):
         cx.set_xlabel('K400 training decile  •  low to high',labelpad=8)
         cx.axhline(5,color='#756442',lw=1,ls='--')
         cx.legend(loc='upper right',frameon=False)
-        fig.text(.13,.806,'●  Original',color=c0,weight='bold')
+        fig.text(.13,.821,'●  Original',color=c0,weight='bold')
         if not early:
-            fig.text(.217,.806,'●  H.264 CRF 32',color=c1,weight='bold')
-        fig.text(.426,.806,'- -  5% target',color='#756442')
+            fig.text(.217,.821,'●  H.264 CRF 32',color=c1,weight='bold')
+        fig.text(.426,.821,'- -  5% target',color='#756442')
         fig.text(.045,.137,'O  soft threshold     S  intensity     T  intensity + history        |        D  discrete input     C  continuous input, spiking blocks     F  fully continuous     AN  dense',fontsize=10)
         fig.text(.045,.088,'Thresholds: 1,000 original real calibration clips.  Evaluation: 2,000 real and 6,876 unseen fake clips.  No semantic fusion in the temporal rows.',fontsize=10)
         fig.text(.045,.045,'Original motion bins are descriptive.  K400 training roster overlaps the upstream encoder dataset.  A laboratory transcode does not test a platform.',fontsize=10,color='#506478')
