@@ -35,11 +35,9 @@ def screen():
               for row, doc in zip(combined, docs, strict=True)), "survey identities")
     by_id = {doc["sample_id"]: doc for doc in docs}
     accepted = [row for row in combined if not row["reject"]]
-    check(all(len(row["rgb_sha256"]) == len(row["phash_indices"]) == 5 or
-              (len(row["rgb_sha256"]) == 8 and len(row["phash_indices"]) == 5)
-              for row in accepted), "survey fingerprints")
     check(all(len(row["rgb_sha256"]) == 8 and len(row["phash"]) == 5 and
-              all(len(slot) == 2 for slot in row["phash"]) for row in accepted),
+              len(row["phash_indices"]) == 5 and all(len(slot) == 2 for slot in row["phash"])
+              for row in accepted),
           "fingerprint shape")
 
     # The C++ index sees only opaque row numbers, RGB hashes and pHashes.
@@ -117,7 +115,8 @@ def screen():
                    generator=doc["generator"], real_source=doc["real_source"],
                    expected_sha256=doc["expected_sha256"], path=doc["path"],
                    n3_index=doc["n3_index"], native_pts=record.get("pts", []),
-                   ordinals=record.get("ordinals", []), reject=record["reject"],
+                   ordinals=record.get("ordinals", []), rgb_sha256=record.get("rgb_sha256", []),
+                   reject=record["reject"],
                    component_id=component_for.get(doc["sample_id"], ""),
                    content_excluded=doc["sample_id"] in excluded_ids)
         material.append(row)
