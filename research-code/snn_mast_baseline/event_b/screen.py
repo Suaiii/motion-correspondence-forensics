@@ -84,11 +84,8 @@ def screen():
     for row in eligible:
         pools[source(by_id[row["sample_id"]])].append(by_id[row["sample_id"]])
     assignments = {}
-    quotas = {
-        "kinetics400": (CFG["split"]["kinetics400"][0], CFG["split"]["kinetics400"][1],
-                        CFG["split"]["kinetics400"][2]),
-        "pika": (CFG["split"]["pika"][0], 0, CFG["split"]["pika"][1]),
-    }
+    quotas = CFG["split"]
+    check(quotas=={"kinetics400":[6000,1000,2000], "pika":[6000,0,1000]}, "split contract")
     for name, quota in quotas.items():
         rows = sorted(pools[name], key=lambda row: digest(CFG["prefix"] + row["ancestor_id"]))
         check(len(rows) >= sum(quota), f"STOP_SHORTAGE {name}: {len(rows)} < {sum(quota)}")
@@ -107,8 +104,11 @@ def screen():
             assignments[row["sample_id"]] = "development_test"
     check(Counter(assignments.values())["train"] == 12000, "train row count")
     check(Counter(assignments.values())["calibration"] == 1000, "calibration row count")
-    check(Counter(assignments.values())["development_test"] >= 10000, "development row count")
-    check(len(assignments) == len(set(assignments)), "assignment uniqueness")
+    expected_dev = 3000 + sum(len(pools[name]) for name in unseen)
+    check(Counter(assignments.values())["development_test"] == expected_dev, "development row count")
+    for name, quota in quotas.items():
+        check([sum(source(by_id[sid])==name and role==split for sid,role in assignments.items())
+               for split in ("train","calibration","development_test")] == quota, f"{name} split counts")
 
     material = []
     for record in combined:
