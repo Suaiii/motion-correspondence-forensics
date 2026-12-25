@@ -1,5 +1,7 @@
 # 第二阶段｜按问题取证
 
+**2026-12-25 已完成两线首轮与 A 的逐片复核。** [先读复核与建议](audit/README.md) · [错误计数和运行回执](audit/recount.json)。原派发词留作方案追溯，不按旧任务重跑。
+
 [当前状态](../../STATE.md) · [共同口径与分线方案](PLAN.md)。仅在核数或实现时查相应行。以下是第一阶段证据，不能当作本批结果。
 
 | 问题 | 直接证据 | 实现或输入 |
@@ -9,7 +11,7 @@
 | B：G 相比 hard 多做了什么 | [两向配对差](../2026-12-04-snn-propagation/optimization-b/B10_PAIRED.csv) · [旧 B9 配方](../2026-12-04-snn-propagation/optimization-b/PREREGISTRATION_B9_20261221.md) | [排序](../../../research-code/snn_mast_baseline/optimization_b/b9_loss.py) · [惩罚及开关](../../../research-code/snn_mast_baseline/optimization_b/b11_loss.py) |
 | 材料：先查哪批来源 | [本地清单与重叠数](../../archive/datasets/README.md) · [原划分](../R-016-snn-robustness-plan-20261127/AIGVDB_NATIVE_HOLDOUT_PLAN_20261210.md) · [格式混杂](../2026-12-04-snn-propagation/mechanism-a/AR3_REVIEW_20261216.md) | [外库审查](../2026-12-21-transfer-controls/source/README.md) · [旧严格草案](../2026-12-04-snn-propagation/optimization-b/B11_MATERIALS_20261223.md) |
 
-## 手动派发词
+## 已执行的首轮派发词
 
 两线均从包含本页的同一版主线新建分支；不要沿用旧工作树的 HEAD。分线只写本批 `a/` 或 `b/`，实现放 `research-code/snn_mast_baseline/` 下对应的新子目录。共同模型只读。各自提交协议、实现和结果，总控更新 STATE。
 
