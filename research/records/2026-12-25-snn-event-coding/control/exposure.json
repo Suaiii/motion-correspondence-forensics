@@ -1,0 +1,43 @@
+{
+  "cloud_sha256": "69a9381028fa6f75cc5ea4509c949398b06359534b1e015ec85ff388e5d4e56d",
+  "relative_path": "control/exposure.json",
+  "summary": {
+    "annotations": {
+      "train": 246534
+    },
+    "between_splits": {
+      "calibration:development_test": 0,
+      "calibration:train": 0,
+      "development_test:train": 0
+    },
+    "cohort": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "commit": "f0dd51207ee8f7672f2c63d64826ff17e27009d1",
+    "counts": {
+      "calibration": {
+        "exact_segment_in_upstream_train": 1000,
+        "n": 1000,
+        "video_in_upstream_train": 1000
+      },
+      "development_test": {
+        "exact_segment_in_upstream_train": 2000,
+        "n": 2000,
+        "video_in_upstream_train": 2000
+      },
+      "train": {
+        "exact_segment_in_upstream_train": 6000,
+        "n": 6000,
+        "video_in_upstream_train": 6000
+      }
+    },
+    "csv": "data/genvideo_n3_20261201/upstream/k400_train_annotations.csv",
+    "csv_sha256": "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+    "scope": "upstream training roster only; per-example use by the X-CLIP producer is unknown",
+    "unique_ids": {
+      "calibration": 1000,
+      "development_test": 2000,
+      "train": 6000
+    },
+    "verified": true,
+    "weights": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e"
+  }
+}
