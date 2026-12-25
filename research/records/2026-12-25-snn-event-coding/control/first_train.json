@@ -1,0 +1,68 @@
+{
+  "cloud_sha256": "26b657ebd9ec400e0e50856cc30894f9232c6da8509f1183798b55ebf543c664",
+  "relative_path": "train/seed17/OD/trained.json",
+  "summary": {
+    "examples_per_sec": 126.47213453113064,
+    "file": "checkpoint-1.pt",
+    "first_gradients": {
+      "auxiliary_head.weight": 0.5424280166625977,
+      "blocks.0.qkv.weight": 0.0013689439510926604,
+      "blocks.7.fc2.weight": 0.0024100220762193203,
+      "channel_conv.weight": 0.010302199050784111,
+      "event_scale": 8.899144449969754e-05,
+      "gate.weight": 0.04914684593677521,
+      "log_tau": 0.0005706109222956002,
+      "log_threshold": 0.0017081000842154026
+    },
+    "free_end": 66198528000,
+    "identity": {
+      "archive_sha256": "46181c483b1cb581302253ea46d02debc7a3d7f3acd694b49e601407f6c3bdb9",
+      "arm": "OD",
+      "clean_commit": "3c0bab67032a761333d015c9105cdca9527e7b0b",
+      "clean_sha256": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+      "commit": "2138ca16d9c0af1658504ec868ae65cb9b5a00b2",
+      "config_sha256": "c941e601ad484e9949173f4d17819e84c4f53f7b962b99ff06165f482b31f306",
+      "contract_sha256": "2f55263d31120320f16222b8f07490f4e609bb14dca054f0537d8eb5c52f6135",
+      "cuda": "12.8",
+      "epoch_order": [
+        "81626a34fb59dea5ef850e8545946367345bc918087897fb66e448249d50be1e",
+        "c9ede19890580e09336396e4cd5e344a9cf3d417d6850c3187fe6c5f31435511",
+        "501d17d188289e18c4b94e45e13f66332bb62205bbe23fdd2e8450068d785f15",
+        "50ad17ed449f1d907e46869fd04a2f6c9e13c9eed5131f5e3953b7175a5a3742",
+        "b81ed592def5339d68eae539d1660cc9d52765abc27db5c6762d0863fbbc3166",
+        "718fe6c6eab28de3d84fd611444d27e8a6464bdc6ffaa75af47baae376d91aa9",
+        "add1f390562c190385a7e127642ee738810fdf82cf6fb01ba1ab51d5ed12d77d",
+        "602b7e900a7ae1082a3c592faa1c36a6f009ae71f181d1f697459dc6a989aff9",
+        "ce9d260c58d8c59bd4ffb72f1d90b75c72709a8355f74a66c9fbb05aceb87ac1",
+        "2fb5b5d9a05e2792e9b5e4273090cbba2cb8a12127507be0491130a20384acab"
+      ],
+      "initial": "7add585cb728ddc945f591d45d77dfcb4e2d2e36030b46dfa0480279dd8590a4",
+      "integration_commit": "d7c1cf602fdbada73ecde905683429c63d9ebe1c",
+      "parameters": 4986535,
+      "plan_sha256": "4032d93bc62ded84b01730c49fe505f736674ead9d81486201b7aa2f3c6558e7",
+      "preregistration": "1a62a8469df15e6676fcbe16248c825fea0dfb3098fb770733d2191c1cb8617b",
+      "seed": 17,
+      "torch": "2.8.0+cu128"
+    },
+    "last_session_s": 973.2569947242737,
+    "peak_allocated": 2184978944,
+    "peak_reserved": 2602565632,
+    "setup": {
+      "cpu_setup_s": 7.634570710361004,
+      "cudnn": 91002,
+      "device": "NVIDIA GeForce RTX 3080 Ti",
+      "free_start": 66317144064,
+      "unix": 1798186933.574531,
+      "uuid": "GPU-redacted",
+      "wait_s": 0.05018731579184532
+    },
+    "sha256": "870b20848c20bb7258a674d5aab11bf9353cccd43ce231544ce7efa96cf07e38",
+    "slot": 1,
+    "state_sha256": "37acfd3246c03316f95708af7dbf724cc7a53c2fea874409dbd666b7153df387",
+    "steps": 1880,
+    "tails": 10,
+    "train_seconds": 948.8256084620953,
+    "verified": true,
+    "visits": 120000
+  }
+}
