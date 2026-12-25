@@ -84,12 +84,13 @@ def build_references(project, run_dir, n3, manifest_path, data_dir, commit):
     return clean, output, ref_meta
 
 
-def load_references(run_dir, clean):
+def load_references(run_dir, clean, commit):
     target = ref_cache_path(run_dir)
     meta_path = target.with_suffix(".json")
     require(target.is_file() and meta_path.is_file(), "references are absent; run refs first")
     meta = json.loads(meta_path.read_bytes())
     check_seal(target, meta)
+    require(meta.get("commit") == commit, "references were produced by another code commit")
     require(meta["clean_sha256"] == clean["seal"]["sha256"] and meta["n"] == len(clean["ids"]),
             "references belong to another clean cache")
     with np.load(target, allow_pickle=False) as pack:
@@ -422,7 +423,7 @@ def evaluate(project, output, mode, commit):
     elif not refs_path.exists():
         raise ValueError("references are absent; run refs first")
     else:
-        sem_scores, statistics_scores, ref_meta = load_references(run_dir, clean)
+        sem_scores, statistics_scores, ref_meta = load_references(run_dir, clean, commit)
         ref_scores = {"semantic": sem_scores, "statistics": statistics_scores}
     input_meta["references"] = {"path": str(refs_path), "sha256": sha(refs_path)}
     if mode == "refs":
