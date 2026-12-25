@@ -1,0 +1,79 @@
+{
+  "cloud_sha256": "adf5689e2009954a0fb3acbcfe4806e6cd1ed6adc9ad5e20102d0f423486c2e4",
+  "relative_path": "control/input_path/receipt.json",
+  "summary": {
+    "arms": [
+      "OD",
+      "SD",
+      "TD"
+    ],
+    "cells": "74f040058f663f6971b4d34a1625ce6fbd836fbada9fa7655b68231769eb66fe",
+    "channels": [
+      "laplace",
+      "edge",
+      "chroma",
+      "diff",
+      "diff2",
+      "displacement",
+      "curvature"
+    ],
+    "commit": "cdd75f676ae0715004c7ac52aeec6f13acc71e81",
+    "counts": {
+      "Crafter": 64,
+      "Gen2": 64,
+      "HotShot": 64,
+      "Lavie": 64,
+      "ModelScope": 64,
+      "MoonValley": 64,
+      "MorphStudio": 64,
+      "Show_1": 64,
+      "Sora": 56,
+      "WildScrape": 63,
+      "kinetics400": 512,
+      "pika": 64
+    },
+    "fields": [
+      "raw_mad",
+      "write_mad",
+      "conv_mad",
+      "norm_mad",
+      "level_mad",
+      "changed",
+      "active_before",
+      "active_after",
+      "mean_before",
+      "mean_after",
+      "high_before",
+      "high_after"
+    ],
+    "first_valid": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    "parent": "519eb2562bb2f91c3d14c1dad9592f54bdd6f378b7d9e3564ae0ac2ae1da70dc",
+    "rule": "CPU FP32, no classifier. Within-clip, then source, seed and channel means. Compare CRF32 vs raw in same network or TD vs S encoding in frozen TD. No transfer claim.",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "summary": "50ae0fb5b87f84acdbbfa730072a23ac6566bd1bc2f1b9fc0fe5f20152870182",
+    "verified": true,
+    "weights": {
+      "17/OD": "870b20848c20bb7258a674d5aab11bf9353cccd43ce231544ce7efa96cf07e38",
+      "17/SD": "5e0e0b9503be1e8ebe54791a65c120fd7ec09479260fd47d804c45874c4a1a26",
+      "17/TD": "8f241da0dbcff3f33ca7e67b155212f6a882c22ed14d41b893ca856d85ad2035",
+      "29/OD": "862e9abe1d2336d8e15cde08234878640f1356c2a43714c46b66e7469e815987",
+      "29/SD": "81d5fdaf9263567e621b78bf5c0f3d686217c6e50b374aab0498dd69a39bc823",
+      "29/TD": "3d7999e4646048a7f305e11d28d3d971e7590d76981029826f620b0b43b8f8c9",
+      "43/OD": "ec3556fc1c5772b1643ff24b18d39228659b9030efaf59836aac981bd1e7b2a2",
+      "43/SD": "8f52854cbc0265fe2b11c34439afcd8ea4c9176eb66528294389155f542b902d",
+      "43/TD": "151eaf9981470eaefeca82e7934546e27b7e85691031701467ba7c4f55f0db8a"
+    }
+  }
+}
