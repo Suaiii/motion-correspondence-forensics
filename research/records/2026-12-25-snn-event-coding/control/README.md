@@ -41,6 +41,6 @@
 
 **上游训练名单重合（2026-12-25，`f0dd512`）。** 用 [精确片段核查](../../../../research-code/snn_mast_baseline/event_control/exposure.py) 将旧 N3 中每条入选真片的视频 ID、起秒、止秒与云端已有 `k400_train_annotations.csv` 的 246,534 条训练记录匹配。[回执](exposure.json) 显示本轮训练 6,000/6,000、校准 1,000/1,000、开发 2,000/2,000 都在上游训练名单，三个集合两两相交均为零。不是把旧 N3 的 `split=train` 直接解释成上游划分。
 
-本次原片缓存用的 `model.safetensors` SHA-256 为 `b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e`，见 [精确版本文件](https://huggingface.co/microsoft/xclip-base-patch16/blob/d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6/model.safetensors)。[官方模型卡](https://huggingface.co/microsoft/xclip-base-patch16/blob/d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6/README.md) 记录 Kinetics-400 全监督训练；没有该权重逐片训练日志。可确定的是与公开上游训练名单重合，不能断言每条曾用于梯度更新，更不能据此归因高分。全局语义头用视频向量，时序头和统计头都用同一编码器的两路局部轨迹；五路像素特征无此依赖。本次模型间同输入的开发对照保留，不能称为对整个表征系统都未暴露的真片评测，也不能称为跨库验证。
+本次原片缓存用的 `model.safetensors` SHA-256 为 `b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e`，见 [精确版本文件](https://huggingface.co/microsoft/xclip-base-patch16/blob/d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6/model.safetensors)。[Hugging Face 团队撰写的模型卡](https://huggingface.co/microsoft/xclip-base-patch16) 记录 Kinetics-400 全监督训练；没有该权重逐片训练日志。可确定的是与公开上游训练名单重合，不能断言每条曾用于梯度更新，更不能据此归因高分。全局语义头用视频向量，时序头和统计头都用同一编码器的两路局部轨迹；五路像素特征无此依赖。本次模型间同输入的开发对照保留，不能称为对整个表征系统都未暴露的真片评测，也不能称为跨库验证。
 
 **处理材料。** `6014398` [全量转码回执](render_all.json)：10,557 条开发原片中，10,544 条完整核对前后 1,010,445 帧时间轴，耗时 2,470.58 秒（复用先导，输出 1,812,041,652 字节）。13 个奇尺寸均为 WildScrape，混合组配对 668/681；2,000 条 K400、1,000 条 Pika、九源 6,876 条完全保留。`6e1defd` 使用同一显卡锁等训练端点退出后提取处理视图。
