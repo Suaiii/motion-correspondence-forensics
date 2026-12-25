@@ -16,6 +16,8 @@ SEEDS = ('211', '223', '227')
 ARMS = ('i1d1', 'i1d0')
 REGIMES = {'D':('D', 'False', 0), 'hard':('hard', 'False', 1224), 'hard+G':('hard', 'True', 1224)}
 PAIRS = ('hard+G-D', 'hard+G-hard', 'hard-D')
+RECEIPT_SHA256 = 'd66e8f346f757dfa912bce4f8bada9d2180aae3b6700fe4bf06b94367884ad17'
+QUARANTINE_SHA256 = 'efaffe1ac1c58e6d3b1dc1d7ace09151496778fd55c44dcc08e59efadb5c12ab'
 
 
 def require(ok, what):
@@ -44,6 +46,7 @@ def index(name, fields, size):
 
 
 def inventory():
+    require(digest(DOCS/'quarantine.json') == QUARANTINE_SHA256, 'Cloud quarantine receipt')
     first, last = document('materials.json'), document('quarantine.json')
     require(last['materials_sha256'] == digest(DOCS/'materials.json') and first['code_sha256'] == digest(CODE/'materials.py')
             and last['source_sha256'] == digest(CODE/'quarantine.py'), 'Inventory identity')
@@ -57,16 +60,22 @@ def inventory():
         require(first['ceiling'][label] - last['withheld_' + label] == last['metadata_remaining_' + label], label)
     require(sum(last['strata'].values()) == sum(last['cluster_sizes'].values()) == last['metadata_remaining_keys']
             and sum(int(size)*count for size, count in last['cluster_sizes'].items()) == last['metadata_remaining_rows']
-            and not any(first['accepted'].values()) and not last['admitted_keys'], 'Source counts')
+            and not any(first['accepted'].values()) and not last['admitted_keys']
+            and not first['media_opened'] and not first['independent_panel_opened']
+            and not first['applied_allocation'] and not any(item['admitted'] for item in first['external'].values()),
+            'Source counts or access')
     print('Metadata-only keys:', last['metadata_remaining_keys'], 'Admitted:', last['admitted_keys'])
 
 
 def check_receipts():
+    require(digest(DOCS/'tables/receipt.json') == RECEIPT_SHA256, 'Cloud analysis receipt')
     receipt = document('tables/receipt.json')
+    checks = receipt['checks']
     require(receipt['commit'] == receipt['analysis']['training'] == document('tables/input.json')['commit']
             and receipt['config_sha256'] == digest(DOCS/'config.json')
             and document('config.json')['plan_sha256'] == digest(DOCS.parent/'PLAN.md')
-            and receipt['exit']['exit_code'] == 0 and receipt['checks']['max_abs_error'] <= 1e-12, 'Run identity')
+            and receipt['exit']['exit_code'] == 0 and 0 <= checks['max_abs_error'] <= 1e-12
+            and sum(checks['counts'].values()) == checks['total'] == 11236, 'Run identity or CPU audit')
     for folder, hashes in [(CODE, receipt['analysis']['files']), (DOCS/'tables', receipt['hashes'])]:
         for name, expected in hashes.items():
             require(digest(folder/name) == expected, name)
@@ -81,6 +90,7 @@ def check_receipts():
                     and float(row['max_abs_delta']) <= 1e-5, row['name'])
             streams.add(tuple(row[field] for field in ('initial', 'initial_rng', 'order', 'lr', 'final_rng')))
         require(len(streams) == 1, 'Paired training')
+    print('Cloud CPU receipt:', checks['total'], 'checks, maximum absolute error:', checks['max_abs_error'])
     return receipt
 
 
@@ -152,6 +162,10 @@ def verdict(contrasts, recorded):
                              G_checks=guard, G_credit=all(guard.values())), 'Decision drift')
     print('Screen:', all(screen.values()), 'G credit:', all(guard.values()))
     print('Failed checks:', [key for key, passed in screen.items() if not passed])
+    print('989 hard+G-D, fixed 5% macro held, pp [95%]:')
+    for arm in (*ARMS, 'interaction'):
+        row = contrasts['989', PAIRS[0], arm, 'macro', '0.05:fixed:held']
+        print(arm, '%+.9f [%+.3f,%+.3f]' % tuple(float(row[key]) for key in ('mean_pp', 'low_pp', 'high_pp')))
     print('989 discrete, pp: pair / direction / actual FPR / seen / held [95%] / matched5 held')
     for pair, source in product(PAIRS, ('H', 'W', 'macro')):
         values = [delta(source, metric, pair) for metric in (fixed, '0.05:fixed:seen', '0.05:fixed:held')]
