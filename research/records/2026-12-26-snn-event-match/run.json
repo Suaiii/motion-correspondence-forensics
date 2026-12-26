@@ -1,0 +1,81 @@
+{
+  "n": 1207,
+  "held_n": 568,
+  "real_n": 512,
+  "motion_lte": 0.008383216429501772,
+  "calibration": {
+    "n": 1000,
+    "rank_desc": 51,
+    "operator": ">",
+    "std_ddof": 0
+  },
+  "micro": 8,
+  "min_free_gib": 15,
+  "resamples": 4000,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "type": "exposed_development",
+  "run": "snn_event_match_20261226_v1",
+  "parent": "snn_event_split_20261226_v1",
+  "verification": "e1b7656970e2f015b7d9a951d907d1aa3a17d8832747993a4a4f2aa0b954835a",
+  "rng": 2026122604,
+  "diagnostic": {
+    "model": "SD",
+    "background": [
+      "clean",
+      "crf32"
+    ],
+    "cells": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "eps": 1e-06,
+    "views": [
+      "clean",
+      "crf32"
+    ],
+    "max_error": 1e-05,
+    "flips": 0
+  },
+  "train": {
+    "cells": [
+      "ND",
+      "NF",
+      "QD",
+      "QF"
+    ],
+    "control": [
+      "SD",
+      "SF",
+      "OD",
+      "AN"
+    ],
+    "schedule": "../2026-12-25-snn-event-coding/a/config.json",
+    "visits": 120000,
+    "steps": 1880,
+    "train_only": "clean",
+    "views": [
+      "clean",
+      "crf32",
+      "scale320",
+      "scale480"
+    ],
+    "anchor": 0.02,
+    "reset": 4.0
+  },
+  "selection": {
+    "ref": "SD",
+    "min_delta_crf": 0.02,
+    "min_delta_clean": -0.01,
+    "max_fpr": 0.055,
+    "max_clean_fpr_delta": 0.005,
+    "max_clean_low_delta": 0.0,
+    "min_positive_sources": 5,
+    "min_positive_seeds": 2
+  }
+}
