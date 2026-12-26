@@ -1,0 +1,8 @@
+{
+  "run":"balance1", "parent":"dd21122640e71c7fdb4860a37576ee7834ff5c962aaab0bb08855b11bedd7e3f",
+  "fusion":"3e32fa58da1ca53a02fcd79d26390c66bb0c19ed4f95f0f2d94a84060f7d97df",
+  "arms":["D","F","Z"], "readout":["count","trace"], "weight":["uniform","overlap","rare"],
+  "primary":"D_count_overlap", "base":"D_count_uniform", "contrast":"D_trace_overlap",
+  "views":["clean","crf32"],"rank":51,"semantic_weight":0.5,"lambda":0.001,"rng":2026122611,"resamples":4000,
+  "criteria":{"clean":-0.01,"crf":-0.01,"limit":0.055,"excess":0.005,"low_change":-0.02,"positive":5}
+}
