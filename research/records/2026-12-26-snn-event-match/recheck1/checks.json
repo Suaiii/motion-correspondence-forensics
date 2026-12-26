@@ -1,0 +1,113 @@
+{
+  "checks": {
+    "align1": {
+      "contrasts": [
+        "D17_RPX-shift",
+        "F_RPX-shift",
+        "interaction_shift"
+      ],
+      "max_abs": 1.1102230246251565e-16,
+      "metric_values": 96,
+      "models": [
+        "D17_RPX",
+        "D17_shift0",
+        "D17_shift1",
+        "D17_shift2",
+        "F_RPX",
+        "F_shift0",
+        "F_shift1",
+        "F_shift2"
+      ],
+      "paired_values": 252,
+      "resamples": 4000,
+      "rng": 2026122615,
+      "verified": true
+    },
+    "factor1": {
+      "contrasts": [
+        "D17_count-rate",
+        "D17_trace-count",
+        "D17-D5_trace",
+        "D5-Z5_trace",
+        "D17-Z17_trace",
+        "carry_by_precision_trace",
+        "D17-F_trace"
+      ],
+      "max_abs": 1.1102230246251565e-16,
+      "metric_values": 84,
+      "models": [
+        "D17_count",
+        "D17_rate",
+        "D17_trace",
+        "D5_trace",
+        "F_trace",
+        "Z17_trace",
+        "Z5_trace"
+      ],
+      "paired_values": 588,
+      "resamples": 4000,
+      "rng": 2026122614,
+      "verified": true
+    },
+    "fusion": {
+      "contrasts": [
+        "D_trace_rare-Z_trace_rare",
+        "D_trace_rare-F_trace_rare",
+        "D_trace_rare-D_count_uniform",
+        "D_trace_rare-D_count_rare",
+        "D_trace_rare-semantic"
+      ],
+      "max_abs": 2.220446049250313e-16,
+      "metric_values": 72,
+      "models": [
+        "D_count_rare",
+        "D_count_uniform",
+        "D_trace_rare",
+        "F_trace_rare",
+        "Z_trace_rare",
+        "semantic"
+      ],
+      "paired_values": 420,
+      "resamples": 4000,
+      "rng": 2026122613,
+      "verified": true
+    },
+    "temporal": {
+      "contrasts": [
+        "D_trace_rare-Z_trace_rare",
+        "D_trace_rare-F_trace_rare",
+        "D_trace_rare-D_count_uniform",
+        "D_trace_rare-D_count_rare"
+      ],
+      "max_abs": 1.1102230246251565e-16,
+      "metric_values": 60,
+      "models": [
+        "D_count_rare",
+        "D_count_uniform",
+        "D_trace_rare",
+        "F_trace_rare",
+        "Z_trace_rare"
+      ],
+      "paired_values": 336,
+      "resamples": 4000,
+      "rng": 2026122613,
+      "verified": true
+    }
+  },
+  "scope": "Frozen development scores. Repeated archive keys across series and repeated semantic counts are reconciliation operations, not independent observations.",
+  "source_flags": {
+    "arms": [
+      "D_trace_rare",
+      "F_trace_rare",
+      "Z_trace_rare",
+      "D_count_rare",
+      "D_count_uniform",
+      "D_trace_uniform"
+    ],
+    "paired_intersection_counts": 576,
+    "target_5_and_1_verified": true,
+    "threshold_max_tolerance": 1e-10,
+    "view_source_cut_counts": 864
+  },
+  "verified": true
+}

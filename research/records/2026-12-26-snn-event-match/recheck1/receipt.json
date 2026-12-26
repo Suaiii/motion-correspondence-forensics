@@ -1,0 +1,28 @@
+{
+  "coverage": "5%: 19 contrasts. Secondary 1% contrast: resampled calibration. Independent factor bootstrap primitives with coordinator extensions; not a blind external audit.",
+  "data_location": "Only summaries retained; in-memory review of SHA256-verified scores and semantic vectors. meta and vector are archive/data.pkl and archive/data/1 of crf32.pt.",
+  "files": {
+    "checks": "fe6626e6fa1f854cde733ad1154ac7e7dd581d986f26044f8c6f33ab3fb9f6a4",
+    "low": "565db93f58fa6162b92018bf86bd89b1a00e857cd5d21582ed40cc597b6e2922"
+  },
+  "inputs": {
+    "align1": "4a38a70ba1453ed98dbb046eeb2bd2aff8a45743429f332ac5881815fa9a3fde",
+    "balance1": "86e2c66f3d2a2184148614d1b68d1b2c0e53818db796be444ca050508e075e47",
+    "cohort": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "crf32": "0e075da1e2c1671bed836e842197f5a6cae7918a8d70f019d7dd3df4589397ae",
+    "factor1": "2110dda59cc17d10c54ff6b1c8d60ae0cdf8ded2aff0374643d7c9e623393c35",
+    "meta": "36e3b17697a8bb827c2cbf65624314e2e229baa714c039c672e3150f7dab6744",
+    "refs": "b4bc713ca5beba13f15debffb9948a2a1a6b1f964099671144a4ed7f9c456caa",
+    "vector": "2692f1c4acc872a34e804e04e13012696d07e9860ef2aa9fb99482c6918f3148"
+  },
+  "numpy": "2.5.5",
+  "protocol": "6b1b8da757d0f170f2d9649ca0032edc16f796d2af3e2d9a08c132dc2642c1a4",
+  "protocol_commit": "35861e5fa2670bef047a45ac531f9d53ff6e97ac",
+  "scripts": {
+    "match_low_check.py": "e8db84e227fc6155d439ebcab9d8ee9006adead49115147768efd7c0f3da62be",
+    "match_pair_review.py": "e00560ff65cecb78017249a7842f4cb62b7290609d1f95249b43ac8772398b94",
+    "match_recheck.py": "0f63ef380ccde8bdf1c19f9e815a2302c42ae23b4d6c3b5b23ddb40cd57d29a0"
+  },
+  "settings": "8877c0b9479338379e6e0513abe99f64afbbf80053c582a11ac46f1bd2bc0349",
+  "verified": true
+}
