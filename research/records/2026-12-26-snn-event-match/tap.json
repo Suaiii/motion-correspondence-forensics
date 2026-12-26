@@ -1,0 +1,23 @@
+{
+  "run": "tap1",
+  "arms": [
+    "SD",
+    "SF"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "mapping": "shared",
+  "fit_pixels": "even rows and columns, all valid times t>=2, clean train only",
+  "ridge": 1e-05,
+  "reference": "x/(1+x)",
+  "readout": [
+    "cov",
+    "both"
+  ],
+  "parent": "b85e70a55f6a7f33da65506eefa048115cc6b6beacbfe2788d3873db6cf5628a",
+  "precision": "fp32 model, FP64 linear fits",
+  "batch": 48
+}
