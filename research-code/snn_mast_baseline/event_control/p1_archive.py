@@ -19,6 +19,9 @@ def archive(commit):
                  for k in ('PLAN.md','run.json')]
     selected += [docs+'2026-12-26-snn-event-split/a/PROTOCOL.md']
     selected += [docs+'2026-12-26-snn-event-next/p1/'+k for k in ('PLAN.md','run.json')]
+    audit = docs+'2026-12-26-snn-event-next/p1/COMMON.md'
+    if git('ls-tree', '--name-only', commit, audit).strip():
+        selected.append(audit)
     selected += [f for f in git('ls-tree', '-r', '--name-only', commit, match, root+'event_control').decode().splitlines()
                  if f.startswith(root) and f.endswith('.py') or
                  f.startswith(match) and '/' not in f[len(match):] and f.endswith(('.json','PLAN.md'))]
