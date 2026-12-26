@@ -1,0 +1,61 @@
+{
+  "run": "snn_event_next_20261226_v1/p0",
+  "materials": "snn_event_20261225_v1",
+  "scores": "snn_event_match_20261226_v1",
+  "source_names": [
+    "Crafter",
+    "Gen2",
+    "HotShot",
+    "Lavie",
+    "ModelScope",
+    "MoonValley",
+    "MorphStudio",
+    "Show_1",
+    "Sora"
+  ],
+  "real": "kinetics400",
+  "short_edge": [
+    405,
+    600,
+    900
+  ],
+  "aspect_ratio": [
+    1.0,
+    1.4,
+    1.7,
+    1.9
+  ],
+  "levels": [
+    "strict_motion",
+    "strict",
+    "coarse_motion",
+    "motion",
+    "unconditional"
+  ],
+  "min_mass": 20,
+  "min_real_ess": 200,
+  "min_sources": 5,
+  "min_cal": 1000,
+  "min_eval_real": 2000,
+  "min_eval_fake_each": 50,
+  "seed": 2026122617,
+  "draws": 4000,
+  "ranks": [
+    51,
+    11
+  ],
+  "seals": {
+    "align1": "4a38a70ba1453ed98dbb046eeb2bd2aff8a45743429f332ac5881815fa9a3fde",
+    "balance1": "86e2c66f3d2a2184148614d1b68d1b2c0e53818db796be444ca050508e075e47",
+    "cohort": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "crf32": "0e075da1e2c1671bed836e842197f5a6cae7918a8d70f019d7dd3df4589397ae",
+    "refs": "b4bc713ca5beba13f15debffb9948a2a1a6b1f964099671144a4ed7f9c456caa",
+    "clean": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+    "admission": "dd005fa4907b220c60c785b7c7d827c757e3644e74750b12052f86adc28277d4",
+    "full": "1efae58ec7d872a42146dfad77f4883cb9d9607a87230e42c9d38f31decd2ac6",
+    "pilot": "2df8da5582e8edaf68f167619cd0a8fc401cce834ec07ff6efa5a598fff55220",
+    "n3": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "k400": "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+    "model": "9ecb6b97331a4824a78b290d4c6c47c8c57b352e6329b44fcc65b9464a5f3894"
+  }
+}
