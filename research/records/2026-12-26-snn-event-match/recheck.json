@@ -1,0 +1,20 @@
+{
+  "run": "recheck1",
+  "target_pct": 1,
+  "rank": 11,
+  "rng": 2026122617,
+  "resamples": 4000,
+  "views": [
+    "clean",
+    "crf32"
+  ],
+  "candidate": "D_trace_rare",
+  "sem_weight": 0.5,
+  "operator": ">",
+  "anchors": {
+    "coincidence1/estimates1.json": "d183f04c551067a72a78d26ca3e93144f9dde5f8baba19b279e983be272599df",
+    "inference/trace_v1.json": "9ecb6b97331a4824a78b290d4c6c47c8c57b352e6329b44fcc65b9464a5f3894",
+    "robust1/receipt.json": "57d24b83bb6a88f5c14a36a340582c6f5d2667cae7f430e7a9a0ed155062e717",
+    "balance1/receipt.json": "0294f1ddebe470632d5a5fb996024c5f612d0f027c5b3ca925836efee228cdec"
+  }
+}
