@@ -12,7 +12,7 @@ import sys
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-WEIGHTS = HERE.parents[2]/'research/records/2026-12-26-snn-event-match/inference/d_count.json'
+WEIGHTS = HERE.parents[2]/'research/records/2026-12-26-snn-event-match/inference/d_count_v1.json'
 
 
 def relations(x):
@@ -55,7 +55,7 @@ def predict(raw,weights):
     if mean.shape!=scale.shape or mean.shape!=(896,) or w.shape!=(897,) or not np.all(scale>=1e-6):
         raise ValueError('Invalid model dimensions or scales')
     features = relations(spikes(raw)/16.)
-    z = ((features-mean)/scale)@w[:-1]+w[-1]
+    z = np.einsum('ij,j->i',(features-mean)/scale,w[:-1],optimize=False)+w[-1]
     if not np.isfinite(z).all():
         raise ValueError('Nonfinite output')
     return z
