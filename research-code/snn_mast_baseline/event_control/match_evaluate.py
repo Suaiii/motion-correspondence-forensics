@@ -49,9 +49,10 @@ def endpoint(seed,arm,sets,seals,folder=None):
               sealed['state']==receipt['state_sha256'] and sealed['verified'] and
               all(sealed[k]==ident[k] for k in ('config_sha256','commit','plan','seed','arm')), 'new seals')
     output,hashes = {},{}
+    cache_meta = {v:dict(sha256=seals[v]) for v in VIEWS}
     for v in VIEWS:
         ids = sets['calibration']+sets['clean'] if v=='clean' else sets[v]
-        scores,record = read_endpoint(path,seed,arm,v,ids,seals,receipt['sha256'])
+        scores,record = read_endpoint(path,seed,arm,v,ids,cache_meta,receipt['sha256'])
         check(record['commit']==ident['commit'],'scoring version')
         if new:
             check(sealed['predictions'][v]==record['sha256'],'endpoint release')
