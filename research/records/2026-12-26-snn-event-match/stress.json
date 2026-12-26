@@ -1,0 +1,10 @@
+{
+  "run":"stress1", "parent":"dd21122640e71c7fdb4860a37576ee7834ff5c962aaab0bb08855b11bedd7e3f",
+  "n":1207, "resamples":4000, "rng":2026122605,
+  "conditions":["clean","crf24","crf32","crf40","scale320","scale480"],
+  "render":[24,40],"workers":8,"device_batch":8,
+  "main":"D_count", "matched":["D_count","F_count","Z_count"],
+  "additional":["D_nested","F_nested","Z_nested"], "baseline":["SD","SF"],"reference":["statistics","semantic"],
+  "fitted":false,"calibrated_on":"clean calibration only", "clean_threshold":51,
+  "future_use":"exposed_development_stress_only"
+}
