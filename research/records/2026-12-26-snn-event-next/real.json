@@ -1,0 +1,15 @@
+{
+  "root": "https://s3.amazonaws.com/kinetics/400/",
+  "parts": [0,1,2,3],
+  "sizes": [1546665596,1577976961,1564443902,1476180406],
+  "validation_sha256": "358eaf47e7f80ebf9b17d49eb0635ad5e0fdab98a9cbd75ffdd2ee5d5e5b6944",
+  "train_sha256": "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+  "run": "snn_event_next_20261226_v1/real",
+  "min_free_gib": 15,
+  "reserve": 1000,
+  "diagnose": 2000,
+  "order": "p0r1:",
+  "heads": ["temporal","semantic","fusion"],
+  "targets": [5,1],
+  "views": ["clean","crf32"]
+}
