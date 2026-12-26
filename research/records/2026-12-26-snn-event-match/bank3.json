@@ -1,0 +1,10 @@
+{
+  "run":"bank3",
+  "base":"f1b1ad88e2bf692d27b5555be75b7211a269c4472a05ba049990a858762a6ee9",
+  "parent":"977d8da651e181a8a88810131ec2815e2eb965ca552c2deeea41a05408785064",
+  "write":["base","local","relative","delta"],
+  "readout":["cov","corr","both"],
+  "levels":4,"leak":0.5,"noise_floor":0.03,"corr_floor":0.02,
+  "modes":["D","F","Z"],
+  "screen":"D primary vs bank1 D_joint, +2pp crf32, clean >= -1pp, crf32 equal-fpr > 0, clean low <= 19.5%, fpr <= 5.5%, majority sources gain and all leave-one-source deltas positive; then maximize smaller equal 5% recall, prefer fewer statistics"
+}
