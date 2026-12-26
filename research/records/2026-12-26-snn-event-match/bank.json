@@ -1,0 +1,14 @@
+{
+  "run":"snn_event_match_20261226_v1/bank1",
+  "source":"snn_event_20261225_v1",
+  "seedless":true,
+  "fit":"C logistic train split only, l2=0.001",
+  "input":["shared","channel"],
+  "activation":["D","F"],
+  "readout":["rate","joint"],
+  "leak":0.5,
+  "anchor":0.02,
+  "levels":4,
+  "sampler":"2026-12-25-snn-event-coding",
+  "purpose":"exposed_development_screen_only"
+}
