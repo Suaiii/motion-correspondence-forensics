@@ -195,8 +195,57 @@ def overlap(rows):
             n_old, hashes)
 
 
+def admit():
+    free()
+    survey()
+    inventory = lines(RUN/'inventory.jsonl')
+    names = {r['name'] for r in inventory if not r['reject']}
+    need(names == {p.name for p in MEDIA.glob('*.mp4')}, 'member manifest')
+    need(set(r['part'] for r in inventory) == set(CFG['parts']), 'shard coverage')
+    count = Counter(x['uid'] for x in inventory)
+    valid, rejected = [], Counter()
+    for item in inventory:
+        if item['reject']:
+            rejected[item['reject']] += 1
+            continue
+        f = RUN/'inspect'/(Path(item['name']).stem+'.json')
+        r = json.loads(f.read_bytes())
+        need(r['uid'] == item['uid'] and r['name'] == item['name'] and
+             r['expected_sha256'] == item['sha256'] == sha(Path(r['path']).read_bytes()), 'byte identity')
+        if r['reject'] or count[item['uid']] != 1:
+            rejected[r['reject'] or 'repeated_uid'] += 1
+        else:
+            need(len(set(r['pts'])) == len(set(r['ordinals'])) == 8, 'native timeline')
+            valid.append(r)
+    uids = {r['uid'] for r in valid}
+    history, seen = {}, set()
+    for name, digest, ids in known_ids():
+        history[name] = dict(sha256=digest, n=len(ids), matches=len(uids & ids))
+        seen.update(ids)
+    hits, old_n, bank_hashes = overlap(valid)
+    admitted = sorted([r for r in valid if r['uid'] not in hits | seen],
+                      key=lambda x: sha((CFG['order']+x['uid']).encode()))
+    size = CFG['reserve']+CFG['diagnose']
+    report = dict(inventory_sha256=sha((RUN/'inventory.jsonl').read_bytes()),
+                  config=sha((HERE/'real.json').read_bytes()), script=sha(Path(__file__).read_bytes()),
+                  code=HERE.name, source_counts=Counter(x['part'] for x in inventory),
+                  input_count=len(inventory), media_bytes=sum(x.get('nbytes',0) for x in inventory),
+                  rejected=rejected, previous=history, previous_overlap=len(seen & uids),
+                  previous_survey=bank_hashes, prior_fingerprints=old_n, clustered=len(hits),
+                  admitted=len(admitted), free=free(), allowed=len(admitted) >= size)
+    if report['allowed']:
+        for key, group in [('reserve',admitted[:CFG['reserve']]),('diagnose',admitted[CFG['reserve']:size])]:
+            records(key+'.jsonl',group)
+            report[key] = dict(n=len(group), digest=sha((RUN/(key+'.jsonl')).read_bytes()))
+    report['free'] = free()
+    print(json.dumps(report), flush=True)
+    if not (RUN/'admission.json').exists():
+        save(RUN/'admission.json', json.dumps(report, indent=2).encode())
+    need(report['allowed'], 'not enough eligible videos')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('step', choices=['acquire', 'survey'])
+    parser.add_argument('step', choices=['acquire', 'survey', 'admit'])
     args = parser.parse_args()
-    {'acquire':acquire, 'survey':survey}[args.step]()
+    {'acquire':acquire, 'survey':survey, 'admit':admit}[args.step]()
