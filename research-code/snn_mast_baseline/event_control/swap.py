@@ -18,7 +18,7 @@ CELLS = [(s,a) for s in SPEC['seeds'] for a in SPEC['arms']]
 
 def version():
     v = snapshot()
-    check(ROOT.name == SPEC['upstream'] and OUT.name == 'snn_swap_20261226_v1' and
+    check(ROOT.name == SPEC['upstream'] and OUT.name == 'snn_swap_20261226_v2' and
           sha(DOC.parent/'PLAN.md') == v['plan_sha256'] and
           sha(DOC.parent/'run.json') == v['contract_sha256'], 'parent release')
     for path, seal in SPEC['parents'].items():
@@ -66,7 +66,7 @@ def materialize():
               marker['sha256']==b['render']['rendered_sha256']==sha(path.with_suffix('.mp4')), 'media')
     identity = dict(panel=id_hash(ids), binding=digest(canonical([[rows[i][k] for k in keys] for i in ids])),
                     counts=counts, caches=full['views'], motion_lte=float(edge), render_count=len(ids),
-                    n_low=sum(name(rows[i])==REAL and rows[i]['mean_motion']<=edge for i in ids))
+                    n_low=int(sum(name(rows[i])==REAL and rows[i]['mean_motion']<=edge for i in ids)))
     return x,y,ids,identity
 
 
