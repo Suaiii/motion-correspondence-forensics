@@ -103,7 +103,29 @@ def overview(cells,estimates):
               row['low_fp'],row['other_fp'])
 
 
+def overlap(cells):
+    report = read(HERE/'overlap.json')
+    assert report['primary']==digest(HERE/'verification.json') and report['order']==KEYS[1:]
+    rows = report['cells']
+    units = [f'{s}/{g}' for s in SEEDS for g in HELD]
+    for arm in ARMS:
+        for key in units:
+            s,g = key.split('/')
+            rec = rows[key][arm]
+            counts = cells[f'{s}-{arm}']['groups'][g]
+            assert [rec['initial'],rec['lost']]==[counts['hits'][0],counts['added_error'][3]]
+            assert rec['lost']==rec['lost_and_pixel']+rec['lost_and_trajectory']-rec['lost_and_both']+rec['only_joint']
+        print(arm,{k:sum(rows[u][arm][k] for u in units) for k in rows[units[0]][arm]})
+    for arm in ('SD-OD','SD-SF'):
+        paired = [rows[u][arm] for u in units]
+        for j,k in enumerate(KEYS[1:]):
+            totals = {q:sum(r[q][j] for r in paired) for q in ('left','right','both','neither')}
+            assert sum(totals.values())==sum(r['common'] for r in paired)
+            print(arm,k,sum(totals.values()),totals)
+
+
 if __name__=='__main__':
     cells, estimates = inputs()
     details(cells,estimates)
     overview(cells,estimates)
+    overlap(cells)
