@@ -7,5 +7,6 @@
 3. **一次评完。** C 同时报原片、同片转码、格式效应、语义与等权融合、实际误报和各来源漏检。总控独立核查，不据中途结果更改参赛格。新来源、平台和终测另行冻结。
 
 4. **定位同片损失。** [九源开发](../research/records/2026-12-25-snn-event-coding/REVIEW_20261225.md)后停 T、留 S，冻结 OD/SD/SF 做[同片四组合交换](../research/records/2026-12-26-snn-channel-swap/REVIEW_20261226.md)，核对像素和轨迹的分数、召回、误报及同片漏检交集。
+5. **拆分事件信息。** [结构、帧差、局部轨迹](../research/records/2026-12-26-snn-event-split/PLAN.md)：A 测冻结检测器对各组的敏感性，B 测七种统计组合的独立判别力，总控检查同片交集、低运动误报与对照。
 
 [第一阶段](../research/records/2026-12-04-snn-propagation/phase1/README.md) · [旧计划取回方式](../research/archive/README.md)
