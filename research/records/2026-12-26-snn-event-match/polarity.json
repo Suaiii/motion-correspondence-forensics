@@ -1,0 +1,8 @@
+{
+  "run":"polarity1", "parent":"dd21122640e71c7fdb4860a37576ee7834ff5c962aaab0bb08855b11bedd7e3f",
+  "pair":"eae9f56b9fce2cbab2f2a3428409a52ca180187a7336d7763098a210a504b246",
+  "arms":["D","Z","H","F","A"], "leak":0.75, "threshold":[0.12,0.025],"bias":0.05,"max":4,
+  "floor":0.02,"n_frames":8,"pool":16,"batch":8,"shard":512,"workers":8,
+  "main":"D_join","views":["clean","crf32"],"n":[23557,10544],"rng":2026122607,"resamples":4000,
+  "selection":{"min_crf_gain":0.02,"min_clean_gain":-0.01,"max_fpr":0.055,"max_extra_fpr":0.005,"max_clean_low_delta":0,"positive_sources":5}
+}
