@@ -1,5 +1,6 @@
 """K400 validation: append-only cloud inventory and blinded admission for a separate real-only diagnostic."""
 import argparse
+from collections import Counter
 import concurrent.futures as cf
 import csv
 import hashlib
@@ -8,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import time
@@ -118,8 +120,83 @@ def acquire():
     print('inventory', len(rows), len({r['uid'] for r in rows}), sum(not r['reject'] for r in rows), free())
 
 
+def probe(path):
+    from survey import inspect
+    import av
+    try:
+        data = inspect(dict(path=str(path), expected_sha256=sha(path.read_bytes()),
+                            sample_id='youtube:'+path.stem[:11], n3_index=-1))
+    except av.error.FFmpegError as error:
+        data = dict(reject='decode_'+type(error).__name__, expected_sha256=sha(path.read_bytes()))
+    data.pop('seconds', None)
+    return dict(data, name=path.name, uid=path.stem[:11], path=str(path))
+
+
+def survey():
+    # Idempotent technical checks can start on already closed files during transfer.
+    folder = RUN/'inspect'
+    folder.mkdir(exist_ok=True)
+    with cf.ProcessPoolExecutor(4) as pool:
+        files = sorted(p for p in MEDIA.glob('*.mp4') if not (folder/(p.stem+'.json')).is_file())
+        for i, row in enumerate(pool.map(probe, files), 1):
+            save(folder/(Path(row['name']).stem+'.json'), json.dumps(row).encode())
+            if i % 128 == 0 or i == len(files):
+                print('inspected', i, len(files), free(), flush=True)
+
+
+def known_ids():
+    past = BASE/'runs/r016_temporal_20261210'
+    previous = dict(n2=past/'native_cohort_v1/result/windows.jsonl',
+                    n3=BASE/'runs/r016_training_20261201/n3/manifest.jsonl',
+                    openvidhd=past/'real_cal_openvid_manifest_v2/calibration_manifest.jsonl',
+                    aigvdb=past/'real_cal_aigvdb_v1/calibration_manifest.jsonl',
+                    dev=BASE/'data/dev_test/aigvdbench/RECEIPT.json')
+    for group, path in previous.items():
+        rows = lines(path) if group != 'dev' else json.loads(path.read_bytes())['files']
+        found = {r['ancestor_id'][8:] for r in rows if str(r.get('ancestor_id')).startswith('youtube:')}
+        found.update(r['source_video_id'] for r in rows if r.get('source_video_id'))
+        need(found and all(len(x) == 11 for x in found), 'source field '+group)
+        yield group, sha(path.read_bytes()), found
+    for split in ['train', 'val', 'test']:
+        path = BASE/f'data/video_evidence_expansion_20261008/sources/AIGVDBench/Split_{split}.jsonl'
+        found = set()
+        with path.open() as f:
+            for r in map(json.loads, f):
+                m = re.fullmatch(r'([\w-]{11})_\d+_\d+to\d+\.mp4', r['Video_id'], re.ASCII)
+                if m:
+                    found.add(m[1])
+        need(found, 'AIGVDBench source IDs')
+        yield 'official_'+split, sha(path.read_bytes()), found
+
+
+def overlap(rows):
+    hashes = {'pilot':'2df8da5582e8edaf68f167619cd0a8fc401cce834ec07ff6efa5a598fff55220',
+              'full':'1efae58ec7d872a42146dfad77f4883cb9d9607a87230e42c9d38f31decd2ac6'}
+    bank = []
+    for k, d in hashes.items():
+        path = SRC/f'survey/{k}.jsonl'
+        need(sha(path.read_bytes()) == d, 'prior survey')
+        bank.extend(x for x in lines(path) if not x['reject'])
+    n_old = len(bank)
+    bank.extend(rows)
+    inp, out, binary = RUN/'hash-input', RUN/'parents', RUN/'phash-screen'
+    with inp.open('w') as f:
+        print(len(bank), file=f)
+        for r in bank:
+            print(*(v for pair in r['phash'] for v in pair), file=f)
+        for r in bank:
+            print(*r['rgb_sha256'], file=f)
+    subprocess.run(['g++','-O3','-std=c++17','-o',binary,HERE/'phash_screen.cpp'],check=True)
+    subprocess.run([binary,inp,out],check=True)
+    roots = out.read_text().splitlines()[1:]
+    need(len(roots) == len(bank), 'component count')
+    counts = Counter(roots)
+    return ({r['uid'] for r, c in zip(rows, roots[n_old:], strict=True) if counts[c] > 1},
+            n_old, hashes)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('step', choices=['acquire'])
+    parser.add_argument('step', choices=['acquire', 'survey'])
     args = parser.parse_args()
-    acquire()
+    {'acquire':acquire, 'survey':survey}[args.step]()
