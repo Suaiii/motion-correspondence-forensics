@@ -1,0 +1,8 @@
+{
+  "run":"pair1", "resamples":4000, "rng":2026122606,
+  "candidate":"D_count", "audit":"9501447f1caf664598e2f64d4966c5e949ee6fb5ac69a03d794c5afc821e0ee3",
+  "upstream":{"bank1":["shared_D_rate","shared_D_joint"],"bank3":["base_D_both"],"bank4":["D_count","F_count","Z_count"]},
+  "stochastic":["SD","SF","tapSD","tapSF"], "references":["statistics","semantic"],
+  "other_pairs":[["tapSD","SD"],["tapSF","SF"],["tapSD","tapSF"],["shared_D_joint","shared_D_rate"],["base_D_both","shared_D_joint"]],
+  "views":["clean","crf32"],"fixed_threshold_rank":51,"fpr_tolerance":0.005,"calibration_n":1000
+}
