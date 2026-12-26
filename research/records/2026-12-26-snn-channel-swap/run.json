@@ -1,0 +1,29 @@
+{
+  "run": "snn_swap_20261226_v1",
+  "upstream": "snn_event_20261225_v1",
+  "release": "4d79d69ea37ebbb0eeec12da0318bde76e201006",
+  "model_commit": "2138ca16d9c0af1658504ec868ae65cb9b5a00b2",
+  "parents": {
+    "control/full/receipt.json": "8e45297c79f4d511379c99097365a1f58575c14e8ae55b2b83170d397bdab0b2",
+    "control/input_path/receipt.json": "adf5689e2009954a0fb3acbcfe4806e6cd1ed6adc9ad5e20102d0f423486c2e4",
+    "control/motionfull/receipt.json": "c20bcaab194ed74fd66cd9f544260d587e4a476a0fc107735994925dc92649fd"
+  },
+  "seeds": [17,29,43],
+  "arms": ["OD","SD","SF"],
+  "panel": "scale320 AND scale480 AND crf32 AND clean development",
+  "n": 1207,
+  "held_n": 568,
+  "pixel_channels": 5,
+  "order": ["00","10","01","11"],
+  "calibration": {"n":1000,"rank_desc":51,"operator":">","std_ddof":0},
+  "real_rank_desc": 26,
+  "motion_lte": 0.008383216429501772,
+  "max_abs_exclusive": 0.00001,
+  "max_flips": 0,
+  "micro": 8,
+  "rng": 2026122601,
+  "resamples": 4000,
+  "min_free_gib": 15,
+  "train": false,
+  "refit": false
+}
