@@ -1,0 +1,7 @@
+{
+  "run":"relay1","arms":["DD","DF","DZ","FF","FD","SS"],"main":"DD",
+  "seeds":[17,29,43],"train":{"lr":0.0004,"min_lr":0.00004,"weight_decay":0.01,"betas":[0.9,0.999],"epochs":10,"steps":1880,"batch":64,"hidden":128,"bias":1.0,"grad_clip":5.0,"loss":"BCE","schedule":"cosine"},
+  "source":"dd21122640e71c7fdb4860a37576ee7834ff5c962aaab0bb08855b11bedd7e3f",
+  "views":["clean","crf32"],"features":420,"std_floor":0.000001,"permutation":"relay1:order:",
+  "rng":2026122608,"resamples":4000,"cpu_workers":3
+}
