@@ -1,0 +1,7 @@
+{
+  "run":"bank4", "source":"base", "readout":["count","phase","nested"],
+  "per_tick":4,"ticks":4,"leak":0.5,"corr_floor":0.02,
+  "mode":["D","Z","F"], "main":"D_count",
+  "rule":"same floors as bank3; exploratory phase or nested must outperform D_count >= 2pp crf32, equal-fpr positive, no clean loss >1pp, fpr<=5.5%, low clean<=19.5%, majority sources and leave-one-source positive",
+  "companion":"matched continuous substep or quantized reset-free at each readout"
+}
