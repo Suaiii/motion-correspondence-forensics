@@ -14,3 +14,5 @@ python -B research-code/snn_mast_baseline/event_control/match_detector.py --npy 
 - [简版计数模型](d_count_v1.json) 单独通过 [match_predict.py](../../../../research-code/snn_mast_baseline/event_control/match_predict.py) 调用，支持 `--npy` 或单文件 `--video`。这是 bank4 的 896 维原始版本，不含历史预测、训练代价调整或融合。两套头不能互换。原始复核：[缓存](receipt.json)、[原视频](native.json)。
 
 完整版从 23,557 条原片缓存和 10,544 条同片转码缓存回放三路、各两个工作点，共 204,606 个判决与训练管线一致。另在共同子集按来源各取 ID 最靠前的一条，12 条原片与 12 条转码片从原生 PTS 解码，144 个判决零差异，最大分数绝对差小于 6×10⁻¹⁴。这是程序一致性验证，样本在开发阶段已暴露；没有额外的 34,101 条独立测试视频。
+
+**校准边界。** 使用各包内随权重提供的原片阈值。简版 [导出回执](receipt.json) 中，若将训练实现的浮点阈值原封不动用于 NumPy，在原片 5% 和 1% 各出现 1 个边界差异，转码均为 0；[导出检查](../../../../research-code/snn_mast_baseline/event_control/match_export.py) 限定为原校准边界样本。两版均使用同一批校准真片在各自实现里取同样的第 51 / 11 大，核对定义边界的视频一致；随包阈值下全量判决零差异。禁止使用处理片或开发真假标签另调阈值。
