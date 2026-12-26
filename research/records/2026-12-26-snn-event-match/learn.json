@@ -1,0 +1,7 @@
+{
+  "run":"learn1", "arms":["D","Z","F","K"],"primary":"D","seeds":[17,29,43],
+  "source":"bc88ccedfec26a74d7a28ab36f42defb824cad6354a1ce985ca5720ad2f8c6f8",
+  "views":["clean","crf32"], "rng":2026122612,"resamples":4000, "readout":"trace", "cols":1288,
+  "train":{"mode":"rare","batch":64,"steps":1880,"epochs":10,"lr":0.002,"head_lr":0.0001,"min_ratio":0.1,"gradient_limit":5.0,"penalty":0.001,"anchor":0.01,"workers":3},
+  "neurons":{"cap":16,"max_log_scale":0.6931471805599453,"leak_lo":0.05,"leak_hi":0.95,"std_floor":0.02,"history_lo":0.05,"history_hi":0.95}
+}
