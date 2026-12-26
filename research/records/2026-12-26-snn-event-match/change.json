@@ -1,0 +1,8 @@
+{
+  "run":"change1", "reference":"bank4/D_count", "write":"shared", "release":[8,16],
+  "neurons":["D","R","H","F"], "readout":["level","joined"],
+  "corr_floor":0.02, "seedless":true, "quarters":4,
+  "gpu":false, "objective":"exposed_development_screen", "n_training":12000,
+  "controls":{"D":"toward zero, integral increments", "H":"hard deadband real valued increment", "R":"nearest absolute level, then difference", "F":"pass through"},
+  "rule":"D joined CRF recall exceeds D_count by 2pp, clean >=-1pp, equal-crf >0, majority and all leave-one-source positive, both fpr<=.055, low clean<=.195; prefer coarser if both pass. F reused across release settings."
+}
