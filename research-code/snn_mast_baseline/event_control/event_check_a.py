@@ -134,6 +134,7 @@ def panel_inputs():
     ids = sorted(set(scale320_idx) & set(scale480_idx) & set(crf_idx))
     check(len(ids) == SPEC['n'], 'reconstructed A panel size')
 
+    identity = ('ancestor_id','expected_sha256','native_pts','split','label','generator','real_source')
     for sid in ids:
         clean = clean_idx[sid]
         check(clean['split'] == DEV and

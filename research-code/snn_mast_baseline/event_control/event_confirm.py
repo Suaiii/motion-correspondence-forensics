@@ -38,6 +38,7 @@ def bridge_check(a,b):
             ids = scores[key].tolist()
             calls[v] = {m:{i for i,l in zip(ids,scores[v+'_'+m]) if l>b[m]['threshold']} for m in SPEC['b']['masks']}
     done = 0
+    unique = {}
     for arm,groups in read(OUT/'bridge.json').items():
         universe, categories = set(), {}
         for seed in SEEDS:
@@ -57,11 +58,23 @@ def bridge_check(a,b):
                        clean_negative=universe-x,crf_negative=universe-y,
                        R_both=(x-y-categories['100'])&categories['011'],
                        D_both=(x-y-categories['010'])&categories['101'])
+        unique[arm] = {}
         for g,scope in scopes.items():
             for k,selected in targets.items():
                 take = selected & scope
                 entry = groups[g][k]
                 check(len(take)==entry['n'] and len({i for i,s in take})==entry['unique_video'],'case units')
+                by_view = {}
+                for v,probes in calls.items():
+                    by_mask = {}
+                    for m,positives in probes.items():
+                        hit = {i for i,s in take if i in positives}
+                        hist = {str(n):sum(sum(i in positives for s in SEEDS if (i,s) in take)==n
+                                           for i in {z for z,_ in take}) for n in range(1,len(SEEDS)+1)}
+                        by_mask[m] = dict(hit_pairs=sum(i in positives for i,s in take),
+                                          any_seed_videos=len(hit), video_seed_hist=hist)
+                    by_view[v] = by_mask
+                unique[arm].setdefault(g,{})[k] = dict(n=entry['n'],videos=entry['unique_video'],views=by_view)
                 done += 2
                 for v,probes in calls.items():
                     for m,positives in probes.items():
@@ -72,7 +85,7 @@ def bridge_check(a,b):
                         check([sum(i in diff for i,s in take) for diff in (new-old,old-new)]==entry[v]['111-'+sub],
                               'unique hits')
                         done += 2
-    return done
+    return done,unique
 
 
 def main():
@@ -100,7 +113,9 @@ def main():
         check(sha(OUT/'b'/f)==h, 'B '+f)
     first = reconcile(get('a_estimates'),ai,get('a_counts'))
     get('b/intervals')
-    joint = bridge_check(get('a_cells'),get('b/summary'))
+    joint,union = bridge_check(get('a_cells'),get('b/summary'))
+    pin(OUT/'bridge_union.json',union)
+    hashes['bridge_union'] = sha(OUT/'bridge_union.json')
     obj = dict(**v,verified=True,files=hashes,a=first,b=bi['checked'],joint_integers=joint,
                draws=SPEC['resamples'],arms=SPEC['arms'],seeds=SPEC['seeds'],free_bytes=free(OUT))
     pin(OUT/'verification.json',obj)
