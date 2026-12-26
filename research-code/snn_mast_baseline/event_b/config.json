@@ -1,0 +1,16 @@
+{
+  "batch": "snn_event_20261225_v1",
+  "input_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+  "features_sha256": "cb62e8737948ff5a1c786e50a3496059d14b9412459387c946b0441dcaca802d",
+  "xclip_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+  "xclip_revision": "d6184e3fd8780d04c85d0f1eabe5f94bf44d98f6",
+  "minimum_free_gib": 15,
+  "counts": {"kinetics400":9780,"pika":9780,"Crafter":1398,"Gen2":1343,"HotShot":700,"Lavie":1400,"ModelScope":700,"MoonValley":619,"MorphStudio":700,"Show_1":700,"Sora":56,"WildScrape":868},
+  "split": {"kinetics400":[6000,1000,2000],"pika":[6000,0,1000]},
+  "prefix": "evt1:", "pilot_prefix": "evt1:pilot:", "pilot_n": 128,
+  "workers": 10, "feature_batch": 8,
+  "phash_max_hamming": 6, "phash_matches": 3, "phash_levels": 5,
+  "h264": {"crf":32,"preset":"veryfast","pix_fmt":"yuv420p"},
+  "format_short_edges": [320,480], "format_prefix":"evt1:fmt:",
+  "format_counts": {"kinetics400":512,"other":64}
+}

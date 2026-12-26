@@ -1,0 +1,143 @@
+{
+  "commit": "0bb44d2459bc9b6db28a83bd44dbe1baeee9b612",
+  "votes_sha256": "38fbf4bff159e3556c6a3cf6c1e33f169b2aba191673a5cc012df745141f92a0",
+  "results": {
+    "H_to_W": {
+      "paired_clips": 989,
+      "calls": 13846,
+      "missed_both": 10378,
+      "new_misses": 507,
+      "fixed": 974,
+      "detected_both": 1987,
+      "after_majority": 783,
+      "after_unanimous": 526,
+      "unanimous_both_views": 493,
+      "unanimous_both_arms": 485,
+      "both_models_majority_miss": 455,
+      "unseen_miss_seen_hit": 302,
+      "unseen_miss_seen_tie": 26,
+      "new_in_at_least_eight": 3,
+      "missed_after_three": 2321,
+      "missed_after_p": 2337,
+      "initial_new_three": 97,
+      "p_finds_original_misses": 24,
+      "p_finds_new_misses": 10,
+      "p_loses_original_misses": 32,
+      "p_loses_both_correct": 18,
+      "false_positives_u_p_c": [
+        181,
+        165,
+        176
+      ],
+      "misses_u_p_c": [
+        2321,
+        2337,
+        2288
+      ],
+      "p_fp_added": 8,
+      "p_fp_fixed": 24
+    },
+    "W_to_H": {
+      "paired_clips": 989,
+      "calls": 13846,
+      "missed_both": 10594,
+      "new_misses": 713,
+      "fixed": 526,
+      "detected_both": 2013,
+      "after_majority": 815,
+      "after_unanimous": 534,
+      "unanimous_both_views": 465,
+      "unanimous_both_arms": 492,
+      "both_models_majority_miss": 571,
+      "unseen_miss_seen_hit": 213,
+      "unseen_miss_seen_tie": 31,
+      "new_in_at_least_eight": 3,
+      "missed_after_three": 2459,
+      "missed_after_p": 2462,
+      "initial_new_three": 178,
+      "p_finds_original_misses": 29,
+      "p_finds_new_misses": 32,
+      "p_loses_original_misses": 33,
+      "p_loses_both_correct": 31,
+      "false_positives_u_p_c": [
+        145,
+        138,
+        146
+      ],
+      "misses_u_p_c": [
+        2459,
+        2462,
+        2475
+      ],
+      "p_fp_added": 15,
+      "p_fp_fixed": 22
+    }
+  },
+  "archive": "/root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/mech_a/retention_a_stability_cpu_v1/0bb44d2459bc9b6db28a83bd44dbe1baeee9b612",
+  "receipt_sha256": "3cc583cf5bbfeb6a9b8524dd556badbe7c8fb234f3572da9d4827ceed6f15f3a",
+  "diagnostic_sha256": "710ff4b04e44d78c9970d30073034e1797af82bd456ab0460ff549e95ecd7a70",
+  "recount_sha256": "dd94cfd03ca811a517582f136022719968d29c6fb477c3388cf6c151c740659b",
+  "tables": {
+    "class_bounds": {
+      "rows": 200,
+      "sha256": "af8e484dc3e83d196369640b1558d990df35d2e5e22684c91008981f82300ee7"
+    },
+    "combined_concentration": {
+      "rows": 20,
+      "sha256": "f7f22b30893dda13ca7d2dd2c2c30bc880e0fc40d3770ba7264fbe6837c270bf"
+    },
+    "concentration": {
+      "rows": 96,
+      "sha256": "565638f9ef9e0c8550dc6c37dc5ba82f3be494e3ac1981eb5cd8184432a57c28"
+    },
+    "event_bounds": {
+      "rows": 60,
+      "sha256": "543fb5d6d857ee93e81f3b56f4fd7519b1effae08f53b37935bced9af6ada090"
+    },
+    "histograms": {
+      "rows": 96,
+      "sha256": "2506fa6a558b2b27137b5594c55ab2e5702b87b93bbdce5fb3cedaeebabeb8f4"
+    },
+    "joint_votes": {
+      "rows": 600,
+      "sha256": "d0cc71e8bd33b4206e19acbe3189cef8b5c356526764e4aed27706fbde0021b7"
+    },
+    "model_hashes": {
+      "rows": 56,
+      "sha256": "7eb26dc1faacf623b978d539dc3f6bce245a98667fbf4b6a1c3cc9d8d929fb5b"
+    },
+    "per_seed": {
+      "rows": 168,
+      "sha256": "9a0ab2e2728f4b90ba4bffaaf32fe75a5bbfc2e49765222b3162b0bc21196837"
+    },
+    "proportions": {
+      "rows": 1324,
+      "sha256": "852e56dcb608a5fe150e7af6a433dd72541b6c80169deb8b988b1106f4ca81eb"
+    },
+    "seed_margins": {
+      "rows": 168,
+      "sha256": "b36ec90857346b686b4be7d9ea2a9db07b7725267d3f5571846b332556844999"
+    },
+    "transfer_bounds": {
+      "rows": 8,
+      "sha256": "49d7f923bfb17cc739280a350a7e8eba38b0fb535be9be63f48c054ae90ac57f"
+    },
+    "transitions": {
+      "rows": 12,
+      "sha256": "9af9e035919fdb75e647e5fd13cef261fca0ed0566293c15df43f90aa00a6fcd"
+    },
+    "upc_overlap": {
+      "rows": 8,
+      "sha256": "d8619732176d9fe857ca9e6152f1129416f7563671bcb6b4dd03e1ec86cc0aa3"
+    },
+    "upc_strata": {
+      "rows": 168,
+      "sha256": "b7c79e6a96d4b5eff6470640a2d428881444b1c78f0712ac75f1d553f31ab2e8"
+    },
+    "upc_totals": {
+      "rows": 12,
+      "sha256": "1d3703c65c7a8610dedca2631aad770c81929832c981cf574e899e1603f5a641"
+    }
+  },
+  "seconds": 3.573451
+}

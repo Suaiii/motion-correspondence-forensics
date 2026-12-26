@@ -1,0 +1,47 @@
+{
+  "cloud_sha256": "78e19c84b5948d4b6e756751157d63d710e910ac1ee41bdc1db0d0109f8670c1",
+  "relative_path": "train/seed17/OD/pilot.json",
+  "summary": {
+    "elapsed_before_save_s": 3.7266433499753475,
+    "elapsed_with_save_s": 4.152250524610281,
+    "epoch": 1,
+    "estimated_24_train_s": 29266.87555387616,
+    "eta_train_s": 1218.1523980535567,
+    "examples_per_sec": 98.40476461856439,
+    "first_gradients": {
+      "auxiliary_head.weight": 0.5424280166625977,
+      "blocks.0.qkv.weight": 0.0013689439510926604,
+      "blocks.7.fc2.weight": 0.0024100220762193203,
+      "channel_conv.weight": 0.010302199050784111,
+      "event_scale": 8.899144449969754e-05,
+      "gate.weight": 0.04914684593677521,
+      "log_tau": 0.0005706109222956002,
+      "log_threshold": 0.0017081000842154026
+    },
+    "free_after_save": 66258726912,
+    "free_before": 66317144064,
+    "free_bytes": 66317115392,
+    "free_delta": 28672,
+    "grad_norm": 0.28296056389808655,
+    "group": 64,
+    "loss": 0.6859339475631714,
+    "lr": 1e-05,
+    "measured_checkpoint_bytes": 58377293,
+    "peak_allocated": 2184978944,
+    "peak_reserved": 2602565632,
+    "projected_24_train_visits": 2880000,
+    "projected_24_two_slot_bytes": 2802110064,
+    "setup": {
+      "cpu_setup_s": 7.634570710361004,
+      "cudnn": 91002,
+      "device": "NVIDIA GeForce RTX 3080 Ti",
+      "free_start": 66317144064,
+      "unix": 1798186933.574531,
+      "uuid": "GPU-redacted",
+      "wait_s": 0.05018731579184532
+    },
+    "step": 2,
+    "train_s": 1.3007500246167183,
+    "visits": 128
+  }
+}

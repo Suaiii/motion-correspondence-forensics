@@ -1,0 +1,20 @@
+{
+  "base": "74fae9fe4c6b6163050bc7f6287d045de54c3419",
+  "branch": "snn/event-c-20261225",
+  "run": "runs/snn_event_20261225_v1",
+  "min_free_gib": 15,
+  "source_manifest": "runs/r016_training_20261201/n3/manifest.jsonl",
+  "source_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+  "seeds": [17, 29, 43],
+  "arms": ["OD", "OC", "SD", "SC", "TD", "TC", "SF", "TF"],
+  "optional": ["AN"],
+  "views": ["clean", "crf32", "scale320", "scale480"],
+  "steps": 1880,
+  "seen": "pika",
+  "real": "kinetics400",
+  "mix": "WildScrape",
+  "held": ["Crafter","Gen2","HotShot","Lavie","ModelScope","MoonValley","MorphStudio","Show_1","Sora"],
+  "counts": {"train_real":6000, "train_fake":6000, "calibration":1000, "dev_real":2000, "dev_seen":1000},
+  "references": {"L2_mean_bce":0.001, "newton_max_iter":80, "max_gradient":1e-8, "std_floor":1e-6},
+  "bootstrap": {"seed":2026122503, "draws":4000, "levels":[0.05,0.01], "primary":0.05}
+}

@@ -1,0 +1,171 @@
+{
+  "cloud_sha256": "ec47b824f96a636592806ea9441cada581a8e17f59ad95eff2a9117a259effd3",
+  "relative_path": "data/render32/all.json",
+  "summary": {
+    "args": [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-threads",
+      "1",
+      "-filter_threads",
+      "1",
+      "-noautorotate",
+      "-copyts",
+      "-i",
+      "{source}",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-sn",
+      "-dn",
+      "-map_metadata",
+      "-1",
+      "-vsync",
+      "0",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "1",
+      "-crf",
+      "32",
+      "-preset",
+      "veryfast",
+      "-pix_fmt",
+      "yuv420p",
+      "-enc_time_base",
+      "-1",
+      "-video_track_timescale",
+      "{scale}",
+      "-f",
+      "mp4",
+      "-y",
+      "{dest}"
+    ],
+    "av": "19.0.2",
+    "bytes": 1812041652,
+    "cohort": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "commit": "601439838bcbceb8357a32d62cb5581ab1d06811",
+    "completed": 10544,
+    "counts": {
+      "Crafter": 1390,
+      "Gen2": 1343,
+      "HotShot": 700,
+      "Lavie": 700,
+      "ModelScope": 700,
+      "MoonValley": 619,
+      "MorphStudio": 700,
+      "Show_1": 668,
+      "Sora": 56,
+      "WildScrape": 668,
+      "kinetics400": 2000,
+      "pika": 1000
+    },
+    "eta_s": 0.0,
+    "failed": [
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T102",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T99",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T108",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T101",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T109",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T107",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T104",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T110",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 1053,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:D572",
+        "source": "WildScrape",
+        "width": 1892
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T100",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T105",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T106",
+        "source": "WildScrape",
+        "width": 1033
+      },
+      {
+        "height": 130,
+        "reason": "odd_geometry_libx264_420",
+        "sample_id": "genvideo-val:WildScrape:T97",
+        "source": "WildScrape",
+        "width": 1033
+      }
+    ],
+    "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+    "ffmpeg_sha256": "36d94a605d612e4090d1b8aec889d0c0801c6eafb1593c90f5c0dfd2e2966a45",
+    "frames": 1010445,
+    "free": 63844147200,
+    "outputs_sha256": "b4f9fe243a3744b0b19abfebe2cb313d9d43a511b43ef26979985e82aa37c35c",
+    "requested": 10557,
+    "script": "4c0c2b886f9d79fbed2bfb6ba5b26117a0ecfbcfd13186d35c0bb559e135e76f",
+    "seconds": 2470.5816617123783,
+    "stage": "all",
+    "total": 10544,
+    "verified": true
+  }
+}

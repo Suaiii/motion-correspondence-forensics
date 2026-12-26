@@ -1,0 +1,141 @@
+{
+  "cloud_sha256": "501a46dd79355a05384028afcbe4404eb22ffd8c48a45f1c253c2f4820b53f67",
+  "relative_path": "data/survey/admission.ready.json",
+  "summary": {
+    "accepted": 27870,
+    "accepted_by_source": {
+      "Crafter": 1398,
+      "Gen2": 1343,
+      "HotShot": 700,
+      "Lavie": 1400,
+      "ModelScope": 700,
+      "MoonValley": 619,
+      "MorphStudio": 700,
+      "Show_1": 700,
+      "Sora": 56,
+      "WildScrape": 735,
+      "kinetics400": 9739,
+      "pika": 9780
+    },
+    "admission_sha256": "dd005fa4907b220c60c785b7c7d827c757e3644e74750b12052f86adc28277d4",
+    "assignments": {
+      "Crafter": {
+        "development_test": 1390,
+        "not_selected": 8
+      },
+      "Gen2": {
+        "development_test": 1343
+      },
+      "HotShot": {
+        "development_test": 700
+      },
+      "Lavie": {
+        "development_test": 700,
+        "not_selected": 700
+      },
+      "ModelScope": {
+        "development_test": 700
+      },
+      "MoonValley": {
+        "development_test": 619
+      },
+      "MorphStudio": {
+        "development_test": 700
+      },
+      "Show_1": {
+        "development_test": 668,
+        "not_selected": 32
+      },
+      "Sora": {
+        "development_test": 56
+      },
+      "WildScrape": {
+        "development_test": 681,
+        "not_selected": 54
+      },
+      "kinetics400": {
+        "calibration": 1000,
+        "development_test": 2000,
+        "not_selected": 739,
+        "train": 6000
+      },
+      "pika": {
+        "development_test": 1000,
+        "not_selected": 2780,
+        "train": 6000
+      }
+    },
+    "calibration": 1000,
+    "cohort_sha256": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "commit": "337ebad56585c7a43a03975018def9eff6addc27",
+    "component_count": 1587,
+    "components_sha256": "889e905a0597aaa97c060f669a5574ba2af915f9dbd14f7f8e203eb8f9b4467c",
+    "cpp_sha256": "b51113f01d2c06f3d8f0d5fb65f06edcebb61563ba673235bfc6d7ec7993a7f1",
+    "development": 10557,
+    "excluded_endpoints": 3014,
+    "input_sha256": "490619dbc059f4376c6c65aca388508887f5097a2b586c372b8e9de109515408",
+    "manifest_sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+    "rejects": {
+      "WildScrape:repeated_pts": 133,
+      "kinetics400:off_grid": 1,
+      "kinetics400:repeated_pts": 40
+    },
+    "rendition_review": {
+      "forward_closer": 698,
+      "n": 700,
+      "order": [
+        "mean_mae",
+        "max_frame_mae",
+        "reverse_mean_mae"
+      ],
+      "quantiles": [
+        0,
+        50,
+        95,
+        99,
+        100
+      ],
+      "representative_fps": {
+        "24/1": 275,
+        "8/1": 425
+      },
+      "values": [
+        [
+          0.3025634765625,
+          0.3359375,
+          1.0799560546875
+        ],
+        [
+          3.4177001953125,
+          3.66328125,
+          18.2402099609375
+        ],
+        [
+          4.711187744140624,
+          4.98828125,
+          61.82175048828123
+        ],
+        [
+          5.19308447265625,
+          5.59001171875,
+          92.53720214843749
+        ],
+        [
+          6.1379150390625,
+          6.305859375,
+          220.5050048828125
+        ]
+      ]
+    },
+    "representative_rule": "screen-r2: min sample_id of each confirmed rendition pair; quarantine all unresolved groups",
+    "review_sha256": "7d4a1f4f7933d821bb92c7da9bb75cc5171e9fde0e40371c906cb2c5591bc797",
+    "selection": "sha256(evt1:+ancestor_id), source-blind candidate grouping completed first",
+    "status": "screen_complete",
+    "survey_sha256": {
+      "full": "1efae58ec7d872a42146dfad77f4883cb9d9607a87230e42c9d38f31decd2ac6",
+      "pilot": "2df8da5582e8edaf68f167619cd0a8fc401cce834ec07ff6efa5a598fff55220"
+    },
+    "train": 12000,
+    "unique_after_component_exclusion": 24856
+  }
+}

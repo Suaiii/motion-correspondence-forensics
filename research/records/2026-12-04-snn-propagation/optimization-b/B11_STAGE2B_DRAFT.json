@@ -1,0 +1,60 @@
+{
+  "status": "draft_not_authorized",
+  "training_allowed": false,
+  "independent_panel_allowed": false,
+  "release": "151cd322c7edc9abed5c95cf570160facaccfff6",
+  "seeds": [23011, 23017, 23021],
+  "arms": ["i1d1", "i1d0"],
+  "directions": {"H": "W", "W": "H"},
+  "methods": {
+    "D": ["D", false],
+    "D+G": ["D", true],
+    "random+G": ["random", true],
+    "hard+G": ["hard", true],
+    "M+G": ["M", true]
+  },
+  "freeze_before_opening": {
+    "backbone": "B4 D seven channels, original view, original temporal integration and O head",
+    "training_ancestors": 399,
+    "real_ids_le_i64_sha256": "a2a6395fe37a793dbd0f389c270831a08285abd73e06b6f15f63091da36ddde4",
+    "schedule": "B4 D; paired new initialization, optimizer, LR, batch order, RNG, BN and probe/replay paths",
+    "visits": 38560,
+    "steps": 612,
+    "microbatch": 8,
+    "ranking": "mean softplus(selected real minus all fake); ceil(n_real/20) per effective batch",
+    "rank_weight": 0.25,
+    "guard": "mean squared positive real logit over all real slots",
+    "guard_weight": 0.25,
+    "margin": 0,
+    "random": "b9-tail-v1; seed, source, step; shared across arms",
+    "M": "b11-v1; derive from this new paired hard+G training ledger only, within exposure strata; no reuse of B9 or B11 tables; no redraw; infeasibility blocks comparison",
+    "required_seals": ["training_rows", "cache", "code", "initialization", "schedule", "random_slots", "protocol", "eligibility", "analysis"]
+  },
+  "independent_materials": {
+    "split_names": ["calibration", "primary", "sensitivity"],
+    "proposed_ancestors": {"calibration": 400, "primary": 1000, "sensitivity": 1000},
+    "roles": {"real": 0, "HunyuanVideo": 1, "Wan2.1": 1},
+    "mode": "T2V",
+    "exclude": ["all prior training/calibration/development", "989", "993", "187 reserve", "final test"],
+    "require": ["unseen mother and content", "rights", "blind exclusion receipt", "source-to-submission-to-first-output chain", "verified native PTS/time base and shared format", "same downstream processing"]
+  },
+  "calibration": {"real_only": 400, "strict_greater_descending_ranks": {"0.05": 21, "0.01": 5}, "per_endpoint": true},
+  "primary": "hard+G - random+G / i1d1 / fixed 5% held macro recall",
+  "comparisons": ["hard+G - D", "random+G - D", "D+G - D", "hard+G - D+G", "M+G - random+G", "hard+G - M+G"],
+  "report": ["fixed FPR, seen and held recall", "matched5 with tie interpolation", "AUROC", "integer switches", "seed and leave-one-seed-out", "i1d1 minus i1d0 gain", "W-to-H hard+G minus D matched5 held, fixed held and FPR"],
+  "bootstrap": {"seed": 5107103, "draws": 4000, "panel_order": ["primary", "sensitivity"], "paired_order": ["ancestor_triplet", "calibration_real", "whole_seed"], "ci_percentiles": [2.5, 97.5], "fixed_main": true, "recalibrated_sensitivity": true},
+  "stage2B_gate_pp": {
+    "held_macro_min": 2,
+    "paired_ci_lower_strict_min": 0,
+    "both_direction_gains_strict_min": 0,
+    "positive_seed_macros_min": 2,
+    "each_direction_fpr_max": 0.5,
+    "matched5_macro_strict_min": 0,
+    "independent_sensitivity_fixed_macro_strict_min": 0
+  },
+  "separate_vetoes": {
+    "W_to_H_hard_guard_minus_D": {"matched5_held_strict_min_pp": 0, "fixed_fpr_max_pp": 0.5},
+    "identity_attribution": "requires valid new M+G and a positive hard+G minus M+G matched5 gain with lower CI above zero; timing remains unmatched",
+    "no_automatic_promotion": true
+  }
+}

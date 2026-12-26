@@ -1,0 +1,5838 @@
+{
+  "cloud_sha256": "4e5ee0613df0fb074cf80d8aeaa775376a878ad501bc231fb454ad6a0ec473a4",
+  "relative_path": "control/mask_groups/summary.json",
+  "summary": {
+    "AN/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002849002849002849,
+            "lost": 0.0,
+            "positive_delta": 0.002849002849002849
+          },
+          "edge": {
+            "corrected": 0.016954858262047807,
+            "lost": 0.00960957222395131,
+            "positive_delta": 0.007345286038096498
+          },
+          "empty": 0.3373410491711145
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.005108556832694763,
+            "positive_delta": 0.0025542784163473816
+          },
+          "empty": 0.02681992337164751
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005111597640333272,
+            "lost": 0.0009496676163342829,
+            "positive_delta": 0.00416193002399899
+          },
+          "edge": {
+            "corrected": 0.022313705659034885,
+            "lost": 0.006998411900372685,
+            "positive_delta": 0.0153152937586622
+          },
+          "empty": 0.3721147451403291
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0026560424966799467,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.05444887118193891
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002235568902235569,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0009128175794842464
+          },
+          "edge": {
+            "corrected": 0.01581196581196581,
+            "lost": 0.009374576041242708,
+            "positive_delta": 0.006437389770723103
+          },
+          "empty": 0.15564062230728895
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012722646310432569,
+            "lost": 0.0012722646310432569,
+            "positive_delta": -0.0
+          },
+          "empty": 0.003816793893129771
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0029239766081871343,
+            "lost": 0.0,
+            "positive_delta": 0.0029239766081871343
+          },
+          "edge": {
+            "corrected": 0.025029558445038243,
+            "lost": 0.009659156321592218,
+            "positive_delta": 0.015370402123446024
+          },
+          "empty": 0.5322821548060712
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013333333333333333,
+            "positive_delta": 0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.006666666666666667,
+            "positive_delta": 0.004
+          },
+          "empty": 0.07866666666666668
+        }
+      }
+    },
+    "AN/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": 0.0
+          },
+          "edge": {
+            "corrected": 0.013302021145158398,
+            "lost": 0.0046237350158918784,
+            "positive_delta": 0.00867828612926652
+          },
+          "empty": 0.06930884414544546
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "empty": 0.0038314176245210726
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0007262164124909223,
+            "lost": 0.0,
+            "positive_delta": 0.0007262164124909223
+          },
+          "edge": {
+            "corrected": 0.007934067212350272,
+            "lost": 0.0024691358024691358,
+            "positive_delta": 0.005464931409881137
+          },
+          "empty": 0.08755237026627896
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.013280212483399735
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": 0.0
+          },
+          "edge": {
+            "corrected": 0.003907203907203907,
+            "lost": 0.0025573192239858908,
+            "positive_delta": 0.0013498846832180164
+          },
+          "empty": 0.043122609789276456
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0050890585241730275
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0009746588693957114,
+            "lost": 0.0,
+            "positive_delta": 0.0009746588693957114
+          },
+          "edge": {
+            "corrected": 0.017613885361495104,
+            "lost": 0.004317114888368249,
+            "positive_delta": 0.013296770473126855
+          },
+          "empty": 0.10797897853270377
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0013333333333333333,
+            "positive_delta": 0.0013333333333333333
+          },
+          "empty": 0.012000000000000002
+        }
+      }
+    },
+    "AN/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.00799061504943858,
+            "lost": 0.0014814814814814814,
+            "positive_delta": 0.006509133567957098
+          },
+          "edge": {
+            "corrected": 0.01706709170761458,
+            "lost": 0.010685409966455717,
+            "positive_delta": 0.006381681741158864
+          },
+          "empty": 0.33640885137617155
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.006385696040868454,
+            "lost": 0.005108556832694763,
+            "positive_delta": -0.001277139208173691
+          },
+          "empty": 0.03065134099616858
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005837814052824194,
+            "lost": 0.0009496676163342829,
+            "positive_delta": 0.004888146436489911
+          },
+          "edge": {
+            "corrected": 0.01810867836735358,
+            "lost": 0.00867429592919789,
+            "positive_delta": 0.00943438243815569
+          },
+          "empty": 0.38244425328767406
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.005312084993359893,
+            "positive_delta": 0.00398406374501992
+          },
+          "empty": 0.05444887118193891
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0036465036465036463,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0023237523237523237
+          },
+          "edge": {
+            "corrected": 0.015547415547415547,
+            "lost": 0.010432777099443766,
+            "positive_delta": 0.005114638447971781
+          },
+          "empty": 0.1600633600633601
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012722646310432569,
+            "lost": 0.0012722646310432569,
+            "positive_delta": -0.0
+          },
+          "empty": 0.003816793893129771
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0073544239232293035,
+            "lost": 0.0010288065843621398,
+            "positive_delta": 0.006325617338867164
+          },
+          "edge": {
+            "corrected": 0.02159228581550536,
+            "lost": 0.011480738172947624,
+            "positive_delta": 0.010111547642557736
+          },
+          "empty": 0.5398089845750127
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013333333333333333,
+            "positive_delta": 0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.006666666666666667,
+            "lost": 0.009333333333333334,
+            "positive_delta": 0.002666666666666667
+          },
+          "empty": 0.08266666666666667
+        }
+      }
+    },
+    "AN/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.005811965811965813,
+            "lost": 0.0,
+            "positive_delta": 0.005811965811965813
+          },
+          "edge": {
+            "corrected": 0.01563210693929648,
+            "lost": 0.007448559670781892,
+            "positive_delta": 0.008183547268514588
+          },
+          "empty": 0.3404146422447076
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.005108556832694763,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02937420178799489
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004603246151589627,
+            "lost": 0.0009496676163342829,
+            "positive_delta": 0.003653578535255344
+          },
+          "edge": {
+            "corrected": 0.01679590254477384,
+            "lost": 0.008311187722952428,
+            "positive_delta": 0.00848471482182141
+          },
+          "empty": 0.3817180368751831
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.00398406374501992,
+            "positive_delta": 0.002656042496679947
+          },
+          "empty": 0.05444887118193891
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0036465036465036463,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0023237523237523237
+          },
+          "edge": {
+            "corrected": 0.014828381495048162,
+            "lost": 0.007773707773707773,
+            "positive_delta": 0.007054673721340389
+          },
+          "empty": 0.1567734401067734
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012722646310432569,
+            "lost": 0.0012722646310432569,
+            "positive_delta": -0.0
+          },
+          "empty": 0.003816793893129771
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.003898635477582846,
+            "lost": 0.0,
+            "positive_delta": 0.003898635477582846
+          },
+          "edge": {
+            "corrected": 0.01954320824716988,
+            "lost": 0.009901118625995953,
+            "positive_delta": 0.009642089621173928
+          },
+          "empty": 0.5458975350273461
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.005333333333333333,
+            "lost": 0.008,
+            "positive_delta": 0.002666666666666667
+          },
+          "empty": 0.08133333333333333
+        }
+      }
+    },
+    "OC/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.003907203907203907,
+            "lost": 0.014774448499938697,
+            "positive_delta": -0.01086724459273479
+          },
+          "edge": {
+            "corrected": 0.005685551437185425,
+            "lost": 0.01028511067726754,
+            "positive_delta": -0.004599559240082116
+          },
+          "empty": 0.3262669792081557
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0,
+            "positive_delta": -0.0038314176245210726
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.028097062579821197
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004515062730072872,
+            "lost": 0.01384777540309831,
+            "positive_delta": -0.009332712673025437
+          },
+          "edge": {
+            "corrected": 0.0026455026455026454,
+            "lost": 0.01547385916074437,
+            "positive_delta": -0.012828356515241725
+          },
+          "empty": 0.34778208701631236
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.006640106241699867,
+            "positive_delta": 0.006640106241699867
+          },
+          "empty": 0.027888446215139445
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.010683760683760682,
+            "positive_delta": -0.010683760683760682
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.005569122235788902,
+            "positive_delta": -0.005569122235788902
+          },
+          "empty": 0.0882937882937883
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0025445292620865138,
+            "positive_delta": 0.0025445292620865138
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0059626189657149406,
+            "lost": 0.018021652335934144,
+            "positive_delta": -0.012059033370219203
+          },
+          "edge": {
+            "corrected": 0.00820096437464832,
+            "lost": 0.01843885632056706,
+            "positive_delta": -0.01023789194591874
+          },
+          "empty": 0.5535093375398469
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.002666666666666667
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.004,
+            "positive_delta": 0.004
+          },
+          "empty": 0.05733333333333334
+        }
+      }
+    },
+    "OC/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.003907203907203907,
+            "positive_delta": -0.003907203907203907
+          },
+          "edge": {
+            "corrected": 0.0034151034151034152,
+            "lost": 0.005481519207009403,
+            "positive_delta": -0.002066415791905988
+          },
+          "empty": 0.07562186542578699
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.0038314176245210726
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0025573192239858908,
+            "lost": 0.0009496676163342829,
+            "positive_delta": 0.0016076516076516077
+          },
+          "edge": {
+            "corrected": 0.004468303266532235,
+            "lost": 0.001277139208173691,
+            "positive_delta": 0.0031911640583585444
+          },
+          "empty": 0.07251111315103986
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0013280212483399733
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013227513227513227,
+            "positive_delta": -0.0013227513227513227
+          },
+          "edge": {
+            "corrected": 0.005379188712522047,
+            "lost": 0.0,
+            "positive_delta": 0.005379188712522047
+          },
+          "empty": 0.026994760328093656
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0024610667312192367,
+            "lost": 0.001949317738791423,
+            "positive_delta": 0.0005117489924278138
+          },
+          "edge": {
+            "corrected": 0.003113124520291194,
+            "lost": 0.0058506198617077725,
+            "positive_delta": -0.0027374953414165785
+          },
+          "empty": 0.1117543803066227
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.005333333333333333
+        }
+      }
+    },
+    "OC/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.006711436711436713,
+            "lost": 0.015480293127351951,
+            "positive_delta": -0.008768856415915238
+          },
+          "edge": {
+            "corrected": 0.007479683231317219,
+            "lost": 0.010159390355468787,
+            "positive_delta": -0.0026797071241515683
+          },
+          "empty": 0.3253239353239353
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.002554278416347382
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "empty": 0.02937420178799489
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.006072914066545334,
+            "lost": 0.007418687822840586,
+            "positive_delta": -0.0013457737562952519
+          },
+          "edge": {
+            "corrected": 0.002412075941487706,
+            "lost": 0.009342286046249057,
+            "positive_delta": -0.006930210104761351
+          },
+          "empty": 0.34116378672312275
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0026560424966799467,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.03054448871181939
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.0031881698548365217,
+            "positive_delta": -0.0014245014245014248
+          },
+          "edge": {
+            "corrected": 0.0023809523809523807,
+            "lost": 0.003805453805453805,
+            "positive_delta": -0.0014245014245014244
+          },
+          "empty": 0.08256186589519922
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012722646310432569,
+            "positive_delta": 0.0012722646310432569
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.008616657211606382,
+            "lost": 0.01845554049044467,
+            "positive_delta": -0.009838883278838289
+          },
+          "edge": {
+            "corrected": 0.007943265286815734,
+            "lost": 0.013985909276746951,
+            "positive_delta": -0.006042643989931217
+          },
+          "empty": 0.5521614818749637
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.002666666666666667
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0026666666666666666,
+            "positive_delta": 0.0013333333333333333
+          },
+          "empty": 0.06133333333333333
+        }
+      }
+    },
+    "OC/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.005388685388685389,
+            "lost": 0.011112431504588368,
+            "positive_delta": -0.005723746115902979
+          },
+          "edge": {
+            "corrected": 0.005685551437185425,
+            "lost": 0.007714304577049675,
+            "positive_delta": -0.0020287531398642507
+          },
+          "empty": 0.32280726535628496
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "empty": 0.02681992337164751
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.006072914066545334,
+            "lost": 0.009128810342577273,
+            "positive_delta": -0.0030558962760319393
+          },
+          "edge": {
+            "corrected": 0.003595170261836928,
+            "lost": 0.009893208841931823,
+            "positive_delta": -0.0062980385800948955
+          },
+          "empty": 0.340239780221023
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.00398406374501992,
+            "positive_delta": 0.002656042496679947
+          },
+          "empty": 0.03054448871181939
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.004409171075837742,
+            "positive_delta": -0.0026455026455026454
+          },
+          "edge": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.003805453805453805,
+            "positive_delta": -0.002041785375118708
+          },
+          "empty": 0.08476645143311809
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012722646310432569,
+            "positive_delta": 0.0012722646310432569
+          },
+          "empty": 0.0012722646310432569
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.007293905888855059,
+            "lost": 0.014854380100676523,
+            "positive_delta": -0.007560474211821464
+          },
+          "edge": {
+            "corrected": 0.008417435306020196,
+            "lost": 0.011801831511273835,
+            "positive_delta": -0.0033843962052536383
+          },
+          "empty": 0.5460568121086607
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.004,
+            "positive_delta": 0.002666666666666667
+          },
+          "empty": 0.057333333333333326
+        }
+      }
+    },
+    "OD/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002147525676937442,
+            "lost": 0.004265656880035965,
+            "positive_delta": -0.002118131203098523
+          },
+          "edge": {
+            "corrected": 0.0026038159371492707,
+            "lost": 0.007710154768978299,
+            "positive_delta": -0.005106338831829028
+          },
+          "empty": 0.3307425181934986
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02937420178799489
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0033717190579935674,
+            "positive_delta": -0.0033717190579935674
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.004901193369862261,
+            "positive_delta": -0.004901193369862261
+          },
+          "empty": 0.33750368094846717
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "empty": 0.029216467463479417
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0010582010582010583,
+            "positive_delta": -0.0010582010582010583
+          },
+          "edge": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.0031881698548365217,
+            "positive_delta": -0.0014245014245014248
+          },
+          "empty": 0.08500001833335166
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0022517980775694025,
+            "lost": 0.007104877905244835,
+            "positive_delta": -0.004853079827675432
+          },
+          "edge": {
+            "corrected": 0.0010288065843621398,
+            "lost": 0.009567371736888174,
+            "positive_delta": -0.008538565152526033
+          },
+          "empty": 0.5493010407312473
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.06
+        }
+      }
+    },
+    "OD/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.003567420234086901,
+            "lost": 0.007600344463089561,
+            "positive_delta": -0.00403292422900266
+          },
+          "edge": {
+            "corrected": 0.0012345679012345679,
+            "lost": 0.0010582010582010583,
+            "positive_delta": 0.0001763668430335096
+          },
+          "empty": 0.06779051739836055
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.0025542784163473816
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.004656117855969543,
+            "positive_delta": -0.0035667932372331597
+          },
+          "edge": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.002366463826910074,
+            "positive_delta": -0.0012771392081736906
+          },
+          "empty": 0.06628308815706577
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0013280212483399733
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0004409171075837742
+          },
+          "edge": {
+            "corrected": 0.0010582010582010583,
+            "lost": 0.0014245014245014246,
+            "positive_delta": -0.0003663003663003663
+          },
+          "empty": 0.024966541633208297
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.003461216973646805,
+            "lost": 0.008229714494340238,
+            "positive_delta": -0.004768497520693433
+          },
+          "edge": {
+            "corrected": 0.001277139208173691,
+            "lost": 0.0022517980775694025,
+            "positive_delta": -0.0009746588693957114
+          },
+          "empty": 0.09871530892132842
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.004
+        }
+      }
+    },
+    "OD/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0048635750596534915,
+            "lost": 0.011693624700160646,
+            "positive_delta": -0.006830049640507155
+          },
+          "edge": {
+            "corrected": 0.0014814814814814814,
+            "lost": 0.00647558686774373,
+            "positive_delta": -0.004994105386262249
+          },
+          "empty": 0.3341913279168181
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.002554278416347382
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.03192848020434227
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0031555274439524915,
+            "lost": 0.002517494452978324,
+            "positive_delta": 0.0006380329909741675
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.002511707109408259,
+            "positive_delta": -0.002511707109408259
+          },
+          "empty": 0.3412144125529369
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.03187250996015936
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.002821869488536155,
+            "positive_delta": -0.0014991181657848323
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0014245014245014246,
+            "positive_delta": -0.0014245014245014246
+          },
+          "empty": 0.08799825466492131
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.00645424721659698,
+            "lost": 0.011521752623157145,
+            "positive_delta": -0.005067505406560166
+          },
+          "edge": {
+            "corrected": 0.0010288065843621398,
+            "lost": 0.0072410914965553835,
+            "positive_delta": -0.006212284912193244
+          },
+          "empty": 0.5526080221206799
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.0013333333333333335
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.06533333333333334
+        }
+      }
+    },
+    "OD/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0010582010582010583,
+            "lost": 0.0070698896842687695,
+            "positive_delta": -0.006011688626067711
+          },
+          "edge": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.0032368502956738247,
+            "positive_delta": -0.0021145158400060356
+          },
+          "empty": 0.32964263284524725
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.0
+          },
+          "empty": 0.031928480204342274
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0012345679012345679,
+            "lost": 0.0013227513227513227,
+            "positive_delta": -8.81834215167548e-05
+          },
+          "edge": {
+            "corrected": 0.002517494452978324,
+            "lost": 0.006269556807191216,
+            "positive_delta": -0.0037520623542128917
+          },
+          "empty": 0.34254295121925826
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "empty": 0.03187250996015936
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0014245014245014246,
+            "lost": 0.0010582010582010583,
+            "positive_delta": 0.0003663003663003663
+          },
+          "edge": {
+            "corrected": 0.003527336860670194,
+            "lost": 0.002764669431336098,
+            "positive_delta": 0.0007626674293340959
+          },
+          "empty": 0.08242913242913243
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.001277139208173691,
+            "lost": 0.007159025620211263,
+            "positive_delta": -0.005881886412037572
+          },
+          "edge": {
+            "corrected": 0.0013717421124828531,
+            "lost": 0.006663515870246813,
+            "positive_delta": -0.00529177375776396
+          },
+          "empty": 0.5560838779117171
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.002666666666666667
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.06533333333333334
+        }
+      }
+    },
+    "SC/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.010920691508926803,
+            "positive_delta": -0.009798357053259014
+          },
+          "edge": {
+            "corrected": 0.003805374001452433,
+            "lost": 0.007890671420083185,
+            "positive_delta": -0.004085297418630752
+          },
+          "empty": 0.2864438176202882
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.003831417624521072
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.022988505747126436
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004205027291681308,
+            "lost": 0.009860613035164278,
+            "positive_delta": -0.005655585743482971
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.019103066850018804,
+            "positive_delta": -0.019103066850018804
+          },
+          "empty": 0.32750660440250184
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.02523240371845949
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.004409171075837742,
+            "positive_delta": -0.004409171075837742
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0
+          },
+          "empty": 0.07049723716390381
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004835777405734777,
+            "lost": 0.015865843881495614,
+            "positive_delta": -0.011030066475760837
+          },
+          "edge": {
+            "corrected": 0.002366463826910074,
+            "lost": 0.023379719305370285,
+            "positive_delta": -0.02101325547846021
+          },
+          "empty": 0.5089674226351248
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.008,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.005333333333333334
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04933333333333333
+        }
+      }
+    },
+    "SC/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.00611886298160808,
+            "positive_delta": -0.00611886298160808
+          },
+          "edge": {
+            "corrected": 0.002147525676937442,
+            "lost": 0.005514529043940809,
+            "positive_delta": -0.0033670033670033673
+          },
+          "empty": 0.11014777040920833
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.010217113665389526
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.007125253658438678,
+            "positive_delta": -0.007125253658438678
+          },
+          "edge": {
+            "corrected": 0.0050376275866471955,
+            "lost": 0.00866115578759257,
+            "positive_delta": -0.003623528200945374
+          },
+          "empty": 0.12787788120074536
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.00398406374501992
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.00698005698005698,
+            "positive_delta": -0.00698005698005698
+          },
+          "edge": {
+            "corrected": 0.0012345679012345679,
+            "lost": 0.0,
+            "positive_delta": 0.0012345679012345679
+          },
+          "empty": 0.039191205857872516
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.005177108008423289,
+            "positive_delta": -0.005177108008423289
+          },
+          "edge": {
+            "corrected": 0.006606821438440715,
+            "lost": 0.01257237865225461,
+            "positive_delta": -0.005965557213813895
+          },
+          "empty": 0.18102988168857526
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.014666666666666666
+        }
+      }
+    },
+    "SC/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.009439210027445322,
+            "positive_delta": -0.008316875571777533
+          },
+          "edge": {
+            "corrected": 0.006801346801346801,
+            "lost": 0.010494487357232454,
+            "positive_delta": -0.0036931405558856528
+          },
+          "empty": 0.28504879289193014
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0,
+            "positive_delta": -0.005108556832694763
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.022988505747126436
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005154694908015591,
+            "lost": 0.011546472564161065,
+            "positive_delta": -0.006391777656145474
+          },
+          "edge": {
+            "corrected": 0.0020389922350706664,
+            "lost": 0.01594753940606631,
+            "positive_delta": -0.013908547170995643
+          },
+          "empty": 0.3270026421338337
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.025232403718459497
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.0013227513227513227,
+            "positive_delta": 0.0004409171075837742
+          },
+          "edge": {
+            "corrected": 0.0037037037037037034,
+            "lost": 0.0030864197530864196,
+            "positive_delta": 0.0006172839506172838
+          },
+          "empty": 0.0691744858411525
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005003257547375125,
+            "lost": 0.018540216575184017,
+            "positive_delta": -0.013536959027808892
+          },
+          "edge": {
+            "corrected": 0.0041960788196197625,
+            "lost": 0.021483215958878542,
+            "positive_delta": -0.01728713713925878
+          },
+          "empty": 0.5088466536687825
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.008,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.006666666666666667
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04933333333333333
+        }
+      }
+    },
+    "SC/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.011246828697809089,
+            "positive_delta": -0.0101244942421413
+          },
+          "edge": {
+            "corrected": 0.0027160493827160493,
+            "lost": 0.011550802139037433,
+            "positive_delta": -0.008834752756321384
+          },
+          "empty": 0.2869575449967607
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.006385696040868454,
+            "lost": 0.0,
+            "positive_delta": -0.006385696040868454
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.025542784163473817
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.003373392367699768,
+            "lost": 0.011228976472493234,
+            "positive_delta": -0.007855584104793466
+          },
+          "edge": {
+            "corrected": 0.0021842355175688507,
+            "lost": 0.015351004495805908,
+            "positive_delta": -0.013166768978237058
+          },
+          "empty": 0.3228950254348845
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0,
+            "positive_delta": -0.0026560424966799467
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.00398406374501992,
+            "positive_delta": 0.00398406374501992
+          },
+          "empty": 0.022576361221779546
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0026455026455026454,
+            "positive_delta": -0.0026455026455026454
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.0025573192239858908,
+            "positive_delta": -0.001234567901234568
+          },
+          "empty": 0.0710747377414044
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004276931301790965,
+            "lost": 0.019079288586879652,
+            "positive_delta": -0.014802357285088687
+          },
+          "edge": {
+            "corrected": 0.0033952704112722143,
+            "lost": 0.022363271923965092,
+            "positive_delta": -0.01896800151269288
+          },
+          "empty": 0.5069545907173459
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.009333333333333334,
+            "lost": 0.0,
+            "positive_delta": -0.009333333333333334
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.004,
+            "positive_delta": 0.002666666666666667
+          },
+          "empty": 0.04933333333333333
+        }
+      }
+    },
+    "SD/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.009990097048920578,
+            "positive_delta": -0.008900772430184195
+          },
+          "edge": {
+            "corrected": 0.0033009836931405558,
+            "lost": 0.011862008724753823,
+            "positive_delta": -0.008561025031613267
+          },
+          "empty": 0.28429327631942014
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.002554278416347382
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.026819923371647503
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.007519485425219465,
+            "positive_delta": -0.006430160806483082
+          },
+          "edge": {
+            "corrected": 0.0011947431302270011,
+            "lost": 0.013961619938849541,
+            "positive_delta": -0.01276687680862254
+          },
+          "empty": 0.3231737699817702
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.017264276228419653
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.007495590828924163,
+            "positive_delta": -0.007495590828924163
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.004409171075837742,
+            "positive_delta": -0.004409171075837742
+          },
+          "empty": 0.06935085268418602
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.002366463826910074,
+            "lost": 0.010924207929574414,
+            "positive_delta": -0.00855774410266434
+          },
+          "edge": {
+            "corrected": 0.00390130212291635,
+            "lost": 0.01853982954428404,
+            "positive_delta": -0.01463852742136769
+          },
+          "empty": 0.5032433656482825
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.006666666666666667,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04533333333333333
+        }
+      }
+    },
+    "SD/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.007351544606446568,
+            "positive_delta": -0.006262219987710185
+          },
+          "edge": {
+            "corrected": 0.002510288065843621,
+            "lost": 0.0022116590744041724,
+            "positive_delta": 0.00029862899143944877
+          },
+          "empty": 0.1233605392428922
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0,
+            "positive_delta": -0.0038314176245210726
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.010217113665389526
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0025573192239858908,
+            "lost": 0.007652006671614514,
+            "positive_delta": -0.005094687447628624
+          },
+          "edge": {
+            "corrected": 0.004596311459056556,
+            "lost": 0.010593764140188271,
+            "positive_delta": -0.005997452681131715
+          },
+          "empty": 0.1370819083680869
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.005312084993359893
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0025573192239858908,
+            "positive_delta": -0.0025573192239858908
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.001763668430335097,
+            "positive_delta": -0.001763668430335097
+          },
+          "empty": 0.03835300501967168
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0038770297390987047,
+            "lost": 0.011261443326929332,
+            "positive_delta": -0.007384413587830627
+          },
+          "edge": {
+            "corrected": 0.007306385020305837,
+            "lost": 0.01044881892115574,
+            "positive_delta": -0.0031424339008499034
+          },
+          "empty": 0.20201364886678672
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.005333333333333333
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.016
+        }
+      }
+    },
+    "SD/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.007353271274839902,
+            "positive_delta": -0.007353271274839902
+          },
+          "edge": {
+            "corrected": 0.005779079308491074,
+            "lost": 0.00961746314687491,
+            "positive_delta": -0.0038383838383838353
+          },
+          "empty": 0.2854509784575144
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.003831417624521072
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.03065134099616858
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0009496676163342829,
+            "lost": 0.007261795730464622,
+            "positive_delta": -0.006312128114130339
+          },
+          "edge": {
+            "corrected": 0.003339153876788285,
+            "lost": 0.019103700666003004,
+            "positive_delta": -0.01576454678921472
+          },
+          "empty": 0.3269362840858402
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.00398406374501992,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.002656042496679947
+          },
+          "edge": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0,
+            "positive_delta": -0.0026560424966799467
+          },
+          "empty": 0.021248339973439574
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013227513227513227,
+            "positive_delta": -0.0013227513227513227
+          },
+          "edge": {
+            "corrected": 0.003527336860670194,
+            "lost": 0.0030864197530864196,
+            "positive_delta": 0.0004409171075837742
+          },
+          "empty": 0.06502986502986502
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0010288065843621398,
+            "lost": 0.011766533247166,
+            "positive_delta": -0.01073772666280386
+          },
+          "edge": {
+            "corrected": 0.006024861854015219,
+            "lost": 0.02332955440838624,
+            "positive_delta": -0.01730469255437102
+          },
+          "empty": 0.5131671472323046
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.009333333333333334,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.006666666666666668
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0,
+            "positive_delta": -0.0026666666666666666
+          },
+          "empty": 0.05333333333333332
+        }
+      }
+    },
+    "SD/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0021786492374727667,
+            "lost": 0.00372615039281706,
+            "positive_delta": -0.0015475011553442932
+          },
+          "edge": {
+            "corrected": 0.0033009836931405558,
+            "lost": 0.009384036442859971,
+            "positive_delta": -0.006083052749719415
+          },
+          "empty": 0.28753185570179035
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.028097062579821197
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0020389922350706664,
+            "lost": 0.007942400028377913,
+            "positive_delta": -0.005903407793307247
+          },
+          "edge": {
+            "corrected": 0.0011947431302270011,
+            "lost": 0.012822495048934011,
+            "positive_delta": -0.01162775191870701
+          },
+          "empty": 0.3287756118581218
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "empty": 0.017264276228419653
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0030864197530864196,
+            "positive_delta": -0.0030864197530864196
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0030864197530864196,
+            "positive_delta": -0.0030864197530864196
+          },
+          "empty": 0.06792635125968459
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004484595030008597,
+            "lost": 0.007859513843465971,
+            "positive_delta": -0.0033749188134573737
+          },
+          "edge": {
+            "corrected": 0.00390130212291635,
+            "lost": 0.01799056361061244,
+            "positive_delta": -0.01408926148769609
+          },
+          "empty": 0.5150545602179002
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0,
+            "positive_delta": -0.0026666666666666666
+          },
+          "empty": 0.04666666666666666
+        }
+      }
+    },
+    "SF/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002087007642563198,
+            "lost": 0.015562757262103669,
+            "positive_delta": -0.01347574961954047
+          },
+          "edge": {
+            "corrected": 0.005081094166061486,
+            "lost": 0.014322184714341577,
+            "positive_delta": -0.009241090548280092
+          },
+          "empty": 0.286454506519866
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.021711366538952743
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.007096570822061017,
+            "lost": 0.013880371209865856,
+            "positive_delta": -0.006783800387804839
+          },
+          "edge": {
+            "corrected": 0.005963307398453203,
+            "lost": 0.01635933116009017,
+            "positive_delta": -0.01039602376163697
+          },
+          "empty": 0.31528953366616125
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "empty": 0.025232403718459497
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.005851089184422517,
+            "positive_delta": -0.005851089184422517
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.0052028218694885366,
+            "positive_delta": -0.003880070546737214
+          },
+          "empty": 0.06585358252024918
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.009946730740573584,
+            "lost": 0.02122184384806744,
+            "positive_delta": -0.011275113107493856
+          },
+          "edge": {
+            "corrected": 0.009581122159026133,
+            "lost": 0.022463031753509152,
+            "positive_delta": -0.012881909594483019
+          },
+          "empty": 0.5011601094322548
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04800000000000001
+        }
+      }
+    },
+    "SF/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002570806100217865,
+            "lost": 0.017873005716142972,
+            "positive_delta": -0.015302199615925107
+          },
+          "edge": {
+            "corrected": 0.0035978835978835977,
+            "lost": 0.010478047732949693,
+            "positive_delta": -0.006880164135066095
+          },
+          "empty": 0.1382207504429727
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "empty": 0.011494252873563218
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0085162374023636,
+            "lost": 0.01571551082554594,
+            "positive_delta": -0.007199273423182339
+          },
+          "edge": {
+            "corrected": 0.009658108828210684,
+            "lost": 0.00834533300563094,
+            "positive_delta": 0.0013127758225797443
+          },
+          "empty": 0.13825202987780144
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.006640106241699867
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.011463844797178132,
+            "positive_delta": -0.010141093474426809
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.0,
+            "positive_delta": 0.0013227513227513227
+          },
+          "empty": 0.0386311219644553
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.009352852380246092,
+            "lost": 0.022107345491172214,
+            "positive_delta": -0.012754493110926123
+          },
+          "edge": {
+            "corrected": 0.011366783358745351,
+            "lost": 0.015443269265376617,
+            "positive_delta": -0.004076485906631266
+          },
+          "empty": 0.21785683684487345
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0013333333333333333,
+            "positive_delta": 0.0013333333333333333
+          },
+          "empty": 0.018666666666666668
+        }
+      }
+    },
+    "SF/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0058131580353802574,
+            "lost": 0.011399679961771466,
+            "positive_delta": -0.005586521926391208
+          },
+          "edge": {
+            "corrected": 0.0076849101032107564,
+            "lost": 0.00893538560205227,
+            "positive_delta": -0.0012504754988415133
+          },
+          "empty": 0.2827700428354023
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02426564495530013
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.006007246203324635,
+            "lost": 0.01220448718104065,
+            "positive_delta": -0.006197240977716015
+          },
+          "edge": {
+            "corrected": 0.005833625896222681,
+            "lost": 0.01921319947885413,
+            "positive_delta": -0.013379573582631449
+          },
+          "empty": 0.32360000057877875
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02656042496679947
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0039992373325706656,
+            "positive_delta": -0.0039992373325706656
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.0071428571428571435,
+            "positive_delta": -0.005820105820105821
+          },
+          "empty": 0.06576539909873243
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.011421051002205617,
+            "lost": 0.018705144404943405,
+            "positive_delta": -0.007284093402737788
+          },
+          "edge": {
+            "corrected": 0.010844688770069964,
+            "lost": 0.02072823337135981,
+            "positive_delta": -0.009883544601289845
+          },
+          "empty": 0.5084854910773315
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.052
+        }
+      }
+    },
+    "SF/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0032093420982309867,
+            "lost": 0.015453853819866891,
+            "positive_delta": -0.012244511721635905
+          },
+          "edge": {
+            "corrected": 0.0079294029620827,
+            "lost": 0.009325656188401286,
+            "positive_delta": -0.0013962532263185855
+          },
+          "empty": 0.2858276025596287
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.021711366538952743
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.00961406527503934,
+            "lost": 0.01918030940037963,
+            "positive_delta": -0.009566244125340288
+          },
+          "edge": {
+            "corrected": 0.0054605421898056405,
+            "lost": 0.015449488314763457,
+            "positive_delta": -0.009988946124957817
+          },
+          "empty": 0.3217645085472083
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02523240371845949
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.004528337861671195,
+            "lost": 0.00693642360309027,
+            "positive_delta": -0.0024080857414190754
+          },
+          "edge": {
+            "corrected": 0.0071428571428571435,
+            "lost": 0.004144620811287477,
+            "positive_delta": 0.0029982363315696663
+          },
+          "empty": 0.06375074708408042
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.009897739950842055,
+            "lost": 0.0266273415637646,
+            "positive_delta": -0.016729601612922543
+          },
+          "edge": {
+            "corrected": 0.008142220089995773,
+            "lost": 0.020088534785244798,
+            "positive_delta": -0.011946314695249025
+          },
+          "empty": 0.5092569845100791
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04800000000000001
+        }
+      }
+    },
+    "TC/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.013397969737839018,
+            "positive_delta": -0.012275635282171229
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.009372152901564667,
+            "positive_delta": -0.009372152901564667
+          },
+          "empty": 0.2917958753906466
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0,
+            "positive_delta": -0.005108556832694763
+          },
+          "edge": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "empty": 0.022988505747126436
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0038645087664695506,
+            "lost": 0.015927665635401902,
+            "positive_delta": -0.012063156868932352
+          },
+          "edge": {
+            "corrected": 0.0009496676163342829,
+            "lost": 0.017202088933206298,
+            "positive_delta": -0.016252421316872014
+          },
+          "empty": 0.32678313452594243
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0026560424966799467,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02523240371845949
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.005731922398589066,
+            "positive_delta": -0.005731922398589066
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.005731922398589066,
+            "positive_delta": -0.004409171075837743
+          },
+          "empty": 0.07333267333267332
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005410534712438227,
+            "lost": 0.023073860291438413,
+            "positive_delta": -0.017663325579000185
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.018424892192177914,
+            "positive_delta": -0.018424892192177914
+          },
+          "empty": 0.5101598857585592
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.008,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.005333333333333334
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0,
+            "positive_delta": -0.0026666666666666666
+          },
+          "empty": 0.04933333333333333
+        }
+      }
+    },
+    "TC/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.006087739421072754,
+            "positive_delta": -0.006087739421072754
+          },
+          "edge": {
+            "corrected": 0.0010582010582010583,
+            "lost": 0.00439219458827302,
+            "positive_delta": -0.0033339935300719615
+          },
+          "empty": 0.11496513169715784
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.010217113665389526
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.002511707109408259,
+            "lost": 0.005563214165364703,
+            "positive_delta": -0.003051507055956444
+          },
+          "edge": {
+            "corrected": 0.0035069868403201734,
+            "lost": 0.004966354357835089,
+            "positive_delta": -0.0014593675175149155
+          },
+          "empty": 0.12760415347603726
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.005312084993359893
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0014245014245014246,
+            "lost": 0.0057454890788224125,
+            "positive_delta": -0.004320987654320988
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0010582010582010583,
+            "positive_delta": -0.0010582010582010583
+          },
+          "empty": 0.03759033759033759
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.004928775384611738,
+            "positive_delta": -0.003839450765875355
+          },
+          "edge": {
+            "corrected": 0.004603355984682865,
+            "lost": 0.007058705435118423,
+            "positive_delta": -0.0024553494504355585
+          },
+          "empty": 0.18573232171911888
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.016
+        }
+      }
+    },
+    "TC/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.003333993530071962,
+            "lost": 0.006044698462999117,
+            "positive_delta": -0.0027107049329271548
+          },
+          "edge": {
+            "corrected": 0.0033009836931405558,
+            "lost": 0.01085363438304615,
+            "positive_delta": -0.007552650689905594
+          },
+          "empty": 0.28412514379834636
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0,
+            "positive_delta": -0.0038314176245210726
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.020434227330779053
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.003478810879190386,
+            "lost": 0.015056205940412792,
+            "positive_delta": -0.011577395061222406
+          },
+          "edge": {
+            "corrected": 0.003094078362895567,
+            "lost": 0.014707184161261678,
+            "positive_delta": -0.011613105798366111
+          },
+          "empty": 0.32965400624564406
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.025232403718459497
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.002821869488536155,
+            "lost": 0.0030864197530864196,
+            "positive_delta": -0.0002645502645502646
+          },
+          "edge": {
+            "corrected": 0.0023809523809523807,
+            "lost": 0.0026455026455026454,
+            "positive_delta": -0.0002645502645502646
+          },
+          "empty": 0.07262720596053929
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0038611185363390654,
+            "lost": 0.01796990112311176,
+            "positive_delta": -0.014108782586772695
+          },
+          "edge": {
+            "corrected": 0.0038407840885421067,
+            "lost": 0.020224806273069613,
+            "positive_delta": -0.016384022184527506
+          },
+          "empty": 0.5100753624427734
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04666666666666666
+        }
+      }
+    },
+    "TC/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001122334455667789,
+            "lost": 0.011480255401824029,
+            "positive_delta": -0.01035792094615624
+          },
+          "edge": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.012335115864527627,
+            "positive_delta": -0.011245791245791243
+          },
+          "empty": 0.2873073549544138
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0,
+            "positive_delta": -0.005108556832694763
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.022988505747126436
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0030102841614543067,
+            "lost": 0.01245631540948778,
+            "positive_delta": -0.009446031248033473
+          },
+          "edge": {
+            "corrected": 0.0018993352326685659,
+            "lost": 0.01458496331230742,
+            "positive_delta": -0.012685628079638855
+          },
+          "empty": 0.3274659074687429
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.022576361221779546
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.0026455026455026454,
+            "positive_delta": -0.0008818342151675485
+          },
+          "edge": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.003968253968253968,
+            "positive_delta": -0.0026455026455026454
+          },
+          "empty": 0.07509634176300842
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.003113124520291194,
+            "lost": 0.01983110620549567,
+            "positive_delta": -0.016717981685204476
+          },
+          "edge": {
+            "corrected": 0.0021181312030985233,
+            "lost": 0.01969566108094379,
+            "positive_delta": -0.017577529877845267
+          },
+          "empty": 0.507472981631947
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.008,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.006666666666666667
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0013333333333333333,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04666666666666666
+        }
+      }
+    },
+    "TD/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0021786492374727667,
+            "lost": 0.006265832932499599,
+            "positive_delta": -0.004087183695026832
+          },
+          "edge": {
+            "corrected": 0.0034462269756387405,
+            "lost": 0.012610889473634571,
+            "positive_delta": -0.00916466249799583
+          },
+          "empty": 0.27420776270449476
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0025542784163473816,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0012771392081736908,
+            "positive_delta": 0.0012771392081736908
+          },
+          "empty": 0.021711366538952743
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.006747656898150911,
+            "positive_delta": -0.006747656898150911
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.014096887721176145,
+            "positive_delta": -0.014096887721176145
+          },
+          "empty": 0.33025361258910524
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0013280212483399733,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "empty": 0.01859229747675963
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0030864197530864196,
+            "positive_delta": -0.0030864197530864196
+          },
+          "edge": {
+            "corrected": 0.002821869488536155,
+            "lost": 0.004409171075837742,
+            "positive_delta": -0.0015873015873015873
+          },
+          "empty": 0.06483993150659816
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0021786492374727667,
+            "lost": 0.00900165285450203,
+            "positive_delta": -0.006823003617029264
+          },
+          "edge": {
+            "corrected": 0.0010893246187363833,
+            "lost": 0.020502839808699155,
+            "positive_delta": -0.01941351518996277
+          },
+          "empty": 0.5056084961525259
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005333333333333333,
+            "lost": 0.004,
+            "positive_delta": -0.001333333333333333
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0026666666666666666,
+            "positive_delta": 0.0013333333333333333
+          },
+          "empty": 0.04133333333333333
+        }
+      }
+    },
+    "TD/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.00611886298160808,
+            "positive_delta": -0.00611886298160808
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.006508596704675136,
+            "positive_delta": -0.006508596704675136
+          },
+          "empty": 0.11849885045963476
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.010217113665389526
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.00196078431372549,
+            "lost": 0.005156136528685549,
+            "positive_delta": -0.0031953522149600587
+          },
+          "edge": {
+            "corrected": 0.002144410746561284,
+            "lost": 0.0073956653892966575,
+            "positive_delta": -0.005251254642735374
+          },
+          "empty": 0.1305788942313185
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.005312084993359893
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.002659069325735992,
+            "positive_delta": -0.002659069325735992
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0031881698548365217,
+            "positive_delta": -0.0031881698548365217
+          },
+          "empty": 0.040645773979107305
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0022517980775694025,
+            "lost": 0.007053276907118077,
+            "positive_delta": -0.004801478829548674
+          },
+          "edge": {
+            "corrected": 0.0018901330270839315,
+            "lost": 0.010399828131424208,
+            "positive_delta": -0.008509695104340277
+          },
+          "empty": 0.1895630228134602
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.016
+        }
+      }
+    },
+    "TD/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.00326797385620915,
+            "lost": 0.0086448990370559,
+            "positive_delta": -0.005376925180846749
+          },
+          "edge": {
+            "corrected": 0.004423318148808345,
+            "lost": 0.01801893821501665,
+            "positive_delta": -0.013595620066208304
+          },
+          "empty": 0.2868086258935932
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.005108556832694763,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.003831417624521072
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.025542784163473817
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.006971108101994271,
+            "positive_delta": -0.006971108101994271
+          },
+          "edge": {
+            "corrected": 0.0011947431302270011,
+            "lost": 0.01690606579917143,
+            "positive_delta": -0.015711322668944427
+          },
+          "empty": 0.32994589093413496
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "empty": 0.022576361221779546
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0025573192239858908,
+            "positive_delta": -0.0025573192239858908
+          },
+          "edge": {
+            "corrected": 0.001763668430335097,
+            "lost": 0.007495590828924161,
+            "positive_delta": -0.005731922398589064
+          },
+          "empty": 0.06854363521030186
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0034557884456464577,
+            "lost": 0.011467876510956166,
+            "positive_delta": -0.00801208806530971
+          },
+          "edge": {
+            "corrected": 0.00390130212291635,
+            "lost": 0.025525004703447138,
+            "positive_delta": -0.021623702580530788
+          },
+          "empty": 0.5133480890432996
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.008,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.005333333333333334
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.04933333333333333
+        }
+      }
+    },
+    "TD/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.00326797385620915,
+            "lost": 0.008448097533064854,
+            "positive_delta": -0.005180123676855704
+          },
+          "edge": {
+            "corrected": 0.0033009836931405558,
+            "lost": 0.011859585585075782,
+            "positive_delta": -0.008558601891935226
+          },
+          "empty": 0.28165645054533944
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.006385696040868454,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.005108556832694763
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.02681992337164751
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.007982224799385478,
+            "positive_delta": -0.007982224799385478
+          },
+          "edge": {
+            "corrected": 0.0011947431302270011,
+            "lost": 0.01712537234358866,
+            "positive_delta": -0.01593062921336166
+          },
+          "empty": 0.3318157452904121
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "empty": 0.022576361221779546
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.004087420754087421,
+            "positive_delta": -0.004087420754087421
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0030864197530864196,
+            "positive_delta": -0.0030864197530864196
+          },
+          "empty": 0.06732263398930065
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.00326797385620915,
+            "lost": 0.011254784254738184,
+            "positive_delta": -0.007986810398529033
+          },
+          "edge": {
+            "corrected": 0.00390130212291635,
+            "lost": 0.024987434838707752,
+            "positive_delta": -0.021086132715791402
+          },
+          "empty": 0.5124785561345748
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.009333333333333334,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.006666666666666668
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.050666666666666665
+        }
+      }
+    },
+    "TF/clean": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0026038159371492707,
+            "lost": 0.013244584028897756,
+            "positive_delta": -0.010640768091748486
+          },
+          "edge": {
+            "corrected": 0.005892381644015631,
+            "lost": 0.01700280112044818,
+            "positive_delta": -0.01111041947643255
+          },
+          "empty": 0.27772821223801614
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0,
+            "positive_delta": -0.0025542784163473816
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.021711366538952743
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.006968562629536696,
+            "lost": 0.0141889344020252,
+            "positive_delta": -0.0072203717724885035
+          },
+          "edge": {
+            "corrected": 0.0019209595427179234,
+            "lost": 0.013370671308685222,
+            "positive_delta": -0.011449711765967298
+          },
+          "empty": 0.30839191936816746
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0026560424966799467,
+            "positive_delta": 0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0026560424966799467,
+            "positive_delta": 0.0013280212483399733
+          },
+          "empty": 0.022576361221779546
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0013227513227513227,
+            "lost": 0.007231040564373897,
+            "positive_delta": -0.005908289241622574
+          },
+          "edge": {
+            "corrected": 0.0014245014245014246,
+            "lost": 0.004144620811287477,
+            "positive_delta": -0.002720119386786053
+          },
+          "empty": 0.06134266134266135
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.007951240531655749,
+            "lost": 0.019811985151871627,
+            "positive_delta": -0.011860744620215878
+          },
+          "edge": {
+            "corrected": 0.00660299783587257,
+            "lost": 0.024648051310389732,
+            "positive_delta": -0.01804505347451716
+          },
+          "empty": 0.4913009537375991
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.0013333333333333335
+          },
+          "edge": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.0
+          },
+          "empty": 0.04533333333333334
+        }
+      }
+    },
+    "TF/crf32": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0033009836931405558,
+            "lost": 0.01210288622053328,
+            "positive_delta": -0.008801902527392724
+          },
+          "edge": {
+            "corrected": 0.0027160493827160493,
+            "lost": 0.010265870658027521,
+            "positive_delta": -0.0075498212753114715
+          },
+          "empty": 0.13829025972816822
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.011494252873563218
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0009496676163342829,
+            "lost": 0.014788432890245362,
+            "positive_delta": -0.013838765273911079
+          },
+          "edge": {
+            "corrected": 0.005360709958411108,
+            "lost": 0.011823942821347345,
+            "positive_delta": -0.0064632328629362365
+          },
+          "empty": 0.13857950146964085
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.006640106241699867
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0068783068783068784,
+            "positive_delta": -0.0068783068783068784
+          },
+          "edge": {
+            "corrected": 0.0023809523809523807,
+            "lost": 0.0,
+            "positive_delta": 0.0023809523809523807
+          },
+          "empty": 0.03713200379867047
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.0040687822645566986,
+            "lost": 0.019361314549366834,
+            "positive_delta": -0.015292532284810135
+          },
+          "edge": {
+            "corrected": 0.005338217830655822,
+            "lost": 0.01876211043951495,
+            "positive_delta": -0.01342389260885913
+          },
+          "empty": 0.21666941521853947
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026666666666666666,
+            "lost": 0.0,
+            "positive_delta": -0.0026666666666666666
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.018666666666666668
+        }
+      }
+    },
+    "TF/scale320": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0014814814814814814,
+            "lost": 0.017504521622168683,
+            "positive_delta": -0.0160230401406872
+          },
+          "edge": {
+            "corrected": 0.0057801481984488525,
+            "lost": 0.018065311594723358,
+            "positive_delta": -0.012285163396274505
+          },
+          "empty": 0.27988872420244965
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0038314176245210726,
+            "lost": 0.0012771392081736908,
+            "positive_delta": -0.002554278416347382
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.022988505747126436
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.004451068176558372,
+            "lost": 0.01952869736354654,
+            "positive_delta": -0.01507762918698817
+          },
+          "edge": {
+            "corrected": 0.0031157026729449248,
+            "lost": 0.01992776708146727,
+            "positive_delta": -0.016812064408522346
+          },
+          "empty": 0.3168602437441453
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0026560424966799467,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0013280212483399733
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.025232403718459497
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.004409171075837742,
+            "positive_delta": -0.004409171075837742
+          },
+          "edge": {
+            "corrected": 0.002659069325735992,
+            "lost": 0.006701940035273369,
+            "positive_delta": -0.004042870709537377
+          },
+          "empty": 0.060901744235077576
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.005934642907822984,
+            "lost": 0.0295247288328815,
+            "positive_delta": -0.023590085925058516
+          },
+          "edge": {
+            "corrected": 0.005959186894406079,
+            "lost": 0.028235231516432854,
+            "positive_delta": -0.022276044622026776
+          },
+          "empty": 0.5023913039857878
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.006666666666666667,
+            "lost": 0.0026666666666666666,
+            "positive_delta": -0.004
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.04933333333333334
+        }
+      }
+    },
+    "TF/scale480": {
+      "dark_border_gap_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0010288065843621398,
+            "lost": 0.015854815724096773,
+            "positive_delta": -0.014826009139734633
+          },
+          "edge": {
+            "corrected": 0.0071369782480893585,
+            "lost": 0.018160568552725416,
+            "positive_delta": -0.011023590304636057
+          },
+          "empty": 0.27721021172001564
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 33,
+          "HotShot": 13,
+          "Lavie": 36,
+          "ModelScope": 30,
+          "MoonValley": 25,
+          "MorphStudio": 34,
+          "Show_1": 35,
+          "Sora": 28,
+          "kinetics400": 261
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0025542784163473816,
+            "lost": 0.0025542784163473816,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0012771392081736908,
+            "lost": 0.0,
+            "positive_delta": -0.0012771392081736908
+          },
+          "empty": 0.020434227330779053
+        }
+      },
+      "dark_border_gap_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.006968562629536696,
+            "lost": 0.014073540390363003,
+            "positive_delta": -0.007104977760826307
+          },
+          "edge": {
+            "corrected": 0.005545013704406494,
+            "lost": 0.016218276034193502,
+            "positive_delta": -0.01067326232978701
+          },
+          "empty": 0.310223390574107
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 31,
+          "HotShot": 51,
+          "Lavie": 28,
+          "ModelScope": 34,
+          "MoonValley": 39,
+          "MorphStudio": 30,
+          "Show_1": 29,
+          "Sora": 28,
+          "kinetics400": 251
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0013280212483399733,
+            "lost": 0.0013280212483399733,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.023904382470119518
+        }
+      },
+      "mean_motion_above": {
+        "held": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.005410172076838743,
+            "positive_delta": -0.005410172076838743
+          },
+          "edge": {
+            "corrected": 0.0014245014245014246,
+            "lost": 0.0054673721340388,
+            "positive_delta": -0.0040428707095373755
+          },
+          "empty": 0.060901744235077576
+        },
+        "n": {
+          "Crafter": 30,
+          "Gen2": 21,
+          "HotShot": 26,
+          "Lavie": 37,
+          "ModelScope": 35,
+          "MoonValley": 28,
+          "MorphStudio": 35,
+          "Show_1": 26,
+          "Sora": 28,
+          "kinetics400": 262
+        },
+        "real": {
+          "center": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0,
+            "lost": 0.0,
+            "positive_delta": -0.0
+          },
+          "empty": 0.0
+        }
+      },
+      "mean_motion_at_or_below": {
+        "held": {
+          "center": {
+            "corrected": 0.008461656201416812,
+            "lost": 0.02280883899738995,
+            "positive_delta": -0.014347182795973138
+          },
+          "edge": {
+            "corrected": 0.010423719079383166,
+            "lost": 0.025750006734848507,
+            "positive_delta": -0.015326287655465341
+          },
+          "empty": 0.4941056635264001
+        },
+        "n": {
+          "Crafter": 34,
+          "Gen2": 43,
+          "HotShot": 38,
+          "Lavie": 27,
+          "ModelScope": 29,
+          "MoonValley": 36,
+          "MorphStudio": 29,
+          "Show_1": 38,
+          "Sora": 28,
+          "kinetics400": 250
+        },
+        "real": {
+          "center": {
+            "corrected": 0.004,
+            "lost": 0.004,
+            "positive_delta": -0.0
+          },
+          "edge": {
+            "corrected": 0.0013333333333333333,
+            "lost": 0.0,
+            "positive_delta": -0.0013333333333333333
+          },
+          "empty": 0.04533333333333334
+        }
+      }
+    }
+  }
+}

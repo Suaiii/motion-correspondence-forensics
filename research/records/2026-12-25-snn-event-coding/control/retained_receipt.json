@@ -1,0 +1,27 @@
+{
+  "cloud_sha256": "13623dcc1496ee57c1f877f27fd2e4766c22d7154d374d10a461b5e3469952b7",
+  "relative_path": "control/retained/receipt.json",
+  "summary": {
+    "cells": "89f74e3b9a1dec13374807dd014608650c8c6bdf96b50430846823ff385f18ee",
+    "commit": "f4d38e3e2d33f27345312e4340da70fc4df55f38",
+    "models": [
+      "OD",
+      "OC",
+      "SD",
+      "SC",
+      "TD",
+      "TC",
+      "SF",
+      "TF"
+    ],
+    "parent": "519eb2562bb2f91c3d14c1dad9592f54bdd6f378b7d9e3564ae0ac2ae1da70dc",
+    "rule": "Clean labels: both, only left/right, neither detected. Conditional means exclude empty cells. Contributions use all clips in each source and sum to the CRF32 macro difference.",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "summary": "4409b6e055637c8e6215ab2bf3ecd488a28a05f2b381667155de0eb8db3169c0",
+    "verified": true
+  }
+}

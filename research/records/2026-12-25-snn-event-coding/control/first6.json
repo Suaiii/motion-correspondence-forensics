@@ -1,0 +1,118 @@
+{
+  "cloud_sha256": "d11d13c45980c58314be59329c59e9a45d6d52f2f5da09223ad3e30f69699d98",
+  "relative_path": "train/a-verified-first6.json",
+  "summary": {
+    "archive_sha256": "46181c483b1cb581302253ea46d02debc7a3d7f3acd694b49e601407f6c3bdb9",
+    "checked": {
+      "clean": {
+        "commit": "3c0bab67032a761333d015c9105cdca9527e7b0b",
+        "counts": {
+          "calibration/k400": 1000,
+          "development_test/crafter": 1390,
+          "development_test/gen2": 1343,
+          "development_test/hotshot": 700,
+          "development_test/k400": 2000,
+          "development_test/lavie": 700,
+          "development_test/modelscope": 700,
+          "development_test/moonvalley": 619,
+          "development_test/morphstudio": 700,
+          "development_test/pika": 1000,
+          "development_test/show1": 668,
+          "development_test/sora": 56,
+          "development_test/wildscrape": 681,
+          "train/k400": 6000,
+          "train/pika": 6000
+        },
+        "id_sha256": "4f698142af60b9ef824ebd39156af6c1ae8c64977229d56e65321e9b680c4c50",
+        "missing_named": [],
+        "n": 23557,
+        "outputs": {
+          "17/OC": "64ed78b1d2620d1097bbb574958c583a8111cfa14a8bf6f320b749b8d2610ac7",
+          "17/OD": "b02af55dec2c5bf37afd8c4e9b36ebe384eada12858bae0287348d1a0ad7f3fb",
+          "17/SC": "050c3b478f87da6d0b4c94744d5290111cc5bb47bf6a959f2b9cca43e549d8f9",
+          "17/SD": "e6ec0896346e6562648db8a82c078d18915781fe6325383c0abf41f3a099e44d",
+          "17/TC": "ea5e74f43ce4a9b860aba3aca4941415cfbd0ad850740df3dcfa6a14ed760d32",
+          "17/TD": "ee41ea11e0cd3a54200caadd2aa77a949c0b035cc6cec97b82124142795d5631"
+        },
+        "scored": 11557,
+        "sha256": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+        "view": "clean"
+      }
+    },
+    "clean_sha256": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+    "commit": "2138ca16d9c0af1658504ec868ae65cb9b5a00b2",
+    "config_sha256": "c941e601ad484e9949173f4d17819e84c4f53f7b962b99ff06165f482b31f306",
+    "contract_sha256": "2f55263d31120320f16222b8f07490f4e609bb14dca054f0537d8eb5c52f6135",
+    "endpoints": [
+      {
+        "arm": "OD",
+        "checkpoint_sha256": "870b20848c20bb7258a674d5aab11bf9353cccd43ce231544ce7efa96cf07e38",
+        "examples_per_sec": 126.47213453113064,
+        "seed": 17,
+        "state_sha256": "37acfd3246c03316f95708af7dbf724cc7a53c2fea874409dbd666b7153df387",
+        "steps": 1880,
+        "train_s": 948.8256084620953,
+        "visits": 120000
+      },
+      {
+        "arm": "OC",
+        "checkpoint_sha256": "a7669cae679ce73c15dbeb958ae840c97776be9fe855e4e3622238d7efe1f310",
+        "examples_per_sec": 126.83040429289038,
+        "seed": 17,
+        "state_sha256": "9a54313771e0044af85290eaee9ad755541036e4f1071f852e92c39d14f16ce8",
+        "steps": 1880,
+        "train_s": 946.1453716009855,
+        "visits": 120000
+      },
+      {
+        "arm": "SD",
+        "checkpoint_sha256": "5e0e0b9503be1e8ebe54791a65c120fd7ec09479260fd47d804c45874c4a1a26",
+        "examples_per_sec": 123.74844562947649,
+        "seed": 17,
+        "state_sha256": "cd18181ca8998b3f0559a4e8b784f3eb8c7e4062b956e457a478df11a808a41f",
+        "steps": 1880,
+        "train_s": 969.7091497965157,
+        "visits": 120000
+      },
+      {
+        "arm": "SC",
+        "checkpoint_sha256": "33f816aae4e220bf5b008dde9eeba22e6594caf6de8da2bb72f088c8f8035248",
+        "examples_per_sec": 124.22416337115367,
+        "seed": 17,
+        "state_sha256": "698a27383dbaf20163a0b715201a2e8ff7b45875fca8cc1e4e5fdb1c5d3f735d",
+        "steps": 1880,
+        "train_s": 965.995638396591,
+        "visits": 120000
+      },
+      {
+        "arm": "TD",
+        "checkpoint_sha256": "8f241da0dbcff3f33ca7e67b155212f6a882c22ed14d41b893ca856d85ad2035",
+        "examples_per_sec": 123.49440415878985,
+        "seed": 17,
+        "state_sha256": "e53931f206ac883dd94309f873871755c38ca5b79dfeba8a7943d6e80a619afa",
+        "steps": 1880,
+        "train_s": 971.7039473764598,
+        "visits": 120000
+      },
+      {
+        "arm": "TC",
+        "checkpoint_sha256": "ea0cf6b0d9ccdb0c4ff377c3d36545d74ea543b8cd93a7b9db41eb860bbefd22",
+        "examples_per_sec": 125.45921178260517,
+        "seed": 17,
+        "state_sha256": "fd4b9f7cb9655a7df4718f342f95a299dcac2b4507b12e61d3e8a76115aab717",
+        "steps": 1880,
+        "train_s": 956.4861622750759,
+        "visits": 120000
+      }
+    ],
+    "inference": false,
+    "integration_commit": "d7c1cf602fdbada73ecde905683429c63d9ebe1c",
+    "n_models": 6,
+    "pending": [],
+    "plan_sha256": "4032d93bc62ded84b01730c49fe505f736674ead9d81486201b7aa2f3c6558e7",
+    "preregistration": "1a62a8469df15e6676fcbe16248c825fea0dfb3098fb770733d2191c1cb8617b",
+    "scope": "first6",
+    "training": false,
+    "verified": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "cloud_sha256": "ebcd7feb1d08aed39ef6765a00b3c6f8506dc26533f9d3711fb83b44898e121f",
+  "relative_path": "control/motionfirst/receipt.json",
+  "summary": {
+    "arms": [
+      "OD",
+      "OC",
+      "SD",
+      "SC",
+      "TD",
+      "TC"
+    ],
+    "cells": "48ce003c983e54d57b7af40bc97bca884739542fd2fc83194ecdefc86a689296",
+    "commit": "dba6aa76dceb7a65041728208413688e8b53a7f8",
+    "edges": [
+      0.008383216429501772,
+      0.015430565550923347,
+      0.022905510663986207,
+      0.03048291206359863,
+      0.03991395980119705,
+      0.050412245094776154,
+      0.0631150797009468,
+      0.07960285693407057,
+      0.10411466360092164
+    ],
+    "n_train_real": 6000,
+    "rule": "Exploratory after seed 17; original real training deciles; within-source fake count weighting",
+    "seeds": [
+      17,
+      29
+    ],
+    "summary": "c8bba979a229d05895faa8f806193de0be99344534eff725e9845461e44254d4",
+    "verified": true,
+    "views": {
+      "clean": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380"
+    }
+  }
+}
