@@ -1,5 +1,7 @@
 # 同片输入交换｜九源检测的压缩损失从哪一路进入？
 
+[两天联合判断：原片漏检占比、换入与换回同一次错误、SNN 研究取舍](SYNTHESIS_20261226.md)
+
 [实验复盘与下一步](REVIEW_20261226.md) · [协议](PLAN.md) · [配置](run.json) · [上批九来源](../2026-12-25-snn-event-coding/README.md) · [源码](../../../research-code/snn_mast_baseline/event_control/)
 
 ![冻结四组合的实际工作点和召回变化](channel_swap.png)
