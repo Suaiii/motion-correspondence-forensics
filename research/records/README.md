@@ -1,6 +1,8 @@
 # 实验记录索引
 
-[当前状态](../STATE.md) · [两天联合判断](2026-12-26-snn-channel-swap/SYNTHESIS_20261226.md) · [同片通道交换](2026-12-26-snn-channel-swap/REVIEW_20261226.md) · [复核入口](2026-12-26-snn-channel-swap/README.md)
+[当前状态](../STATE.md) · [事件信息拆分](2026-12-26-snn-event-split/REVIEW_20261226.md) · [图表和复算](2026-12-26-snn-event-split/README.md)
+
+[两天联合判断](2026-12-26-snn-channel-swap/SYNTHESIS_20261226.md) · [同片通道交换](2026-12-26-snn-channel-swap/REVIEW_20261226.md) · [复核入口](2026-12-26-snn-channel-swap/README.md)
 
 [九来源实验结论](2026-12-25-snn-event-coding/REVIEW_20261225.md) · [九源实验设计](2026-12-25-snn-event-coding/PLAN.md) · [证据与代码](2026-12-25-snn-event-coding/README.md)
 
