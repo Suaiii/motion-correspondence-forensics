@@ -1,6 +1,8 @@
 # 实验记录索引
 
-[当前状态](../STATE.md) · [九来源实验结论](2026-12-25-snn-event-coding/REVIEW_20261225.md) · [本批实验设计](2026-12-25-snn-event-coding/PLAN.md) · [证据与代码](2026-12-25-snn-event-coding/README.md)
+[当前状态](../STATE.md) · [同片通道交换](2026-12-26-snn-channel-swap/REVIEW_20261226.md) · [复核入口](2026-12-26-snn-channel-swap/README.md)
+
+[九来源实验结论](2026-12-25-snn-event-coding/REVIEW_20261225.md) · [九源实验设计](2026-12-25-snn-event-coding/PLAN.md) · [证据与代码](2026-12-25-snn-event-coding/README.md)
 
 | 历史问题 | 首选证据 |
 |---|---|
