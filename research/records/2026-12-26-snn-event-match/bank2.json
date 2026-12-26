@@ -1,0 +1,15 @@
+{
+  "run":"bank2",
+  "upstream":"f1b1ad88e2bf692d27b5555be75b7211a269c4472a05ba049990a858762a6ee9",
+  "modes":["shared","median","logiqr"],
+  "conditions":["D","F","Z"],
+  "readout":["joint","same","space","time"],
+  "full_ablation_modes":["shared"],
+  "fit_reference":"train clean valid frames, strata-free, grid sample 1 per each 2x2 cell, origin 0,0",
+  "quantiles":[0.25,0.5,0.75],
+  "epsilon":0.000001,
+  "iqr_floor":0.1,
+  "level_max":4,
+  "leak":0.5,
+  "decision":"joint only; both D views above shared D; crf32 equal-fpr not lower; low motion clean no higher than shared D +0.02; both fpr<=0.055"
+}
