@@ -1,0 +1,9 @@
+{
+  "run": "snn_bottleneck_20261227_v1/control/coverage1",
+  "parent_cache": "r016_cache_fix_20261212_exact_grid_v2/cache",
+  "summary_sha256": "2dff238a1a969742237153853960672aadc7c29d5046498027a63a3fb24cae45",
+  "xclip_sha256": "b5db836d57b7e22001cb2bab581719e910b4c571d926fe839b5d07bc0ba2d03e",
+  "seeds": [17, 29, 43], "prefix": "coverage1", "min_groups": 200,
+  "arms": ["D", "F"], "draws": 4000, "rng": 2026122702, "calibration_rank": 51,
+  "gates": {"min_crf_gain": 0.02, "min_clean_gain": -0.01, "max_fpr": 0.055, "max_fpr_change": 0.005, "min_positive": 5}
+}
