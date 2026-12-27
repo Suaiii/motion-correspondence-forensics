@@ -1,9 +1,11 @@
 """Recount P0's motion-only CRF32 recall intervals without the P0 estimation code."""
 import json
+import hashlib
 import sys
 from pathlib import Path
 
 import numpy as np
+import torch
 
 from next_misses import stamped
 from next_reference import check, load_scores
@@ -22,10 +24,20 @@ def data(root, bundle):
     cal = sorted(k for k,r in rows.items() if r['split']=='calibration')
     dev = [r['id'] for r in roster]
     check(len(cal)==1000 and len(set(dev))==len(dev)==8876,'rosters')
+    cache = root/'snn_event_20261225_v1/data/clean.pt'
+    with cache.open('rb') as f:
+        check(hashlib.file_digest(f,'sha256').hexdigest() ==
+              '138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380', 'clean cache')
+    meta = torch.load(cache,weights_only=True,map_location='cpu',mmap=True)['rows']
+    motion = {r['sample_id']:r['mean_motion'] for r in meta}
+    check(len(meta)==len(rows) and motion.keys()==rows.keys(), 'motion IDs')
+    train = [motion[i] for i,r in rows.items() if r['split']=='train' and r['label']==0]
+    check(len(train)==6000,'training reference')
+    edges = np.percentile(train,range(10,100,10))
     for r in roster:
         item = rows[r['id']]
         check(item['split']=='development_test' and r['name']==(item['generator'] or item['real_source'])
-              and item['mean_motion']==r['motion'], 'source')
+              and motion[r['id']]==r['motion'] and (edges<r['motion']).sum()==r['bin'], 'source')
     path = root/'snn_event_match_20261226_v1/align1/scores.npz'
     stamped(path,bundle['seals']['align1'])
     matrices = []
