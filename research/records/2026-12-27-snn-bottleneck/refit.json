@@ -1,0 +1,45 @@
+{
+  "verified": true,
+  "script": "20467713e348dd7450ff127f9c75da0aae7a04bc99a7586daef7e96afaf1a3aa",
+  "inputs": {
+    "data/clean.pt": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+    "data/crf32.pt": "0e075da1e2c1671bed836e842197f5a6cae7918a8d70f019d7dd3df4589397ae",
+    "data/cohort.jsonl": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+    "balance1/scores.npz": "86e2c66f3d2a2184148614d1b68d1b2c0e53818db796be444ca050508e075e47",
+    "balance1/models.json": "51e2a45a7b8a1f28ea1605c368e94a15ad56ba59928b1ecafb019aa20cb16c25"
+  },
+  "matches": {
+    "D": {
+      "steps": 11,
+      "max_gradient": 2.804386497329281e-14,
+      "max_parameter_delta": 6.519784712111232e-14,
+      "clean": {
+        "n": 23557,
+        "max_logit_delta": 1.4068746168049984e-12
+      },
+      "crf32": {
+        "n": 10544,
+        "max_logit_delta": 1.3624656958199921e-12
+      }
+    },
+    "F": {
+      "steps": 11,
+      "max_gradient": 2.4974054942117352e-14,
+      "max_parameter_delta": 4.2299497238218464e-14,
+      "clean": {
+        "n": 23557,
+        "max_logit_delta": 1.0587086762825493e-12
+      },
+      "crf32": {
+        "n": 10544,
+        "max_logit_delta": 9.237055564881302e-13
+      }
+    }
+  },
+  "elapsed_s": 82.213,
+  "train": [
+    6000,
+    6000
+  ],
+  "device": "CPU"
+}
