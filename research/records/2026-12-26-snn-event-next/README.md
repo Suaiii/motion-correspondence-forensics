@@ -6,6 +6,8 @@
 |---|---|
 | 怎样和 MAST 单时序分支比 | [论文表 3](../R-016-snn-robustness-plan-20261127/sources/mast_v3_text.txt#L760) · [参照口径](reference.json) · [冻结工作点与诊断 ROC](reference_results.json) |
 | 漏检有多少在转码前就存在 | [事后拆解](ERRORS.md) · [四头同片计数和 D/F 交集](misses.json) · [旧批按来源报假数](../2026-12-26-snn-event-match/sources.csv) |
+| 新专家找回了多少旧主干一直漏的原片 | [SD 三种子、三种读出与连续对照的逐源交集](RAW_RECOVERY_20261227.md) |
+| 哪些伪事件已经试过，为什么还要改输入 | [旧工作与时序可见性](EVENT_OVERLAP_20261227.md) · [下一批：来源、输入和读出](../2026-12-27-snn-bottleneck/PLAN.md) |
 | 时序自己判假还是融合判假 | [联合计数](joint.json)，五位依次为语义、D、F、语义+D、语义+F；1 表示高于各自阈值。如 `00011` 为两个融合判假，三个单头均未过线 |
 | P0 还缺什么，控运动以后是否仍有增量 | [准入及交集](p0/README.md) · [逐条件](p0/diagnostic1/points.json) · [区间](p0/diagnostic1/intervals.json) |
 | P0 五个核心区间是否可重算 | [独立计算](../../../research-code/snn_mast_baseline/event_control/next_motion.py) · [25 项比对](motion_check.json) |
