@@ -38,7 +38,30 @@ def stamped(path, digest):
     return data
 
 
-def run(root, bundle):
+def joint(flags, group, names, real, path):
+    previous = json.loads(stamped(path,'103498f4ac4c3b70f25ca81bb95178b1499e9947fa28f52b6a5b9223a84b98f0'))
+    order = ['semantic','DI','FI','mix_DI','mix_FI']
+    result = dict(protocol='2581732', bit_order=order, checked_pairs=0)
+    for v in ('clean','crf32'):
+        s,d,f,md,mf = [flags[k][v] for k in order]
+        code = np.packbits(np.stack([s,d,f,md,mf]),axis=0)[0] >> 3
+        rows = result[v] = {}
+        for k in [*names,real,'pooled_fake']:
+            mask = group!=real if k=='pooled_fake' else group==k
+            rows[k] = {f'{i:05b}':int(n) for i,n in enumerate(np.bincount(code[mask],minlength=32))}
+            if k=='pooled_fake':
+                continue
+            for a,b,key in [(md,s,'mix_D_trace_rare-semantic'),(mf,s,'mix_F_trace_rare-semantic'),
+                            (md,mf,'mix_D_trace_rare-mix_F_trace_rare')]:
+                cell = paired(a[mask],b[mask])
+                cell['candidate_only'] = cell.pop('first_only')
+                cell['other_only'] = cell.pop('second_only')
+                check(cell==previous[v][key][k],'prior pair')
+                result['checked_pairs'] += 1
+    return result
+
+
+def run(root, bundle, overlap=False):
     p = root/'snn_event_next_20261226_v1/p1'
     seal = '385ffc8e61df94fa7dcac88aff5c2a17c855733a36f889d98c4c1f7d2b1591a2'
     receipt = json.loads(stamped(p/'receipt.json', seal))
@@ -76,7 +99,12 @@ def run(root, bundle):
     for view in x:
         x[view]['mix_DI'] = (standard(view,'DI')+standard(view,'semantic'))/2
     flags, cuts, totals, verified = {}, {}, {}, 0
-    for name, head in [('DI','temporal'), ('FI',None), ('semantic','semantic'), ('mix_DI','fusion')]:
+    heads = [('DI','temporal'), ('FI',None), ('semantic','semantic'), ('mix_DI','fusion')]
+    if overlap:
+        for view in x:
+            x[view]['mix_FI'] = (standard(view,'FI')+standard(view,'semantic'))/2
+        heads.append(('mix_FI',None))
+    for name, head in heads:
         rank = float(np.sort(x['clean'][name][-len(cal):])[-51])
         cuts[name] = model['cuts'][head][0] if head else rank
         check(abs(rank-cuts[name])<1e-8, 'old cut')
@@ -93,6 +121,9 @@ def run(root, bundle):
                 verified += 1
         cells = counts(flags[name]['clean'], flags[name]['crf32'], group, names, real)
         totals[name] = dict(cells=cells, **describe(cells, names))
+    if overlap:
+        result = joint(flags,group,names,real,pkg.parents[1]/'robust1/errors.json')
+        return dict(result,p1_receipt=seal,verified_source_hits=verified,cuts=cuts)
     match = {v:counts(flags['DI'][v],flags['FI'][v],group,names,real) for v in x}
     for v in ('new_miss','persistent_miss'):
         changes = [(h['clean'] if v=='new_miss' else ~h['clean']) & ~h['crf32']
@@ -104,4 +135,5 @@ def run(root, bundle):
 
 
 if __name__ == '__main__':
-    print(json.dumps(run(Path(sys.argv[1]), json.load(sys.stdin)), indent=2, allow_nan=False))
+    print(json.dumps(run(Path(sys.argv[1]), json.load(sys.stdin), '--joint' in sys.argv),
+                     indent=2, allow_nan=False))
