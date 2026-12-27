@@ -103,7 +103,7 @@ class Draws:
         return np.stack(views)
 
 
-def recipe(study, arm):
+def recipe(study, arm, repaired=False):
     def repeat(k):
         return [k]*3
 
@@ -112,7 +112,8 @@ def recipe(study, arm):
 
     base = repeat(arm+'_P6')
     if study == 'A':
-        return dict(P6=base, **{k: triple(arm+'_'+k) for k in ['P', 'M', 'L']})
+        tags = ['P', 'M', 'L']+(['M_old','L_old'] if repaired else [])
+        return dict(P6=base, **{k: triple(arm+'_'+k) for k in tags})
     return dict(E0_R0=base, E1_R0=repeat('E1_R0_'+arm), S_R0=repeat('S_R0_'+arm),
                 **{k: triple(k+'_'+arm) for k in ['E0_R1', 'E1_R1', 'S_R1']})
 
@@ -147,7 +148,8 @@ def study(panel, table, points, calls, line, rng, n, sizes):
     out = dict(rng=rng, draws=n, contrasts={}, endpoints={})
     effects = {}
     for arm in ['D', 'F']:
-        keys = recipe(line, arm)
+        repaired = line=='A' and 'D_M_old_17' in table
+        keys = recipe(line, arm, repaired)
         av, bs, hit, src, low = {}, {}, {}, {}, {}
         for tag, rows in keys.items():
             for key in dict.fromkeys(rows):
@@ -164,7 +166,7 @@ def study(panel, table, points, calls, line, rng, n, sizes):
             out['endpoints'][arm+'_'+tag] = dict(keys=rows, low=low[tag].tolist(), source=src[tag].tolist(),
                 auc=np.mean([[q['auc'] for q in t] for t in stats], 0).tolist(),
                 mean=av[tag].mean(0)[:, [0,2,3]].tolist())
-        for new, old in PAIR[line]:
+        for new, old in PAIR[line]+([('M','M_old'),('L','L_old')] if repaired else []):
             name = new+'-'+old
             x = av[new]-av[old]
             z = bs[new]-bs[old]
@@ -206,6 +208,13 @@ def main(root, manifest, dst):
             require(not table.keys() & part.keys(), 'unique endpoint')
             table.update(part)
     require(len(table)==42, 'endpoint count')
+    if 'coverage1/mix2' in json.loads(manifest.read_bytes()):
+        a = root/'snn_bottleneck_20261227_v1/control/coverage1'
+        old = json.loads((a/'mix2/receipt.json').read_bytes())['old']
+        for k, item in load(a/'mix1',panel,old).items():
+            prefix,seed = k.rsplit('_',1)
+            table[prefix+'_old_'+seed] = item
+        require(len(table)==54,'legacy contrasts')
     pts, hit = {}, {}
     for k, (cal, dev) in table.items():
         pts[k], hit[k] = point(panel, cal, dev)

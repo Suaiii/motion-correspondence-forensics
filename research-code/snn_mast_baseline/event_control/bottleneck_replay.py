@@ -53,6 +53,17 @@ def training_a(root, a, meta, packets):
              if r['split']=='train' and r['label']==1}
     units = read(a/'admit1/eligible.json')
     require(len(set(units))==389 and len(extra)==798, 'admission')
+    if packets['D_M_17'][0].parent.name=='mix2':
+        path = a/'gpu_native2'
+        require(digest(path/'receipt.json')==read(a/'mix2/receipt.json')['native'] and
+                digest(path/'native.npz')==read(path/'receipt.json')['native'], 'native mix seal')
+        with np.load(path/'native.npz') as data:
+            ids = data['ids'].tolist()
+            image = data['residual']
+            require(len(set(ids))==len(image)==778, 'native rows')
+            by_id = dict(zip(ids,image,strict=True))
+    else:
+        by_id = None
     keys = [i for i,q in meta.items() if q['split']=='train']
     reals = [i for i in keys if meta[i]['real_source']==REAL and not meta[i]['label']]
     fake = [i for i in keys if meta[i]['generator']=='pika' and meta[i]['label']]
@@ -69,7 +80,8 @@ def training_a(root, a, meta, packets):
             rows = [extra[k, 'HunyuanVideo' if j<194 else 'Wan2.1'] for j,k in enumerate(u)]
             add = [dense['rows'][j]['sample_id'] for j in rows]
             require(not set(add) & set(meta) and len(set(add))==388, 'additional IDs')
-            xtra = features(dense['residual'][rows].numpy(), arm)
+            raw = dense['residual'][rows].numpy() if by_id is None else np.stack([by_id[i] for i in add])
+            xtra = features(raw, arm)
             real, pika = order('real', reals), order('pika', fake)
             for tag, n, num in [('P6',6000,6000),('P',582,582),('M',582,194),('L',6000,5612)]:
                 if tag=='P6' and seed!=17:
