@@ -93,9 +93,13 @@ def structural(rgb,cfg):
     def aggregate(x):
         diff = (align(earlier,x)-later).abs()
         maps = torch.cat((diff[:,:2],diff[:,2:3]+diff[:,3:4]),1)
-        mass = maps.mean((1,2,3),keepdim=True)
-        blocks = F.adaptive_avg_pool2d(maps/(mass+1e-6),(14,14))
-        return blocks.view(n,7,3,14,14), mass.view(n,7).mean(1)
+        # Match the original 8-time, 5-channel strides for the FP32 joint reduction.
+        full = maps.new_zeros(n,8,5,224,224)
+        full[:,1:,:3] = maps.view(n,7,3,224,224)
+        mass = full[:,:,:3].mean(dim=(2,3,4),keepdim=True)
+        normalized = torch.cat([full[:,:,:3]/(mass+1e-6),full[:,:,3:]],dim=2)
+        blocks = F.adaptive_avg_pool2d(normalized.flatten(0,1),(14,14))
+        return blocks.view(n,8,5,14,14)[:,1:,:3], mass[:,1:].reshape(n,7).mean(1)
 
     result, factors = {}, []
     for key, off in [('Z',torch.zeros_like(shift)),('E1',shift),('S',sham)]:
@@ -159,7 +163,7 @@ def extract(root,cfg):
     stamp = dict(script=digest(Path(__file__)),settings=cfg,ref=digest(Path(features.__file__)))
     b = cfg['batch_extract']
     shard = cfg['shard']
-    dest = root/cfg['run']/'motion'
+    dest = root/cfg['run']/'motion2'
     dest.mkdir(exist_ok=True)
     if not (dest/'binding.json').exists():
         save_json(dest/'binding.json',stamp)
@@ -193,7 +197,7 @@ def extract(root,cfg):
             require(torch.equal(old.cpu(),raw[count:count+size,:,:5]),'pixel replay')
             maps = structural(rgb,cfg['e1'])
             err = (maps.pop('Z')[:size]-old[:,1:,:3]).abs().max().item()
-            require(err < 1e-5, f'zero motion {err}')
+            require(err == 0., f'zero motion {err}')
             zerr = max(zerr,err)
             buffers.append({k:v[:size].cpu().numpy() for k,v in maps.items()})
             count += size
