@@ -1,6 +1,8 @@
 # 实验记录索引
 
-[当前状态](../STATE.md) · [写入与脉冲匹配](2026-12-26-snn-event-match/REVIEW_20261226.md) · [证据和复算](2026-12-26-snn-event-match/README.md) · [推理](2026-12-26-snn-event-match/inference/README.md)
+[当前状态](../STATE.md) · [时序专家、MAST 参照与 P0/P1](2026-12-26-snn-event-next/REVIEW_20261227.md) · [九源漏检图](2026-12-26-snn-event-next/misses.png) · [复算入口](2026-12-26-snn-event-next/README.md)
+
+[写入与脉冲匹配](2026-12-26-snn-event-match/REVIEW_20261226.md) · [证据和复算](2026-12-26-snn-event-match/README.md) · [推理](2026-12-26-snn-event-match/inference/README.md)
 
 [事件信息拆分](2026-12-26-snn-event-split/REVIEW_20261226.md) · [图表和复算](2026-12-26-snn-event-split/README.md)
 

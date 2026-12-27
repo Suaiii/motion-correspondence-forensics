@@ -1,0 +1,686 @@
+{
+  "protocol": "d2c9a94",
+  "p1_receipt": "385ffc8e61df94fa7dcac88aff5c2a17c855733a36f889d98c4c1f7d2b1591a2",
+  "verified_source_hits": 80,
+  "maximum_D_difference": {
+    "clean": 3.410605131648481e-13,
+    "crf32": 2.8421709430404007e-13
+  },
+  "cuts": {
+    "DI": -0.12581580208903664,
+    "FI": -0.24558878853601807,
+    "semantic": -1.0922193032983767,
+    "mix_DI": 1.0271143381871137
+  },
+  "clean_vs_crf32": {
+    "DI": {
+      "cells": {
+        "ModelScope": {
+          "n": 700,
+          "both": 243,
+          "first_only": 42,
+          "second_only": 85,
+          "neither": 330
+        },
+        "MorphStudio": {
+          "n": 700,
+          "both": 295,
+          "first_only": 44,
+          "second_only": 60,
+          "neither": 301
+        },
+        "MoonValley": {
+          "n": 619,
+          "both": 170,
+          "first_only": 273,
+          "second_only": 9,
+          "neither": 167
+        },
+        "HotShot": {
+          "n": 700,
+          "both": 53,
+          "first_only": 28,
+          "second_only": 85,
+          "neither": 534
+        },
+        "Show_1": {
+          "n": 668,
+          "both": 272,
+          "first_only": 69,
+          "second_only": 120,
+          "neither": 207
+        },
+        "Gen2": {
+          "n": 1343,
+          "both": 807,
+          "first_only": 281,
+          "second_only": 29,
+          "neither": 226
+        },
+        "Crafter": {
+          "n": 1390,
+          "both": 690,
+          "first_only": 128,
+          "second_only": 160,
+          "neither": 412
+        },
+        "Lavie": {
+          "n": 700,
+          "both": 136,
+          "first_only": 81,
+          "second_only": 74,
+          "neither": 409
+        },
+        "Sora": {
+          "n": 56,
+          "both": 13,
+          "first_only": 5,
+          "second_only": 4,
+          "neither": 34
+        },
+        "kinetics400": {
+          "n": 2000,
+          "both": 50,
+          "first_only": 36,
+          "second_only": 37,
+          "neither": 1877
+        },
+        "pooled_fake": {
+          "n": 6876,
+          "both": 2679,
+          "first_only": 951,
+          "second_only": 626,
+          "neither": 2620
+        }
+      },
+      "persistent_share_counts": 0.7336880425651078,
+      "persistent_share_macro": 0.7626895532703807,
+      "macro_cell_probabilities": {
+        "both": 0.33887031384679983,
+        "first_only": 0.13483376366281905,
+        "second_only": 0.09295510504661102,
+        "neither": 0.4333408174437701
+      },
+      "only_repair_new_upper_macro": 0.5666591825562299,
+      "only_repair_new_upper_pooled": 0.6189645142524723
+    },
+    "FI": {
+      "cells": {
+        "ModelScope": {
+          "n": 700,
+          "both": 261,
+          "first_only": 49,
+          "second_only": 79,
+          "neither": 311
+        },
+        "MorphStudio": {
+          "n": 700,
+          "both": 309,
+          "first_only": 42,
+          "second_only": 51,
+          "neither": 298
+        },
+        "MoonValley": {
+          "n": 619,
+          "both": 176,
+          "first_only": 266,
+          "second_only": 8,
+          "neither": 169
+        },
+        "HotShot": {
+          "n": 700,
+          "both": 54,
+          "first_only": 19,
+          "second_only": 81,
+          "neither": 546
+        },
+        "Show_1": {
+          "n": 668,
+          "both": 286,
+          "first_only": 62,
+          "second_only": 109,
+          "neither": 211
+        },
+        "Gen2": {
+          "n": 1343,
+          "both": 821,
+          "first_only": 279,
+          "second_only": 30,
+          "neither": 213
+        },
+        "Crafter": {
+          "n": 1390,
+          "both": 703,
+          "first_only": 113,
+          "second_only": 159,
+          "neither": 415
+        },
+        "Lavie": {
+          "n": 700,
+          "both": 140,
+          "first_only": 85,
+          "second_only": 64,
+          "neither": 411
+        },
+        "Sora": {
+          "n": 56,
+          "both": 13,
+          "first_only": 7,
+          "second_only": 4,
+          "neither": 32
+        },
+        "kinetics400": {
+          "n": 2000,
+          "both": 55,
+          "first_only": 45,
+          "second_only": 27,
+          "neither": 1873
+        },
+        "pooled_fake": {
+          "n": 6876,
+          "both": 2763,
+          "first_only": 922,
+          "second_only": 585,
+          "neither": 2606
+        }
+      },
+      "persistent_share_counts": 0.7386621315192744,
+      "persistent_share_macro": 0.7603146670804103,
+      "macro_cell_probabilities": {
+        "both": 0.3503464495046458,
+        "first_only": 0.13501666493151948,
+        "second_only": 0.08634555293500636,
+        "neither": 0.42829133262882846
+      },
+      "only_repair_new_upper_macro": 0.5717086673711715,
+      "only_repair_new_upper_pooled": 0.621000581733566
+    },
+    "semantic": {
+      "cells": {
+        "ModelScope": {
+          "n": 700,
+          "both": 535,
+          "first_only": 81,
+          "second_only": 3,
+          "neither": 81
+        },
+        "MorphStudio": {
+          "n": 700,
+          "both": 568,
+          "first_only": 47,
+          "second_only": 0,
+          "neither": 85
+        },
+        "MoonValley": {
+          "n": 619,
+          "both": 555,
+          "first_only": 29,
+          "second_only": 2,
+          "neither": 33
+        },
+        "HotShot": {
+          "n": 700,
+          "both": 302,
+          "first_only": 139,
+          "second_only": 4,
+          "neither": 255
+        },
+        "Show_1": {
+          "n": 668,
+          "both": 310,
+          "first_only": 116,
+          "second_only": 6,
+          "neither": 236
+        },
+        "Gen2": {
+          "n": 1343,
+          "both": 1155,
+          "first_only": 80,
+          "second_only": 4,
+          "neither": 104
+        },
+        "Crafter": {
+          "n": 1390,
+          "both": 1080,
+          "first_only": 96,
+          "second_only": 8,
+          "neither": 206
+        },
+        "Lavie": {
+          "n": 700,
+          "both": 405,
+          "first_only": 129,
+          "second_only": 2,
+          "neither": 164
+        },
+        "Sora": {
+          "n": 56,
+          "both": 44,
+          "first_only": 5,
+          "second_only": 0,
+          "neither": 7
+        },
+        "kinetics400": {
+          "n": 2000,
+          "both": 62,
+          "first_only": 45,
+          "second_only": 7,
+          "neither": 1886
+        },
+        "pooled_fake": {
+          "n": 6876,
+          "both": 4954,
+          "first_only": 722,
+          "second_only": 29,
+          "neither": 1171
+        }
+      },
+      "persistent_share_counts": 0.618594823032224,
+      "persistent_share_macro": 0.6133620848827663,
+      "macro_cell_probabilities": {
+        "both": 0.707677907595091,
+        "first_only": 0.11157059239286365,
+        "second_only": 0.003755999865759107,
+        "neither": 0.1769955001462863
+      },
+      "only_repair_new_upper_macro": 0.8230044998537137,
+      "only_repair_new_upper_pooled": 0.8296974985456661
+    },
+    "mix_DI": {
+      "cells": {
+        "ModelScope": {
+          "n": 700,
+          "both": 535,
+          "first_only": 75,
+          "second_only": 12,
+          "neither": 78
+        },
+        "MorphStudio": {
+          "n": 700,
+          "both": 591,
+          "first_only": 24,
+          "second_only": 6,
+          "neither": 79
+        },
+        "MoonValley": {
+          "n": 619,
+          "both": 523,
+          "first_only": 80,
+          "second_only": 0,
+          "neither": 16
+        },
+        "HotShot": {
+          "n": 700,
+          "both": 312,
+          "first_only": 117,
+          "second_only": 28,
+          "neither": 243
+        },
+        "Show_1": {
+          "n": 668,
+          "both": 432,
+          "first_only": 76,
+          "second_only": 24,
+          "neither": 136
+        },
+        "Gen2": {
+          "n": 1343,
+          "both": 1239,
+          "first_only": 72,
+          "second_only": 0,
+          "neither": 32
+        },
+        "Crafter": {
+          "n": 1390,
+          "both": 1166,
+          "first_only": 71,
+          "second_only": 17,
+          "neither": 136
+        },
+        "Lavie": {
+          "n": 700,
+          "both": 388,
+          "first_only": 141,
+          "second_only": 11,
+          "neither": 160
+        },
+        "Sora": {
+          "n": 56,
+          "both": 44,
+          "first_only": 6,
+          "second_only": 0,
+          "neither": 6
+        },
+        "kinetics400": {
+          "n": 2000,
+          "both": 48,
+          "first_only": 51,
+          "second_only": 7,
+          "neither": 1894
+        },
+        "pooled_fake": {
+          "n": 6876,
+          "both": 5230,
+          "first_only": 662,
+          "second_only": 98,
+          "neither": 886
+        }
+      },
+      "persistent_share_counts": 0.5723514211886305,
+      "persistent_share_macro": 0.5659903763477353,
+      "macro_cell_probabilities": {
+        "both": 0.7385904220690915,
+        "first_only": 0.10720516418801489,
+        "second_only": 0.014398547885387157,
+        "neither": 0.13980586585750632
+      },
+      "only_repair_new_upper_macro": 0.8601941341424937,
+      "only_repair_new_upper_pooled": 0.8711460151250727
+    }
+  },
+  "DI_vs_FI": {
+    "clean": {
+      "ModelScope": {
+        "n": 700,
+        "both": 275,
+        "first_only": 10,
+        "second_only": 35,
+        "neither": 380
+      },
+      "MorphStudio": {
+        "n": 700,
+        "both": 326,
+        "first_only": 13,
+        "second_only": 25,
+        "neither": 336
+      },
+      "MoonValley": {
+        "n": 619,
+        "both": 432,
+        "first_only": 11,
+        "second_only": 10,
+        "neither": 166
+      },
+      "HotShot": {
+        "n": 700,
+        "both": 60,
+        "first_only": 21,
+        "second_only": 13,
+        "neither": 606
+      },
+      "Show_1": {
+        "n": 668,
+        "both": 322,
+        "first_only": 19,
+        "second_only": 26,
+        "neither": 301
+      },
+      "Gen2": {
+        "n": 1343,
+        "both": 1073,
+        "first_only": 15,
+        "second_only": 27,
+        "neither": 228
+      },
+      "Crafter": {
+        "n": 1390,
+        "both": 775,
+        "first_only": 43,
+        "second_only": 41,
+        "neither": 531
+      },
+      "Lavie": {
+        "n": 700,
+        "both": 204,
+        "first_only": 13,
+        "second_only": 21,
+        "neither": 462
+      },
+      "Sora": {
+        "n": 56,
+        "both": 16,
+        "first_only": 2,
+        "second_only": 4,
+        "neither": 34
+      },
+      "kinetics400": {
+        "n": 2000,
+        "both": 72,
+        "first_only": 14,
+        "second_only": 28,
+        "neither": 1886
+      },
+      "pooled_fake": {
+        "n": 6876,
+        "both": 3483,
+        "first_only": 147,
+        "second_only": 202,
+        "neither": 3044
+      }
+    },
+    "crf32": {
+      "ModelScope": {
+        "n": 700,
+        "both": 317,
+        "first_only": 11,
+        "second_only": 23,
+        "neither": 349
+      },
+      "MorphStudio": {
+        "n": 700,
+        "both": 333,
+        "first_only": 22,
+        "second_only": 27,
+        "neither": 318
+      },
+      "MoonValley": {
+        "n": 619,
+        "both": 165,
+        "first_only": 14,
+        "second_only": 19,
+        "neither": 421
+      },
+      "HotShot": {
+        "n": 700,
+        "both": 121,
+        "first_only": 17,
+        "second_only": 14,
+        "neither": 548
+      },
+      "Show_1": {
+        "n": 668,
+        "both": 379,
+        "first_only": 13,
+        "second_only": 16,
+        "neither": 260
+      },
+      "Gen2": {
+        "n": 1343,
+        "both": 810,
+        "first_only": 26,
+        "second_only": 41,
+        "neither": 466
+      },
+      "Crafter": {
+        "n": 1390,
+        "both": 827,
+        "first_only": 23,
+        "second_only": 35,
+        "neither": 505
+      },
+      "Lavie": {
+        "n": 700,
+        "both": 189,
+        "first_only": 21,
+        "second_only": 15,
+        "neither": 475
+      },
+      "Sora": {
+        "n": 56,
+        "both": 16,
+        "first_only": 1,
+        "second_only": 1,
+        "neither": 38
+      },
+      "kinetics400": {
+        "n": 2000,
+        "both": 70,
+        "first_only": 17,
+        "second_only": 12,
+        "neither": 1901
+      },
+      "pooled_fake": {
+        "n": 6876,
+        "both": 3157,
+        "first_only": 148,
+        "second_only": 191,
+        "neither": 3380
+      }
+    },
+    "new_miss": {
+      "ModelScope": {
+        "n": 700,
+        "both": 27,
+        "first_only": 15,
+        "second_only": 22,
+        "neither": 636
+      },
+      "MorphStudio": {
+        "n": 700,
+        "both": 28,
+        "first_only": 16,
+        "second_only": 14,
+        "neither": 642
+      },
+      "MoonValley": {
+        "n": 619,
+        "both": 245,
+        "first_only": 28,
+        "second_only": 21,
+        "neither": 325
+      },
+      "HotShot": {
+        "n": 700,
+        "both": 10,
+        "first_only": 18,
+        "second_only": 9,
+        "neither": 663
+      },
+      "Show_1": {
+        "n": 668,
+        "both": 53,
+        "first_only": 16,
+        "second_only": 9,
+        "neither": 590
+      },
+      "Gen2": {
+        "n": 1343,
+        "both": 237,
+        "first_only": 44,
+        "second_only": 42,
+        "neither": 1020
+      },
+      "Crafter": {
+        "n": 1390,
+        "both": 88,
+        "first_only": 40,
+        "second_only": 25,
+        "neither": 1237
+      },
+      "Lavie": {
+        "n": 700,
+        "both": 66,
+        "first_only": 15,
+        "second_only": 19,
+        "neither": 600
+      },
+      "Sora": {
+        "n": 56,
+        "both": 4,
+        "first_only": 1,
+        "second_only": 3,
+        "neither": 48
+      },
+      "pooled_fake": {
+        "n": 6876,
+        "both": 758,
+        "first_only": 193,
+        "second_only": 164,
+        "neither": 5761
+      }
+    },
+    "persistent_miss": {
+      "ModelScope": {
+        "n": 700,
+        "both": 303,
+        "first_only": 27,
+        "second_only": 8,
+        "neither": 362
+      },
+      "MorphStudio": {
+        "n": 700,
+        "both": 279,
+        "first_only": 22,
+        "second_only": 19,
+        "neither": 380
+      },
+      "MoonValley": {
+        "n": 619,
+        "both": 155,
+        "first_only": 12,
+        "second_only": 14,
+        "neither": 438
+      },
+      "HotShot": {
+        "n": 700,
+        "both": 521,
+        "first_only": 13,
+        "second_only": 25,
+        "neither": 141
+      },
+      "Show_1": {
+        "n": 668,
+        "both": 192,
+        "first_only": 15,
+        "second_only": 19,
+        "neither": 442
+      },
+      "Gen2": {
+        "n": 1343,
+        "both": 198,
+        "first_only": 28,
+        "second_only": 15,
+        "neither": 1102
+      },
+      "Crafter": {
+        "n": 1390,
+        "both": 391,
+        "first_only": 21,
+        "second_only": 24,
+        "neither": 954
+      },
+      "Lavie": {
+        "n": 700,
+        "both": 393,
+        "first_only": 16,
+        "second_only": 18,
+        "neither": 273
+      },
+      "Sora": {
+        "n": 56,
+        "both": 30,
+        "first_only": 4,
+        "second_only": 2,
+        "neither": 20
+      },
+      "pooled_fake": {
+        "n": 6876,
+        "both": 2462,
+        "first_only": 158,
+        "second_only": 144,
+        "neither": 4112
+      }
+    }
+  },
+  "commit": "a9655896f8eb6846c716e9724cebfbcfbbec0e0b"
+}

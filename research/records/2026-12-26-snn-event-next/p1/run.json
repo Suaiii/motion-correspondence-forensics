@@ -1,0 +1,27 @@
+{
+  "parent": "771b9ec",
+  "run": "snn_event_next_20261226_v1",
+  "scope": "exposed_development_p1_only",
+  "source": "snn_event_20261225_v1",
+  "anchor": "0294f1ddebe470632d5a5fb996024c5f612d0f027c5b3ca925836efee228cdec",
+  "views": ["clean", "crf32"],
+  "encoders": {"D":[16,0.5],"F":[0,0],"Z":[16,0]},
+  "routes": {"I":null,"R":[0,0],"S":[6,6]},
+  "pool": 2,
+  "cap": 16,
+  "complete_from": 2,
+  "weight": "rare",
+  "lambda": 0.001,
+  "features": 1288,
+  "ranks": [51,11],
+  "rng": 2026122621,
+  "resamples": 4000,
+  "criteria": {
+    "clean_recall_min_delta": -0.01,
+    "crf_recall_min_delta": 0.02,
+    "max_fpr": 0.055,
+    "max_fpr_delta": 0.005,
+    "max_clean_low_delta": 0,
+    "min_positive_sources": 5
+  }
+}

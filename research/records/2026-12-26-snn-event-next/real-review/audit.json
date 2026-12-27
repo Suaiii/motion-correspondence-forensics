@@ -1,0 +1,65 @@
+{
+  "action_labels_diagnose": 397,
+  "admitted": 3980,
+  "config_sha256": "e0e35b6c0d564d20f0d54ef00b5748736596cbefec37e4887cd47430bad1aa56",
+  "diagnose": 2000,
+  "diagnose_action_n_range": [
+    1,
+    12
+  ],
+  "diagnose_reserve_id_overlap": 0,
+  "exact_val_segments": 4000,
+  "files": {
+    "admission.json": "847c8ac1f625582736f46e46662cffb57024f1baeb5f671e07cedecacf02455d",
+    "diagnose.jsonl": "c47e6d6974cd5243a4ba07be805d8673ee793a9cad3ce8818bd53bc3b94c0927",
+    "hash-input": "4f00da104a9d91ebbb5fdfa1bc227fae91faea3ba5e58ff8ec7795175d6765c2",
+    "inventory.jsonl": "e5c0ed7de10a2e65da1175655c32bfd05682817be021d91c53b2004ff8bd0bc6",
+    "parents": "191fba1dbc763df5d579f435c59f1342042be53b9a6521503bf42798a2824e74",
+    "render32/render.json": "fdfb98fd76c6ddf45f1b82307640fd7978bf5ceb892aab4f6e437afd98adf2a2",
+    "render32/results.jsonl": "65cbbd592ebac0bc2e1f99f63f710a51bfa07825d486fc4907b96184db5a5f74"
+  },
+  "formats": 345,
+  "inventory_train_id_matches": 0,
+  "matched_frame_counts": 531654,
+  "not_repeated": [
+    "media decoding",
+    "rejected timelines",
+    "archive transport",
+    "reserve file access",
+    "upstream encoder history"
+  ],
+  "numpy": "2.2.6",
+  "official_rosters": [
+    "a5f585f790f35c080aa13964f14de63171e909575feb843efc1c29bb5cfc6236",
+    "358eaf47e7f80ebf9b17d49eb0635ad5e0fdab98a9cbd75ffdd2ee5d5e5b6944"
+  ],
+  "pair_screen": {
+    "n_new": 3984,
+    "n_old": 27870,
+    "new_links": 1,
+    "pairs": 118968216,
+    "parent_endpoints_agree": true,
+    "phash_endpoints": 3,
+    "prior_links": 1,
+    "quarantined": 4,
+    "rgb_endpoints": 1
+  },
+  "parts": [
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "rendered": 2000,
+  "reserve_replayed_digest_ok": true,
+  "technical_rejects": {
+    "repeated_pts": 13,
+    "short": 3
+  },
+  "train_ids": 246534,
+  "unused": 980,
+  "val_segments": 19906,
+  "validation_annotation_ids_overlapping_train": 0,
+  "verified": true,
+  "verified_accepted_timelines": 3984
+}

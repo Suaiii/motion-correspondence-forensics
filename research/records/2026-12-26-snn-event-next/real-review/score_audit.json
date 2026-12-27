@@ -1,0 +1,194 @@
+{
+  "cohort": {
+    "heads": [
+      "temporal",
+      "semantic",
+      "fusion"
+    ],
+    "n_real_videos": 2000,
+    "views": [
+      "clean",
+      "crf32"
+    ]
+  },
+  "comparison_to_main_results": {
+    "issues": [],
+    "matched_all_counts_thresholds_fpr_and_wilson": true,
+    "tolerance_wilson_abs": 1e-13
+  },
+  "frozen_thresholds_and_scores_sha256": {
+    "clean.scores.jsonl": "5b12d4b7be9dc65c03768347b651c282e6dc837d6f88bb63208091fab8763c02",
+    "crf32.scores.jsonl": "36f8e38961659467df913ae34a9d8f4037205632a2d76c565f979043a60a6604",
+    "results.json": "b9de88e9edce7c382c70c4509db11b542f0497992e52be70e21457b74eef791f"
+  },
+  "independent_reconstruction": {
+    "fusion": {
+      "1": {
+        "added": 3,
+        "clean": {
+          "ci": [
+            0.008886895534737305,
+            0.01898030851720305
+          ],
+          "fp": 26,
+          "fpr": 0.013,
+          "ties": 0
+        },
+        "corrected": 13,
+        "crf32": {
+          "ci": [
+            0.004930296853215929,
+            0.012956077671536956
+          ],
+          "fp": 16,
+          "fpr": 0.008,
+          "ties": 0
+        },
+        "delta": -0.005,
+        "fp_both": 13,
+        "fp_neither": 1971,
+        "threshold": 1.4519048664137955
+      },
+      "5": {
+        "added": 10,
+        "clean": {
+          "ci": [
+            0.04674833393876455,
+            0.06695400404698806
+          ],
+          "fp": 112,
+          "fpr": 0.056,
+          "ties": 0
+        },
+        "corrected": 59,
+        "crf32": {
+          "ci": [
+            0.024698042584374483,
+            0.04009823071815952
+          ],
+          "fp": 63,
+          "fpr": 0.0315,
+          "ties": 0
+        },
+        "delta": -0.0245,
+        "fp_both": 53,
+        "fp_neither": 1878,
+        "threshold": 1.0271143381871137
+      }
+    },
+    "semantic": {
+      "1": {
+        "added": 0,
+        "clean": {
+          "ci": [
+            0.010527098037106695,
+            0.02133243782570865
+          ],
+          "fp": 30,
+          "fpr": 0.015,
+          "ties": 0
+        },
+        "corrected": 8,
+        "crf32": {
+          "ci": [
+            0.007275425411318257,
+            0.01659944682974711
+          ],
+          "fp": 22,
+          "fpr": 0.011,
+          "ties": 0
+        },
+        "delta": -0.004,
+        "fp_both": 22,
+        "fp_neither": 1970,
+        "threshold": 1.184853183264807
+      },
+      "5": {
+        "added": 4,
+        "clean": {
+          "ci": [
+            0.04949422085016707,
+            0.07019661485189801
+          ],
+          "fp": 118,
+          "fpr": 0.059,
+          "ties": 0
+        },
+        "corrected": 52,
+        "crf32": {
+          "ci": [
+            0.027795569156293554,
+            0.04398728481527168
+          ],
+          "fp": 70,
+          "fpr": 0.035,
+          "ties": 0
+        },
+        "delta": -0.024,
+        "fp_both": 66,
+        "fp_neither": 1878,
+        "threshold": -1.0922193032983767
+      }
+    },
+    "temporal": {
+      "1": {
+        "added": 8,
+        "clean": {
+          "ci": [
+            0.0030738970095438188,
+            0.00982206275161533
+          ],
+          "fp": 11,
+          "fpr": 0.0055,
+          "ties": 0
+        },
+        "corrected": 6,
+        "crf32": {
+          "ci": [
+            0.003802596494074152,
+            0.011089529172522492
+          ],
+          "fp": 13,
+          "fpr": 0.0065,
+          "ties": 0
+        },
+        "delta": 0.001,
+        "fp_both": 5,
+        "fp_neither": 1981,
+        "threshold": 3.182895523676677
+      },
+      "5": {
+        "added": 41,
+        "clean": {
+          "ci": [
+            0.04537835615356319,
+            0.06532973297403318
+          ],
+          "fp": 109,
+          "fpr": 0.0545,
+          "ties": 0
+        },
+        "corrected": 56,
+        "crf32": {
+          "ci": [
+            0.038561402365168564,
+            0.0571754424716466
+          ],
+          "fp": 94,
+          "fpr": 0.047,
+          "ties": 0
+        },
+        "delta": -0.0075,
+        "fp_both": 53,
+        "fp_neither": 1850,
+        "threshold": -0.12581580208903664
+      }
+    }
+  },
+  "limitations": [
+    "The 2,000 videos are a diagnostic development sample, not a locked final test set.",
+    "Official train/validation annotation IDs were checked; this review did not independently decode videos, repeat rejected timeline checks, verify archive transport, or inspect upstream encoder history.",
+    "Paired Wilson intervals shown per view are binomial intervals; they are not paired intervals for the clean-to-CRF32 change."
+  ],
+  "scope": "Kinetics-400 validation real videos only; does not measure fake recall, generator transfer, platform propagation, or SNN-vs-ANN causal effects."
+}
