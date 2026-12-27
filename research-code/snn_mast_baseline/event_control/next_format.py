@@ -34,16 +34,21 @@ def run():
     need(sha((RUN/'diagnose.jsonl').read_bytes())==roster['digest'],'new data')
     fresh = lines(RUN/'diagnose.jsonl')
     need(len(fresh)==len({x['uid'] for x in fresh})==2000,'new IDs')
+    ids = {x['id'] for x in old}
+    need(len(old)==len(ids)==8876,'old IDs')
     media = {}
     for k in ['pilot','full']:
         p = SRC/'survey'/(k+'.jsonl')
         need(sha(p.read_bytes())==cfg['seals'][k],'source info')
-        media.update({x['sample_id']:key(x) for x in lines(p) if not x['reject']})
+        for x in lines(p):
+            if x['sample_id'] in ids:
+                need(not x['reject'] and x['sample_id'] not in media,'invalid or duplicate')
+                media[x['sample_id']] = key(x)
+    need(set(media)==ids,'survey coverage')
     p = SRC/'cohort.jsonl'
     need(sha(p.read_bytes())==cfg['seals']['cohort'],'cohort')
     src = {x['sample_id']:x['generator'] or x['real_source'] for x in lines(p)
            if x['split']=='development_test'}
-    need(len(old)==len({x['id'] for x in old})==8876,'old IDs')
     for x in old:
         need(src[x['id']]==x['name'] and media[x['id']]==key(x)
              and bisect_left(edges,x['motion'])==x['bin'],'subject')
