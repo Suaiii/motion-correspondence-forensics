@@ -1,0 +1,78 @@
+{
+  "inventory_sha256": "e5c0ed7de10a2e65da1175655c32bfd05682817be021d91c53b2004ff8bd0bc6",
+  "config": "e0e35b6c0d564d20f0d54ef00b5748736596cbefec37e4887cd47430bad1aa56",
+  "script": "b6d549e6da1e9927effaa917d7e55edfb3c26eeced4714974ddbd4f20a5d559e",
+  "code": "751f17e",
+  "source_counts": {
+    "0": 1000,
+    "1": 1000,
+    "2": 1000,
+    "3": 1000
+  },
+  "input_count": 4000,
+  "media_bytes": 6205787673,
+  "rejected": {
+    "short": 3,
+    "repeated_pts": 13
+  },
+  "previous": {
+    "n2": {
+      "sha256": "c3d191f715c1f66139b37757becaa078d6b0d7b6f9822ae63c810fbfbd133f5c",
+      "n": 175,
+      "matches": 0
+    },
+    "n3": {
+      "sha256": "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838",
+      "n": 9780,
+      "matches": 0
+    },
+    "openvidhd": {
+      "sha256": "84c62d63887da52fde5b63a376bb467848f4c19a48cc650773b449d99ac518df",
+      "n": 1004,
+      "matches": 0
+    },
+    "aigvdb": {
+      "sha256": "ea458c23f44f9c29b4ab521289d42a8b224b51d58c90946240cb381a07576c0c",
+      "n": 325,
+      "matches": 0
+    },
+    "dev": {
+      "sha256": "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed",
+      "n": 596,
+      "matches": 0
+    },
+    "official_train": {
+      "sha256": "46fcf59f24b742af7c6c3e9d4907b9c9dba451c6c8ca1dcd7016949202d07012",
+      "n": 12952,
+      "matches": 0
+    },
+    "official_val": {
+      "sha256": "2f9cba82d02f97c1c26a2f59694c24151683c29eae12f2e6c739574005e5f84f",
+      "n": 2951,
+      "matches": 0
+    },
+    "official_test": {
+      "sha256": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7",
+      "n": 2953,
+      "matches": 0
+    }
+  },
+  "previous_overlap": 0,
+  "previous_survey": {
+    "pilot": "2df8da5582e8edaf68f167619cd0a8fc401cce834ec07ff6efa5a598fff55220",
+    "full": "1efae58ec7d872a42146dfad77f4883cb9d9607a87230e42c9d38f31decd2ac6"
+  },
+  "prior_fingerprints": 27870,
+  "clustered": 4,
+  "admitted": 3980,
+  "free": 48905670656,
+  "allowed": true,
+  "reserve": {
+    "n": 1000,
+    "digest": "b53b59f81fea887e70fccc482d1aaf23148e9b2080d02f7906a887d1df99edb1"
+  },
+  "diagnose": {
+    "n": 2000,
+    "digest": "c47e6d6974cd5243a4ba07be805d8673ee793a9cad3ce8818bd53bc3b94c0927"
+  }
+}

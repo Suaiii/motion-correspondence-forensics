@@ -1,0 +1,203 @@
+{
+  "code": "972ba81",
+  "scripts": {
+    "features.py": "cb62e8737948ff5a1c786e50a3496059d14b9412459387c946b0441dcaca802d",
+    "event_control/match_predict.py": "9355780d5ca8a4bdfaaaba55c4d926bcd2c63c0b222163f4d083eddc57d2d7c7",
+    "event_control/match_detector.py": "9279e826a60202c125f7f06fa8cfbcffdbe1ed74184cd4b970c64548ccf557b2",
+    "next_real.py": "9d9feb7359b2cbae9cacfe9c56c669b8b515ee268f2d5151c175d5f470028dca",
+    "next_kval.py": "b6d549e6da1e9927effaa917d7e55edfb3c26eeced4714974ddbd4f20a5d559e",
+    "real.json": "e0e35b6c0d564d20f0d54ef00b5748736596cbefec37e4887cd47430bad1aa56",
+    "trace_v1.json": "9ecb6b97331a4824a78b290d4c6c47c8c57b352e6329b44fcc65b9464a5f3894"
+  },
+  "torch": "2.8.0+cu128",
+  "batch": 8,
+  "admission": "847c8ac1f625582736f46e46662cffb57024f1baeb5f671e07cedecacf02455d",
+  "render": "fdfb98fd76c6ddf45f1b82307640fd7978bf5ceb892aab4f6e437afd98adf2a2",
+  "replay": {
+    "n": 8,
+    "exact_features": true,
+    "prior": {
+      "cohort": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
+      "cache": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
+      "balance": "86e2c66f3d2a2184148614d1b68d1b2c0e53818db796be444ca050508e075e47",
+      "semantic": "b4bc713ca5beba13f15debffb9948a2a1a6b1f964099671144a4ed7f9c456caa"
+    },
+    "max_error": {
+      "temporal": 6.927791673660977e-14,
+      "semantic": 7.105427357601002e-15
+    },
+    "selected": "59bf94a28cb07a156de467c7d11ebf86a30746aba0d027f83c88689a028f789d"
+  },
+  "scores": {
+    "clean": {
+      "n": 2000,
+      "sha256": "5b12d4b7be9dc65c03768347b651c282e6dc837d6f88bb63208091fab8763c02"
+    },
+    "crf32": {
+      "n": 2000,
+      "sha256": "36f8e38961659467df913ae34a9d8f4037205632a2d76c565f979043a60a6604"
+    }
+  },
+  "results": {
+    "5": {
+      "temporal": {
+        "clean": {
+          "n": 2000,
+          "fp": 109,
+          "fpr": 0.0545,
+          "wilson": [
+            0.0453783561535632,
+            0.06532973297403318
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 94,
+          "fpr": 0.047,
+          "wilson": [
+            0.03856140236516857,
+            0.0571754424716466
+          ]
+        },
+        "cut": -0.12581580208903664,
+        "paired": 2000,
+        "new": 41,
+        "corrected": 56,
+        "both": 53,
+        "neither": 1850
+      },
+      "semantic": {
+        "clean": {
+          "n": 2000,
+          "fp": 118,
+          "fpr": 0.059,
+          "wilson": [
+            0.04949422085016709,
+            0.07019661485189801
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 70,
+          "fpr": 0.035,
+          "wilson": [
+            0.027795569156293557,
+            0.04398728481527168
+          ]
+        },
+        "cut": -1.0922193032983767,
+        "paired": 2000,
+        "new": 4,
+        "corrected": 52,
+        "both": 66,
+        "neither": 1878
+      },
+      "fusion": {
+        "clean": {
+          "n": 2000,
+          "fp": 112,
+          "fpr": 0.056,
+          "wilson": [
+            0.046748333938764555,
+            0.06695400404698805
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 63,
+          "fpr": 0.0315,
+          "wilson": [
+            0.02469804258437449,
+            0.04009823071815952
+          ]
+        },
+        "cut": 1.0271143381871137,
+        "paired": 2000,
+        "new": 10,
+        "corrected": 59,
+        "both": 53,
+        "neither": 1878
+      }
+    },
+    "1": {
+      "temporal": {
+        "clean": {
+          "n": 2000,
+          "fp": 11,
+          "fpr": 0.0055,
+          "wilson": [
+            0.003073897009543818,
+            0.009822062751615335
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 13,
+          "fpr": 0.0065,
+          "wilson": [
+            0.003802596494074151,
+            0.011089529172522495
+          ]
+        },
+        "cut": 3.182895523676677,
+        "paired": 2000,
+        "new": 8,
+        "corrected": 6,
+        "both": 5,
+        "neither": 1981
+      },
+      "semantic": {
+        "clean": {
+          "n": 2000,
+          "fp": 30,
+          "fpr": 0.015,
+          "wilson": [
+            0.01052709803710669,
+            0.02133243782570866
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 22,
+          "fpr": 0.011,
+          "wilson": [
+            0.007275425411318256,
+            0.016599446829747115
+          ]
+        },
+        "cut": 1.184853183264807,
+        "paired": 2000,
+        "new": 0,
+        "corrected": 8,
+        "both": 22,
+        "neither": 1970
+      },
+      "fusion": {
+        "clean": {
+          "n": 2000,
+          "fp": 26,
+          "fpr": 0.013,
+          "wilson": [
+            0.008886895534737305,
+            0.018980308517203056
+          ]
+        },
+        "crf32": {
+          "n": 2000,
+          "fp": 16,
+          "fpr": 0.008,
+          "wilson": [
+            0.004930296853215927,
+            0.012956077671536963
+          ]
+        },
+        "cut": 1.4519048664137955,
+        "paired": 2000,
+        "new": 3,
+        "corrected": 13,
+        "both": 13,
+        "neither": 1971
+      }
+    }
+  }
+}
