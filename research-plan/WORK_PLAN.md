@@ -12,6 +12,6 @@
 
 7. **复验材料与局部竞争。** [P0/P1 并行](../research/records/2026-12-26-snn-event-next/PLAN.md)各执行一次。P0 未达到独立双类准入，另锁定[真片误报](../research/records/2026-12-26-snn-event-next/REAL.md)；P1 保留独立写入、停止该竞争规则。总控复算同片漏检、语义互补和连续对照。[复盘](../research/records/2026-12-26-snn-event-next/REVIEW_20261227.md)
 
-8. **分辨训练来源、输入和读出。** [A/B 并行](../research/records/2026-12-27-snn-bottleneck/PLAN.md)：A 固定检测器，比等量不同来源；B 从原生帧提取运动对齐事件，交叉读出。收窄第 6 步的停止范围至同缓存的重复改写，保留原方案作锚点。
+8. **分辨训练来源、输入和读出。** [A/B 并行](../research/records/2026-12-27-snn-bottleneck/PLAN.md)：A 固定检测器，比等量不同来源；B 从原生帧提取运动对齐事件，交叉读出。收窄第 6 步的停止范围至同缓存的重复改写，保留原方案作锚点。已完成[统一预处理补跑和复核](../research/records/2026-12-27-snn-bottleneck/REVIEW_20261227.md)，停止本轮替换；以 `mix2` 为准。
 
 [第一阶段](../research/records/2026-12-04-snn-propagation/phase1/README.md) · [旧计划取回方式](../research/archive/README.md)

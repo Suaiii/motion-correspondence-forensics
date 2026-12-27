@@ -1,6 +1,8 @@
 # 来源、伪事件和读出｜2026-12-27
 
-[共同方案](PLAN.md) · [上一轮方法](../2026-12-26-snn-event-match/METHOD.md) · [旧主干与新专家共同漏检](../2026-12-26-snn-event-next/RAW_RECOVERY_20261227.md)。运行根 `runs/snn_bottleneck_20261227_v1/`。逐片数据、模型和完整日志留在服务器。
+[结论与纠正](REVIEW_20261227.md) · [42 个正式模型](scores.csv) · [共同方案](PLAN.md) · [上一轮方法](../2026-12-26-snn-event-match/METHOD.md) · [旧主干与新专家共同漏检](../2026-12-26-snn-event-next/RAW_RECOVERY_20261227.md)。运行根 `runs/snn_bottleneck_20261227_v1/`。逐片数据、模型和完整日志留在服务器。
+
+**只用 [runs_native.json](runs_native.json) 和 [result_native.json](result_native.json) 作当前主表**。`runs.json`、`result.json`、`diagnosis.json`、`transfer.json` 中 A 的 M/L 是撤回的混合预处理版本，修订表中保留为 `M_old/L_old`。B 完全一致。分会话服务中断及任务串线，总控接手云端执行；B 采用子会话的读出结构，未采用初版移位逻辑。以下为同一总控的交叉核算，无独立审核人签收。
 
 ## 共用参照复训
 
@@ -30,4 +32,18 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS
 
 ```sh
 python -B "$C/bottleneck_audit.py" bundle | python -B "$C/bottleneck_audit.py" "$R"
+```
+
+## 双线记录与版本
+
+以下目录相对于本批云端 `control/`。各运行提交、回执位置与哈希见 [清单](runs_native.json)，复核版本见下。配置在 [A](control/coverage/config.json)、[修复](control/coverage/native.json)、[B](b/config.json)。
+
+- A：[方案](control/coverage/PLAN.md) → [准入](control/coverage/admit1_receipt.json) → [纠正](control/coverage/REPAIR.md)。`coverage1/` 中 `admit1` 对原 399 对 H/W 先按共用媒体合并到 398 单元，五处整帧和中心感知哈希、原生八帧 RGB 同时对照 23,557 条，另去 9 个内部关联单元，留 389。每次 194+194 互斥。该批属 AIGVDBench 官方 test 的历史内部 train，仅作开发。未重新引入旧开发或预留。匹配单源 `p194_v2`（执行代码 `code_p194`）；补充源经 `gpu_native2` 重提，16 条对照与库逐值相同，778 条倒序回放完全一致。正式混源 `mix2`，[12 个模型](control/coverage/mix2_receipt.json)与 `mix1` 训练 ID 和权重相同。`p199*` 不是正式分母；13 条配对缺失均为主面板外的 WildScrape。
+- B：[执行协议](b/EXECUTION.md)。`input2/` 中 `gpu_motion` 首批浮点误差即停，`gpu_motion2` 复原五通道内存布局后 [motion2](b/motion2_receipt.json) 全部 34,101 条零位移误差为 0。8 帧像素回放逐值一致；另用静止与三种已知平移核内部位移和残差。`linear` 4 个 R0，E0 复用 P6；`gpu_E0`、`gpu_E1`、`gpu_S` 各 6 个 R1，固定三个种子各 1,880 步，合计 33,840 次更新。三次 GPU 任务约 170 秒，显存分配峰值 2.47 GiB，运动材料提取 964 秒；不可外推为旧八块主干的成本。
+- 回放：`replay_a2` `468a568` [A](control/coverage/replay_native.json)；`gpu_replay_b` `1543d4b` [B](b/replay.json)。按原资格记录重组名单、标准化、权重与梯度，24 个线性模型从权重重新算分，最大差 2.92e−13 以内。18 个神经读出核同种子初始化、120,320 个访问次序和末态，换一套计数实现重算全部得分，误差 0。使用同一骨架和检查点，不代表从零再训可完全复现。
+- 统计：`review2` `468a568`，[分层和指标复核](diagnosis_native.json) `diagnosis2`、[同源](transfer_native.json) `transfer2` 均 `5b25869`。[时间步控制](clock.json) `clock1` `ffce4c5` 只看 B，使用旧清单中未变的端点。按来源内祖先、整种子及校准 ID 做 4,000 次配对重抽。主表 `mean` 每行按召回、等误报召回、实际误报；`contrasts` 每项为点值和 95% 两端，`shift` 是转码减原片。重抽校准的点值仍用真实冻结阈值。确定性端点复制仅为配对，不增加样本数。另用直接展开样本比对六个端点的 24 次附加重抽。
+
+```sh
+D=research/records/2026-12-27-snn-bottleneck
+python -B "$C/bottleneck_review.py" "$R" "$D/runs_native.json" /tmp/snn_review_replay.json
 ```

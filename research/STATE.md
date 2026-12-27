@@ -1,8 +1,10 @@
 # 当前状态｜2026-12-27 · 训练来源、伪事件与读出
 
-[本轮计划](records/2026-12-27-snn-bottleneck/PLAN.md)。A `snn/coverage-a-20261227` 固定检测器，核训练来源；B `snn/input-b-20261227` 回到像素检验运动对应，交叉比较原读出与可学习读出。双线隔离，云端单卡给 B，总控复算。若需扩容即停。
+[最新复盘](records/2026-12-27-snn-bottleneck/REVIEW_20261227.md) · [逐模型表](records/2026-12-27-snn-bottleneck/scores.csv) · [运行和复算](records/2026-12-27-snn-bottleneck/README.md)。总控分支 `snn/event-next-20261226`，云端 `snn_bottleneck_20261227_v1/control`。42 个正式模型完成、权重回放通过，无替换项。双线会话中断后由总控接手，未获独立审查。
 
-[复盘与下一步](records/2026-12-26-snn-event-next/REVIEW_20261227.md) · [证据与版本](records/2026-12-26-snn-event-next/README.md) · [方法](records/2026-12-26-snn-event-match/METHOD.md) · [推理](records/2026-12-26-snn-event-match/inference/README.md)。云端 `snn_event_next_20261226_v1`；本地 `snn/event-next-20261226`，审查分支 `snn/event-next-results-20261227`。
+**撤回混源明显有害的初判。** 旧补充源多了裁方、缩放和 CRF18；[修复后](records/2026-12-27-snn-bottleneck/control/coverage/REPAIR.md)全量混源转码 43.28%，单源 43.18%。只读 `result_native.json`。原输入改稠密时空读出，转码已见 Pika 53.90%→64.97%，未见九源 43.18%→29.21%。按块对齐后原读出 40.99%，错位 42.97%。不换现有专家。建议保留原输入，对照运动可解释和剩余变化；未开新训练。
+
+[上一批复盘](records/2026-12-26-snn-event-next/REVIEW_20261227.md) · [证据与版本](records/2026-12-26-snn-event-next/README.md) · [方法](records/2026-12-26-snn-event-match/METHOD.md) · [推理](records/2026-12-26-snn-event-match/inference/README.md)。
 
 **留 `D_trace_rare` 作语义补充，停 P1 局部竞争。** 七路 17 档计数、局部与历史关系、加权线性头，不是旧八块主干。K400/Pika 各 6,000 训练，1,000 真校准。旧开发九源 6,876 假、2,000 真，目标 5% 原片→CRF32，时序宏召回 47.37%→43.18%，误报 4.30%→4.35%；语义 81.92%→71.14%，融合 84.58%→75.30%。D 转码漏 3,571 条，其中原片已漏 2,620 条。融合补回语义漏检 702 条，连续融合也补回其中 658 条。局部对应有效，离散特异性未证。P1 九格已跑完，竞争版转码 42.12%，七路常一起移动。
 
