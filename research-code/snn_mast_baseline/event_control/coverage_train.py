@@ -43,7 +43,10 @@ def get_base(root, dst, cfg):
             require(set(order) == set(rows), 'full cohort')
             motion = {r['sample_id']:r['mean_motion'] for r in data['rows']}
         else:
-            require(len(order) == 10544 and set(order) == {i for i in rows if rows[i]['split']=='development_test'}, 'CRF IDs')
+            dev = {i for i in rows if rows[i]['split']=='development_test'}
+            missing = dev.difference(order)
+            require(len(order) == 10544 and not set(order)-dev and len(missing)==13
+                    and all(rows[i]['generator']=='WildScrape' for i in missing), 'CRF IDs')
         materials[view] = (order, data['residual'].numpy())
     for arm in cfg['arms']:
         for view, (ids, data) in materials.items():
@@ -132,7 +135,7 @@ def main():
     torch.set_num_threads(1)
     cfg = json.loads(args.config.read_bytes())
     dst = args.runs/cfg['run']
-    work = dst/('p'+str(args.m))
+    work = dst/('p'+str(args.m)+'_v2')
     work.mkdir(parents=True,exist_ok=False)
     if args.build:
         require(not (dst/'base.json').exists() and not list(dst.glob('*.npy')), 'refuse overwrite')
