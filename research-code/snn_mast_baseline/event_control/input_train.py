@@ -90,7 +90,7 @@ def load(root,cfg,variant):
         x = pack['residual']
         if variant!='E0':
             from input_motion import replace
-            x = replace(x,ids,root/cfg['run']/'motion',view,variant,cfg)
+            x = replace(x,ids,root/cfg['run']/'motion2',view,variant,cfg)
         panels[view] = (np.array(ids),x)
     return panels, np.array(train), labels, weights
 
