@@ -99,17 +99,18 @@ def group_scores(panel, table, line, tag, arm):
     return np.array([table[k][1]>np.sort(table[k][0])[-51] for k in rows])
 
 
-def main(root):
+def main(root, manifest=Path('runs.json'), result=Path('result.json')):
     torch.set_num_threads(2)
     ctrl = root/'snn_bottleneck_20261227_v1/control'
-    plan = json.loads(Path('runs.json').read_bytes())
-    report = json.loads(Path('result.json').read_bytes())
+    plan = json.loads(manifest.read_bytes())
+    report = json.loads(result.read_bytes())
+    require(digest(manifest)==report['manifest'], 'analysis provenance')
     panel = Panel(root)
     table = {}
     for folder,row in plan.items():
         if (ctrl/folder/'scores.npz').exists():
             table.update(load(ctrl/folder,panel,row['sha']))
-    out = dict(program=digest(Path(__file__)), result=digest(Path('result.json')),
+    out = dict(program=digest(Path(__file__)), result=digest(result),
                motion=motion(ctrl,panel,plan), check=check(panel,table,report['points']))
     for arm in ('D','F'):
         for line, old, new in [('A','P6','L'),('B','E0_R0','E1_R0'),('B','E0_R1','E1_R1'),
@@ -121,4 +122,4 @@ def main(root):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]))
+    main(*map(Path,sys.argv[1:]))

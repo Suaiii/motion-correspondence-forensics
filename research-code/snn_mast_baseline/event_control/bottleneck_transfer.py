@@ -12,7 +12,7 @@ from coverage_train import save_json
 from match_pair_review import auc_fake_vs_real, equal_fpr_recall
 
 
-def main(root):
+def main(root, manifest=Path('runs.json')):
     panel = Panel(root)
     meta = {row['sample_id']:row for row in map(json.loads,(root/'snn_event_20261225_v1/data/cohort.jsonl').open())}
     real, pika = [[i for i,q in meta.items() if q['split']=='train' and q['label']==label] for label in (0,1)]
@@ -26,7 +26,7 @@ def main(root):
     names = ['train_real','train_pika','seen','dev_real',*SOURCES]
     rates = {k:[sum(map(exact,g)),len(g)] for k,g in zip(names,groups,strict=True)}
     out = {}
-    for folder, row in json.loads(Path('runs.json').read_bytes()).items():
+    for folder, row in json.loads(manifest.read_bytes()).items():
         path = root/'snn_bottleneck_20261227_v1/control'/folder
         receipt = json.loads(verified(path/'receipt.json',row['sha']).read_bytes())
         if 'runs' not in receipt:
@@ -46,9 +46,10 @@ def main(root):
                     point[v] = dict(pika=float(np.mean(f>cut)),equal=equal_fpr_recall(r,f),
                                     auc=auc_fake_vs_real(r,f))
                 out[k] = point
-    save_json(Path('transfer.json'),dict(script=digest(Path(__file__)),eighth_grid=rates,rows=out))
+    save_json(Path('transfer.json'),dict(script=digest(Path(__file__)),manifest=digest(manifest),
+                                         eighth_grid=rates,rows=out))
     print('complete',digest(Path('transfer.json')))
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]))
+    main(*map(Path,sys.argv[1:]))
