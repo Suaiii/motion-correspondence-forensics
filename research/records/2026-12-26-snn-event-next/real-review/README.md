@@ -28,7 +28,7 @@
 `scores.py` 在云端运行，只从 `real/` 读取冻结模型包、2,000 条诊断配对表、原片/CRF32 逐片分数和主汇总；打印中只有聚合值与文件摘要：
 
 ```sh
-ssh -p 48643 root@connect.westb.seetacloud.com \
+ssh "$SNN_HOST" \
   /root/autodl-tmp/cvpr27/environment/venv/bin/python -B - \
   < research/records/2026-12-26-snn-event-next/real-review/scores.py
 ```

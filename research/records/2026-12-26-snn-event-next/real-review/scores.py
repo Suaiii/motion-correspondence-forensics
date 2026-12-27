@@ -90,7 +90,14 @@ def audit():
     independent = reconstruct()
     return {
         'cohort':{'n_real_videos':2000,'views':list(VIEWS),'heads':list(HEADS)},
-        'sha256':{name:digest(R/name) for name in
+        'scope':('Kinetics-400 validation real videos only; does not measure fake recall, '
+                 'generator transfer, platform propagation, or SNN-vs-ANN causal effects.'),
+        'limitations':[
+            'The 2,000 videos are a diagnostic development sample, not a locked final test set.',
+            'Official train/validation annotation IDs were checked; this review did not independently '
+            'decode videos, repeat rejected timeline checks, verify archive transport, or inspect upstream encoder history.',
+            'Paired Wilson intervals shown per view are binomial intervals; they are not paired intervals for the clean-to-CRF32 change.'],
+        'frozen_thresholds_and_scores_sha256':{name:digest(R/name) for name in
                   ('clean.scores.jsonl','crf32.scores.jsonl','results.json')},
         'independent_reconstruction':independent,
         'comparison_to_main_results':compare_main(independent)}
