@@ -1,20 +1,89 @@
 {
-  "run": "snn_bottleneck_20261227_v1/b",
+  "run": "snn_bottleneck_20261227_v1/control/input2",
   "input_run": "snn_event_20261225_v1/data",
   "clean_sha256": "138527c09555203cf9b53f893c313d4cec7b8c4ad6e081db236b214dc4386380",
   "crf32_sha256": "0e075da1e2c1671bed836e842197f5a6cae7918a8d70f019d7dd3df4589397ae",
   "cohort_sha256": "74df3baff96710ecbb854f91783b0aa9fa54c86dd18ab299af162fe3a3a0628f",
-  "train_per_source": {"kinetics400": 6000, "pika": 6000},
+  "train_per_source": {
+    "kinetics400": 6000,
+    "pika": 6000
+  },
   "calibration_n": 1000,
   "development_real_n": 2000,
-  "development_held_sources": ["Crafter", "Gen2", "HotShot", "Lavie", "ModelScope", "MoonValley", "MorphStudio", "Show_1", "Sora"],
+  "development_held_sources": [
+    "Crafter",
+    "Gen2",
+    "HotShot",
+    "Lavie",
+    "ModelScope",
+    "MoonValley",
+    "MorphStudio",
+    "Show_1",
+    "Sora"
+  ],
   "development_held_n": 6876,
   "low_motion_real_n": 200,
-  "seeds": [17, 29, 43],
-  "r1": {"steps": 1880, "batch_size": 64, "visits": 120320, "lr": 0.001, "min_lr": 0.00001, "weight_decay": 0.0001, "gradient_clip": 5.0, "hidden": 64},
-  "bootstrap": {"draws": 4000, "seed": 2026122701},
-  "e1": {"grid": 14, "radius": 1, "lowpass_kernel": 5, "boundary": "edge_replicate", "tie_order": "dy_then_dx", "control": "zero_displacement"},
-  "arms": ["E0", "E1", "E1Z"],
-  "readouts": ["R0", "R1"],
-  "views": ["clean", "crf32"]
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "r1": {
+    "steps": 1880,
+    "batch_size": 64,
+    "visits": 120320,
+    "lr": 0.001,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "hidden": 64
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "seed": 2026122701
+  },
+  "e1": {
+    "grid": 14,
+    "pixels": 224,
+    "block": 16,
+    "offsets": [
+      0,
+      -2,
+      2
+    ],
+    "lowpass_kernel": 5,
+    "boundary": "edge_replicate",
+    "tie_order": "zero_first",
+    "sham_roll": [
+      7,
+      7
+    ],
+    "replace": [
+      0,
+      1,
+      2
+    ]
+  },
+  "arms": [
+    "E0",
+    "E1",
+    "S"
+  ],
+  "readouts": [
+    "R0",
+    "R1"
+  ],
+  "views": [
+    "clean",
+    "crf32"
+  ],
+  "limits": {
+    "clean": -0.01,
+    "crf": 0.02,
+    "fpr": 0.055,
+    "change": 0.005,
+    "positive": 5
+  },
+  "batch_extract": 8,
+  "shard": 512
 }

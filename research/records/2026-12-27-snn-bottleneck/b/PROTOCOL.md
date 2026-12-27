@@ -1,5 +1,7 @@
 # B protocol (locked 2026-12-27 UTC)
 
+**2026-12-27 开训前修订：以下为初稿。转码索引检查失败，未产生模型。[实际方案](EXECUTION.md) 取代此处位移操作、运行号与执行顺序。**
+
 ## Frozen inputs
 
 - Cloud project: `/root/autodl-tmp/cvpr27`.
