@@ -208,6 +208,11 @@ def render_path(row, view, manifest, render_map):
         marker = render_map[row["sample_id"]]
         path = marker["path"]
         expected = marker["pts"]
+        source_row = manifest[row["sample_id"]]
+        require(marker["sample_id"] == row["sample_id"], "render marker sample ID")
+        require(marker["original"] == source_row["expected_sha256"], "render marker original digest")
+        require(expected == source_row["native_pts"], "render marker native PTS")
+        require(digest(path) == marker["sha256"], "rendered video digest")
     frames = _decode(path, expected)
     return frames
 
@@ -222,8 +227,10 @@ def build_render_map():
             continue
         sid = marker.get("sample_id")
         if sid and marker.get("sha256"):
-            path = folder / (marker["sha256"] + ".mp4")
+            path = marker_path.with_suffix(".mp4")
             if path.exists():
+                require(marker_path.stem == hashlib.sha256(sid.encode()).hexdigest(),
+                        f"render marker path identity {sid}")
                 result[sid] = {**marker, "path": str(path)}
     return result
 
@@ -614,11 +621,41 @@ def run_materialize(clean, crf, sel, manifest):
                clean_ids_sha=hashlib.sha256("\n".join(clean["rows"][i]["sample_id"] for i in clean_ids).encode()).hexdigest(),
                crf32_ids_sha=hashlib.sha256("\n".join(crf["rows"][i]["sample_id"] for i in crf_ids).encode()).hexdigest(),
                offsets_sha={v: digest(OUT / f"flow_{v}.pt") for v in VIEWS},
-               highfreq_selected_mean={v: float(x["high_selected"][:, 1:].mean()) for v, x in (("clean", clean_flow), ("crf32", crf_flow))},
-               highfreq_zero_mean={v: float(x["high_zero"][:, 1:].mean()) for v, x in (("clean", clean_flow), ("crf32", crf_flow))},
-               valid_fraction={v: float(x["valid"][:, 1:].mean()) for v, x in (("clean", clean_flow), ("crf32", crf_flow))})
+               views={v: _flow_summary(x) for v, x in (("clean", clean_flow), ("crf32", crf_flow))},
+               per_clip={v: _flow_per_clip(x) for v, x in (("clean", clean_flow), ("crf32", crf_flow))})
     (OUT / "material.json").write_text(json.dumps(rec, indent=2, sort_keys=True) + "\n")
     return clean_flow, crf_flow
+
+
+def _flow_summary(flow):
+    offsets = flow["offsets"][:, 1:].to(torch.float32)
+    magnitude = torch.linalg.vector_norm(offsets, dim=-1)
+    return dict(mean_abs_displacement=float(magnitude.mean()),
+                nonzero_displacement_fraction=float((magnitude > 0).float().mean()),
+                low_selected_cost=float(flow["low_cost"][:, 1:].mean()),
+                low_zero_cost=float(flow["zero_cost"][:, 1:].mean()),
+                high_selected_cost=float(flow["high_selected"][:, 1:].mean()),
+                high_zero_cost=float(flow["high_zero"][:, 1:].mean()),
+                valid_fraction=float(flow["valid"][:, 1:].mean()),
+                effective_pairs=int(flow["valid"][:, 1:].flatten(2).any(-1).sum()))
+
+
+def _flow_per_clip(flow):
+    offsets = flow["offsets"][:, 1:].to(torch.float32)
+    magnitude = torch.linalg.vector_norm(offsets, dim=-1)
+    valid = flow["valid"][:, 1:].bool()
+    return [
+        dict(sample_id=sid,
+             mean_abs_displacement=float(magnitude[i].mean()),
+             nonzero_displacement_fraction=float((magnitude[i] > 0).float().mean()),
+             low_selected_cost=float(flow["low_cost"][i, 1:].mean()),
+             low_zero_cost=float(flow["zero_cost"][i, 1:].mean()),
+             high_selected_cost=float(flow["high_selected"][i, 1:].mean()),
+             high_zero_cost=float(flow["high_zero"][i, 1:].mean()),
+             valid_fraction=float(valid[i].float().mean()),
+             any_effective_cell_by_pair=valid[i].flatten(1).any(-1).tolist())
+        for i, sid in enumerate(flow["ids"])
+    ]
 
 
 def run_fit(clean, crf, manifest, sel, clean_flow, crf_flow, device):
@@ -761,6 +798,16 @@ def main():
     clean, crf, manifest = load_data()
     sel = select_rows(clean, crf)
     OUT.mkdir(parents=True, exist_ok=True)
+    protocol_path = ROOT / "research" / "records" / "2026-12-27-snn-bottleneck" / "b" / "PROTOCOL.md"
+    identity = dict(run=CFG["run"], input_run=CFG["input_run"],
+                    script_sha256=digest(HERE / "run.py"),
+                    config_sha256=digest(HERE / "config.json"),
+                    protocol_sha256=digest(protocol_path),
+                    clean_sha256=CFG["clean_sha256"], crf32_sha256=CFG["crf32_sha256"],
+                    cohort_sha256=CFG["cohort_sha256"], selected_train=len(sel["train"]),
+                    selected_calibration=len(sel["cal"]), selected_development=len(sel["dev_crf"]),
+                    selected_low_motion=len(sel["low_dev_pos"]))
+    (OUT / "identity.json").write_text(json.dumps(identity, indent=2, sort_keys=True) + "\n")
     if args.mode in ("materialize", "all"):
         clean_flow, crf_flow = run_materialize(clean, crf, sel, manifest)
     else:
@@ -777,8 +824,7 @@ def main():
         results, models, endpoint_meta, weight_meta = run_fit(clean, crf, manifest, sel, clean_flow, crf_flow, device)
         save_outputs(results, models, endpoint_meta, weight_meta, sel, clean, crf, clean_flow, crf_flow)
         boot = run_bootstrap(results, sel)
-        receipt = dict(verified=True, config_sha256=digest(HERE / "config.json"),
-                       script_sha256=digest(HERE / "run.py"), clean_sha256=CFG["clean_sha256"], crf32_sha256=CFG["crf32_sha256"],
+        receipt = dict(verified=True, identity=identity,
                        endpoints=len(results), models=len(models), bootstrap=CFG["bootstrap"],
                        files={p.name: digest(p) for p in OUT.iterdir() if p.is_file()},
                        endpoint_tags=sorted(results), device=str(device), torch=str(torch.__version__))
