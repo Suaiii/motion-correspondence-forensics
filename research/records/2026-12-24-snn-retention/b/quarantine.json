@@ -1,0 +1,84 @@
+{
+  "admitted_keys": 0,
+  "alert_combinations": {
+    "official_test": 9,
+    "official_test+same_prompt+train_val": 126,
+    "same_prompt+train_val": 112
+  },
+  "blocks_sha256": "71b3ac5313831f6176f021591fa1c0d5a664125eac5fe3d1f3cdd3b2d9b6c813",
+  "cluster_sizes": {
+    "1": 13603,
+    "2": 968,
+    "3": 121,
+    "4": 18,
+    "5": 4,
+    "6": 1
+  },
+  "commit": "eea9106b7996246fa62406b16ce1225cacbba1b3",
+  "independent_content_clusters": null,
+  "materials_sha256": "badbd90f1a6f0d2d8c3fdb7bb321977b68398fee1c456014a780e5a1f1638ba5",
+  "metadata_remaining_keys": 14715,
+  "metadata_remaining_rows": 16000,
+  "native_common_format": null,
+  "private_jsonl_sha256": "e7c0c3b204eef989c1a11cf5879b3bb6b808b700d835d753f70d10744a691e92",
+  "role_alerts": {
+    "HunyuanVideo": {
+      "same_signature_groups": 51,
+      "size_histogram": {
+        "2": 33,
+        "3": 9,
+        "4": 4,
+        "5": 1,
+        "7": 1,
+        "13": 1,
+        "39": 1,
+        "77": 1
+      },
+      "test_alert_keys": 124,
+      "test_alert_rows": 132,
+      "test_alerts_before_exclusions": 136,
+      "touches_previously_excluded": 11,
+      "within_train_val_keys": 227,
+      "within_train_val_rows": 237
+    },
+    "Wan2.1": {
+      "same_signature_groups": 55,
+      "size_histogram": {
+        "2": 36,
+        "3": 10,
+        "4": 3,
+        "5": 2,
+        "7": 1,
+        "14": 1,
+        "41": 1,
+        "77": 1
+      },
+      "test_alert_keys": 135,
+      "test_alert_rows": 143,
+      "test_alerts_before_exclusions": 148,
+      "touches_previously_excluded": 12,
+      "within_train_val_keys": 238,
+      "within_train_val_rows": 248
+    },
+    "real": {
+      "same_signature_groups": 2,
+      "size_histogram": {
+        "2": 2
+      },
+      "test_alert_keys": 0,
+      "test_alert_rows": 0,
+      "test_alerts_before_exclusions": 0,
+      "touches_previously_excluded": 0,
+      "within_train_val_keys": 4,
+      "within_train_val_rows": 4
+    }
+  },
+  "source_sha256": "7516a2fbe85ed4975030cc10f145e53360ba069f2fd07a59f5d4ac8d6e9e7a59",
+  "strata": {
+    "train": 11924,
+    "train+val": 387,
+    "val": 2404
+  },
+  "withheld_keys": 247,
+  "withheld_rows": 330
+}

@@ -1,0 +1,1791 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+  "training": false,
+  "conditions": [
+    "U",
+    "P",
+    "C"
+  ],
+  "inputs": {
+    "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+    "status": "pass",
+    "snapshot": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "base": "74fae9fe4c6b6163050bc7f6287d045de54c3419",
+      "branch": "snn/retention-a",
+      "tar_sha256": "4a50940d934cdfb33a293683a1ff47b7ace190a67303ff0ad82ab01251a1f3ad",
+      "config_sha256": "b64d36c44d531ee9dd0d9b666c84717e60a2a239a4721f5c3a9a92922d2cecda",
+      "prereg_sha256": "c45666680d647ff79b21b07c320524a15d034f087e40589ccc419c955cb7114a",
+      "files": 18
+    },
+    "dependencies": 144,
+    "inputs": {
+      "cache_sha256": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+      "views_sha256": "dc58d085d8339ce9c277b6e96a12d0426c906e83678f446fa7659560870d4884",
+      "indices": {
+        "989": {
+          "file": "dev989_indices.npy",
+          "rows": 2967,
+          "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+          "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+        },
+        "993": {
+          "file": "dev993_indices.npy",
+          "rows": 2979,
+          "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+          "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+        }
+      },
+      "training_config_sha256": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+      "b4_receipt_sha256": "6ce03ffaae3597427b3e8058f3a0b6880165b8b6e0e85c0db239659348e9a8d5",
+      "qualification_sha256": "2a40889a8dddc9283363992466d2786a9b41ead723f82518335708371905f622",
+      "dependencies_sha256": "d983fd7a7a362c4418ad6680f0875e3bf738bd4b555b74e65695fcef84839af9"
+    },
+    "calibration": 400,
+    "panel": [
+      989,
+      993
+    ],
+    "cross_split_overlap": {
+      "ancestor_id": 0,
+      "sample_id": 0,
+      "media_sha256": 0,
+      "original_rgb_sha256": 0
+    },
+    "row_negatives": 12,
+    "training_ids_sha256": {
+      "H": "d0bd123926557319a4227912f57861af0dc30d95a92f80989afa696515ebd84c",
+      "W": "204a1059951f8a7cd8a2d756f8ef6b489959cc2b902b48ca44c06dc79dea748c"
+    },
+    "media": {
+      "groups": 993,
+      "rgb_sha256": "335c6a69c8a6222b7e53ff878a2f6ec8897e79d8c86080978b1924d41b5b2caf",
+      "feature_sha256": "02fe371313faea7e8c35ae02b17b797c129b08bcb730cceb4934590003c7bcd5",
+      "seal_sha256": "e3517a1f75b818a1d25a914fb8e57b28126efec34f68434002f49ffd52d0c172",
+      "pts_and_brackets": 2979,
+      "explicit_grid_and_geometry": 822,
+      "relative_pts_only": 2157
+    },
+    "paired_sha256": "e2c71850b33f361f806f760f60921f0a40f8112cbee270d6749e2eeacbda5163",
+    "archived_rate_checks": 288,
+    "models": {
+      "101-H-i1d1": {
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "order": "d6d86d6a957752d5f96176ad78da6e05741e89cf613b487864b0bbd520cd85a5",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "c1dcc2ea4e21f5f481d700757300d9a375e71ee1adb4a841a8eb7cbd70bc7c2a",
+        "checkpoint_sha256": "fe97e8528713e7afc52736569e184211f8f4f7968d39b4b0365f274183406278",
+        "scores_sha256": "7f0a5116e73210dc9d7654d4d7ccfa6c751d5e6917378c878dd8ddc20870ce39",
+        "ar2_sha256": "8998433a9b51e6cd4f7e543d1036cb59e71af3a3c96529ccd3a507b5861ab556",
+        "checks": 24
+      },
+      "101-H-i1d0": {
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "order": "d6d86d6a957752d5f96176ad78da6e05741e89cf613b487864b0bbd520cd85a5",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "4e37450db5ee6cce79aa47efde1129e2d1416762ee2afc6246d931eec1c5a070",
+        "checkpoint_sha256": "c99fcafa1de2ecc0ce74f5a42a9dd87c680e020b21146784e24cc5500f9abdbe",
+        "scores_sha256": "d51bec79c3d3ebd07bacc742ef6c4d854fcc74e65c8745d2df2cff6e4d1d87ad",
+        "ar2_sha256": "78cc7e820adc801d22c2b790c53f14f5d4920613ff1285ccc80179438d0d298b",
+        "checks": 24
+      },
+      "101-W-i1d1": {
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "order": "4385ee5c1e84d0137d741c95a8760792dda70ba850eb89ba95f196471aff4a5b",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "9be329cca59ee203ca138d6e5907b07ae27bfdc153d45f9bd026f7a9f01a8f5d",
+        "checkpoint_sha256": "c880b23b9712bf164f4dfbe5e722f398230cbc7d0eb023dd644d4b2d76ce7932",
+        "scores_sha256": "836246516b14883a6e98f91442d9386bc1b1aba37f3edae28a7b75ef2f9a2f69",
+        "ar2_sha256": "dce46aedd379e6a21f7146b7f2fcadce4dbb404213546ac06492d6aefe962d49",
+        "checks": 24
+      },
+      "101-W-i1d0": {
+        "initial_sha256": "e3c6ca338ac274947a05e9e8be27e13a8b3bd8e3601537b558104f643f03d20f",
+        "order": "4385ee5c1e84d0137d741c95a8760792dda70ba850eb89ba95f196471aff4a5b",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "82477d32537a1a77cce3e11deb56f1cce9484e6f2d5350953b064e8bb068ad84",
+        "checkpoint_sha256": "25882788301b5a1c43f7b34d2f64a24e1a221ac3c7c2045710382531dfe6b649",
+        "scores_sha256": "412763d45490636f62ad1849fedd125d7fd459a1436f84565f5063e461e5019a",
+        "ar2_sha256": "11763139675a98428083574b53faec54f9e5fbf4bef50252542d5015570c17ce",
+        "checks": 24
+      },
+      "103-H-i1d1": {
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "order": "a2a0d84ec126939cf36209686edad123d077af2b6f861168ee8bd7814253e778",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "874b8197ccb95188e20124857f7a656b3c944a8121620370a2cd3f1504769168",
+        "checkpoint_sha256": "9b437bfbd6a1805270171159ea0a871bbd591533869734eebb9463fdb60c05de",
+        "scores_sha256": "80dbb661b223e6922e4ded0fb2706329f0c57fd9a0ce35f0f7671be0e8055137",
+        "ar2_sha256": "0a71ddfcbd74255a9aabc11fbd88c5083203958e17540b011df05def2d3117df",
+        "checks": 24
+      },
+      "103-H-i1d0": {
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "order": "a2a0d84ec126939cf36209686edad123d077af2b6f861168ee8bd7814253e778",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "6c8458f5135bbdfc97cfd0b674ee90284faf23e7753093c9cc912a4f6006050a",
+        "checkpoint_sha256": "7b42dff69342c065fc818cf5224ef068dea93479dd9594ba4c4d561c8bc476c9",
+        "scores_sha256": "7a05e2ea423da9058c6e63d42718b6143815b8fc3ac143df3037a2bef971c917",
+        "ar2_sha256": "06574dd674e1e20df10a7345bb84b5994c8d4072b59cadc5f7eb29ac779fc7e8",
+        "checks": 24
+      },
+      "103-W-i1d1": {
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "order": "482c34d4e8fce8d3bf94b317074d3f52d056f5a092f1352db89386641548821d",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "e1610ea49f209ef04f2f9b315a759d25558e0fce118544be2558d6cff17b95d6",
+        "checkpoint_sha256": "46be4a5d3e3da69c49ff8e66195063a80d87dd3fa0ca997f76517714fe2f7b7a",
+        "scores_sha256": "81b5979bbb872387083b4fd069397f4dd3d78a0b54b273122e92f5db350af063",
+        "ar2_sha256": "78182957ffdf79d89fcf9d1208b3d33d8970381498403e1cf3901814d119bc36",
+        "checks": 24
+      },
+      "103-W-i1d0": {
+        "initial_sha256": "b3dc4d0ae1018af89c78fa34735996b217ed4c91d41a05def578a8a2e2d9a3ef",
+        "order": "482c34d4e8fce8d3bf94b317074d3f52d056f5a092f1352db89386641548821d",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "b8f2fc3c40a3fcf4dd31d0666894fc0556b49244f0c01c675da35c3ac99c2948",
+        "checkpoint_sha256": "0a449d3d063bcf87ecbe60c513b1049fa75fc7c6c6867a78b64efdee9bc9e0e4",
+        "scores_sha256": "34370cc6cc7e014b392ff7433f44dbc9fd6f6394a53cf1fb59934538a19c8aa6",
+        "ar2_sha256": "62430e3b6b70cc0506567aafb54c3ede5063ebaaa4947e594002d3d1a4873b4c",
+        "checks": 24
+      },
+      "107-H-i1d1": {
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "order": "2498642f6d0ba78e779d6f0b0ba8cbe7740f07dfca2b632938df355f5ff84a39",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "2248e8ff33b7c7c09d17a21e1caa8c35772618280dad63c916780e3ee5f7d2e2",
+        "checkpoint_sha256": "fae3a536ab305ef73553ee5dc03c794301996b5c44d5c81297cf45b1d55fb759",
+        "scores_sha256": "86d98e3fd9ac81dccfcf0fd17a6c05945c5783dd35afae68fc66aef2c1392495",
+        "ar2_sha256": "52dcbc57ca874bc5748af2ed654c066fb2f024c0a5e9c81780d398979631b676",
+        "checks": 24
+      },
+      "107-H-i1d0": {
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "order": "2498642f6d0ba78e779d6f0b0ba8cbe7740f07dfca2b632938df355f5ff84a39",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "1ee67e3454d17cab0e776fde8525fd5eda081cb855774cede4a655772fc9d3dc",
+        "checkpoint_sha256": "48eb374413fe38a14377138afe105cb88975cf91bbd1e905970aaa99e2f2ae28",
+        "scores_sha256": "20347b306a688130ae943e46b2be2f89dfc1e4c9e0703907e3bcae633efbbfc0",
+        "ar2_sha256": "2662aa82ca7c403247114ba7d97e53e6b27937378c5e911edeb06e6dfe955c25",
+        "checks": 24
+      },
+      "107-W-i1d1": {
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "order": "cb70f0aec69eec635f0f78423bffe575046fbec78e43aa7073e3c0c0cde9b659",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "fd21afacfac2b05dc74a77761d94bc26d4db94eaa15fa792e380942f94d918b4",
+        "checkpoint_sha256": "ce50623c6465885b2c98b6d4d98699d6c24eee9200a8d7ac54f524a7bdcfa9a0",
+        "scores_sha256": "32aea683a1a052347c2863d6335c01823bc14f014d0c8400680ccf3a0c441eaa",
+        "ar2_sha256": "945c37299fce825eabaf8f019f094d8a1a1868155588563b0703a1d525ce8b7e",
+        "checks": 24
+      },
+      "107-W-i1d0": {
+        "initial_sha256": "ba8f93bf907daa79a68804e404c1debdfc80b77275b75b7abd76e7108dadfc00",
+        "order": "cb70f0aec69eec635f0f78423bffe575046fbec78e43aa7073e3c0c0cde9b659",
+        "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+        "receipt_sha256": "a1f576cf9601775c16db51e6edbaf4b37ad14357dbc2ddbe3de899c919e49013",
+        "checkpoint_sha256": "259901ac1d08bf0e8f1b7e5a559540a7bf6e2dd298682a0d6eef8608900b020b",
+        "scores_sha256": "0ee98f410318b06e13a1b213075832a17d47afac8f785b2525dd8f3f5a66ee42",
+        "ar2_sha256": "ecb860c75d9b0693fd70afe47bf5df3baf437b038d4a2a32a2538fc852fa3e62",
+        "checks": 24
+      }
+    },
+    "free_start": 70766825472,
+    "free_end": 70766821376,
+    "seconds": 39.39090684428811
+  },
+  "models": {
+    "101-H-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "101-H-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "fe97e8528713e7afc52736569e184211f8f4f7968d39b4b0365f274183406278",
+      "state_sha256": "995104fcda1ed9d592bde34d9206550e5d2ec77b05bf5eb21b21d4a9f891e57b",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "64c9c46e41cd4f652846180bc7389ebb062e81ba470bf6cce0c2a211fd10365b",
+      "selection_sha256": "fc7c9283b7937c6bda26fcb2c96be5d04c52d63fce90cbd2aec481f1f8836610",
+      "admission_sha256": "fe11af634cc5f7e5f28edf885dc2413bd21cf9174dcafd0077b2b8ccb4790445",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.1746728420257568,
+        1.7406156063079834
+      ],
+      "own": [
+        1.1746728420257568,
+        1.7406156063079834
+      ],
+      "verified": 2979,
+      "setup_s": 2.0003509260714054,
+      "select_s": 2.934511538594961,
+      "replay_s": 30.79019568860531,
+      "replace_s": 29.277895968407393,
+      "seconds": 65.11187429353595,
+      "paired_clips_s": 49.59371802603644,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70762090496,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "101-H-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "101-H-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "c99fcafa1de2ecc0ce74f5a42a9dd87c680e020b21146784e24cc5500f9abdbe",
+      "state_sha256": "e7655f134e373f181c526a7d30ffeb092bbd3f9e363435b85999dddfaeb26a44",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "22fbdc52db4f62e2ad76c49d8a4c35ec056e37da5ffd34757a6d4ed8064aed56",
+      "selection_sha256": "407dc26c83c766dd2fce034e53c0cc32c1621316edc4347c62b88c1830b36d2a",
+      "admission_sha256": "cefcd07aa02ddd854edf31bfd2e5db8dbafb122f396d0e136cb2e94db02d4305",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.583114743232727,
+        1.5845907926559448
+      ],
+      "own": [
+        1.583114743232727,
+        1.5845907926559448
+      ],
+      "verified": 2979,
+      "setup_s": 2.1265163719654083,
+      "select_s": 2.5415357276797295,
+      "replay_s": 26.17167331650853,
+      "replace_s": 24.698996670544147,
+      "seconds": 55.647972121834755,
+      "paired_clips_s": 58.56026666757482,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70698930176,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "101-W-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "101-W-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "c880b23b9712bf164f4dfbe5e722f398230cbc7d0eb023dd644d4b2d76ce7932",
+      "state_sha256": "3eccba6d243c56c2eba3c1a4cf78dbc9281322ded6b26f039735cf1f936d75e3",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "7e9205d4b7bd0307aa1ba483470abb4d9863e468997fb94825ecf14a88ade896",
+      "selection_sha256": "a486281fd8b9f4a207cdd9ad1467cf5f602818e3311fd610c0c2af8d33762882",
+      "admission_sha256": "56151b45a10475c06d227d201587436cc1dc1816c2a7ea22794f3404c7ea7eb3",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.7847144603729248,
+        1.9663803577423096
+      ],
+      "own": [
+        1.7847144603729248,
+        1.9663803577423096
+      ],
+      "verified": 2979,
+      "setup_s": 2.0640567615628242,
+      "select_s": 2.9232742562890053,
+      "replay_s": 30.643250439316034,
+      "replace_s": 29.195546064525843,
+      "seconds": 64.93154816702008,
+      "paired_clips_s": 49.78375525665422,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70635819008,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "101-W-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "101-W-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "25882788301b5a1c43f7b34d2f64a24e1a221ac3c7c2045710382531dfe6b649",
+      "state_sha256": "a214d772e09e7be10547e90c492e665b06c0adecea8e9ba9b198d9c7c41bba0c",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "c6ab0c54181c5f4a5f2c62023289be73d207974c9b8f5d6c35e5865cd3bfcf19",
+      "selection_sha256": "ab7ee4b3794328a83872b9e079a40f57d1d699a082aa95bda5845cc21b24fd3a",
+      "admission_sha256": "eb5219800cd0952b2f858dd9e77e86ff8e21b7ab80c81863da00f7d916d0320c",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.4645026922225952,
+        1.5721803903579712
+      ],
+      "own": [
+        1.4645026922225952,
+        1.5721803903579712
+      ],
+      "verified": 2979,
+      "setup_s": 2.0395359210669994,
+      "select_s": 2.5402290299534798,
+      "replay_s": 26.228402230888605,
+      "replace_s": 24.702403236180544,
+      "seconds": 55.62042111158371,
+      "paired_clips_s": 58.49112286131352,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70569889792,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "103-H-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "103-H-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "9b437bfbd6a1805270171159ea0a871bbd591533869734eebb9463fdb60c05de",
+      "state_sha256": "2468ce70e70bf0e7fcf7d183099f24d05e07dbedc522dea0f1026d6647a8a0c2",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "119b332a34447a370fc82705c5faafdff557a2c3e66e2e2124ad7f022532440c",
+      "selection_sha256": "e5fc1ad18c7519eadabd17abbe5c4feb640db6630f77dfb39c60785e8c199faa",
+      "admission_sha256": "4ad82890a823084e7fc3b83bd380b671be16b35709ea13812d7aac3769c372c6",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.0938966274261475,
+        1.810146689414978
+      ],
+      "own": [
+        1.0938966274261475,
+        1.810146689414978
+      ],
+      "verified": 2979,
+      "setup_s": 2.0594335310161114,
+      "select_s": 2.9707001000642776,
+      "replay_s": 30.573960915207863,
+      "replace_s": 29.159964356571436,
+      "seconds": 64.87456427142024,
+      "paired_clips_s": 49.87115757831168,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70506033152,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "103-H-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "103-H-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "7b42dff69342c065fc818cf5224ef068dea93479dd9594ba4c4d561c8bc476c9",
+      "state_sha256": "d186eaac088328e6eb5addcc1a30487f5ae5e7ea32cd5a31cfb9adaee799a6fa",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "6f85ed4f534f508f946d3fa71e070ccbe0bb0d60f45bac17def23b195ea01ee9",
+      "selection_sha256": "16ab6e3c4e58816129a757f8de8efd38d9a95d343dce4a22e5bd0efa84695e92",
+      "admission_sha256": "1a5bfc8be0248f9694a46e9531fef222b1033a51c88ad30b94b14897fe15a971",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.4555147886276245,
+        1.7558338642120361
+      ],
+      "own": [
+        1.4555147886276245,
+        1.7558338642120361
+      ],
+      "verified": 2979,
+      "setup_s": 2.0969270952045918,
+      "select_s": 2.5484161004424095,
+      "replay_s": 26.113291930407286,
+      "replace_s": 24.68809463083744,
+      "seconds": 55.55862847343087,
+      "paired_clips_s": 58.64013172964484,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70442921984,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "103-W-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "103-W-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "46be4a5d3e3da69c49ff8e66195063a80d87dd3fa0ca997f76517714fe2f7b7a",
+      "state_sha256": "5f7cbd282d291eb63b4a0af1749ac6537025c897167703635cbd871cee026a7e",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "8f43cc6541a89312f52de020c16b1fa0aad360d77f68ae1c237047942a6f3526",
+      "selection_sha256": "886ea26134ef5f3c780699de48ad0699c2ddd763b036f0b4a05b47d93dc4856a",
+      "admission_sha256": "9dcb31ee39c8e63adcca29f82192063b5a3d0c130218cf4be1f6b8dd8171508f",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.8828346729278564,
+        2.3397176265716553
+      ],
+      "own": [
+        1.8828346729278564,
+        2.3397176265716553
+      ],
+      "verified": 2979,
+      "setup_s": 2.042632807046175,
+      "select_s": 2.950809847563505,
+      "replay_s": 30.647919677197933,
+      "replace_s": 29.03778552636504,
+      "seconds": 64.79189944267273,
+      "paired_clips_s": 49.91144847564215,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70379810816,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "103-W-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "103-W-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "0a449d3d063bcf87ecbe60c513b1049fa75fc7c6c6867a78b64efdee9bc9e0e4",
+      "state_sha256": "b2a2c876d957eba17b3b3d3c79073800bd2ed7384b4c3c92dfcc65833c48bef3",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "ec90c2aef7e7434dbe875f97fa306fba0a3df88891114ba8b31da17d714714c7",
+      "selection_sha256": "4d91c9fdf5e792d7351387f4133c62a6392c837a4963c3593152a902e9063c6d",
+      "admission_sha256": "4e93840b6e250ea165a6830eca0c954b57b88656b1091fb1a2bb122a0d371c8a",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.672849178314209,
+        1.9736846685409546
+      ],
+      "own": [
+        1.672849178314209,
+        1.9736846685409546
+      ],
+      "verified": 2979,
+      "setup_s": 1.986325066536665,
+      "select_s": 2.5400242395699024,
+      "replay_s": 26.097334768623114,
+      "replace_s": 25.131747737526894,
+      "seconds": 55.867331236600876,
+      "paired_clips_s": 58.15056320093911,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70316699648,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "107-H-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "107-H-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "fae3a536ab305ef73553ee5dc03c794301996b5c44d5c81297cf45b1d55fb759",
+      "state_sha256": "a6dc23347615b63fc50eaa47c6a8d67a64afeb12fa0e298d6e8be0ed76497fd3",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "7828049511c161880eedda333abdbc568cbb245c8da6ca233241e78b52f19845",
+      "selection_sha256": "6d8bac9ba25ebc0a2eb0a751aa1e33c768ff5d7a9f314884100f434e05ef602a",
+      "admission_sha256": "778cef68c579c61c6b0659117ec9d5ab05edaa93f73cfed00ebd9ee439fef973",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        2.2207462787628174,
+        2.828155040740967
+      ],
+      "own": [
+        2.2207462787628174,
+        2.828155040740967
+      ],
+      "verified": 2979,
+      "setup_s": 1.9888506680727005,
+      "select_s": 2.933045942336321,
+      "replay_s": 30.66573890671134,
+      "replace_s": 29.18222238495946,
+      "seconds": 64.87906692177057,
+      "paired_clips_s": 49.77613164601808,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70253588480,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "107-H-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "107-H-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "48eb374413fe38a14377138afe105cb88975cf91bbd1e905970aaa99e2f2ae28",
+      "state_sha256": "22e1ae82fb28f124ff9e2f5a6f1527e3df749477fb8d5a2f6cee83f17ba2a1c1",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "baff2824ee192b311c62a6ca947d4c305e30bb8c1802e96a8a0e6638c3540fc8",
+      "selection_sha256": "66c814f01671acba30e58f2c735cc036bd04b7227d1d5895983044db60f440a0",
+      "admission_sha256": "8cc4eaf1d3ecd2ee3670d31288d159d277ed877d3c030b9776af831d8cd6faa9",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        2.4112484455108643,
+        2.901782512664795
+      ],
+      "own": [
+        2.4112484455108643,
+        2.901782512664795
+      ],
+      "verified": 2979,
+      "setup_s": 2.0082662627100945,
+      "select_s": 2.5305119566619396,
+      "replay_s": 26.116988886147738,
+      "replace_s": 24.751207686960697,
+      "seconds": 55.51805040612817,
+      "paired_clips_s": 58.56311410054694,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70190477312,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "107-W-i1d1": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "107-W-i1d1",
+      "status": "pass",
+      "checkpoint_sha256": "ce50623c6465885b2c98b6d4d98699d6c24eee9200a8d7ac54f524a7bdcfa9a0",
+      "state_sha256": "a0d0ddbf5252f4f311d4794cd2292ad9e9f449a9b12e5807b5c94dc025a66312",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "d0fe85e6c579a9f0b10ec5e5bda5cbfbe2e933fdb858038f5ebae40ca6794c49",
+      "selection_sha256": "0ddd4d89352c3612e8c23dcd0fea93af41b0f81ae10d5a7a28352ff331a48a62",
+      "admission_sha256": "50e093dfe5cfc3f68be34181cb1d2b9f69513735a7a7bb9f0659db99ca53ac19",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.034252643585205,
+        2.052185535430908
+      ],
+      "own": [
+        1.034252643585205,
+        2.052185535430908
+      ],
+      "verified": 2979,
+      "setup_s": 1.9987846203148365,
+      "select_s": 2.9225903004407883,
+      "replay_s": 30.77305978536606,
+      "replace_s": 29.080982480198145,
+      "seconds": 64.88826539739966,
+      "paired_clips_s": 49.77107455470734,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70127366144,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    },
+    "107-W-i1d0": {
+      "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+      "tag": "107-W-i1d0",
+      "status": "pass",
+      "checkpoint_sha256": "259901ac1d08bf0e8f1b7e5a559540a7bf6e2dd298682a0d6eef8608900b020b",
+      "state_sha256": "38d129d563ab6f1192c88d9c17095968acb4ee8d298d8d993bd5442954a5d2ab",
+      "inputs_sha256": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "sha256": "4aaae93beefd2cdc84a4acf45a9e05b975f4e021227f5900de0735992c1f30c6",
+      "selection_sha256": "37f590fb417edbd6c5271201618c572514dc628a2e23690967a6b6231c12d778",
+      "admission_sha256": "581b4bc7caa33abbf0fbdc15361eba9c92d8cf8ece0e9e2397fd54c6c7d651f4",
+      "unchanged": true,
+      "buffers": 3,
+      "conditions": [
+        "U",
+        "P",
+        "C"
+      ],
+      "fields": [
+        "l1",
+        "changed",
+        "u_zero",
+        "donor_zero",
+        "u_sat",
+        "donor_sat",
+        "sum_u",
+        "sum_donor",
+        "signed",
+        "up",
+        "down"
+      ],
+      "micro": 8,
+      "checks": {
+        "cal": {
+          "count": 400,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "raw": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "U": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        },
+        "empty": {
+          "count": 2979,
+          "max_abs": 0.0,
+          "fixed_flips": [
+            0,
+            0
+          ],
+          "reranked_flips": [
+            0,
+            0
+          ]
+        }
+      },
+      "cuts": [
+        1.6518528461456299,
+        3.2799034118652344
+      ],
+      "own": [
+        1.6518528461456299,
+        3.2799034118652344
+      ],
+      "verified": 2979,
+      "setup_s": 1.9684764817357063,
+      "select_s": 2.525790646672249,
+      "replay_s": 26.075502578169107,
+      "replace_s": 24.61099139228463,
+      "seconds": 55.289487823843956,
+      "paired_clips_s": 58.77305306886138,
+      "forward_clips": 19072,
+      "peak_bytes": 239548416,
+      "peak_reserved": 331350016,
+      "free_end": 70064254976,
+      "gpu": "NVIDIA GeForce RTX 3080 Ti",
+      "torch": "2.8.0+cu128"
+    }
+  },
+  "logs": {
+    "101-H-i1d0": [
+      {
+        "name": "101-H-i1d0",
+        "log": "101-H-i1d0-1798120119888333731.log",
+        "start_unix": 1798120119.8885098,
+        "free_start": 70762082304,
+        "exit": 0,
+        "seconds": 506.6170186251402,
+        "free_end": 70698926080,
+        "gpu": true,
+        "wait_s": 448.76,
+        "log_sha256": "86a8738f1f7aa70d13308647bc385f4ea559111c73e8649a7ad9fbab8b4e87a8"
+      }
+    ],
+    "101-H-i1d1": [
+      {
+        "name": "101-H-i1d1",
+        "log": "101-H-i1d1-1798119894050343339.log",
+        "start_unix": 1798119894.0508513,
+        "free_start": 70766804992,
+        "exit": 0,
+        "seconds": 225.81252757832408,
+        "free_end": 70762086400,
+        "gpu": true,
+        "wait_s": 158.43,
+        "log_sha256": "28cba889c1111cbd8a8e689292f75254db8a7dca49522b3a8a05b4dcf1f521fe"
+      }
+    ],
+    "101-W-i1d0": [
+      {
+        "name": "101-W-i1d0",
+        "log": "101-W-i1d0-1798121140242504081.log",
+        "start_unix": 1798121140.24266,
+        "free_start": 70635810816,
+        "exit": 0,
+        "seconds": 468.54941323399544,
+        "free_end": 70569885696,
+        "gpu": true,
+        "wait_s": 410.83,
+        "log_sha256": "13db307660d649afb2af5d20137e670371caae8ecfaba27e3844eb3c2604d9a4"
+      }
+    ],
+    "101-W-i1d1": [
+      {
+        "name": "101-W-i1d1",
+        "log": "101-W-i1d1-1798120626522030318.log",
+        "start_unix": 1798120626.5222251,
+        "free_start": 70698921984,
+        "exit": 0,
+        "seconds": 513.6997566670179,
+        "free_end": 70635814912,
+        "gpu": true,
+        "wait_s": 446.57,
+        "log_sha256": "e7ee6206833c131d6d592c0869bba5ed08b74a0f02d8f79643e51984dd160c01"
+      }
+    ],
+    "103-H-i1d0": [
+      {
+        "name": "103-H-i1d0",
+        "log": "103-H-i1d0-1798122088202163709.log",
+        "start_unix": 1798122088.2023134,
+        "free_start": 70506024960,
+        "exit": 0,
+        "seconds": 471.32584108784795,
+        "free_end": 70442917888,
+        "gpu": true,
+        "wait_s": 413.61,
+        "log_sha256": "d3ba9842db879df171303665cb66f2254ffc6667df9aeee87046d5d97f9cefc9"
+      }
+    ],
+    "103-H-i1d1": [
+      {
+        "name": "103-H-i1d1",
+        "log": "103-H-i1d1-1798121608813805414.log",
+        "start_unix": 1798121608.8143234,
+        "free_start": 70569877504,
+        "exit": 0,
+        "seconds": 479.3631694354117,
+        "free_end": 70506029056,
+        "gpu": true,
+        "wait_s": 412.28,
+        "log_sha256": "c0191cdc51d0bef795724f681a3e91697800f08f05e2e9d78f1f32a81dcb6951"
+      }
+    ],
+    "103-W-i1d0": [
+      {
+        "name": "103-W-i1d0",
+        "log": "103-W-i1d0-1798123068340288996.log",
+        "start_unix": 1798123068.3404763,
+        "free_start": 70379802624,
+        "exit": 0,
+        "seconds": 504.7470431700349,
+        "free_end": 70316695552,
+        "gpu": true,
+        "wait_s": 446.77,
+        "log_sha256": "a6975bd5fe0659abe80973fa263f7a6bae8c4120da12f33c654c26a6553e72d9"
+      }
+    ],
+    "103-W-i1d1": [
+      {
+        "name": "103-W-i1d1",
+        "log": "103-W-i1d1-1798122559549226451.log",
+        "start_unix": 1798122559.5493956,
+        "free_start": 70442913792,
+        "exit": 0,
+        "seconds": 508.76947663351893,
+        "free_end": 70379806720,
+        "gpu": true,
+        "wait_s": 441.89,
+        "log_sha256": "18c59c851dea8181bfe6a968e51efce8cf1f888e6f628d84dd917693f591d27d"
+      }
+    ],
+    "107-H-i1d0": [
+      {
+        "name": "107-H-i1d0",
+        "log": "107-H-i1d0-1798124087689440990.log",
+        "start_unix": 1798124087.6896203,
+        "free_start": 70253580288,
+        "exit": 0,
+        "seconds": 472.070015065372,
+        "free_end": 70190473216,
+        "gpu": true,
+        "wait_s": 414.42,
+        "log_sha256": "3f11ddb0e84fdb88aa69cc6b9fa065ee60e3f3389e9785070f04fc8edffc44cf"
+      }
+    ],
+    "107-H-i1d1": [
+      {
+        "name": "107-H-i1d1",
+        "log": "107-H-i1d1-1798123573113707265.log",
+        "start_unix": 1798123573.113877,
+        "free_start": 70316691456,
+        "exit": 0,
+        "seconds": 514.5594400800765,
+        "free_end": 70253584384,
+        "gpu": true,
+        "wait_s": 447.36,
+        "log_sha256": "de29364f5dccda374a49ba1f8e077641c45ba831d517a61f4c31533ca4984e37"
+      }
+    ],
+    "107-W-i1d0": [
+      {
+        "name": "107-W-i1d0",
+        "log": "107-W-i1d0-1798125041132777114.log",
+        "start_unix": 1798125041.132947,
+        "free_start": 70127357952,
+        "exit": 0,
+        "seconds": 468.80056227371097,
+        "free_end": 70064250880,
+        "gpu": true,
+        "wait_s": 411.41,
+        "log_sha256": "df0beec73ce61196e0d0a229c26969436592aed5fd29f2bcd47bf26189d591b8"
+      }
+    ],
+    "107-W-i1d1": [
+      {
+        "name": "107-W-i1d1",
+        "log": "107-W-i1d1-1798124559783277268.log",
+        "start_unix": 1798124559.7834637,
+        "free_start": 70190469120,
+        "exit": 0,
+        "seconds": 481.3275048173964,
+        "free_end": 70127362048,
+        "gpu": true,
+        "wait_s": 414.36,
+        "log_sha256": "3ffad885cef3f8e7b6908645af32be06c381802ff384bbf27d7ca8f4896526ee"
+      }
+    ],
+    "inputs": [
+      {
+        "name": "inputs",
+        "log": "inputs-1798119852573289875.log",
+        "start_unix": 1798119852.5733807,
+        "free_start": 70766833664,
+        "exit": 0,
+        "seconds": 41.47434002161026,
+        "free_end": 70766809088,
+        "gpu": false,
+        "wait_s": 0,
+        "log_sha256": "52abddfca6bc46e1c72ababd7f61dc4bbfedeba4cf57a55ab95c66ab0c05757b"
+      }
+    ],
+    "stats": [
+      {
+        "name": "stats",
+        "log": "stats-1798125509957117386.log",
+        "start_unix": 1798125509.9572742,
+        "free_start": 70064242688,
+        "exit": 0,
+        "seconds": 56.032243095338345,
+        "free_end": 70004793344,
+        "gpu": false,
+        "wait_s": 0,
+        "log_sha256": "07cd0b65406ca29c35fab211172adbf25c3ffc1799779fa689f192451950d9ea"
+      }
+    ],
+    "verify": [
+      {
+        "name": "verify",
+        "start_unix": 1798126154.5503922,
+        "exit": 0,
+        "seconds": 16.33947253227234,
+        "gpu": false,
+        "free_start": 69945925632,
+        "free_end": 69945921536,
+        "wait_s": 0,
+        "commit": "08cc89ec18e0084b0cca7b47ff40ef6fc1c64a40"
+      }
+    ]
+  },
+  "resources": {
+    "locked_calls": 12,
+    "locked_wall_less_wait_s": 748.9517686678469,
+    "wait_s": 4866.69,
+    "prep_cpu_s": 41.47434002161026,
+    "statistics_cpu_s": 56.032243095338345,
+    "audit_cpu_s": 16.33947253227234,
+    "first_verification_failed_s": 0.7286400683224201,
+    "original_to_stop_s": 5714.160062789917,
+    "total_wall_s": 6318.3407480716705,
+    "peak_bytes": 239548416,
+    "min_free_bytes": 69944868864,
+    "audit_peak_rss_kib": 262404,
+    "train_view_selection_s": 32.86143968626857,
+    "replay_and_replace_s": 664.4151572585106,
+    "paired_clips_per_s": 53.803709336647735,
+    "forward_clips": 228864,
+    "diagnostics_bytes": 56047482
+  },
+  "stats": {
+    "status": "pass",
+    "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+    "gate": {
+      "criteria": {
+        "CtoP_directions": false,
+        "CtoP_macro": false,
+        "CtoP_lower": false,
+        "CtoP_omit": false,
+        "UtoP_directions": false,
+        "UtoP_macro": false,
+        "UtoP_lower": false,
+        "UtoP_omit": false,
+        "fpr": true
+      },
+      "screen_pass": false,
+      "positive_interaction_lower": false,
+      "attribution_limited": {
+        "i1d1": true,
+        "i1d0": true
+      }
+    },
+    "tables": {
+      "endpoints": {
+        "rows": 216,
+        "sha256": "6c12e6e2e9e0d2bdf9ff2aec063bd059f7f849f04c6fa28686379baf62fdd2ba"
+      },
+      "exchanges": {
+        "rows": 144,
+        "sha256": "6412c07fe452fd747fe0558766ee209c0453a8f525bc702c4cb4bdbab09c1502"
+      },
+      "matches": {
+        "rows": 84,
+        "sha256": "3a0cac4cc1f79ab948117a64c33bced495fd5fab4c82494f76c8af2e8506fced"
+      },
+      "dose": {
+        "rows": 1008,
+        "sha256": "f04e640ede46875ce567af7f1cb722e11bd0a53d1e9f899ba6ff6582fbeaaa46"
+      },
+      "balance": {
+        "rows": 12,
+        "sha256": "8c76cca5e951835aab9ab5995352d9f431d8f5d3b4650d61dc08452930c2796c"
+      },
+      "intervals": {
+        "rows": 1800,
+        "sha256": "4c1e7103bb7337311d5541f06e28367cf381c3963f652d88c4d5b5183afdc9e5"
+      }
+    },
+    "numpy": "2.3.2",
+    "admitted_sha256": "88a6478cc4c4b23f7c438c5e2c439ed7d5268cea74dec9d330ae4d1e0ad65ba3",
+    "seconds": 55.862425580620766
+  },
+  "verification": {
+    "status": "pass",
+    "commit": "15c94da42c71d0ba61be05e4b2fe05240490a41b",
+    "gate": {
+      "criteria": {
+        "CtoP_directions": false,
+        "CtoP_macro": false,
+        "CtoP_lower": false,
+        "CtoP_omit": false,
+        "UtoP_directions": false,
+        "UtoP_macro": false,
+        "UtoP_lower": false,
+        "UtoP_omit": false,
+        "fpr": true
+      },
+      "screen_pass": false,
+      "attribution_limited": {
+        "i1d1": true,
+        "i1d0": true
+      },
+      "positive_interaction_lower": false
+    },
+    "stats_sha256": "9f140951b3524d48a3a2ee57620f05bbbf84a13af611cf803872d0a9ff50cbfe",
+    "pairs": 84,
+    "dose_rows": 1008,
+    "exchanges": 144,
+    "values": 37800,
+    "max_error": 1.7985612998927536e-14,
+    "seconds": 16.334158819168806
+  },
+  "original_stop": {
+    "exit": {
+      "status": "stopped",
+      "exit_code": 1,
+      "error": "stopped, inspect verify-1798125566002644630.log",
+      "ended_unix": 1798125566.7334435
+    },
+    "first_verify": [
+      {
+        "name": "verify",
+        "log": "verify-1798125566002644630.log",
+        "start_unix": 1798125566.0028133,
+        "free_start": 70004789248,
+        "exit": 1,
+        "seconds": 0.7286400683224201,
+        "free_end": 70004785152,
+        "gpu": false,
+        "wait_s": 0,
+        "log_sha256": "7b5e60a8362f0c75b545c61634e04b01908f1bef9695479fdc542fe7168e988a"
+      }
+    ],
+    "anchors": {
+      "inputs.json": "36b3a1835dbbe5569010e559848b565fe8b1cbd5b8a6cfd8433ac89cdf9062ee",
+      "exit.json": "12da16b4d669c4d5cce4aebab914b0f4efa0d2a8884a68a30af513c091ef0fb1",
+      "stats.json": "9f140951b3524d48a3a2ee57620f05bbbf84a13af611cf803872d0a9ff50cbfe",
+      "admitted12.json": "88a6478cc4c4b23f7c438c5e2c439ed7d5268cea74dec9d330ae4d1e0ad65ba3",
+      "code.tar": "4a50940d934cdfb33a293683a1ff47b7ace190a67303ff0ad82ab01251a1f3ad",
+      "logs/verify-1798125566002644630.log": "7b5e60a8362f0c75b545c61634e04b01908f1bef9695479fdc542fe7168e988a"
+    }
+  },
+  "verification_snapshot": {
+    "commit": "08cc89ec18e0084b0cca7b47ff40ef6fc1c64a40",
+    "base": "74fae9fe4c6b6163050bc7f6287d045de54c3419",
+    "branch": "snn/retention-a",
+    "tar_sha256": "9cdb9115222d48769f29b994aa55a32bf0de1ac1329a88c4497f791374857fdd",
+    "config_sha256": "b64d36c44d531ee9dd0d9b666c84717e60a2a239a4721f5c3a9a92922d2cecda",
+    "prereg_sha256": "c45666680d647ff79b21b07c320524a15d034f087e40589ccc419c955cb7114a",
+    "files": 22
+  },
+  "recovery_s": 16.380469605326653,
+  "ended_unix": 1798126170.9165223,
+  "independent_command": "CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 /root/miniconda3/bin/python -B /root/autodl-tmp/cvpr27/runs/snn_ab_20261213_v1/mech_a/retention_a_v1/08cc89ec18e0084b0cca7b47ff40ef6fc1c64a40/code/research-code/snn_mast_baseline/retention_a/closeout.py"
+}

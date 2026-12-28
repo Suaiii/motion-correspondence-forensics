@@ -1,0 +1,337 @@
+{
+  "branch": "snn/retention-b",
+  "public_index_sha256": "84f0526c5295ad89d09f62a490a5d4fb8c99c446d61b11e49948f0c79c192882",
+  "official": {
+    "test": {
+      "bytes": 1860924,
+      "path": "Split/test.jsonl",
+      "repo": "AIGVDBench/AIGVDBench",
+      "revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+      "sha256": "bab0fbe4e482b92d841ade12e3b45c81843a84bcd8d8716e0ca8e8ddcfac95a7"
+    },
+    "train": {
+      "bytes": 8610190,
+      "path": "Split/train.jsonl",
+      "repo": "AIGVDBench/AIGVDBench",
+      "revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+      "sha256": "46fcf59f24b742af7c6c3e9d4907b9c9dba451c6c8ca1dcd7016949202d07012"
+    },
+    "val": {
+      "bytes": 1846793,
+      "path": "Split/val.jsonl",
+      "repo": "AIGVDBench/AIGVDBench",
+      "revision": "bf48acaa4920990af3dd2a511ea88e63354df305",
+      "sha256": "2f9cba82d02f97c1c26a2f59694c24151683c29eae12f2e6c739574005e5f84f"
+    }
+  },
+  "catalog": {
+    "HunyuanVideo": {
+      "bytes": 4044024724,
+      "directory_and_tail_sha256": "bb9e64a58e23fc99792b98d4db477985cf6e8f378af69b10345673f30ef23b63",
+      "directory_entries": 20000,
+      "directory_start": 4042345590,
+      "prior_catalog_sha256": "5be6e0a1abf1340a36a334cfb8e8cff6eef604537016d80592b56544a6f0da17",
+      "read_bytes": 1679134,
+      "train_val_matches": 16996
+    },
+    "Wan2.1": {
+      "bytes": 86046628245,
+      "directory_and_tail_sha256": "2ae04e64d9743c838efb78c64d25edc2b48c2fe758d90f430503b2f8b2543073",
+      "directory_entries": 20000,
+      "directory_start": 86044828271,
+      "prior_catalog_sha256": "18d9810951657574be81958b3abec86cb15fa0fdf07c71c6d3919fa279754027",
+      "read_bytes": 1799974,
+      "train_val_matches": 16996
+    },
+    "real": {
+      "bytes": 94239925520,
+      "directory_and_tail_sha256": "35fcf496da7a792d2fb8dbbc24c4bb8e00b5dd5d9efbe6a781056bc5a1f42112",
+      "directory_entries": 20001,
+      "directory_start": 94237651061,
+      "prior_catalog_sha256": "f73d8017952c6cf6144a4870b5defb76c863bf4ff5d1e8e045c3d1c3711d70c5",
+      "read_bytes": 2274459,
+      "train_val_matches": 16996
+    }
+  },
+  "host": "hf-mirror.com",
+  "prior": {
+    "N3": [
+      "runs/r016_training_20261201/n3/manifest.jsonl",
+      "0a25b5dc21d99c6abeed429e940fcc877faae523bb7e3099c22080979d43c838"
+    ],
+    "N2": [
+      "runs/r016_training_20261201/n2/manifest.jsonl",
+      "68b61b6f564656756ce1fb189b3635249938255367ff58711a36d55a34a572cc"
+    ],
+    "H1": [
+      "runs/snn_h1_20261128/samples.jsonl",
+      "97522796df647de0d93a7693d55c69d6bd567cdcdb73e54ca58ab1c34c39bfec"
+    ],
+    "H3": [
+      "runs/snn_h3_20261128/responses.jsonl",
+      "bbed02309ddfde63df0a83fec111f3e8bc0ae82ac3ba58603fb8af64c1553ee2"
+    ],
+    "AIGVD_cal": [
+      "runs/r016_temporal_20261210/real_cal_aigvdb_v1/calibration_manifest.jsonl",
+      "ea458c23f44f9c29b4ab521289d42a8b224b51d58c90946240cb381a07576c0c"
+    ],
+    "OpenVid_cal": [
+      "runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/calibration_manifest.jsonl",
+      "84c62d63887da52fde5b63a376bb467848f4c19a48cc650773b449d99ac518df"
+    ],
+    "old_development": [
+      "data/dev_test/aigvdbench/RECEIPT.json",
+      "c2c018b71d8a41c0a968674f10e40b88b3e66b6c1e53eaadc46459a4bc9f3fed"
+    ],
+    "expansion": [
+      "data/video_evidence_expansion_20261008/range_subset_v1/operational/catalog.jsonl",
+      "cf324c47bb82013658a990204f8a34d9a973c04ad867d944e96766b6dae85273"
+    ],
+    "overlay": [
+      "runs/v1_acceptance_20261009/data_audit/real_provenance_v1/delivery/real_provenance_overlay.jsonl",
+      "2486923fc848777d1192b205b47bfa08c54314ab48990bb6d81e826543d0d14f"
+    ],
+    "OpenVidHD": [
+      "runs/r016_temporal_20261210/real_cal_openvid_manifest_v2/OpenVidHD.json",
+      "2292ffafc71ae6937998cd03e8d8bfab5dba1132afdf52515972bb466cd49db6"
+    ]
+  },
+  "old_key_ledger_sha256": "ca3fd6d0b6927d0d16d52a96fc491c157a3907fe928f75dcd87615804ce656a1",
+  "vript_local_sha256": "a7914060a98db2dddb80dbf337576e30af2041ec779a8a489a03e5bac6612cf9",
+  "split": {
+    "train": {
+      "rows": 14000,
+      "invalid": 3,
+      "keys": 12952
+    },
+    "val": {
+      "rows": 3000,
+      "invalid": 1,
+      "keys": 2951
+    },
+    "test": {
+      "rows": 3000,
+      "invalid": 0,
+      "keys": 2953
+    }
+  },
+  "train_val": {
+    "keys": 15457,
+    "rows": 16996,
+    "train_only": 12506,
+    "val_only": 2505,
+    "both": 446
+  },
+  "excluded_official_test": {
+    "keys": 474,
+    "rows": 641,
+    "train_only": 364,
+    "val_only": 70,
+    "both": 40
+  },
+  "after_test": {
+    "keys": 14983,
+    "rows": 16355,
+    "train_only": 12142,
+    "val_only": 2435,
+    "both": 406
+  },
+  "exclusions": {
+    "N3": {
+      "historical_keys": 9780,
+      "train_val_overlap": 0,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "N2": {
+      "historical_keys": 175,
+      "train_val_overlap": 29,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "H1": {
+      "historical_keys": 24,
+      "train_val_overlap": 3,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "H3": {
+      "historical_keys": 24,
+      "train_val_overlap": 3,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "AIGVD_cal": {
+      "historical_keys": 325,
+      "train_val_overlap": 0,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "OpenVid_cal": {
+      "historical_keys": 1004,
+      "train_val_overlap": 0,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "old_development": {
+      "historical_keys": 596,
+      "train_val_overlap": 104,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "expansion": {
+      "historical_keys": 1500,
+      "train_val_overlap": 240,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14983
+    },
+    "Vript": {
+      "historical_keys": 828,
+      "train_val_overlap": 22,
+      "after_test_overlap": 21,
+      "additional_removed": 21,
+      "left": 14962
+    },
+    "YouTube_collection": {
+      "historical_keys": 106,
+      "train_val_overlap": 0,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14962
+    },
+    "HDVG_unverified": {
+      "historical_keys": 100,
+      "train_val_overlap": 0,
+      "after_test_overlap": 0,
+      "additional_removed": 0,
+      "left": 14962
+    }
+  },
+  "ceiling": {
+    "keys": 14962,
+    "rows": 16330,
+    "train_only": 12125,
+    "val_only": 2433,
+    "both": 404
+  },
+  "openvidhd_support": {
+    "keys": 14962,
+    "exact_files": 16330
+  },
+  "signature_alerts": {
+    "groups": 108,
+    "source_keys": 238
+  },
+  "shared_normalized_prompt_alerts": 238,
+  "blank_prompts": 0,
+  "cluster_sizes": {
+    "1": 13794,
+    "2": 1006,
+    "3": 133,
+    "4": 23,
+    "5": 4,
+    "6": 1,
+    "7": 1
+  },
+  "external_version": {
+    "Pair1": {
+      "bytes": 3896972,
+      "path": "GenVidBench/Pair1_labels.txt",
+      "repo": "jian-0/GenVidBench",
+      "revision": "701cafb6f999d7ea0cbf3c354df6177311a4d824",
+      "sha256": "311cc87114d1cdd0f38db0dbb1ab7d795a2d9813fc1ad3b86ec96dc772b85ff3"
+    },
+    "Pair2": {
+      "bytes": 4543661,
+      "path": "GenVidBench/Pair2_labels.txt",
+      "repo": "jian-0/GenVidBench",
+      "revision": "701cafb6f999d7ea0cbf3c354df6177311a4d824",
+      "sha256": "50ef619afacc6dabad628237d04e496dc71ec6b166d7b1ab3037e25c935d1782"
+    }
+  },
+  "external": {
+    "Pair1": {
+      "labels": {
+        "ms:1": 13501,
+        "pika:1": 13501,
+        "t2vz:1": 13501,
+        "vc2:1": 13501,
+        "vript:0": 20131
+      },
+      "largest": 387,
+      "names": 74135,
+      "repeated_keys": 1334,
+      "zero_label_keys": 1746,
+      "historical_key_alerts": 830,
+      "historical_row_alerts": 16688,
+      "vs_Vript": 828,
+      "vs_HDVG": 2,
+      "also_official_test": 5,
+      "also_same_library": 6,
+      "residual_key_ceiling": 909,
+      "admitted": 0
+    },
+    "Pair2": {
+      "labels": {
+        "cogvideo:1": 13853,
+        "hd_vg_130m:0": 13416,
+        "mora:1": 13853,
+        "musev:1": 13369,
+        "svd:1": 13369
+      },
+      "largest": 1,
+      "names": 67860,
+      "repeated_keys": 0,
+      "zero_label_keys": 13416,
+      "historical_key_alerts": 181,
+      "historical_row_alerts": 181,
+      "vs_Vript": 66,
+      "vs_HDVG": 100,
+      "also_official_test": 22,
+      "also_same_library": 73,
+      "residual_key_ceiling": 13157,
+      "admitted": 0
+    }
+  },
+  "prior_external_inputs": {
+    "hd_vg_130m": [
+      "data/hdvg_prefix100_v2/records",
+      "f6eed399cf29a461e1fd7d46ce83b93f5802b5ac63d86d27a358b653d090a59b"
+    ],
+    "cogvideo": [
+      "data/cogvideo_cached_recovery_v1/records",
+      "eff8c95bd01bf58dcfaf90b6330df202a3fdabd2b3039a84b264f0a39fbfc199"
+    ]
+  },
+  "prior_external_names": {
+    "hd_vg_130m": {
+      "rows": 100,
+      "name_hits": 100
+    },
+    "cogvideo": {
+      "rows": 100,
+      "name_hits": 100
+    }
+  },
+  "external_key_cross_alerts": 135,
+  "accepted": {
+    "training": 0,
+    "calibration": 0,
+    "replication": 0,
+    "final": 0
+  },
+  "media_opened": 0,
+  "applied_allocation": false,
+  "independent_panel_opened": false,
+  "commit": "46a16c40db0765c9d693cf6a5e8d3a42a77d7d23",
+  "code_sha256": "b23f1ce27cd884cdd8672cf1d360f7f1ffdaacc126148385199b3656d4cb1b44",
+  "cloud_unassigned_jsonl_sha256": "8bb82ef18b9e6afd57e032d0aa7e00b4551552ce5dc3ec2d8563de1e80132b6d"
+}

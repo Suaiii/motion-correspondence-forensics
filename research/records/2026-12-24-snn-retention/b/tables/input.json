@@ -1,0 +1,96 @@
+{
+  "commit": "f0678ffcdd1d157044202b0a32094844af532ec5",
+  "config_sha256": "07cc19759e8f38f68efc45e3ae883e636ba7fa289f2b9081ce9696910d12908a",
+  "manifest_sha256": "f4dedb875723864964c1a589210f1cfbeaf1c37bb14383dfc1a3a62ae68c78f9",
+  "source_rows": [
+    1197,
+    400,
+    2979
+  ],
+  "cross_split_overlap": 0,
+  "schedules": {
+    "211-H": {
+      "order": "aad13accfc6ad2934b0c09f4003c4cbbfd2b237a35e66dd9a71ce1f2795ad4b2",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    },
+    "211-W": {
+      "order": "d3fdd3ba848d3fbec77b4741d0e8e82fd8c84a63e787d0a64bc80057d3a868eb",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    },
+    "223-H": {
+      "order": "5a53b5b64504045d4209c6bdc3ce7d9535eae159ade31f6efaf031fff7c4fdd4",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    },
+    "223-W": {
+      "order": "e1275a0f890379fb6cd7cd656b744a2f2714a881b1be080dc02bd0cb04c8e60c",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    },
+    "227-H": {
+      "order": "c7cb66bc5923375d62c46e4343eb138c604884de4d714f806ce71a563fc084d4",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    },
+    "227-W": {
+      "order": "8210302ed2f26647b3650f53f078e9630a00bd11292a75b8ace13839acec66da",
+      "lr": "0a413b4e377ada7f7400a183f095e654b2d3290c71fdf9b199e55b4599fbb0d3",
+      "boundaries": [
+        216,
+        431
+      ]
+    }
+  },
+  "axes": {
+    "cal": "e3c7d86cf7be05dbfecd50a6547d958d59464f1260563a75c38f65af7d5b224c",
+    "dev": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367",
+    "989": "8c03d7f3d8216e67feca9c9b1cd8a47177b71ed1169201600f9363e7c2463496",
+    "993": "a8298a7bb8eb8a804b4bbe7d5ddb17463d98077323078b200a89e694ca658a7d"
+  },
+  "trainer": "b93bc9c9f586c5c77b8130c71cd42936be39ec18",
+  "helper": "d9d4840c9435da6302e7c5583993308415adee8da988745e63f1cb312effc4db",
+  "dense": "bdf1c3bda7e688e9c1961c1d834775796514910747adbe576115645cb2504ce7",
+  "b4": "6ce03ffaae3597427b3e8058f3a0b6880165b8b6e0e85c0db239659348e9a8d5",
+  "views": "dc58d085d8339ce9c277b6e96a12d0426c906e83678f446fa7659560870d4884",
+  "recipe": "d9299f61404754ba323307066646a0839ffc3a17c750aa26c6df4956c3863462",
+  "roles": [
+    "real",
+    "HunyuanVideo",
+    "Wan2.1"
+  ],
+  "indices": {
+    "989": {
+      "file": "dev989_indices.npy",
+      "rows": 2967,
+      "sha256": "6f91311fd097ebd5d4b0567eaa805db52e639dce58ebf3c574a152409bf7cb9d",
+      "le_i64": "b8e821219bf65881a7a47043b404f5aa18f7caf3169fe1216529bd780f7fbad9"
+    },
+    "993": {
+      "file": "dev993_indices.npy",
+      "rows": 2979,
+      "sha256": "1db4402cf0aefa187b9ee385727c583b633af7508e633f81ed94b9b849bed298",
+      "le_i64": "084b47191fc0596210af65d9e3abff3d918191772cfdd0e9595340b95070c367"
+    }
+  },
+  "numpy": "2.3.2",
+  "torch": "2.8.0+cu128",
+  "seconds": 3.6952002197504044,
+  "free": 70825775104
+}
