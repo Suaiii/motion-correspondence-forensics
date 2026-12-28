@@ -1,5 +1,7 @@
 # 实验记录索引
 
+[同输入训练 SNN 与连续专家](2026-12-28-snn-adaptive/PLAN.md) · [两代结果](2026-12-28-snn-adaptive/README.md) · [旧神经元参数与冻结回放](2026-12-28-snn-adaptive/AUDIT.md)
+
 [历史结构预测、旧漏检与脉冲增量](2026-12-27-snn-innovation/REVIEW_20261227.md) · [逐来源图](2026-12-27-snn-innovation/readout.png) · [各模型结果](2026-12-27-snn-innovation/scores.csv) · [复算](2026-12-27-snn-innovation/README.md)
 
 [训练来源、伪事件与读出](2026-12-27-snn-bottleneck/REVIEW_20261227.md) · [42 个模型与九源结果](2026-12-27-snn-bottleneck/scores.csv) · [旧主干与新专家共同漏检](2026-12-26-snn-event-next/RAW_RECOVERY_20261227.md) · [已试过的事件编码](2026-12-26-snn-event-next/EVENT_OVERLAP_20261227.md)

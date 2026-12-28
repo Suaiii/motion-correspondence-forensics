@@ -1,0 +1,292 @@
+{
+  "state": "planned_not_run",
+  "batch": "snn_adaptive_20261228_v1",
+  "plan": "research/records/2026-12-28-snn-adaptive/PLAN.md",
+  "parent": {
+    "commit": "ea2f082",
+    "records": "research/records/2026-12-27-snn-innovation",
+    "files": {
+      "config.json": "ff52a428debbf1efee77ed34aec7f3efe3530326e132d282de9e2506c7061f9a",
+      "forecast.json": "6ba8938fe13f054b99c6dd1194485306d58eaf736995aad62289ad0a172b2436",
+      "release.json": "843cf3735d902e10f2687ca17be4395c6a9fd084b234768257674f2c42692559",
+      "events.json": "a1d271effe8d5bd7fa19c8cd20b504c25382cba9bed2c7cdb0a68fc78fc3b26b",
+      "scores.csv": "e8b5917cb7a433d72d9f3e53c26eaa19431179bdbc75942a8eca038db4e3f662",
+      "result.json": "5eed5f7a7a602a3e7c0483e5f1d86040e2378a50e9ee422a24a379b833bd83ab"
+    }
+  },
+  "primary": "S13 - C13",
+  "cells": {
+    "S13": {
+      "input_discrete": true,
+      "block_discrete": true,
+      "train_tau_v": true
+    },
+    "C13": {
+      "input_discrete": false,
+      "block_discrete": false,
+      "train_tau_v": true
+    },
+    "S13K": {
+      "input_discrete": true,
+      "block_discrete": true,
+      "train_tau_v": false
+    },
+    "C13K": {
+      "input_discrete": false,
+      "block_discrete": false,
+      "train_tau_v": false
+    }
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "input": {
+    "base": "snn_event_20261225_v1/data",
+    "forecaster": "snn_bottleneck_20261227_v1/control/innovation1/gpu_forecast",
+    "variant": "M",
+    "frozen": true,
+    "seeds_averaged_before_delta": [
+      17,
+      29,
+      43
+    ],
+    "fold_prefix": "past-local-v1|",
+    "folds": 3,
+    "target_frames": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "channels": [
+      "HF",
+      "Sobel",
+      "Chroma",
+      "AbsDiff",
+      "Diff2",
+      "displacement",
+      "curvature",
+      "HF+",
+      "Sobel+",
+      "Chroma+",
+      "HF-",
+      "Sobel-",
+      "Chroma-"
+    ],
+    "first_valid": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "shape": [
+      8,
+      13,
+      14,
+      14
+    ],
+    "map": "x/(1+x)",
+    "invalid": "mask after normalization; zero emitted value and state; exclude t=0 before fusion BN and pad statistics at 0",
+    "replay_max_abs_lt": 1e-06,
+    "global_semantics": false,
+    "anchor_logits": false
+  },
+  "network": {
+    "channel_width": 20,
+    "per_channel_projection": "3x3 group conv then GroupNorm then masked LIF",
+    "width": 256,
+    "depth": 8,
+    "heads": 4,
+    "mlp_ratio": 2.5,
+    "attention": "per_frame_linear_196",
+    "block_scale": 2,
+    "levels": 5,
+    "surrogate": "both rectangular open (0,4) / 4",
+    "reset": "u-y*V",
+    "tau_init": 2,
+    "tau_bounds": [
+      1,
+      20
+    ],
+    "v_init": 1,
+    "v_bounds": [
+      0.05,
+      10
+    ],
+    "readout": "gate_mean_max_std_and_ema",
+    "ema": 0.5,
+    "features": 256
+  },
+  "train": {
+    "precision": "fp32_no_tf32",
+    "objective": "temporal_BCEWithLogits",
+    "optimizer": "AdamW",
+    "lr": 1e-05,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "lr_schedule": "cosine_after_each_epoch",
+    "clip": 1.0,
+    "epochs": 10,
+    "train_n": 12000,
+    "micro": 8,
+    "batch": 64,
+    "tail": 32,
+    "steps_per_epoch": 188,
+    "steps": 1880,
+    "visits": 120000,
+    "checkpoint_interval": 50,
+    "log_interval": 10,
+    "min_free_gib": 15,
+    "gpu_lock": "runs/r016_training_20261201/gpu.lock",
+    "train": {
+      "kinetics400": 6000,
+      "pika": 6000
+    },
+    "view": "clean",
+    "augmentation": false,
+    "weighted": false,
+    "label_smoothing": 0,
+    "lr_log_tau_v": 0.0003,
+    "weight_decay_log_tau_v": 0.0,
+    "order": "event_a.engine.plan",
+    "pilot": 128,
+    "checkpoint": "last",
+    "n_models": 12,
+    "total_steps": 22560,
+    "total_visits": 1440000
+  },
+  "checks": {
+    "train_only": true,
+    "fit_pilot": {
+      "cells": [
+        "S13",
+        "C13"
+      ],
+      "seed": 17,
+      "examples": 64,
+      "same_batch_steps": 64,
+      "window": 8,
+      "criterion": "mean last BCE < mean first BCE",
+      "discard": true
+    },
+    "probe_n": 128,
+    "timed_steps_inclusive": [
+      11,
+      50
+    ],
+    "restore_initial_probe_n": 32,
+    "expansion": "stop_and_notify"
+  },
+  "anchors": {
+    "refit_once": [
+      "D+D_Mavg",
+      "D+F_Mavg",
+      "F+F_Mavg"
+    ],
+    "prior": "D_P6",
+    "ridge": 0.001,
+    "rare_weights": [
+      2.5,
+      0.8333333333333334,
+      1
+    ]
+  },
+  "eval": {
+    "calibration_real": 1000,
+    "calibration_rank_descending": 51,
+    "threshold_rule": ">",
+    "dev_real": 2000,
+    "low_motion_real": 200,
+    "dev_fake": 6876,
+    "source_counts": {
+      "Crafter": 1390,
+      "Gen2": 1343,
+      "HotShot": 700,
+      "Lavie": 700,
+      "ModelScope": 700,
+      "MoonValley": 619,
+      "MorphStudio": 700,
+      "Show_1": 668,
+      "Sora": 56
+    },
+    "views": [
+      "clean",
+      "crf32"
+    ],
+    "draws": 4000,
+    "rng": 2026122801,
+    "ci": [
+      0.025,
+      0.975
+    ],
+    "heldout_pika": 1000,
+    "secondary_rank_descending": 11,
+    "strictly_paired": true,
+    "macro": "source_then_seed",
+    "equal_fpr": 0.05
+  },
+  "screen": {
+    "contrasts": {
+      "G": "S13-C13",
+      "L_S": "S13-S13K",
+      "L_C": "C13-C13K",
+      "interaction": "L_S-L_C",
+      "protection": "G_crf32-G_clean"
+    },
+    "credible": {
+      "lower95_gt": 0,
+      "required_intervals": [
+        "fixed",
+        "resample_calibration"
+      ],
+      "equal_point_gt": 0,
+      "min_positive_sources": 5,
+      "min_positive_seeds": 2,
+      "leave_any_one_source_gt": 0
+    },
+    "constraints": {
+      "min_clean_delta_pp": -1,
+      "max_each_fpr_pct": 5.5,
+      "max_each_fpr_delta_pp": 0.5,
+      "max_low_clean_delta_pp": 0
+    },
+    "replacement": {
+      "each_against": [
+        "D_P6",
+        "D+D_Mavg",
+        "D+F_Mavg",
+        "F+F_Mavg"
+      ],
+      "min_crf32_delta_pp": 2,
+      "require_credible_and_constraints": true,
+      "net_both_views_vs_D_P6_gt": 0
+    }
+  },
+  "not_in_queue": [
+    "S7",
+    "C7",
+    "MAST_fusion",
+    "dynamic_threshold",
+    "parameter_sweep",
+    "P0_reserved",
+    "187",
+    "platform",
+    "final_test"
+  ]
+}

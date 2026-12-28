@@ -1,4 +1,4 @@
-# 已执行的工作顺序｜2026-12-27
+# 已采用的工作顺序｜2026-12-28
 
 [研究目标](../research/BRIEF.md) · [当前状态](../research/STATE.md) · [第二阶段协议](../research/records/2026-12-25-snn-event-coding/PLAN.md)
 
@@ -15,5 +15,7 @@
 8. **分辨训练来源、输入和读出。** [A/B 并行](../research/records/2026-12-27-snn-bottleneck/PLAN.md)：A 固定检测器，比等量不同来源；B 从原生帧提取运动对齐事件，交叉读出。收窄第 6 步的停止范围至同缓存的重复改写，保留原方案作锚点。已完成[统一预处理补跑和复核](../research/records/2026-12-27-snn-bottleneck/REVIEW_20261227.md)，停止本轮替换；以 `mix2` 为准。
 
 9. **检验历史运动的预测和判别增量。** [三折真片预测](../research/records/2026-12-27-snn-innovation/PLAN.md)通过后，冻结七路分数，训练离散和连续偏差头；复核转码漏检、重拟合、简单差分与整图错位。[复盘](../research/records/2026-12-27-snn-innovation/REVIEW_20261227.md)：保留局部预测偏差研究，不替换原专家，不增加 SNN 深度。
+
+10. **同输入训练脉冲与连续专家（计划已定，新训练未开）。** [旧六份权重只读回放](../research/records/2026-12-28-snn-adaptive/AUDIT.md)完成。[新方案](../research/records/2026-12-28-snn-adaptive/PLAN.md)用同一份七路变化和六路预测偏差，比同构八块网络；两侧均对照学习和固定神经元参数。先判独立时序增量，再决定是否做七路归因和融合。片内动态阈值暂缓。
 
 [第一阶段](../research/records/2026-12-04-snn-propagation/phase1/README.md) · [旧计划取回方式](../research/archive/README.md)
