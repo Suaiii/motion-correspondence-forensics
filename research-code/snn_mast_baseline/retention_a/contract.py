@@ -46,9 +46,17 @@ def sealed(path,h):
     return read(path)
 
 
+def reference_path(name):
+    # The live index gained the audit in 9f70bca. Check the exact 74fae9f input.
+    path = RECORDS/name
+    if path == DOC.parent/'README.md':
+        return path.with_name('README.20261224.md')
+    return path
+
+
 CFG = read(CONFIG)
 for file,key in CFG['references'].items():
-    sha(RECORDS/file,key)
+    sha(reference_path(file),key)
 CONTRACT = read(PRIOR/'joint-ab/ROUND_TRANSFER_20261215.json')
 REF = read(PRIOR/'joint-ab/ar5-b9/B4_D_REFERENCE.json')['endpoints']
 R2 = read(PRIOR/'mechanism-a/AR2_FINAL_RECEIPT_20261216.json')
@@ -198,7 +206,7 @@ def bundle():
     head = git('rev-parse','HEAD').decode().strip()
     check(git('branch','--show-current').decode().strip()==CFG['branch'] and not git('status','--porcelain'),'branch or dirt')
     git('merge-base','--is-ancestor',CFG['base'],head)
-    paths = [HERE,CONFIG,DOC/'PREREG.md',*(RECORDS/f for f in CFG['references'])]
+    paths = [HERE,CONFIG,DOC/'PREREG.md',*(reference_path(f) for f in CFG['references'])]
     for f,h in CFG['references'].items():
         check(digest(git('show',CFG['base']+':research/records/'+f))==h,'base reference')
     data = git('archive',head,*[str(p.relative_to(CODE)) for p in paths])
